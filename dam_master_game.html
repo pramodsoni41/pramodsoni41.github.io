@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Dam Master: Flood Routing | Dr. Pramod Soni</title>
+  <meta name="description" content="Reservoir flood-routing game: operate the spillway gates of a dam through a monsoon flood so the town downstream stays dry, the dam stays safe, and the reservoir ends full for the dry season."/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .game-hero{background:linear-gradient(135deg,#0e7490 0%,#0891b2 60%,#22d3ee 100%);border-radius:18px;padding:26px 28px;margin-top:16px;color:#fff}
+    .game-hero h1{margin:0 0 6px;font-size:1.8rem;color:#fff}
+    .game-hero .badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 14px;font-size:.82rem;margin-bottom:10px}
+    .game-hero p{color:rgba(255,255,255,.93);margin:4px 0 0;max-width:760px}
+    canvas{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line)}
+    #scene{background:#e0f2fe;margin-top:4px}
+    #chart{background:#fff;margin-top:10px}
+    .hud{display:flex;gap:8px 22px;flex-wrap:wrap;margin:12px 0 6px;font-size:.95rem}
+    .hud b{color:#0e7490;font-variant-numeric:tabular-nums}
+    .hud b.bad{color:#dc2626}
+    .btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+    .btn{padding:10px 20px;border:none;border-radius:10px;background:#0e7490;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+    .btn:hover{background:#155e75}
+    .btn.ghost{background:#fff;color:#0e7490;border:1px solid var(--line)}
+    .btn.small{padding:7px 12px;font-size:.85rem}
+    select{font:inherit;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;color:inherit}
+    .note{font-size:.85rem;color:var(--muted)}
+    .eqn{font-family:ui-monospace,monospace;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;line-height:1.7}
+    input[type=range]{accent-color:#0e7490}
+    .gates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 4px}
+    .gate{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#f8fafc}
+    .gate .top{display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:4px}
+    .gate b{color:#0e7490;font-variant-numeric:tabular-nums}
+    .gate input{width:100%}
+    .gate .q{font-size:.78rem;color:var(--muted)}
+    .hint{border-left:4px solid #0891b2;background:#ecfeff;padding:9px 12px;border-radius:8px;font-size:.92rem;margin:6px 0 2px;min-height:1.5em}
+    .hint.warn{border-color:#dc2626;background:#fef2f2}
+    .blurb{font-size:.92rem;color:var(--muted);margin:4px 0 0}
+    #results{display:none}
+    #results .stars{font-size:2rem;letter-spacing:.15em;color:#f59e0b}
+    #results table{border-collapse:collapse;width:100%;max-width:640px;font-size:.92rem;margin-top:8px}
+    #results td{padding:5px 8px;border-bottom:1px solid var(--line)}
+    #results td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+    .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8rem;color:var(--muted);margin-top:6px}
+    .legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+    @media (max-width:640px){ .gates{grid-template-columns:repeat(2,minmax(0,1fr))} .game-hero{padding:20px} .game-hero h1{font-size:1.45rem} }
+  </style>
+</head>
+<body>
+<nav class="navbar"><div class="wrap nav-inner">
+  <a href="index.html" class="nav-brand">Dr. Pramod Soni</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Home</a><a href="Other_Activities.html">Other Activities</a><a href="publications.html">Publications</a>
+    <a href="projects.html">Projects</a><a href="teaching.html">Teaching</a><a href="students.html">Students</a>
+    <a href="administration.html">Administration</a><a href="Important_Links.html">Important Links</a>
+  </div>
+</div></nav>
+
+<main class="wrap">
+  <p style="margin-bottom:0;font-size:.9rem;"><a href="Important_Links.html">&#8592; Back to Important Links</a></p>
+  <div class="game-hero">
+    <span class="badge">Hydrology · Reservoir Flood Routing</span>
+    <h1>&#127754; Dam Master: Flood Routing</h1>
+    <p>A monsoon flood is heading for your reservoir. Operate the four spillway gates so the <strong>town downstream stays dry</strong>,
+       the <strong>dam never overtops</strong>, and the reservoir still ends <strong>full for the dry season</strong>.
+       Watch the forecast, release water early to make room, and use the storage to shave the flood peak.</p>
+  </div>
+
+  <div class="btnrow">
+    <select id="scnSel" aria-label="Scenario"></select>
+    <button class="btn" id="playBtn">&#9654; Start</button>
+    <button class="btn ghost" id="resetBtn">Restart</button>
+    <select id="speedSel" aria-label="Speed">
+      <option value="0.5">Speed ×0.5</option><option value="1" selected>Speed ×1</option>
+      <option value="2">Speed ×2</option><option value="4">Speed ×4</option>
+    </select>
+  </div>
+  <p class="blurb" id="blurb"></p>
+
+  <canvas id="scene" width="900" height="380"></canvas>
+
+  <div class="hud">
+    <span>Time <b id="hT">0 h</b></span>
+    <span>Inflow <b id="hI">0</b> m³/s</span>
+    <span>Release <b id="hO">0</b> m³/s</span>
+    <span>Town flow <b id="hTown">0</b> m³/s</span>
+    <span>Reservoir level <b id="hL">0</b> m</span>
+    <span>Storage <b id="hS">0</b> MCM</span>
+  </div>
+  <div class="hint" id="hint"></div>
+
+  <div class="gates" id="gates"></div>
+  <div class="btnrow" style="margin-top:4px">
+    <span class="note">All gates:</span>
+    <button class="btn ghost small" data-all="0">Close</button>
+    <button class="btn ghost small" data-all="25">25%</button>
+    <button class="btn ghost small" data-all="50">50%</button>
+    <button class="btn ghost small" data-all="75">75%</button>
+    <button class="btn ghost small" data-all="100">Open</button>
+    <span class="note">Keys: <b>↑/↓</b> all gates ±10%, <b>Space</b> start/pause. Gates move at 25% per hour, so plan ahead.</span>
+  </div>
+
+  <canvas id="chart" width="900" height="330"></canvas>
+  <div class="legend">
+    <span><i style="background:#2563eb"></i>Inflow to reservoir</span>
+    <span><i style="background:repeating-linear-gradient(90deg,#2563eb 0 4px,transparent 4px 7px)"></i>Inflow forecast</span>
+    <span><i style="background:#f97316"></i>Your release</span>
+    <span><i style="background:#16a34a"></i>Tributary</span>
+    <span><i style="background:#dc2626"></i>Flow at town</span>
+    <span><i style="background:#0e7490"></i>Reservoir level</span>
+    <span><i style="background:#94a3b8"></i>Ungated spillway (shown at the end)</span>
+  </div>
+
+  <section class="card" id="results" style="margin-top:16px">
+    <h2 id="rTitle">Flood over</h2>
+    <div class="stars" id="rStars"></div>
+    <p id="rMsg"></p>
+    <table id="rTable"></table>
+    <div class="btnrow"><button class="btn" id="againBtn">Play again</button><button class="btn ghost" id="nextBtn">Next scenario &#8594;</button></div>
+  </section>
+
+  <section class="card">
+    <h2>The hydrology behind the game</h2>
+    <p class="eqn">Continuity (storage equation): dS/dt = I(t) − O(t)<br>
+      Gate release: Q<sub>gate</sub> ≈ C · (opening) · (h − z<sub>crest</sub>)<sup>3/2</sup><br>
+      Ungated ogee spillway: Q = C · L · (h − FRL)<sup>3/2</sup> &nbsp;→&nbsp; level-pool (Puls) routing<br>
+      Flow at town: Q<sub>town</sub>(t) = O(t − lag) + Q<sub>tributary</sub>(t)</p>
+    <p><strong>Flood routing</strong> tracks how a flood wave changes as it passes through a reservoir. Whatever flows in and is not
+      released goes into storage, which raises the water level. Storing part of the flood lowers the peak (<em>attenuation</em>) and makes it arrive later (<em>lag</em>).
+      With an ungated spillway this happens on its own: the outflow peak always sits on the falling limb of the inflow hydrograph.
+      Gates let an operator do better. You can release water <em>before</em> the flood, keeping it under the downstream channel's safe
+      carrying capacity, so there is an empty <em>flood cushion</em> between the full reservoir level (FRL) and the maximum water level (MWL).
+      Then you hold back the peak and refill afterwards.</p>
+    <p>The catch: water released early is lost if the forecast was wrong, a tributary below the dam can raise the river at the town on its own,
+      and the released water takes a few hours to reach the town. This is the daily job of real reservoir operators, guided by
+      rule curves and inflow forecasts. All numbers here are illustrative teaching values, not data from a real dam.</p>
+    <p class="note">Scoring: flood protection 50 pts (water spilled over the town's banks), dry-season supply 30 pts (level at the end compared with FRL),
+      dam safety 20 pts (highest level reached). Overtopping the dam (35 m) is a failure.</p>
+  </section>
+</main>
+
+<footer class="site-footer"><p>&copy; 2026 Dr. Pramod Soni &nbsp;&bull;&nbsp; Assistant Professor, Civil Engineering, IIT (BHU) Varanasi &nbsp;&bull;&nbsp; <a href="mailto:pramod.civ@iitbhu.ac.in">pramod.civ@iitbhu.ac.in</a></p></footer>
+
+<script>
+document.getElementById('navToggle').addEventListener('click', () => document.getElementById('navLinks').classList.toggle('open'));
+</script>
+<script>
+(() => {
+'use strict';
+// ================= model =================
+const CFG = {
+  c: 0.8,            // storage S = c·h²  (MCM, h in m above riverbed) → 720 MCM at FRL
+  crest: 20,         // gate crest level (m)
+  frl: 30,           // full reservoir level
+  mwl: 34,           // maximum water level (design)
+  top: 35,           // dam top: overtopping = failure
+  gateK: 1500,       // one fully-open gate passes 1500 m³/s at 10 m head
+  turb: 200,         // powerhouse / canal release, always on while h > 18 m
+  ogeeC: 500,        // comparison: ungated ogee spillway Q = 500·(h−FRL)^1.5
+  safe: 2500,        // bankfull flow at the town
+  severe: 4000,      // severe flooding
+  lag: 4,            // travel time dam → town (h)
+  dt: 0.05,          // model step (h)
+  gateRate: 0.25,    // gate travel per hour (fraction)
+  horizon: 18,       // forecast lead time shown (h)
+  hoursPerSec: 2,    // game speed at ×1
+};
+const S_of = h => CFG.c * h * h;
+const h_of = S => Math.sqrt(Math.max(0, S) / CFG.c);
+const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
+const gateQ = (open, h) => { const H = h - CFG.crest; return H > 0 ? CFG.gateK * open * Math.pow(H / 10, 1.5) : 0; };
+const ogeeQ = h => { const H = h - CFG.frl; return H > 0 ? CFG.ogeeC * Math.pow(H, 1.5) : 0; };
+const turbQ = h => h > 18 ? CFG.turb : 0;
+const stageOf = Q => 1.0 * Math.pow(Math.max(0, Q) / 100, 0.55);   // river stage (m) from a Manning-type rating
+// gamma-shaped flood hydrograph: starts at t0, peaks at t0 + tp
+const pulse = (t, t0, tp, qp) => { if (t <= t0) return 0; const x = (t - t0) / tp; return qp * Math.pow(x * Math.exp(1 - x), 3); };
+
+const SCENARIOS = [
+  { name:'1 · First monsoon storm', T:96, h0:27, base:300, peaks:[[8,14,6000]], tribBase:100, trib:[[12,12,500]],
+    blurb:'One clean flood wave and a perfect forecast. Learn the basics: release before the peak, store the peak, refill to FRL (30 m) afterwards.' },
+  { name:'2 · Twin peaks', T:110, h0:29, base:300, peaks:[[4,12,4500],[48,14,6000]], tribBase:100, trib:[[8,12,400],[52,12,600]],
+    blurb:'Two storms back to back. If you refill too fast after the first, there is no room left for the bigger second one.' },
+  { name:'3 · Tributary trouble', T:96, h0:28.5, base:350, peaks:[[16,11,6200]], tribBase:150, trib:[[26,10,1900]],
+    blurb:'A tributary joins below the dam and peaks just after your flood. Release early, then nearly shut the gates while the tributary fills the river.' },
+  { name:'4 · Fog of forecast', T:96, h0:29, base:300, peaks:[[10,14,5000]], tribBase:120, trib:[[14,12,600]], err:{ mul:1.2, shift:4 },
+    blurb:'The forecast is only right close to the event. The real flood comes bigger and later than first predicted. Watch the dashed line change as it gets near.' },
+  { name:'5 · Super cyclone', T:110, h0:29.5, base:400, peaks:[[10,16,8500]], tribBase:150, trib:[[16,14,900]],
+    blurb:'A flood bigger than the reservoir can absorb. Some flooding may be unavoidable, so keep the damage small and never let the dam overtop.' },
+  { name:'★ Random storm', random:true, blurb:'A new random flood every time: peaks, timing, tributary and forecast error are all random.' },
+];
+function randomScenario(){
+  const r = Math.random, n = 1 + Math.floor(r() * 3), peaks = [], trib = [];
+  let t = 4 + r() * 10;
+  for (let i = 0; i < n; i++){ const tp = 9 + r() * 8; peaks.push([t, tp, 3000 + r() * (n === 1 ? 5000 : 3000)]); trib.push([t + 2 + r() * 12, 8 + r() * 6, 200 + r() * 1200]); t += tp + 16 + r() * 20; }
+  return { name:'★ Random storm', random:true, T:Math.max(96, Math.ceil(t + 30)), h0:27 + r() * 3, base:250 + r() * 200, peaks, tribBase:80 + r() * 120, trib,
+    err: r() < .5 ? { mul:.85 + r() * .4, shift:(r() - .5) * 8 } : null, blurb:SCENARIOS[5].blurb };
+}
+function makeFns(sc){
+  const e = sc.err || { mul:1, shift:0 };
+  const nominal = t => sc.base + sc.peaks.reduce((s, p) => s + pulse(t, p[0], p[1], p[2]), 0);
+  const actual  = t => sc.base + sc.peaks.reduce((s, p) => s + pulse(t, p[0] + e.shift, p[1], p[2] * e.mul), 0);
+  const trib    = t => sc.tribBase + sc.trib.reduce((s, p) => s + pulse(t, p[0], p[1], p[2]), 0);
+  // forecast seen at time `now` for future time t: drifts from nominal (far ahead) to actual (close in)
+  const forecast = (now, t) => { const w = clamp((t - now) / CFG.horizon, 0, 1); return actual(t) * (1 - w) + nominal(t) * w; };
+  return { actual, trib, forecast };
+}
+
+// ================= state =================
+let sc, fn, st, running = false, gateTarget = [0, 0, 0, 0];
+function newGame(){
+  const sel = SCENARIOS[+scnSel.value];
+  sc = sel.random ? randomScenario() : sel; fn = makeFns(sc);
+  st = { t:0, h:sc.h0, S:S_of(sc.h0), hu:sc.h0, Su:S_of(sc.h0), open:[0,0,0,0], hist:[], outHist:[],
+         flood:0, floodHours:0, hmax:sc.h0, over:false, failed:false, lastRec:-1, rainT:0 };
+  gateTarget = [0, 0, 0, 0]; syncGateUI();
+  running = false; playBtn.innerHTML = '&#9654; Start';
+  results.style.display = 'none'; blurb.textContent = sc.blurb;
+  record(); draw();
+}
+function outflow(h, open){ return turbQ(h) + open.reduce((s, o) => s + gateQ(o, h), 0); }
+function lagged(t){ // release at time t − lag (from history; before the start assume the starting release)
+  const tt = t - CFG.lag, H = st.outHist;
+  if (!H.length || tt <= H[0][0]) return H.length ? H[0][1] : 0;
+  let i = H.length - 1; while (i > 0 && H[i][0] > tt) i--;
+  const a = H[i], b = H[Math.min(i + 1, H.length - 1)]; if (b[0] === a[0]) return a[1];
+  return a[1] + (b[1] - a[1]) * (tt - a[0]) / (b[0] - a[0]);
+}
+function step(dt){
+  // gates move toward their targets at a limited speed
+  for (let g = 0; g < 4; g++){ const d = gateTarget[g] - st.open[g]; st.open[g] += clamp(d, -CFG.gateRate * dt, CFG.gateRate * dt); }
+  const I = fn.actual(st.t);
+  // operated reservoir
+  const O = outflow(st.h, st.open);
+  st.S = Math.max(0, st.S + (I - O) * dt * 0.0036); st.h = h_of(st.S);
+  // comparison reservoir with an ungated ogee spillway at FRL
+  const Ou = turbQ(st.hu) + ogeeQ(st.hu);
+  st.Su = Math.max(0, st.Su + (I - Ou) * dt * 0.0036); st.hu = h_of(st.Su);
+  st.t += dt;
+  st.outHist.push([st.t, outflow(st.h, st.open)]);
+  const town = lagged(st.t) + fn.trib(st.t);
+  if (town > CFG.safe){ st.flood += (town - CFG.safe) * dt * 0.0036; st.floodHours += dt; }
+  st.hmax = Math.max(st.hmax, st.h);
+  if (st.h >= CFG.top){ st.failed = true; finish(); }
+  else if (st.t >= sc.T) finish();
+}
+function record(){
+  const O = outflow(st.h, st.open), Ou = turbQ(st.hu) + ogeeQ(st.hu);
+  st.hist.push({ t:st.t, I:fn.actual(st.t), O, Ou, trib:fn.trib(st.t), town:lagged(st.t) + fn.trib(st.t), h:st.h, hu:st.hu });
+  if (!st.outHist.length) st.outHist.push([0, O]);
+}
+
+// ================= scoring / results =================
+function finish(){
+  st.over = true; running = false; playBtn.innerHTML = '&#9654; Start'; record();
+  const H = st.hist, peakOf = k => H.reduce((m, r) => r[k] > m.v ? { v:r[k], t:r.t } : m, { v:-1, t:0 });
+  const pI = peakOf('I'), pO = peakOf('O'), pOu = peakOf('Ou'), pTown = peakOf('town');
+  const floodScore = st.failed ? 0 : 50 * Math.exp(-st.flood / 40);
+  const supplyScore = st.failed ? 0 : 30 * clamp((st.h - 25) / (29.5 - 25), 0, 1);
+  const safetyScore = st.failed ? 0 : 20 * clamp((CFG.top - st.hmax) / (CFG.top - 33), 0, 1);
+  const score = Math.round(floodScore + supplyScore + safetyScore);
+  const stars = st.failed ? 0 : score >= 85 ? 3 : score >= 65 ? 2 : score >= 40 ? 1 : 0;
+  rTitle.textContent = st.failed ? '💥 Dam overtopped!' : stars === 3 ? '🏆 Master operator!' : stars === 2 ? 'Good operation' : stars === 1 ? 'The town got wet' : 'Rough flood';
+  rStars.textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
+  const att = Math.round((1 - pO.v / pI.v) * 100);
+  let msg;
+  if (st.failed) msg = 'The water rose past the dam top. Overtopping can wash out a dam, which is far worse than any flood. Open the gates earlier when the reservoir is close to MWL (34 m).';
+  else if (st.flood > 0.5 && st.h > 31) msg = 'The town flooded while the reservoir still had room. Releasing less during the town\'s peak, and more before it, would have kept the river inside its banks.';
+  else if (st.flood > 0.5) msg = 'The town flooded. Watch the forecast and the tributary, and start releasing at a safe rate earlier so there is more flood cushion when the peak arrives.';
+  else if (st.h < 28.5) msg = 'No flooding, but you ended well below FRL, so the reservoir is short of water for the dry season. Close the gates sooner once the peak has passed.';
+  else msg = 'The town stayed dry and the reservoir is full. You used the flood cushion just as real operators do.';
+  rMsg.textContent = msg + ` Your release peak was ${att}% lower than the inflow peak, ${Math.round(pO.t - pI.t)} h ${pO.t >= pI.t ? 'after' : 'before'} it. An ungated spillway would have released ${Math.round(pOu.v)} m³/s at its peak` +
+    (pO.v > pOu.v * 1.02 ? ', so a plain spillway with no operator would have beaten your gates this time.' : '.');
+  const row = (a, b) => `<tr><td>${a}</td><td>${b}</td></tr>`;
+  rTable.innerHTML = [
+    row('Score', `${score} / 100`),
+    row('Flood protection', `${floodScore.toFixed(0)} / 50`), row('Dry-season supply', `${supplyScore.toFixed(0)} / 30`), row('Dam safety', `${safetyScore.toFixed(0)} / 20`),
+    row('Peak inflow', `${Math.round(pI.v)} m³/s at ${Math.round(pI.t)} h`), row('Your peak release', `${Math.round(pO.v)} m³/s at ${Math.round(pO.t)} h`),
+    row('Peak reduction (attenuation)', `${att}%`), row('Ungated spillway peak (comparison)', `${Math.round(pOu.v)} m³/s`),
+    row('Peak flow at town', `${Math.round(pTown.v)} m³/s (safe ${CFG.safe})`), row('Flood volume over the banks', `${st.flood.toFixed(1)} MCM over ${st.floodHours.toFixed(1)} h`),
+    row('Highest reservoir level', `${st.hmax.toFixed(2)} m (MWL ${CFG.mwl}, top ${CFG.top})`), row('Level at the end', `${st.h.toFixed(2)} m (FRL ${CFG.frl})`),
+  ].join('');
+  results.style.display = 'block'; draw();
+  results.scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+// ================= UI =================
+const $ = id => document.getElementById(id);
+const scene = $('scene'), sctx = scene.getContext('2d'), chart = $('chart'), cctx = chart.getContext('2d');
+const scnSel = $('scnSel'), playBtn = $('playBtn'), speedSel = $('speedSel'), results = $('results'), blurb = $('blurb');
+const rTitle = $('rTitle'), rStars = $('rStars'), rMsg = $('rMsg'), rTable = $('rTable');
+SCENARIOS.forEach((s, i) => scnSel.add(new Option(s.name, i)));
+const gatesEl = $('gates');
+for (let g = 0; g < 4; g++){
+  gatesEl.insertAdjacentHTML('beforeend', `<div class="gate"><div class="top"><span>Gate ${g + 1}</span><b id="gv${g}">0%</b></div>
+    <input type="range" min="0" max="100" step="5" value="0" id="gs${g}" aria-label="Gate ${g + 1} opening"><div class="q" id="gq${g}">0 m³/s</div></div>`);
+}
+for (let g = 0; g < 4; g++) $('gs' + g).addEventListener('input', e => { gateTarget[g] = e.target.value / 100; syncGateUI(); });
+document.querySelectorAll('[data-all]').forEach(b => b.addEventListener('click', () => { gateTarget = gateTarget.map(() => b.dataset.all / 100); syncGateUI(); }));
+function syncGateUI(){
+  for (let g = 0; g < 4; g++){
+    $('gs' + g).value = Math.round(gateTarget[g] * 100);
+    const now = st ? st.open[g] : 0, moving = Math.abs(now - gateTarget[g]) > .005;
+    $('gv' + g).textContent = moving ? `${Math.round(now * 100)}→${Math.round(gateTarget[g] * 100)}%` : `${Math.round(now * 100)}%`;
+    $('gq' + g).textContent = `${Math.round(st ? gateQ(now, st.h) : 0)} m³/s`;
+  }
+}
+playBtn.addEventListener('click', togglePlay);
+function togglePlay(){ if (st.over) newGame(); running = !running; playBtn.innerHTML = running ? '&#10074;&#10074; Pause' : '&#9654; Resume'; }
+$('resetBtn').addEventListener('click', newGame);
+$('againBtn').addEventListener('click', () => { newGame(); scene.scrollIntoView({ behavior:'smooth', block:'center' }); });
+$('nextBtn').addEventListener('click', () => { scnSel.value = String(Math.min(SCENARIOS.length - 1, +scnSel.value + 1)); newGame(); scene.scrollIntoView({ behavior:'smooth', block:'center' }); });
+scnSel.addEventListener('change', newGame);
+window.addEventListener('keydown', e => {
+  if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT' && e.target.type !== 'range') return;
+  if (e.code === 'Space'){ e.preventDefault(); togglePlay(); }
+  else if (e.key === 'ArrowUp' || e.key === 'ArrowDown'){ e.preventDefault(); const d = e.key === 'ArrowUp' ? .1 : -.1; gateTarget = gateTarget.map(v => clamp(Math.round((v + d) * 20) / 20, 0, 1)); syncGateUI(); }
+});
+
+function hud(){
+  const I = fn.actual(st.t), O = outflow(st.h, st.open), town = lagged(st.t) + fn.trib(st.t);
+  $('hT').textContent = `${st.t.toFixed(0)} / ${sc.T} h`; $('hI').textContent = Math.round(I); $('hO').textContent = Math.round(O);
+  const ht = $('hTown'); ht.textContent = `${Math.round(town)} / ${CFG.safe}`; ht.className = town > CFG.safe ? 'bad' : '';
+  const hl = $('hL'); hl.textContent = st.h.toFixed(2); hl.className = st.h > CFG.mwl - .5 ? 'bad' : '';
+  $('hS').textContent = Math.round(st.S);
+  // coaching hint
+  let hint = '', warn = false;
+  const fut = []; for (let L = 1; L <= CFG.horizon; L++) fut.push(fn.forecast(st.t, st.t + L));
+  const fPeak = Math.max(...fut), open = gateTarget.reduce((a, b) => a + b, 0) / 4;
+  const tribSoon = fn.trib(st.t + CFG.lag);
+  if (st.over) hint = 'Flood over. See your results below, or press Start to try again.';
+  else if (st.h > CFG.mwl - .6){ hint = '⚠ Reservoir close to the maximum level. Open the gates! The dam must not overtop, even if the town floods.'; warn = true; }
+  else if (town > CFG.safe){ hint = '⚠ The town is flooding. Cut the release and use the reservoir\'s storage, as long as the level allows it.'; warn = true; }
+  else if (!running && st.t === 0) hint = 'Look at the dashed forecast in the chart, set the gates, then press Start. Water you release takes 4 h to reach the town.';
+  else if (fPeak > I * 1.4 && fPeak > 2500 && open < .35 && st.h > 27) hint = `The forecast shows ${Math.round(fPeak)} m³/s coming within ${CFG.horizon} h. Release early to make room, keeping the town under ${CFG.safe}.`;
+  else if (tribSoon + O > CFG.safe * 1.05) hint = `The tributary will bring about ${Math.round(tribSoon)} m³/s to the town in ${CFG.lag} h. Your release now adds to that.`;
+  else if (fPeak < I * .8 && st.h < CFG.frl - .3 && open > .2) hint = 'The peak has passed. Close the gates gradually to refill the reservoir to FRL (30 m) for the dry season.';
+  else if (st.h > CFG.frl + .3 && fPeak < I && town < CFG.safe * .8) hint = 'You are above FRL with spare channel capacity. Release some water so the flood cushion is ready again.';
+  else hint = 'Keep the flow at the town under 2500 m³/s and the reservoir below MWL (34 m), and finish near FRL (30 m).';
+  const he = $('hint'); he.textContent = hint; he.className = 'hint' + (warn ? ' warn' : '');
+}
+
+// ================= drawing =================
+let rain = [];
+function fitCanvas(cv, ctx, W, H){
+  const dpr = window.devicePixelRatio || 1, w = cv.clientWidth || W;
+  const bw = Math.round(w * dpr), bh = Math.round(w * H / W * dpr);
+  if (cv.width !== bw || cv.height !== bh){ cv.width = bw; cv.height = bh; }
+  ctx.setTransform(bw / W, 0, 0, bh / H, 0, 0);
+}
+const SW = 900, SH = 380, zY = z => 330 - z * 7.4;
+function drawScene(){
+  const c = sctx; fitCanvas(scene, c, SW, SH);
+  const I = fn.actual(st.t), O = outflow(st.h, st.open), trib = fn.trib(st.t), townQ = lagged(st.t) + trib;
+  const storm = clamp((I - sc.base) / 6000, 0, 1);
+  // sky
+  const g = c.createLinearGradient(0, 0, 0, SH);
+  g.addColorStop(0, `rgb(${Math.round(186 - 90 * storm)},${Math.round(225 - 110 * storm)},${Math.round(253 - 100 * storm)})`); g.addColorStop(1, '#f0f9ff');
+  c.fillStyle = g; c.fillRect(0, 0, SW, SH);
+  // clouds
+  c.fillStyle = `rgba(71,85,105,${.15 + .55 * storm})`;
+  for (let k = 0; k < 5; k++){ const x = (k * 190 + st.t * 6) % 1000 - 60; c.beginPath(); c.ellipse(x, 30 + (k % 2) * 14, 70, 18, 0, 0, Math.PI * 2); c.ellipse(x + 40, 22 + (k % 2) * 14, 50, 16, 0, 0, Math.PI * 2); c.fill(); }
+  // rain over the catchment (left half)
+  const want = Math.round(storm * 160);
+  while (rain.length < want) rain.push({ x:Math.random() * 520, y:Math.random() * 300 });
+  rain.length = Math.min(rain.length, want);
+  c.strokeStyle = 'rgba(30,64,175,.45)'; c.lineWidth = 1; c.beginPath();
+  for (const d of rain){ d.y += 9; d.x -= 1.5; if (d.y > 330){ d.y = 40 + Math.random() * 30; d.x = Math.random() * 540; } c.moveTo(d.x, d.y); c.lineTo(d.x - 2, d.y + 8); }
+  c.stroke();
+
+  // reservoir valley + water
+  const bed = x => 24 - x / 300 * 24;          // bed level from x = 0 (24 m) to the dam heel x = 300 (0 m)
+  c.fillStyle = '#a3a07a';
+  c.beginPath(); c.moveTo(0, SH); c.lineTo(0, zY(bed(0))); c.lineTo(300, zY(0)); c.lineTo(300, SH); c.fill();
+  const xs = st.h >= 24 ? 0 : 300 * (1 - st.h / 24);
+  const wg = c.createLinearGradient(0, zY(st.h), 0, zY(0)); wg.addColorStop(0, '#38bdf8'); wg.addColorStop(1, '#0c4a6e');
+  c.fillStyle = wg; c.beginPath(); c.moveTo(xs, zY(st.h)); c.lineTo(300, zY(st.h)); c.lineTo(300, zY(0)); c.lineTo(xs, zY(bed(xs))); c.fill();
+  // level reference lines
+  const refLine = (z, col, label, dy) => { c.strokeStyle = col; c.setLineDash([5, 4]); c.lineWidth = 1.2; c.beginPath(); c.moveTo(150, zY(z)); c.lineTo(300, zY(z)); c.stroke(); c.setLineDash([]);
+    c.fillStyle = col; c.font = 'bold 10px system-ui, sans-serif'; c.textAlign = 'right'; c.fillText(label, 146, zY(z) + dy); };
+  refLine(CFG.top, '#dc2626', 'Dam top 35 m', -2); refLine(CFG.mwl, '#f97316', 'MWL 34 m', 10); refLine(CFG.frl, '#16a34a', 'FRL 30 m', 3.5); refLine(CFG.crest, '#e2e8f0', 'Gate crest 20 m', 3.5);
+  c.fillStyle = '#0c4a6e'; c.font = 'bold 13px system-ui, sans-serif'; c.textAlign = 'left';
+  c.fillText(`${st.h.toFixed(2)} m`, Math.max(8, xs + 8), zY(st.h) - 6);
+  // inflow arrow
+  c.fillStyle = st.h > 16 ? '#fff' : '#1e3a8a'; c.font = 'bold 12px system-ui, sans-serif'; c.fillText(`Inflow ${Math.round(I)} m³/s →`, 8, zY(14));
+
+  // dam body
+  c.fillStyle = '#cbd5e1'; c.strokeStyle = '#64748b'; c.lineWidth = 1.5;
+  c.beginPath(); c.moveTo(300, zY(0)); c.lineTo(300, zY(CFG.top)); c.lineTo(322, zY(CFG.top)); c.lineTo(395, zY(0)); c.closePath(); c.fill(); c.stroke();
+  // spillway chute flow down the downstream face
+  const gates = st.open.reduce((s, o) => s + gateQ(o, st.h), 0);
+  if (gates > 1){
+    const th = clamp(Math.sqrt(gates) / 9, 1.5, 12);
+    c.strokeStyle = 'rgba(14,116,144,.85)'; c.lineWidth = th; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(304, zY(CFG.crest)); c.quadraticCurveTo(330, zY(CFG.crest) - 4, 352, zY(CFG.crest * .55)); c.lineTo(395, zY(.4)); c.stroke(); c.lineCap = 'butt';
+    // foam at the toe
+    c.fillStyle = 'rgba(255,255,255,.8)';
+    for (let k = 0; k < Math.min(20, gates / 200); k++) { c.beginPath(); c.arc(398 + Math.random() * 30, zY(.5) - Math.random() * 10, 1.5 + Math.random() * 2.5, 0, Math.PI * 2); c.fill(); }
+  }
+  // overtopping sheet
+  if (st.h > CFG.top - .05){ c.fillStyle = 'rgba(56,189,248,.8)'; c.fillRect(300, zY(st.h), 24, zY(CFG.top) - zY(st.h)); }
+
+  // downstream river (side view): ground, banks, floodplain + town
+  const bank = stageOf(CFG.safe);                 // bankfull stage ≈ 5.9 m
+  c.fillStyle = '#a3a07a'; c.beginPath(); c.moveTo(395, SH); c.lineTo(395, zY(0)); c.lineTo(900, zY(-1)); c.lineTo(900, SH); c.fill();
+  c.fillStyle = '#86efac';                         // floodplain block at bank level
+  c.beginPath(); c.moveTo(600, zY(-.6)); c.lineTo(610, zY(bank)); c.lineTo(900, zY(bank)); c.lineTo(900, zY(-1)); c.fill();
+  c.fillStyle = '#8a7f5c'; c.beginPath(); c.moveTo(600, zY(-.6)); c.lineTo(610, zY(bank)); c.lineTo(900, zY(bank)); c.lineTo(900, zY(bank) + 8); c.lineTo(610, zY(bank) + 8); c.fill();
+  // water in the river: near dam = current release, after the tributary junction = town flow
+  const sNear = stageOf(O), sTown = stageOf(townQ);
+  c.fillStyle = 'rgba(14,116,144,.75)';
+  c.beginPath(); c.moveTo(395, zY(Math.min(sNear, 14))); c.lineTo(560, zY(Math.min(sNear, 14) - .3)); c.lineTo(580, zY(Math.min(sTown, 14) - .3));
+  c.lineTo(900, zY(Math.min(sTown, 14) - 1)); c.lineTo(900, zY(-1)); c.lineTo(395, zY(0)); c.fill();
+  // houses
+  const flooded = sTown > bank, severe = townQ > CFG.severe;
+  for (let k = 0; k < 6; k++){
+    const x = 640 + k * 42, y = zY(bank), hgt = 20 + (k % 3) * 6;
+    c.fillStyle = flooded ? (severe ? '#fca5a5' : '#fde68a') : '#fef3c7'; c.fillRect(x, y - hgt, 30, hgt);
+    c.fillStyle = flooded ? '#b91c1c' : '#c2410c'; c.beginPath(); c.moveTo(x - 4, y - hgt); c.lineTo(x + 15, y - hgt - 14); c.lineTo(x + 34, y - hgt); c.fill();
+    c.fillStyle = '#334155'; c.fillRect(x + 11, y - 11, 8, 11);
+  }
+  if (flooded){ c.fillStyle = 'rgba(14,116,144,.55)'; c.fillRect(605, zY(Math.min(sTown, 14) - .3), 295, zY(bank) - zY(Math.min(sTown, 14) - .3)); }
+  // bankfull marker
+  c.strokeStyle = '#dc2626'; c.setLineDash([4, 4]); c.beginPath(); c.moveTo(400, zY(bank)); c.lineTo(605, zY(bank)); c.stroke(); c.setLineDash([]);
+  c.fillStyle = '#dc2626'; c.font = 'bold 10px system-ui, sans-serif'; c.textAlign = 'left'; c.fillText('bankfull (2500 m³/s)', 410, zY(bank) - 4);
+  // tributary joining
+  c.strokeStyle = 'rgba(22,163,74,.8)'; c.lineWidth = clamp(Math.sqrt(trib) / 6, 2, 10); c.beginPath(); c.moveTo(520, SH); c.quadraticCurveTo(560, SH - 20, 568, zY(0) + 4); c.stroke();
+  c.fillStyle = '#166534'; c.font = 'bold 11px system-ui, sans-serif'; c.textAlign = 'center'; c.fillText(`Tributary ${Math.round(trib)} m³/s`, 520, SH - 8);
+  // labels
+  c.textAlign = 'left'; c.fillStyle = '#0f172a'; c.font = 'bold 12px system-ui, sans-serif';
+  c.fillText(`Release ${Math.round(O)} m³/s`, 405, zY(0) + 22);
+  c.fillStyle = flooded ? '#b91c1c' : '#0f172a';
+  c.fillText(`Town ${Math.round(townQ)} m³/s${flooded ? (severe ? ' · SEVERE FLOOD' : ' · FLOODING') : ''}`, 640, zY(bank) - 72);
+  c.font = '10px system-ui, sans-serif'; c.fillStyle = '#475569'; c.fillText(`water takes ${CFG.lag} h dam → town`, 640, zY(bank) - 60);
+
+  // gate front-view inset
+  const ix = 330, iy = 52, iw = 250, ih = 74;
+  c.fillStyle = 'rgba(255,255,255,.85)'; c.strokeStyle = '#94a3b8'; c.lineWidth = 1; c.fillRect(ix, iy, iw, ih); c.strokeRect(ix + .5, iy + .5, iw - 1, ih - 1);
+  c.fillStyle = '#334155'; c.font = 'bold 10px system-ui, sans-serif'; c.textAlign = 'left'; c.fillText('Spillway gates (front view)', ix + 6, iy + 12);
+  const bayW = 46, piersY = iy + 18, crestY = iy + ih - 10, bayH = crestY - piersY;
+  for (let k = 0; k < 4; k++){
+    const bx = ix + 18 + k * 56;
+    c.fillStyle = '#94a3b8'; c.fillRect(bx - 6, piersY, 6, bayH + 6);
+    if (k === 3) c.fillRect(bx + bayW, piersY, 6, bayH + 6);
+    // water upstream visible through bay (relative level)
+    const wl = clamp((st.h - CFG.crest) / (CFG.top - CFG.crest), 0, 1);
+    c.fillStyle = 'rgba(56,189,248,.35)'; c.fillRect(bx, crestY - wl * bayH, bayW, wl * bayH);
+    const o = st.open[k], lift = o * bayH * .8;
+    if (o > 0 && wl > 0){ c.fillStyle = 'rgba(14,116,144,.85)'; c.fillRect(bx + 3, crestY - Math.min(lift, wl * bayH), bayW - 6, Math.min(lift, wl * bayH) + 8); }
+    c.fillStyle = '#475569'; c.fillRect(bx, crestY - lift - bayH * .55, bayW, bayH * .55);
+    c.fillStyle = '#fff'; c.font = 'bold 10px system-ui, sans-serif'; c.textAlign = 'center'; c.fillText(String(k + 1), bx + bayW / 2, crestY - lift - bayH * .55 + 12);
+  }
+  c.fillStyle = '#64748b'; c.fillRect(ix + 12, crestY + 6, 4 * 56, 3);
+
+  if (st.failed){ c.fillStyle = 'rgba(220,38,38,.85)'; c.fillRect(0, 150, SW, 50); c.fillStyle = '#fff'; c.font = 'bold 22px system-ui, sans-serif'; c.textAlign = 'center'; c.fillText('DAM OVERTOPPED', SW / 2, 183); }
+}
+
+const CW = 900, CH = 330;
+function drawChart(){
+  const c = cctx; fitCanvas(chart, c, CW, CH);
+  c.clearRect(0, 0, CW, CH);
+  const L = 52, R = 14, T1 = 12, B1 = 196, T2 = 216, B2 = 310, xw = CW - L - R;
+  const X = t => L + t / sc.T * xw;
+  // flow scale
+  let ymax = 0; for (let t = 0; t <= sc.T; t += 1) ymax = Math.max(ymax, fn.forecast(0, t), fn.actual(t) * (st.over ? 1 : 0));
+  for (const r of st.hist) ymax = Math.max(ymax, r.I, r.O, r.town, st.over ? r.Ou : 0);
+  ymax = Math.ceil(Math.max(ymax, 3000) * 1.1 / 1000) * 1000;
+  const Y = q => B1 - q / ymax * (B1 - T1);
+  c.font = '10px system-ui, sans-serif'; c.fillStyle = '#64748b'; c.strokeStyle = '#e2e8f0'; c.lineWidth = 1; c.textAlign = 'right';
+  for (let q = 0; q <= ymax; q += ymax / 5){ c.beginPath(); c.moveTo(L, Y(q)); c.lineTo(CW - R, Y(q)); c.stroke(); c.fillText(Math.round(q), L - 6, Y(q) + 3); }
+  c.save(); c.translate(12, (T1 + B1) / 2); c.rotate(-Math.PI / 2); c.textAlign = 'center'; c.fillText('Flow (m³/s)', 0, 0); c.restore();
+  c.textAlign = 'center';
+  const tickStep = sc.T > 100 ? 12 : 12;
+  for (let t = 0; t <= sc.T; t += tickStep){ c.fillText(t + ' h', X(t), CH - 4); c.beginPath(); c.moveTo(X(t), T1); c.lineTo(X(t), B2); c.strokeStyle = '#f1f5f9'; c.stroke(); }
+  // safe line
+  c.strokeStyle = '#dc2626'; c.setLineDash([6, 4]); c.beginPath(); c.moveTo(L, Y(CFG.safe)); c.lineTo(CW - R, Y(CFG.safe)); c.stroke(); c.setLineDash([]);
+  c.fillStyle = '#dc2626'; c.textAlign = 'left'; c.fillText('town safe limit 2500', L + 4, Y(CFG.safe) - 4);
+  const line = (key, col, w, dash, ys = Y) => { c.strokeStyle = col; c.lineWidth = w; c.setLineDash(dash || []); c.beginPath();
+    st.hist.forEach((r, i) => { const x = X(r.t), y = ys(r[key]); i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.stroke(); c.setLineDash([]); };
+  if (st.over) line('Ou', '#94a3b8', 2, [5, 4]);
+  line('trib', '#16a34a', 1.5); line('I', '#2563eb', 2.2); line('O', '#f97316', 2.2); line('town', '#dc2626', 1.8);
+  // forecasts
+  if (!st.over){
+    const fc = (f, col) => { c.strokeStyle = col; c.lineWidth = 1.8; c.setLineDash([5, 4]); c.beginPath();
+      for (let k = 0; k <= 36; k++){ const t = st.t + k / 36 * CFG.horizon; if (t > sc.T) break; const x = X(t), y = Y(f(t)); k ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); c.setLineDash([]); };
+    fc(t => fn.forecast(st.t, t), '#2563eb'); fc(t => fn.trib(t), '#16a34a');
+    c.fillStyle = 'rgba(37,99,235,.06)'; c.fillRect(X(st.t), T1, X(Math.min(sc.T, st.t + CFG.horizon)) - X(st.t), B1 - T1);
+    c.fillStyle = '#2563eb'; c.textAlign = 'left'; c.fillText(`${CFG.horizon} h forecast`, X(st.t) + 4, T1 + 10);
+  }
+  // level panel
+  const lmin = 22, lmax = 36, YL = h => B2 - (clamp(h, lmin, lmax) - lmin) / (lmax - lmin) * (B2 - T2);
+  c.fillStyle = '#f8fafc'; c.fillRect(L, T2, xw, B2 - T2);
+  [[CFG.top, '#dc2626', 'top 35'], [CFG.mwl, '#f97316', ''], [CFG.frl, '#16a34a', 'FRL 30']].forEach(([z, col, lab]) => {
+    c.strokeStyle = col; c.setLineDash([4, 4]); c.lineWidth = 1; c.beginPath(); c.moveTo(L, YL(z)); c.lineTo(CW - R, YL(z)); c.stroke(); c.setLineDash([]);
+    if (lab){ c.fillStyle = col; c.textAlign = 'right'; c.fillText(lab, L - 6, YL(z) + 3); } });
+  c.fillStyle = '#64748b'; c.textAlign = 'right'; c.fillText(lmin + ' m', L - 6, YL(lmin) + 3);
+  if (st.over) line('hu', '#94a3b8', 1.6, [5, 4], YL);
+  line('h', '#0e7490', 2.2, null, YL);
+  c.fillStyle = '#0e7490'; c.textAlign = 'left'; c.fillText('Reservoir level (m)  ·  orange dashed = MWL 34', L + 4, B2 - 5);
+  // now marker
+  c.strokeStyle = '#0f172a'; c.lineWidth = 1; c.beginPath(); c.moveTo(X(st.t), T1); c.lineTo(X(st.t), B2); c.stroke();
+}
+function draw(){ drawScene(); drawChart(); hud(); syncGateUI(); }
+
+// ================= loop =================
+let last = performance.now();
+function frame(now){
+  const dtReal = Math.min(.1, (now - last) / 1000); last = now;
+  if (running && !st.over){
+    let hours = dtReal * CFG.hoursPerSec * +speedSel.value;
+    while (hours > 1e-9 && !st.over){ const d = Math.min(CFG.dt, hours); step(d); hours -= d;
+      if (Math.floor(st.t * 4) !== st.lastRec){ st.lastRec = Math.floor(st.t * 4); record(); } }
+  }
+  draw();
+  requestAnimationFrame(frame);
+}
+window.addEventListener('resize', draw);
+// exposed for testing / curious students: run a whole flood with an operating rule
+window.DamMaster = { CFG, SCENARIOS, makeFns, gateQ, outflow, stageOf };
+newGame(); requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
