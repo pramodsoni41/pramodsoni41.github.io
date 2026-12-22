@@ -3,46 +3,62 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Virtual Lab · Experiment 6: Discharge by Velocity-Area Method | Dr. Pramod Soni</title>
-  <meta name="description" content="Interactive virtual lab for CE-311: traverse a rectangular channel with a pitot-static tube, build velocity profiles on three verticals, compute discharge by the velocity-area method and verify the 0.6-depth and 0.2/0.8-depth stream-gauging rules."/>
+  <title>Virtual Lab · Experiment 6: Discharge by Velocity Method | Dr. Pramod Soni</title>
+  <meta name="description" content="Measure open channel discharge in a 3D flume: traverse a Pitot-static tube over three verticals, read an inclined manometer, and integrate the velocity profiles."/>
   <link rel="stylesheet" href="style.css"/>
   <style>
-    .lab-hero{background:linear-gradient(135deg,#075985 0%,#0ea5e9 100%);border-radius:18px;padding:26px 28px;margin-top:16px;color:#fff}
-    .lab-hero h1{margin:0 0 6px;font-size:1.7rem;color:#fff}
-    .lab-hero .badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 14px;font-size:.82rem;margin-bottom:10px}
-    .lab-hero p{color:rgba(255,255,255,.92);margin:4px 0 0;max-width:760px}
-    .sim{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
-    @media(max-width:880px){.sim{grid-template-columns:1fr}}
-    canvas#rig{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:linear-gradient(#f0f9ff,#f8fafc)}
-    canvas#chart{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:#fff}
-    .mode-tabs{display:flex;gap:8px;margin-bottom:12px}
-    .mode-tabs button{flex:1;padding:9px 6px;border:1px solid var(--line);background:var(--card);border-radius:10px;font:inherit;font-weight:600;color:var(--muted);cursor:pointer;font-size:.83rem}
-    .mode-tabs button.active{background:#0284c7;color:#fff;border-color:#0284c7}
-    .ctrl{margin-bottom:14px}
-    .ctrl label{display:flex;justify-content:space-between;font-weight:600;font-size:.88rem;margin-bottom:5px}
-    .ctrl label .val{color:#0284c7;font-variant-numeric:tabular-nums}
-    input[type=range]{width:100%;accent-color:#0284c7}
-    .readout{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
-    .readout .row{display:flex;justify-content:space-between;padding:4px 0;font-size:.88rem;border-bottom:1px dashed var(--line)}
-    .readout .row:last-child{border-bottom:none}
-    .readout .row b{font-variant-numeric:tabular-nums;color:#0369a1}
-    .btn{padding:9px 14px;border:none;border-radius:10px;background:#0284c7;color:#fff;font:inherit;font-weight:700;cursor:pointer;font-size:.88rem}
-    .btn:hover{background:#0369a1}
-    .btn:disabled{opacity:.45;cursor:not-allowed}
-    .btn.ghost{background:#fff;color:#0284c7;border:1px solid var(--line)}
-    table.obs{width:100%;border-collapse:collapse;margin-top:10px;font-size:.81rem}
-    table.obs th,table.obs td{border:1px solid var(--line);padding:5px 6px;text-align:center;font-variant-numeric:tabular-nums}
-    table.obs th{background:#f1f5f9;color:var(--muted);font-weight:600;font-size:.72rem}
-    table.obs tr:nth-child(even) td{background:#f8fafc}
-    .obswrap{max-height:280px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+    main.wrap{max-width:1240px}
+    .lab-hero{background:linear-gradient(135deg,#075985 0%,#0ea5e9 100%);border-radius:18px;padding:22px 28px;margin-top:12px;color:#fff}
+    .lab-hero h1{margin:0 0 6px;font-size:1.6rem;color:#fff}
+    .lab-hero p{color:rgba(255,255,255,.92);margin:4px 0 0;max-width:820px}
+    .lab-hero .badge{display:inline-block;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:3px 14px;font-size:.82rem;margin-bottom:10px}
+    .bench{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
+    .stage{position:relative;border-radius:14px;overflow:hidden;background:#cfd8df;border:1px solid var(--line);aspect-ratio:16/10}
+    .stage canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+    .stage canvas.hot{cursor:pointer}
+    .views{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 20px)}
+    .views button{border:0;border-radius:8px;background:rgba(15,23,42,.72);color:#fff;font:600 .76rem Inter,sans-serif;padding:7px 11px;cursor:pointer}
+    .views button.on{background:#0284c7}
+    .tag{position:absolute;transform:translate(-50%,-100%);background:rgba(15,23,42,.78);color:#fff;font-size:.68rem;font-weight:600;padding:2px 7px;border-radius:6px;pointer-events:none;white-space:nowrap}
+    .stagebar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:10px;padding:8px 12px;background:rgba(15,23,42,.72);color:#fff;font-size:.8rem;font-weight:600}
+    .nogl{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:30px;color:#334155}
+    .strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+    .panel{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);min-width:0}
+    .panel h3{margin:0 0 8px;font-size:.88rem}
+    .panel canvas{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line)}
+    .hint{font-size:.76rem;color:var(--muted);margin:6px 0 0;line-height:1.45}
+    .row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+    .b{padding:8px 11px;border:1px solid #0284c7;border-radius:9px;background:#0284c7;color:#fff;font:600 .82rem Inter,sans-serif;cursor:pointer}
+    .b:hover{background:#0369a1}.b:disabled{opacity:.4;cursor:not-allowed}
+    .b.g{background:transparent;color:#0284c7;border-color:var(--line)}
+    .b.on{background:#15803d;border-color:#15803d;color:#fff}
+    .b.r{background:#b91c1c;border-color:#b91c1c}
+    .b:focus-visible,.views button:focus-visible{outline:3px solid #f59e0b;outline-offset:1px}
+    input[type=range]{width:100%;accent-color:#0284c7;margin:6px 0}
+    .lcd{font:700 1.5rem ui-monospace,monospace;background:#1c2b22;color:#a7f3c0;border-radius:8px;padding:6px 10px;text-align:center;margin-bottom:8px}
+    ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+    ol.steps li{counter-increment:s;position:relative;padding:5px 0 5px 30px;font-size:.82rem;color:var(--muted);line-height:1.4}
+    ol.steps li:before{content:counter(s);position:absolute;left:0;top:5px;width:20px;height:20px;border-radius:50%;background:#e2e8f0;color:#334155;font-weight:700;font-size:.7rem;display:grid;place-items:center}
+    ol.steps li.now{color:var(--text);font-weight:600}ol.steps li.now:before{background:#0284c7;color:#fff}
+    ol.steps li.done:before{content:"✓";background:#15803d;color:#fff}
+    .note label{display:grid;grid-template-columns:1fr 84px 62px;gap:6px;align-items:center;font-size:.8rem;font-weight:600;margin-bottom:7px}
+    .note input{width:100%;box-sizing:border-box;padding:7px;border:1px solid var(--line);border-radius:8px;font:600 .88rem ui-monospace,monospace}
+    .note input.ok{border-color:#15803d;background:#f0fdf4}
+    .note .b{padding:7px 4px}
+    #msg{font-size:.8rem;border-radius:9px;padding:8px 10px;margin:8px 0;background:#eff6ff;color:#1e3a8a;line-height:1.4}
+    #msg.bad{background:#fef2f2;color:#991b1b}#msg.good{background:#f0fdf4;color:#166534}
+    table.obs{width:100%;border-collapse:collapse;font-size:.82rem}
+    table.obs th,table.obs td{border:1px solid var(--line);padding:6px;text-align:center;font-variant-numeric:tabular-nums}
+    table.obs th{background:#f1f5f9;color:#475569;font-size:.74rem}
     .eqn{font-family:ui-monospace,monospace;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:.9rem}
-    details.qa{margin-top:8px}details.qa summary{cursor:pointer;font-weight:600;color:#0369a1;padding:6px 0}
-    .pill{display:inline-block;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;border-radius:999px;padding:2px 12px;font-weight:700;font-size:.8rem;margin:2px 2px 2px 0}
-    .resgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
-    @media(max-width:640px){.resgrid{grid-template-columns:1fr}}
-    .rcard{background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;padding:12px;text-align:center}
-    .rcard .n{font-size:1.25rem;font-weight:700;color:#0369a1;font-variant-numeric:tabular-nums}
-    .rcard .l{font-size:.76rem;color:var(--muted)}
+    .res{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+    #chart{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:8px}
+    details.qa summary{cursor:pointer;font-weight:600;color:#0369a1;padding:6px 0}
+    @media(max-width:960px){.bench,.res{grid-template-columns:1fr}}
+    @media(max-width:680px){.strip{grid-template-columns:1fr}.stage{aspect-ratio:1/1}.tag{display:none}}
+    @media print{.navbar,.site-footer,.noprint,.lab-hero p{display:none!important}.card{box-shadow:none;break-inside:avoid}}
+    .sl{font-size:.8rem;font-weight:600;display:block;margin-top:8px}
+    .tubes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}.note .tubes label{grid-template-columns:14px 1fr;margin:0}
   </style>
 </head>
 <body>
@@ -51,384 +67,348 @@
   <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
   <div class="nav-links" id="navLinks">
     <a href="index.html">Home</a><a href="Other_Activities.html">Other Activities</a><a href="publications.html">Publications</a>
-    <a href="projects.html">Projects</a><a href="teaching.html">Teaching</a><a href="students.html">Students</a>
+    <a href="projects.html">Projects</a><a href="teaching.html" class="active">Teaching</a><a href="students.html">Students</a>
     <a href="administration.html">Administration</a><a href="Important_Links.html">Important Links</a>
   </div>
 </div></nav>
 
 <main class="wrap">
-  <p style="margin-bottom:0;font-size:.9rem;"><a href="teaching.html">&#8592; Back to Teaching</a></p>
+  <p class="noprint" style="margin-bottom:0;font-size:.9rem"><a href="teaching.html">&#8592; Back to Teaching</a></p>
   <div class="lab-hero">
     <span class="badge">CE-311 Open Channel Flow Laboratory · Experiment 6</span>
-    <h1>&#127754; Discharge by the Velocity-Area Method</h1>
-    <p>A virtual re-creation of stream gauging in the glass flume. Traverse a <strong>pitot-static tube</strong> up three
-       mid-verticals of the cross-section, read the twin <strong>30°-inclined manometer tubes</strong>, build the velocity
-       profiles, and integrate them into a discharge — checked against the supply venturimeter. Then test the two classic
-       stream-gauging shortcuts: the <strong>0.6-depth rule</strong> and the <strong>0.2/0.8-depth average</strong>.</p>
+    <h1>Discharge in open channel flow by the velocity method</h1>
+    <p>Move a Pitot-static tube across a glass-walled flume, read the inclined manometer yourself, plot the velocity profiles and add them up to find the discharge.</p>
   </div>
 
   <section class="card">
-    <h2>Objectives</h2>
-    <p>(1) To measure the discharge passing a given cross-section of a rectangular open channel;
-       (2) to verify the adequacy of two common assumptions regarding the velocity distribution in a vertical, used in
-       stream gauging.</p>
-    <h2 style="margin-top:14px">Theory</h2>
-    <p>Velocity is zero at the boundaries and greatest near the surface, so a single reading cannot give the discharge.
-       The section is divided into n vertical strips; point velocities along each mid-vertical are combined into a
-       weighted mean, and:</p>
-    <p class="eqn">Q = Σ v̄ᵢ·Aᵢ &nbsp;•&nbsp; v̄ᵢ = Σ(uᵢⱼ·aᵢⱼ)/Aᵢ &nbsp;•&nbsp;
-       u = √(2g·Δh), &nbsp;Δh = (R_total − R_static)·sin 30°</p>
-    <p>Field tests show the vertical velocity distribution is roughly parabolic/logarithmic, giving two practical rules:
-       <strong>v̄ ≈ u at 0.6·depth below the surface</strong>, and <strong>v̄ ≈ ½(u at 0.2·depth + u at 0.8·depth)</strong>.
-       The inclined tubes stretch each head reading by 1/sin30° = 2, halving the reading error.</p>
-    <h2 style="margin-top:14px">Apparatus</h2>
-    <p>Glass-walled flume with stilling tank and entry screens; traversing point gauge; Prandtl pitot-static tube on a
-       slidable plank, connected to two open glass tubes inclined at 30°; venturimeter on the supply line.</p>
-    <p>
-      <span class="pill">Channel width B = 0.30 m</span>
-      <span class="pill">Depth at station O = 15 cm</span>
-      <span class="pill">n = 3 verticals · m = 11 points each</span>
-      <span class="pill">Lowest point 0.3 cm above the bed</span>
-    </p>
+    <h2>Aim and theory</h2>
+    <p>To measure the discharge through a section of an open channel from point velocities, and to check two shortcuts used in stream gauging: the 0.6 depth rule and the 0.2 and 0.8 depth rule.</p>
+    <p class="eqn">Δh = (R<sub>t</sub> − R<sub>s</sub>)·sin 30° &nbsp;•&nbsp; u = √(2gΔh) &nbsp;•&nbsp; v̄ = (1/D)∫u dy &nbsp;•&nbsp; Q = Σ v̄ᵢAᵢ, with Aᵢ = BD/3</p>
+    <p>The velocity is zero at the bed and greatest near the surface, so one reading cannot give the discharge. The section is divided into three equal strips, and the velocity is measured at several heights along the middle of each. <strong>Shortcuts:</strong> v̄ ≈ u at 0.6D below the surface, or v̄ ≈ the average of u at 0.2D and 0.8D below the surface.</p>
+    <p><strong>Apparatus:</strong> glass-walled flume, width B = 0.30 m, with tailgate; Pitot-static tube on a sliding carriage with a digital height gauge; two open tubes inclined at 30°; venturimeter in the supply pipe, calibrated as Q = 4.5√h (L/s, h in cm of water).</p>
   </section>
 
-  <section class="card">
-    <h2>Procedure — perform it here</h2>
-    <div class="sim">
+  <section class="card noprint">
+    <h2>Perform the experiment</h2>
+    <div class="bench">
       <div>
-        <canvas id="rig" width="640" height="340"></canvas>
+        <div class="stage" id="stage">
+          <canvas id="gl" aria-label="3D view of the flume with a Pitot-static tube"></canvas>
+          <div class="nogl" id="nogl">The 3D view could not load. The instruments and controls below still work, so you can complete the experiment.</div>
+          <div class="views" id="views">
+            <button data-v="all">Whole flume</button><button data-v="sec" class="on">Test section</button><button data-v="pit">Pitot tube</button><button data-v="man">Manometer</button><button data-v="ven">Venturimeter</button><button data-v="tail">Tailgate</button>
+            <button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button>
+          </div>
+          <div class="stagebar"><span id="flowTxt"></span><span id="clockTxt"></span></div>
+        </div>
+        <div class="strip">
+          <div class="panel"><h3>Flow controls</h3>
+            <div class="row"><button class="b g" id="pumpBtn">Pump: OFF</button></div>
+            <label class="sl" for="valve">Inlet valve: <span id="vv"></span>% open</label><input type="range" id="valve" min="0" max="100" value="0">
+            <label class="sl" for="tail">Tailgate height: <span id="vt"></span> cm</label><input type="range" id="tail" min="0" max="12" step="0.1" value="3">
+            <p class="hint" id="lockHint"></p>
+          </div>
+          <div class="panel"><h3>Pitot tube position</h3>
+            <div class="row" id="vert"><button class="b" data-s="0">Vertical 1</button><button class="b g" data-s="1">2</button><button class="b g" data-s="2">3</button></div>
+            <div class="lcd" id="hgt" style="margin-top:8px">0.3 cm</div>
+            <input type="range" id="py" min="0.3" max="20" step="0.1" value="0.3" aria-label="Height of the Pitot tube above the bed in cm">
+            <p class="hint" style="margin-bottom:4px">Height above the bed. Quick settings, once D is entered:</p>
+            <div class="row" id="quick" style="gap:4px"></div>
+          </div>
+          <div class="panel"><h3>Manometer</h3>
+            <div class="row"><button class="b g" id="bleedBtn">Purge air bubbles</button></div>
+            <p class="hint">Do this once, with water flowing. The inclined tubes move twice as far as the true head.</p>
+            <label style="font-size:.8rem;display:flex;gap:6px;margin-top:8px"><input type="checkbox" id="assist"> Demonstration mode (show true readings)</label>
+          </div>
+        </div>
       </div>
       <div>
-        <div class="ctrl">
-          <label>Inlet valve (flow) <span class="val"><span id="vValve">50</span>%</span></label>
-          <input type="range" id="valve" min="5" max="100" step="1" value="50">
-          <div style="font-size:.76rem;color:var(--muted);margin-top:3px">Depth is held at 15 cm at station O. Venturimeter gives the reference Q.</div>
-        </div>
-        <div class="mode-tabs">
-          <button id="sec1" class="active">Vertical 1</button>
-          <button id="sec2">Vertical 2</button>
-          <button id="sec3">Vertical 3</button>
-        </div>
-        <div class="ctrl">
-          <label>Pitot height above bed <span class="val"><span id="vY">0.3</span> cm</span></label>
-          <input type="range" id="py" min="0.3" max="14.7" step="0.1" value="0.3">
-        </div>
-
-        <div class="readout">
-          <div class="row"><span>Total-head tube R<sub>t</sub> (inclined)</span><b id="oRt">—</b></div>
-          <div class="row"><span>Static tube R<sub>s</sub> (inclined)</span><b id="oRs">—</b></div>
-          <div class="row"><span>Δh = (R<sub>t</sub>−R<sub>s</sub>)·sin30°</span><b id="oDh">—</b></div>
-          <div class="row"><span>Point velocity u</span><b id="oU">—</b></div>
-          <div class="row"><span>Venturimeter Q<sub>ref</sub></span><b id="oQref">—</b></div>
-        </div>
-
-        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
-          <button class="btn" id="recBtn">Record point</button>
-          <button class="btn ghost" id="travBtn">Auto-traverse (11 pts)</button>
-          <button class="btn ghost" id="clrBtn">Clear</button>
+        <div class="panel"><h3>Procedure</h3><ol class="steps" id="steps">
+          <li>Start the pump, open the valve to 60% or more, and purge the air bubbles.</li>
+          <li>Adjust the tailgate to bring the depth near 15 cm. Read the depth scale and enter D.</li>
+          <li>Read the venturimeter gauge and enter h.</li>
+          <li>Vertical 1: start 0.3 cm above the bed. Read both tubes and record the point.</li>
+          <li>Raise the tube in steps to just below the surface. The usual traverse has 11 points; use at least 5.</li>
+          <li>Repeat for verticals 2 and 3.</li>
+          <li>Finish the run. Repeat with another valve setting.</li>
+        </ol></div>
+        <div class="panel note" style="margin-top:12px"><h3>Lab notebook</h3>
+          <p class="hint" style="margin:0 0 6px">Once for each run</p>
+          <label>Depth D (cm)<input id="iD" inputmode="decimal" autocomplete="off"><button class="b" id="nD">Enter</button></label>
+          <label>Venturimeter h (cm)<input id="ih" inputmode="decimal" autocomplete="off"><button class="b" id="nh">Enter</button></label>
+          <p class="hint" style="margin:8px 0 6px">For each point</p>
+          <label><span>Total tube R<sub>t</sub> (mm)</span><input id="iRt" inputmode="decimal" autocomplete="off"><span></span></label>
+          <label><span>Static tube R<sub>s</sub> (mm)</span><input id="iRs" inputmode="decimal" autocomplete="off"><span></span></label>
+          <button class="b" id="recBtn" style="width:100%;margin-bottom:9px">Record this point</button>
+          <div id="msg" role="status" aria-live="polite">Start with step 1.</div>
+          <button class="b" id="finBtn" style="width:100%" disabled>Finish this run</button>
         </div>
       </div>
     </div>
+    <div class="panel" style="margin-top:12px"><h3>Channel section, looking downstream, and the inclined manometer</h3><div style="overflow-x:auto"><canvas id="cSec" width="1100" height="330" style="min-width:760px;cursor:crosshair"></canvas></div><p class="hint">Tap inside the channel to move the Pitot tube. Recorded points stay marked.</p></div>
+    <div class="strip">
+      <div class="panel"><h3>Inclined tubes, magnified (mm)</h3><canvas id="cMan" width="300" height="300"></canvas><p class="hint">Each small mark is 1 mm. Estimate to 0.5 mm.</p></div>
+      <div class="panel"><h3>Depth scale on the glass (cm)</h3><canvas id="cDep" width="300" height="300"></canvas><p class="hint">Each small mark is 0.1 cm.</p></div>
+      <div class="panel"><h3>Venturimeter gauge (cm of water)</h3><canvas id="cVen" width="300" height="300"></canvas><p class="hint">Each small mark is 1 cm. Estimate to 0.5 cm.</p></div>
+    </div>
   </section>
 
   <section class="card">
-    <h2>Observations</h2>
-    <div class="obswrap">
-    <table class="obs">
-      <thead><tr>
-        <th>No.</th><th>Vertical</th><th>y (cm)</th><th>R<sub>t</sub> (mm)</th><th>R<sub>s</sub> (mm)</th>
-        <th>Δh (mm)</th><th>u (m/s)</th>
-      </tr></thead>
-      <tbody id="obsRows"><tr><td colspan="7" style="color:var(--muted)">No points yet — position the pitot tube and press “Record point”, or Auto-traverse a vertical.</td></tr></tbody>
-    </table>
+    <h2>Observations and results</h2>
+    <p class="row"><input id="stu" placeholder="Name and roll number (for the printed report)" aria-label="Name and roll number" style="flex:1;min-width:220px;padding:8px;border:1px solid var(--line);border-radius:8px;font:inherit"></p>
+    <div class="res">
+      <div><canvas id="chart" width="720" height="460"></canvas></div>
+      <div class="panel" id="resBox"></div>
     </div>
-
-    <h2 style="margin-top:16px">Results — discharge &amp; the gauging rules</h2>
-    <div class="resgrid">
-      <div class="rcard"><div class="n" id="rQ">—</div><div class="l">Q velocity-area (L/s)</div></div>
-      <div class="rcard"><div class="n" id="rQref">—</div><div class="l">Q venturimeter (L/s)</div></div>
-      <div class="rcard"><div class="n" id="rErr">—</div><div class="l">difference</div></div>
-    </div>
-    <div style="overflow-x:auto">
-    <table class="obs" style="margin-top:12px">
-      <thead><tr>
-        <th>Vertical</th><th>points</th><th>v̄ integrated (m/s)</th><th>u@0.6-depth (m/s)</th><th>err %</th>
-        <th>½(u₀.₂+u₀.₈) (m/s)</th><th>err %</th>
-      </tr></thead>
-      <tbody id="ruleRows"><tr><td colspan="7" style="color:var(--muted)">Traverse the verticals to evaluate the two stream-gauging rules.</td></tr></tbody>
-    </table>
-    </div>
-
-    <h2 style="margin-top:16px">Velocity profiles</h2>
-    <p style="font-size:.86rem;color:var(--muted)">Recorded points on the three mid-verticals. Dashed levels mark
-       0.2, 0.6 and 0.8 of the depth below the surface — the levels the gauging rules use.</p>
-    <canvas id="chart" width="620" height="360"></canvas>
+    <h3 style="font-size:.95rem;margin-top:16px">Points in this run</h3>
+    <div style="overflow:auto;max-height:360px"><table class="obs"><thead><tr><th>Vertical</th><th>y (cm)</th><th>y/D</th><th>R<sub>t</sub> (mm)</th><th>R<sub>s</sub> (mm)</th><th>Δh (mm)</th><th>u (m/s)</th><th class="noprint"></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <h3 style="font-size:.95rem;margin-top:16px">Finished runs</h3>
+    <div style="overflow-x:auto"><table class="obs"><thead><tr><th>Run</th><th>D (cm)</th><th>Points</th><th>Q velocity method (L/s)</th><th>Q venturimeter (L/s)</th><th>Difference (%)</th><th>Q by 0.6D rule</th><th>Q by 0.2D and 0.8D rule</th></tr></thead><tbody id="runs"></tbody></table></div>
+    <div class="row noprint" style="margin-top:10px"><button class="b g" id="csvBtn">Download CSV</button><button class="b g" id="printBtn">Print report</button><button class="b g" id="newBtn">Clear this run</button><button class="b g" id="clrBtn">Clear all</button></div>
   </section>
 
   <section class="card">
-    <h2>Discussion &amp; Precautions</h2>
-    <details class="qa"><summary>Why is the maximum velocity slightly below the surface?</summary>
-      <p>Ideally it would be at the surface, but secondary currents driven by the side walls and the air resistance at
-         the free surface push the velocity maximum a little below it — the "velocity dip", most pronounced in narrow
-         channels where the width-to-depth ratio is small.</p></details>
-    <details class="qa"><summary>Why do the 0.6-depth and 0.2/0.8-depth rules work?</summary>
-      <p>For a logarithmic (or near-parabolic) vertical velocity distribution, the depth-averaged velocity mathematically
-         occurs at almost exactly 0.6 of the depth below the surface, and equals the average of the velocities at 0.2 and
-         0.8 depth. Stream gaugers exploit this to replace a full traverse with one or two current-meter readings per
-         vertical.</p></details>
-    <details class="qa"><summary>Why are the manometer tubes inclined at 30°?</summary>
-      <p>The head difference at these velocities is only a few millimetres of water. Inclining the tubes stretches each
-         reading by 1/sin30° = 2, doubling the scale length and halving the relative reading error — the same trick as an
-         inclined-tube manometer.</p></details>
-    <details class="qa"><summary>Sources of error</summary>
-      <p>Misalignment of the pitot tube with the flow direction, air bubbles in the connecting tubing, the finite size of
-         the probe near the bed, unsteadiness of the supply, and reading errors on the inclined tubes — largest for the
-         slow near-bed points where Δh is a millimetre or two.</p></details>
-    <p style="margin-top:10px"><strong>Precautions:</strong> purge all air from the pitot tubing before readings; keep the
-       horizontal limb submerged and aligned with the flow; wait for the inclined-tube menisci to steady at each point;
-       take the lowest point with the limb just touching the bed (measurement centre 0.3 cm up).</p>
+    <h2>Discussion and precautions</h2>
+    <details class="qa"><summary>Why is the highest velocity slightly below the surface?</summary><p>Side walls create weak cross currents that carry slower water to the surface. The effect is stronger in narrow channels.</p></details>
+    <details class="qa"><summary>Why does one reading at 0.6 of the depth work?</summary><p>For a logarithmic velocity profile, the local velocity equals the depth average at about 0.63 of the depth below the surface. Reading at 0.6D is therefore very close.</p></details>
+    <details class="qa"><summary>Why are the manometer tubes inclined?</summary><p>The velocity head is only a few millimetres of water. At 30° the water moves twice as far along the tube, which halves the reading error.</p></details>
+    <details class="qa"><summary>Why is the calculated discharge often slightly low?</summary><p>Straight lines between the measured points cut inside the curved profile, mainly near the bed. More points near the bed reduce this error.</p></details>
+    <p><strong>Precautions:</strong> remove all air from the tubes; point the Pitot tube straight into the flow; keep its tip under water; let the levels settle at each point; do not change the valve or tailgate during a run.</p>
+    <p class="hint">Simulation basis: logarithmic velocity profile over a smooth bed with a small dip near the surface, slower flow in the side strips, and a weir-type tailgate. The venturimeter constant is representative.</p>
   </section>
 </main>
-
 <footer class="site-footer"><p>&copy; 2026 Dr. Pramod Soni &nbsp;&bull;&nbsp; Assistant Professor, Civil Engineering, IIT (BHU) Varanasi &nbsp;&bull;&nbsp; <a href="mailto:pramod.civ@iitbhu.ac.in">pramod.civ@iitbhu.ac.in</a></p></footer>
 
 <script>
-document.getElementById('navToggle').addEventListener('click',function(){document.getElementById('navLinks').classList.toggle('open');});
-(function(){var l=document.querySelectorAll('.nav-links a'),c=location.pathname.split('/').pop()||'index.html';l.forEach(function(a){if(a.getAttribute('href')===c)a.classList.add('active');});})();
-
-// ================= model =================
-const G=9.81, B=0.30, D=0.15, KAPPA=0.41, Y0=5e-5;
-const SECF=[0.94,1.07,0.95];                   // lateral factors, verticals 1..3
-let sec=0, obs=[], noiseSeed=0;
-
-function noiseFor(k,amp){ const s=Math.sin((k+noiseSeed)*127.1)*43758.5453; return ((s-Math.floor(s))*2-1)*amp; }
-function ubarGlobal(){ return 0.20+(+document.getElementById('valve').value/100)*0.30; }
-function uTrue(si,y){
-  const ub=ubarGlobal()*SECF[si];
-  const us=ub*KAPPA/(Math.log(D/Y0)-1);
-  let u=(us/KAPPA)*Math.log(Math.max(y,Y0*1.01)/Y0);
-  const dip=1-0.04*Math.pow(Math.max(0,(y/D-0.85)/0.15),2);
-  return Math.max(0,u*dip);
+const $=id=>document.getElementById(id);
+$('navToggle').onclick=()=>$('navLinks').classList.toggle('open');
+/* ---------- flow model (SI) ---------- */
+const G=9.81,WB=.3,KAP=.41,Y0=5e-5,LF=[.96,1.07,.97],KV=4.5,ZM=90;
+const S=window.LAB={pump:false,valve:0,p:.03,Q:0,D:.03,s:0,y:.3,air:1,bleed:0,Rs:0,Rt:0,hv:0,Dn:null,hn:null,pts:[],runs:[]};
+const uAt=window.uAt=(s,y)=>{if(S.Q<1e-4||y>=S.D||y<=0)return 0;const ub=S.Q/(WB*S.D)*LF[s],us=ub*KAP/(Math.log(S.D/Y0)-1);return Math.max(0,us/KAP*Math.log(Math.max(y,Y0*1.01)/Y0)*(1-.04*Math.max(0,(y/S.D-.85)/.15)**2));};
+const gQ=()=>S.pump?.03*S.valve/100:0,gD=()=>Math.max(.004,S.p+Math.pow(S.Q/WB/1.84,2/3));
+const goalR=()=>{const wet=S.y/100<S.D-.002,u=uAt(S.s,S.y/100),rs=wet?2*(S.D*1000-ZM):0;return[Math.max(0,rs+u*u/(2*G)*2000),Math.max(0,rs)];};
+function advance(dt,t){
+  S.Q+=(gQ()-S.Q)*Math.min(1,dt/1.2);S.D+=(gD()-S.D)*Math.min(1,dt/1.8);S.hv+=((S.Q*1000/KV)**2-S.hv)*Math.min(1,dt/.6);
+  if(S.bleed>0){S.bleed-=dt;S.air=Math.max(0,S.air-dt*.35);}
+  const[a,b]=goalR(),k=Math.min(1,dt/.7),n=S.Q>1e-4?1:0;S.Rt+=(a+S.air*17+n*.22*Math.sin(t*2.3)-S.Rt)*k;S.Rs+=(b-S.air*11+n*.12*Math.sin(t*1.7+1)-S.Rs)*k;S.Rt=Math.max(0,S.Rt);S.Rs=Math.max(0,S.Rs);
 }
-function Qtrue(){ return SECF.reduce((s,f)=>s+f,0)/3 * ubarGlobal() * B * D; }
+let sim=0;function step(real){let left=Math.min(real,.1);while(left>1e-6){const d=Math.min(.05,left);sim+=d;advance(d,sim);left-=d;}}
+window.stepLab=step;
+const flowOK=()=>S.Q>.002&&Math.abs(S.Q-gQ())<.004*S.Q&&Math.abs(S.D-gD())<.0004;
+const steady=()=>{const[a,b]=goalR();return flowOK()&&Math.abs(S.Rt-a)<.7&&Math.abs(S.Rs-b)<.7;};
 
-// live pitot readings (noisy, frozen per position)
-function readings(){
-  const y=+document.getElementById('py').value/100;
-  const u=uTrue(sec,y);
-  const dh=u*u/(2*G);                                        // m
-  const base=120;                                            // mm static column along incline
-  const k=sec*997+y*3731+(+document.getElementById('valve').value)*13;
-  const Rs=base+noiseFor(k,0.5);
-  const Rt=base+dh*2*1000+noiseFor(k+57,0.5);                // incline doubles the head
-  const dhMeas=Math.max(0,(Rt-Rs)/2);                        // mm
-  const uMeas=Math.sqrt(2*G*dhMeas/1000);
-  return {y,Rt,Rs,dhMeas,uMeas};
+/* ---------- controls ---------- */
+function say(t,c){$('msg').textContent=t;$('msg').className=c||'';}
+const clr=a=>a.forEach(i=>{$(i).value='';$(i).className='';});
+function flowChanged(){if(S.Dn!==null||S.hn!==null)say('The flow changed, so read the depth and venturimeter again.');S.Dn=S.hn=null;clr(['iD','ih','iRt','iRs']);quick();save();}
+const act=window.labAct={pump(){if(S.pts.length&&S.pump)return say('Finish or clear this run before you stop the pump.','bad');S.pump=!S.pump;if(!S.pts.length)flowChanged();}};
+$('pumpBtn').onclick=act.pump;
+$('valve').oninput=e=>{S.valve=+e.target.value;flowChanged();};$('tail').oninput=e=>{S.p=e.target.value/100;flowChanged();};
+$('bleedBtn').onclick=()=>{if(S.Q<.004)return say('Start the pump and open the valve first, so that water pushes the bubbles out.','bad');S.bleed=4;say('Purging the bubbles from the tubes…');};
+const place=(s,y)=>{S.s=s;S.y=Math.round(Math.max(.3,Math.min(20,y))*10)/10;$('py').value=S.y;clr(['iRt','iRs']);};
+$('py').oninput=e=>place(S.s,+e.target.value);
+$('vert').onclick=e=>{const b=e.target.closest('[data-s]');if(b)place(+b.dataset.s,S.y);};
+const HS=()=>[.3,...[.1,.2,.3,.4,.5,.6,.7,.8,.9].map(f=>Math.round(f*S.Dn*10)/10),Math.round((S.Dn-.6)*10)/10];
+function quick(){$('quick').innerHTML=S.Dn===null?'':HS().map((y,i)=>`<button class="b g" style="padding:3px 6px;font-size:.74rem" data-y="${y}">${i===0?'bed':i===10?'top':'0.'+i+'D'}</button>`).join('');}
+$('quick').onclick=e=>{const b=e.target.closest('[data-y]');if(b)place(S.s,+b.dataset.y);};
+
+/* ---------- notebook ---------- */
+const num=id=>parseFloat($(id).value.replace(',','.')),bad=t=>(say(t,'bad'),false),ok=(ids,t)=>{ids.forEach(i=>$(i).className='ok');say(t,'good');};
+const flow=()=>S.Q<.002?bad('There is no flow. Start the pump and open the valve.'):!flowOK()?bad('The flow and depth are still settling. Wait a moment.'):true;
+$('nD').onclick=()=>{const x=num('iD');if(S.pts.length)return bad('The depth is fixed for this run. Finish or clear the run first.');if(!flow())return;if(!isFinite(x))return bad('Type the depth first.');if(Math.abs(x-S.D*100)>.12)return bad('That does not match the depth scale. Read it again.');S.Dn=x;quick();save();ok(['iD'],'Depth noted. Each strip has area 30 × '+x+' / 3 = '+(10*x).toFixed(0)+' cm².'+(x<12||x>18?' A depth near 15 cm is recommended.':''));};
+$('nh').onclick=()=>{const x=num('ih');if(S.pts.length&&S.hn!==null)return bad('This reading is already noted for the run.');if(!flow())return;if(!isFinite(x))return bad('Type the gauge reading first.');if(Math.abs(x-S.hv)>.8)return bad('That does not match the venturimeter gauge. Read it again.');S.hn=x;save();ok(['ih'],'Q by venturimeter = 4.5 × √'+x+' = '+(KV*Math.sqrt(x)).toFixed(2)+' L/s.');};
+$('recBtn').onclick=()=>{const a=num('iRt'),b=num('iRs');if(!flow())return;if(S.air>.02)return bad('There are bubbles in the tubes. Purge them first.');if(S.Dn===null)return bad('Enter the depth D first.');if(S.hn===null)return bad('Enter the venturimeter reading h first.');if(S.y/100>S.D-.004)return bad('The Pitot tube is not fully under water. Lower it.');if(!steady())return bad('The levels are still settling. Wait a moment.');
+  if(!isFinite(a)||!isFinite(b))return bad('Enter both tube readings.');if(Math.abs(a-S.Rt)>1.1)return bad('Rt does not match the total tube. Read it again.');if(Math.abs(b-S.Rs)>1.1)return bad('Rs does not match the static tube. Read it again.');if(a<=b)return bad('The total tube must read higher than the static tube.');
+  const old=S.pts.findIndex(p=>p.s===S.s&&Math.abs(p.y-S.y)<.05);if(old>=0)S.pts.splice(old,1);S.pts.push({s:S.s,y:S.y,Rt:a,Rs:b});clr(['iRt','iRs']);save();results();
+  const st=vs(S.s),n=S.pts.filter(p=>p.s===S.s).length;say('u = '+vel({Rt:a,Rs:b}).toFixed(3)+' m/s at y = '+S.y.toFixed(1)+' cm. '+(st.ok?(S.s<2&&!vs(S.s+1).ok?'This vertical is usable. Add more points or go to vertical '+(S.s+2)+'.':'This vertical is usable.'):n<5?'Move the tube to the next height.':st.why),'good');};
+$('finBtn').onclick=()=>{const r=total();if(!r)return;S.runs.push(r);S.pts=[];S.Dn=S.hn=null;clr(['iD','ih','iRt','iRs']);quick();save();results();say('Run '+S.runs.length+' finished. Change the valve and adjust the tailgate for the next run.','good');};
+const save=()=>{try{localStorage.setItem('velarea',JSON.stringify({pts:S.pts,runs:S.runs,Dn:S.Dn,hn:S.hn,valve:S.valve,p:S.p,pump:S.pump}));}catch(e){}};
+try{const o=JSON.parse(localStorage.getItem('velarea'));if(o){S.runs=o.runs||[];if(o.pts&&o.pts.length){Object.assign(S,{pts:o.pts,Dn:o.Dn,hn:o.hn,valve:o.valve,p:o.p,pump:true,air:0});S.Q=gQ();S.D=gD();S.hv=(S.Q*1000/KV)**2;[S.Rt,S.Rs]=goalR();$('valve').value=S.valve;$('tail').value=S.p*100;$('iD').value=S.Dn;$('ih').value=S.hn;say('Your unfinished run was restored.');}}}catch(e){}
+
+/* ---------- results ---------- */
+const vel=p=>Math.sqrt(2*G*Math.max(0,p.Rt-p.Rs)/2000);
+function vs(s){const a=S.pts.filter(p=>p.s===s).sort((x,y)=>x.y-y.y),n=a.length,D=S.Dn;if(!n)return{n,ok:false};
+  const q=[[0,0],...a.map(p=>[p.y,vel(p)]),[D,vel(a[n-1])]];let I=0;for(let i=1;i<q.length;i++)I+=(q[i][0]-q[i-1][0])*(q[i][1]+q[i-1][1])/2;
+  const at=y=>{for(let i=1;i<q.length;i++)if(y<=q[i][0])return q[i-1][1]+(q[i][1]-q[i-1][1])*(y-q[i-1][0])/Math.max(1e-6,q[i][0]-q[i-1][0]);return q[q.length-1][1];};
+  const why=n<5?'at least 5 points are needed':a[0].y>.6?'add a point 0.3 cm above the bed':a[n-1].y<.78*D?'add a point near the surface':a.some((p,i)=>i&&p.y-a[i-1].y>.32*D)?'fill the large gap between points':'';
+  return{n,a,m:I/D,u6:at(.4*D),u28:(at(.2*D)+at(.8*D))/2,ok:!why,why:why&&why[0].toUpperCase()+why.slice(1)+'.'};}
+function total(){const v=[0,1,2].map(vs);if(!v.every(x=>x.ok)||S.hn===null)return null;const A=WB*S.Dn/100/3*1000,sum=k=>v.reduce((s,x)=>s+x[k],0)*A;return{D:S.Dn,n:S.pts.length,Q:sum('m'),Qv:KV*Math.sqrt(S.hn),Q6:sum('u6'),Q28:sum('u28')};}
+const pc=(a,b)=>(a>=b?'+':'−')+Math.abs((a/b-1)*100).toFixed(1)+'%';
+function results(){
+  const P=[...S.pts].sort((a,b)=>a.s-b.s||a.y-b.y);
+  $('rows').innerHTML=P.length?P.map(p=>'<tr>'+[p.s+1,p.y.toFixed(1),(p.y/S.Dn).toFixed(2),p.Rt,p.Rs,((p.Rt-p.Rs)/2).toFixed(2),vel(p).toFixed(3)].map(v=>'<td>'+v+'</td>').join('')+`<td class="noprint"><button class="b g" style="padding:2px 8px" data-i="${S.pts.indexOf(p)}" aria-label="Delete this point">✕</button></td></tr>`).join(''):'<tr><td colspan="8" style="color:var(--muted)">No points yet. Record your first one from the lab notebook.</td></tr>';
+  $('runs').innerHTML=S.runs.length?S.runs.map((r,i)=>'<tr>'+[i+1,r.D,r.n,r.Q.toFixed(2),r.Qv.toFixed(2),pc(r.Q,r.Qv),r.Q6.toFixed(2)+' <small>('+pc(r.Q6,r.Q)+')</small>',r.Q28.toFixed(2)+' <small>('+pc(r.Q28,r.Q)+')</small>'].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="8" style="color:var(--muted)">No finished runs yet.</td></tr>';
+  const v=[0,1,2].map(vs),t=total();
+  $('resBox').innerHTML='<h3>Result of this run</h3>'+v.map((x,i)=>`<p><b>Vertical ${i+1}</b>: ${x.n} point${x.n===1?'':'s'}${x.ok?`<br>v̄ = <b>${x.m.toFixed(3)} m/s</b><br><span class="hint">0.6D rule ${x.u6.toFixed(3)} (${pc(x.u6,x.m)}); 0.2D and 0.8D rule ${x.u28.toFixed(3)} (${pc(x.u28,x.m)})</span>`:x.n?`<br><span class="hint">${x.why}</span>`:''}</p>`).join('')+(t?`<p>Q by velocity method: <b>${t.Q.toFixed(2)} L/s</b><br>Q by venturimeter: <b>${t.Qv.toFixed(2)} L/s</b><br>Difference: <b>${pc(t.Q,t.Qv)}</b></p>`:'<p class="hint">The discharge appears when all three verticals are complete.</p>');
+  chart();}
+$('rows').onclick=e=>{const b=e.target.closest('[data-i]');if(b){S.pts.splice(+b.dataset.i,1);save();results();}};
+const COL=['#15803d','#0369a1','#c2700c'];
+function chart(){const c=$('chart').getContext('2d'),W=720,H=460,L=64,R=18,T=18,B=54,D=S.Dn||15,um=.9,X=v=>L+v/um*(W-L-R),Y=y=>H-B-y/D*(H-T-B);c.clearRect(0,0,W,H);c.fillStyle='#fff';c.fillRect(0,0,W,H);c.font='13px Inter,sans-serif';c.strokeStyle='#e2e8f0';c.fillStyle='#475569';c.textAlign='center';
+  for(let v=0;v<=um+.001;v+=.1){c.beginPath();c.moveTo(X(v),T);c.lineTo(X(v),H-B);c.stroke();c.fillText(v.toFixed(1),X(v),H-B+18);}c.textAlign='right';for(let y=0;y<=D+.001;y+=3){c.beginPath();c.moveTo(L,Y(y));c.lineTo(W-R,Y(y));c.stroke();c.fillText(y,L-8,Y(y)+4);}
+  c.textAlign='center';c.fillText('Point velocity u (m/s)',(L+W-R)/2,H-10);c.save();c.translate(18,(T+H-B)/2);c.rotate(-Math.PI/2);c.fillText('Height above the bed y (cm)',0,0);c.restore();
+  c.strokeStyle='#be123c';c.fillStyle='#be123c';c.setLineDash([6,5]);c.textAlign='right';[[.8,'0.2D below surface'],[.4,'0.6D below surface'],[.2,'0.8D below surface']].forEach(([f,t])=>{c.beginPath();c.moveTo(L,Y(f*D));c.lineTo(W-R,Y(f*D));c.stroke();c.fillText(t,W-R-6,Y(f*D)-5);});c.setLineDash([]);
+  [0,1,2].forEach(s=>{const a=S.pts.filter(p=>p.s===s).sort((x,y)=>x.y-y.y);c.fillStyle=c.strokeStyle=COL[s];if(a.length){c.lineWidth=2;c.beginPath();c.moveTo(X(0),Y(0));a.forEach(p=>c.lineTo(X(vel(p)),Y(p.y)));c.lineTo(X(vel(a[a.length-1])),Y(D));c.stroke();c.lineWidth=1;a.forEach(p=>{c.beginPath();c.arc(X(vel(p)),Y(p.y),5,0,7);c.fill();});}c.beginPath();c.arc(L+18,T+18+s*20,5.5,0,7);c.fill();c.textAlign='left';c.fillStyle='#334155';c.fillText('vertical '+(s+1),L+32,T+22+s*20);});}
+$('newBtn').onclick=()=>{if(S.pts.length&&confirm('Delete the points of this run?')){S.pts=[];save();results();}};
+$('clrBtn').onclick=()=>{if((S.pts.length||S.runs.length)&&confirm('Delete all points and finished runs?')){S.pts=[];S.runs=[];save();results();}};
+$('printBtn').onclick=()=>print();
+$('csvBtn').onclick=()=>{const t='Points in this run\nVertical,y (cm),Rt (mm),Rs (mm),Head (mm),u (m/s)\n'+S.pts.map(p=>[p.s+1,p.y,p.Rt,p.Rs,((p.Rt-p.Rs)/2).toFixed(2),vel(p).toFixed(4)].join()).join('\n')+'\n\nFinished runs\nRun,D (cm),Points,Q velocity method (L/s),Q venturimeter (L/s),Q 0.6D rule,Q 0.2D-0.8D rule\n'+S.runs.map((r,i)=>[i+1,r.D,r.n,r.Q.toFixed(3),r.Qv.toFixed(3),r.Q6.toFixed(3),r.Q28.toFixed(3)].join()).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='velocity_area_observations.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
+
+/* ---------- drawings ---------- */
+const g1=$('cMan').getContext('2d'),g2=$('cDep').getContext('2d'),g3=$('cVen').getContext('2d'),g4=$('cSec').getContext('2d'),AS=()=>$('assist').checked;
+function scale(c,x,v,s,m,lab,mid,max,min=0){c.strokeStyle='#1e293b';c.fillStyle='#1e293b';c.lineWidth=1.2;c.textAlign='left';c.font='600 14px Inter,sans-serif';const n=150/s;for(let k=Math.max(Math.round(min/m),Math.ceil((v-n)/m));k*m<=Math.min(max,v+n);k++){const u=k*m,y=150+(v-u)*s,big=k%Math.round(lab/m)===0;c.beginPath();c.moveTo(x,y);c.lineTo(x+(big?22:k%Math.round(mid/m)===0?16:9),y);c.stroke();if(big)c.fillText(+u.toFixed(1),x+26,y+5);}}
+function meniscus(c,x,w,y,col,sag){c.fillStyle=col;c.beginPath();c.moveTo(x,y-sag);c.quadraticCurveTo(x+w/2,y+sag,x+w,y-sag);c.lineTo(x+w,310);c.lineTo(x,310);c.fill();c.strokeStyle='#0c4a6e';c.lineWidth=2;c.beginPath();c.moveTo(x,y-sag);c.quadraticCurveTo(x+w/2,y+sag,x+w,y-sag);c.stroke();}
+function drawMan(t){const c=g1;c.fillStyle='#f6f7f5';c.fillRect(0,0,300,300);[['Rt total',S.Rt],['Rs static',S.Rs]].forEach(([n,v],i)=>{const x=20+i*146;c.save();c.beginPath();c.rect(x-8,0,138,300);c.clip();c.fillStyle='#e4edf0';c.fillRect(x,0,34,300);meniscus(c,x,34,150,'#58b2d2',3);if(S.air>.02)for(let k=0;k<5;k++){c.fillStyle='#fff';c.strokeStyle='#64748b';c.beginPath();c.ellipse(x+17,290-((t*35+k*57+i*20)%135),9*S.air+2,6*S.air+2,0,0,7);c.fill();c.stroke();}
+  c.strokeStyle='#94a3b8';c.strokeRect(x,-5,34,310);scale(c,x+38,v,5.5,1,10,5,300);c.fillStyle='#f6f7f5';c.fillRect(x+36,0,90,20);c.fillStyle='#334155';c.font='600 13px Inter,sans-serif';c.textAlign='left';c.fillText(n,x+40,15);if(AS()){c.fillStyle='#b91c1c';c.fillText(v.toFixed(1),x+82,295);}c.restore();});}
+function drawDep(t){const c=g2,v=S.D*100;c.fillStyle='#e9f0f2';c.fillRect(0,0,300,300);const y=150+Math.sin(t*3)*.6;c.fillStyle='#8cc9dd';c.fillRect(0,y,300,300);c.strokeStyle='#0c4a6e';c.lineWidth=2;c.beginPath();c.moveTo(0,y);c.lineTo(300,y);c.stroke();c.fillStyle='rgba(255,255,255,.88)';c.fillRect(110,0,90,300);scale(c,110,v,42,.1,1,.5,30);c.strokeStyle='rgba(12,74,110,.7)';c.beginPath();c.moveTo(110,y);c.lineTo(200,y);c.stroke();if(AS()){c.fillStyle='#b91c1c';c.font='700 14px ui-monospace,monospace';c.fillText(v.toFixed(2),215,140);}}
+function drawVen(){const c=g3,cx=150,cy=155,r=130,an=p=>Math.PI*.75+p/50*Math.PI*1.5;c.fillStyle='#f6f7f5';c.fillRect(0,0,300,300);c.fillStyle='#39434a';c.beginPath();c.arc(cx,cy,r+12,0,7);c.fill();c.fillStyle='#fdfdfb';c.beginPath();c.arc(cx,cy,r,0,7);c.fill();c.strokeStyle=c.fillStyle='#111';c.textAlign='center';c.font='600 15px Inter,sans-serif';
+  for(let i=0;i<=50;i++){const a=an(i),l=i%10===0?20:i%5===0?14:8;c.lineWidth=i%10===0?2.2:1.1;c.beginPath();c.moveTo(cx+Math.cos(a)*(r-4),cy+Math.sin(a)*(r-4));c.lineTo(cx+Math.cos(a)*(r-4-l),cy+Math.sin(a)*(r-4-l));c.stroke();if(i%10===0)c.fillText(i,cx+Math.cos(a)*(r-38),cy+Math.sin(a)*(r-38)+5);}
+  c.font='13px Inter,sans-serif';c.fillText('cm of water',cx,cy+56);const a=an(Math.min(50,S.hv));c.strokeStyle='#b91c1c';c.lineWidth=2.4;c.beginPath();c.moveTo(cx-Math.cos(a)*22,cy-Math.sin(a)*22);c.lineTo(cx+Math.cos(a)*(r-8),cy+Math.sin(a)*(r-8));c.stroke();c.fillStyle='#222';c.beginPath();c.arc(cx,cy,8,0,7);c.fill();if(AS()){c.fillStyle='#b91c1c';c.font='700 14px ui-monospace,monospace';c.fillText(S.hv.toFixed(1),cx,cy+82);}}
+/* section: 1400 px per metre */
+const SX=56,SW=420,SB=302,PM=1400,zx=s=>SX+SW*(2*s+1)/6;
+$('cSec').onclick=e=>{const b=e.target.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*1100,y=(e.clientY-b.top)/b.height*330;if(x<SX||x>SX+SW||y>SB+8)return;place(Math.min(2,Math.floor((x-SX)/SW*3)),(SB-y)/PM*100);};
+function drawSec(t){const c=g4,Yy=y=>SB-y*PM;c.fillStyle='#eef3f5';c.fillRect(0,0,1100,330);c.fillStyle='#7cc3da';c.beginPath();c.moveTo(SX,SB);for(let x=0;x<=SW;x+=10)c.lineTo(SX+x,Yy(S.D)+(S.Q>1e-4?Math.sin(x*.07+t*4)*.9:0));c.lineTo(SX+SW,SB);c.fill();
+  c.fillStyle='#64748b';c.fillRect(SX-10,20,10,SB-10);c.fillRect(SX+SW,20,10,SB-10);c.fillRect(SX-10,SB,SW+20,10);
+  c.strokeStyle='rgba(15,23,42,.35)';c.setLineDash([3,5]);[1,2].forEach(i=>{c.beginPath();c.moveTo(SX+SW*i/3,Yy(S.D));c.lineTo(SX+SW*i/3,SB);c.stroke();});c.setLineDash([7,5]);[0,1,2].forEach(i=>{c.strokeStyle=COL[i];c.beginPath();c.moveTo(zx(i),Yy(S.D)-10);c.lineTo(zx(i),SB);c.stroke();});c.setLineDash([]);
+  c.font='600 13px Inter,sans-serif';c.textAlign='center';[0,1,2].forEach(i=>{c.fillStyle=COL[i];c.fillText('vertical '+(i+1),zx(i),327);});S.pts.forEach(p=>{c.fillStyle='#fff';c.strokeStyle=COL[p.s];c.lineWidth=2;c.beginPath();c.arc(zx(p.s),Yy(p.y/100),4.5,0,7);c.fill();c.stroke();});c.lineWidth=1;
+  const x=zx(S.s),y=Yy(S.y/100);c.fillStyle='#475569';c.fillRect(x-3,0,6,y);c.fillRect(x-22,0,44,11);c.beginPath();c.arc(x,y,7,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(x,y,2.5,0,7);c.fill();
+  // inclined tubes, 1.55 px per mm along the tube
+  const m=1.55;c.save();c.translate(610,296);c.fillStyle='#fff';c.strokeStyle='#cbd5e1';c.beginPath();c.moveTo(-22,14);c.lineTo(450,14);c.lineTo(450,-276);c.lineTo(400,-276);c.lineTo(-22,-40);c.closePath();c.fill();c.stroke();c.rotate(-Math.PI/6);
+  [[S.Rt,-30,'Rt'],[S.Rs,14,'Rs']].forEach(([v,o,n])=>{c.fillStyle='#e4edf0';c.fillRect(0,o,300*m+8,12);c.fillStyle='#4aa9c9';c.fillRect(0,o,Math.min(300,v)*m,12);c.strokeStyle='#64748b';c.strokeRect(0,o,300*m+8,12);c.fillStyle='#0f172a';c.font='700 14px Inter,sans-serif';c.textAlign='right';c.fillText(n,-5,o+11);});
+  c.strokeStyle=c.fillStyle='#334155';c.font='11px Inter,sans-serif';c.textAlign='center';for(let k=0;k<=300;k+=5){const l=k%50===0?9:k%10===0?6:3;c.beginPath();c.moveTo(k*m,-17);c.lineTo(k*m,-17+l);c.stroke();if(k%50===0)c.fillText(k,k*m,4);}c.restore();
+  c.fillStyle='#334155';c.font='600 13px Inter,sans-serif';c.textAlign='left';c.fillText('30°',690,290);c.fillText('Inclined tubes (mm along the tube)',560,24);}
+
+/* ---------- interface refresh ---------- */
+function ui(t){const st=steady(),lock=S.pts.length>0,nv=[0,1,2].map(vs);
+  $('pumpBtn').textContent='Pump: '+(S.pump?'ON':'OFF');$('pumpBtn').className='b '+(S.pump?'on':'g');$('bleedBtn').textContent=S.bleed>0?'Purging…':S.air>.02?'Purge air bubbles':'Bubbles removed';$('bleedBtn').disabled=S.air<=.02;
+  $('vv').textContent=S.valve;$('vt').textContent=(S.p*100).toFixed(1);$('hgt').textContent=S.y.toFixed(1)+' cm';$('valve').disabled=$('tail').disabled=lock;$('lockHint').textContent=lock?'Locked during the run, so that the flow stays the same.':'';
+  $('vert').querySelectorAll('button').forEach((b,i)=>b.className=i===S.s?'b':'b g');
+  $('flowTxt').textContent=S.Q<.002?(S.pump&&S.valve?'Filling…':S.pump?'Valve is closed':'Pump is off'):!flowOK()?'Flow and depth are settling…':S.air>.02?'Bubbles in the manometer tubes':S.y/100>S.D-.004?'Pitot tube is out of the water: lower it':!st?'Levels are settling…':'Levels are steady: read the tubes';$('clockTxt').textContent='Vertical '+(S.s+1)+', '+S.y.toFixed(1)+' cm above the bed';
+  if(S.bleed>0&&S.air<=0){S.bleed=0;say('The bubbles are gone. Now set the depth with the tailgate.','good');}
+  $('finBtn').disabled=!total();const k=S.Q<.002||S.air>.02?0:S.Dn===null?1:S.hn===null?2:!S.pts.length?3:!nv[0].ok?4:!(nv[1].ok&&nv[2].ok)?5:6;[...$('steps').children].forEach((li,i)=>li.className=i<k?'done':i===k?'now':'');
+  drawSec(t);drawMan(t);drawDep(t);drawVen();}
+let last=performance.now();
+function loop(n){requestAnimationFrame(loop);const dt=Math.max(0,(n-last)/1000);last=n;step(dt);ui(n/1000);if(window.render3D)window.render3D(n/1000,Math.min(dt,.1));}
+quick();results();requestAnimationFrame(loop);
+</script>
+
+<script type="module">
+let T;
+try{T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');}catch(e){}
+const S=window.LAB,stage=document.getElementById('stage'),cv=document.getElementById('gl');
+let R;
+try{R=new T.WebGLRenderer({canvas:cv,antialias:true});}catch(e){document.getElementById('nogl').style.display='grid';}
+if(R){
+/* 1 unit = 100 mm. x = 0 at the sluice gate, bed at y = 0, glass towards +z. */
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+const sc=new T.Scene();sc.background=new T.Color(0xc9d2d8);sc.fog=new T.Fog(0xc9d2d8,110,260);
+const cam=new T.PerspectiveCamera(38,1.6,.2,400);
+{const e=new T.Scene();e.add(new T.Mesh(new T.BoxGeometry(20,12,20),new T.MeshBasicMaterial({color:0x8c989f,side:T.BackSide})));
+  [[0,5.8,0,9,.1,3],[0,5.8,6,9,.1,2],[-9.8,1,0,.1,5,9]].forEach(p=>{const m=new T.Mesh(new T.BoxGeometry(p[3],p[4],p[5]),new T.MeshBasicMaterial({color:new T.Color(6,6,6)}));m.position.set(p[0],p[1],p[2]);e.add(m);});
+  sc.environment=new T.PMREMGenerator(R).fromScene(e,.03).texture;}
+const sun=new T.DirectionalLight(0xfff4e2,2);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.far=200;sun.shadow.bias=-.0008;sc.add(sun,sun.target,new T.HemisphereLight(0xffffff,0x7a746a,.6));
+const M=(c,r=.5,m=0,o={})=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m,...o});
+const steel=M(0xc3c9cd,.3,.85),blue=M(0x2a5f8a,.45),pale=M(0xe3e6e4,.5),dark=M(0x2b3136,.6),red=M(0xb3261e,.4),brass=M(0xc09a4c,.32,.8),pipe=M(0x4b7f5a,.45);
+const glass=new T.MeshStandardMaterial({color:0xdcebef,roughness:.05,transparent:true,opacity:.13,depthWrite:false,side:T.DoubleSide});
+const body=new T.MeshStandardMaterial({color:0x4aa6c4,roughness:.1,transparent:true,opacity:.5,depthWrite:false});
+const wmat=new T.MeshStandardMaterial({vertexColors:true,roughness:.1,metalness:.03,transparent:true,opacity:.8,side:T.DoubleSide});
+const hot=[],soft=[glass,body,wmat];
+const add=(g,m,x,y,z,o={})=>{const h=new T.Mesh(g,m);h.position.set(x,y,z);h.castShadow=!soft.includes(m);h.receiveShadow=true;(o.p||sc).add(h);if(o.act){h.userData.act=o.act;hot.push(h);}return h;};
+const box=(w,h,d,m,x,y,z,o)=>add(new T.BoxGeometry(w,h,d),m,x,y,z,o);
+const cyl=(r,h,m,x,y,z,o={})=>{const c=add(new T.CylinderGeometry(r,r,h,28),m,x,y,z,o);if(o.ax==='x')c.rotation.z=Math.PI/2;if(o.ax==='z')c.rotation.x=Math.PI/2;return c;};
+const tex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t;};
+const wheelAt=(x,y,z,r,o={})=>{const w=new T.Group();w.position.set(x,y,z);sc.add(w);add(new T.TorusGeometry(r,r*.13,12,36),red,0,0,0,{p:w});for(let i=0;i<3;i++)box(r*1.9,r*.13,r*.12,red,0,0,0,{p:w}).rotation.z=i*Math.PI/3;if(o.flat)w.rotation.x=Math.PI/2;return w;};
+// laboratory
+const FY=-11,tiles=tex(256,256,g=>{g.fillStyle='#a9aca8';g.fillRect(0,0,256,256);for(let i=0;i<1500;i++){g.fillStyle=`rgba(${Math.random()<.5?'70,70,70':'235,235,230'},.13)`;g.fillRect(Math.random()*256,Math.random()*256,2,2);}g.strokeStyle='#878a87';g.lineWidth=3;g.strokeRect(0,0,256,256);});
+tiles.wrapS=tiles.wrapT=T.RepeatWrapping;tiles.repeat.set(70,50);add(new T.PlaneGeometry(420,300),M(0xffffff,.55,0,{map:tiles}),30,FY,0).rotation.x=-Math.PI/2;
+add(new T.PlaneGeometry(420,70),M(0xd9dcd7,.95),30,FY+35,-28);box(420,9,.2,M(0x8fa7a8,.8),30,FY+4.5,-27.8);
+for(let i=0;i<6;i++){box(12,9,.3,M(0xf4f7f8,.4,0,{emissive:0xdfeaf0,emissiveIntensity:.35}),-25+i*24,11,-27.8);box(12.8,.4,.5,pale,-25+i*24,6.3,-27.6);}
+// flume frame
+box(101,.35,3.6,steel,29.5,-.18,0);box(101,1.1,.5,blue,29.5,-.95,1.5);box(101,1.1,.5,blue,29.5,-.95,-1.5);
+for(let x=-18;x<=79;x+=16.1){[1.5,-1.5].forEach(z=>box(.7,9.4,.7,blue,x,-6.1,z));box(.5,.5,3,blue,x,-8,0);box(1.8,.2,4.6,dark,x,FY+.1,0);}
+box(101,6,.1,glass,29.5,3,1.55);box(101,6,.1,glass,29.5,3,-1.55);
+for(let x=-20;x<=80;x+=10)[1.72,-1.72].forEach(z=>box(.28,6.2,.22,blue,x,3,z));
+[1.62,-1.62].forEach(z=>box(101,.25,.4,steel,29.5,6.1,z));
+const ruler=tex(4096,40,g=>{g.fillStyle='#f3f4f1';g.fillRect(0,0,4096,40);g.fillStyle='#111';g.font='600 17px Arial';g.textAlign='center';for(let k=0;k<=160;k++){const x=k*25.6;g.fillRect(x-.8,0,1.6,k%10===0?20:k%2===0?13:8);if(k%10===0&&k<160&&k)g.fillText(k*5,x,37);}});
+box(80,.5,.03,M(0xffffff,.4,0,{map:ruler}),40,-.32,1.83);
+// head tank, supply pipe, valve, pump
+box(9,.3,8,pale,-25,-.6,0);[[-29.4,3,0,.3,7,8],[-25,3,3.9,9,7,.3],[-25,3,-3.9,9,7,.3],[-20.7,3,2.8,.3,7,2.3],[-20.7,3,-2.8,.3,7,2.3]].forEach(p=>box(p[3],p[4],p[5],blue,p[0],p[1],p[2]));
+[[-28.5,3],[-21.5,3],[-28.5,-3],[-21.5,-3]].forEach(p=>box(.8,10,.8,blue,p[0],-5.9,p[1]));
+const hw=box(8.6,1,7.6,body,-25,0,0);
+cyl(.7,9,pipe,-32,-4.5,2);cyl(.7,4,pipe,-31,0,2,{ax:'x'});cyl(.7,5.8,pipe,-29.1,-9.4,6.2,{ax:'x'});cyl(.7,13.8,pipe,-12.9,-9.4,6.2,{ax:'x'});cyl(.7,5,pipe,-32,-9.4,4.2,{ax:'z'});
+cyl(1.05,1.6,dark,-14,-9.4,6.2,{ax:'x'});cyl(.18,2.4,steel,-14,-7.9,6.2);const vw=wheelAt(-14,-6.7,6.2,1.2,{flat:true});
+box(6,.6,4,dark,-4,-10.6,6.2);cyl(1.5,3.6,blue,-3,-8.7,6.2,{ax:'x'});cyl(1.15,1.4,dark,-5.6,-9,6.2,{ax:'x'});
+box(.4,5,.4,steel,-9,-8.5,9);box(2.6,2.2,.6,pale,-9,-5.4,9);const psw=box(1,1.2,.4,M(0x15803d,.4,0,{emissive:0x22c55e,emissiveIntensity:0}),-9,-5.4,9.35,{act:'pump'});
+// sluice gate
+const gate=box(.16,7.5,2.98,brass,0,4,0);[1.75,-1.75].forEach(z=>box(.7,5.5,.35,steel,0,8.6,z));box(.9,.5,4,steel,0,11.3,0);const screw=cyl(.14,6,steel,0,10.6,0);const gw=wheelAt(0,13.7,0,1,{flat:true});
+// tailgate and collecting tank: plan 15 x 10 units = 1.5 m2, 80 cm deep
+const tg=box(.16,3.2,2.98,brass,80.1,-1.4,0);
+const TB=FY+.6,TX=89;box(15.6,.3,10.6,pale,TX,TB-.15,0);box(15.4,8.6,.2,glass,TX,TB+4.3,5.1);box(15.4,8.6,.3,blue,TX,TB+4.3,-5.15);box(.3,8.6,10.2,blue,TX+7.65,TB+4.3,0);box(.2,8.6,10.2,glass,TX-7.6,TB+4.3,0);
+[[TX-7.6,5.1],[TX+7.6,5.1]].forEach(p=>box(.45,8.9,.45,blue,p[0],TB+4.4,p[1]));box(15.6,.4,.45,blue,TX,TB+8.75,5.1);
+box(1.3,8.2,.05,M(0xffffff,.5,0,{map:tex(110,1000,g=>{g.fillStyle='#fff';g.fillRect(0,0,110,1000);g.fillStyle='#111';g.font='600 32px Arial';for(let i=0;i<=80;i++){const y=988-i*12.2;g.fillRect(0,y,i%10===0?46:i%5===0?34:22,i%10===0?4:2);if(i%10===0)g.fillText(i,52,y+(i===80?26:11));}})}),TX+5,TB+4.1,5.26);
+const tw=box(15,1,10,body,TX,TB,0);
+const lever=new T.Group();lever.position.set(TX-5,TB+9,5.4);sc.add(lever);box(.25,2,.25,steel,0,1,0,{p:lever});add(new T.SphereGeometry(.38,20,16),red,0,2.1,0,{p:lever});
+// overfall at the tailgate
+const FN=24,fg=new T.PlaneGeometry(1,2.9,FN,6),fall=add(fg,new T.MeshStandardMaterial({color:0xa5d8e8,roughness:.08,transparent:true,opacity:.75,side:T.DoubleSide}),0,0,0);fall.frustumCulled=false;fall.castShadow=false;
+gate.position.y=10.2;screw.position.y=13;
+// water: body, waving surface
+const ch=box(100,1,2.95,body,30,0,0),SN=260,sg=new T.PlaneGeometry(100,2.95,SN,3);sg.rotateX(-Math.PI/2);const surf=add(sg,new T.MeshStandardMaterial({color:0x58aecb,roughness:.05,metalness:.05,transparent:true,opacity:.6,side:T.DoubleSide}),30,0,0);surf.castShadow=false;surf.frustumCulled=false;
+for(let i=0;i<9;i++)box(.06,5.6,.05,steel,-17.5,2.8,-1.3+i*.325);for(let i=0;i<14;i++)box(.06,.05,2.9,steel,-17.4,.3+i*.4,0);
+// station O at x = 45: carriage, cross slide, Pitot-static tube
+const XO=45;[-1,1].forEach(s=>box(2.6,.25,.5,steel,XO,6.35,s*1.62));[-.95,.95].forEach(d=>box(.22,.22,3.9,steel,XO+d,6.6,0));
+const sl=new T.Group();sl.position.set(XO,6.8,0);sc.add(sl);box(2.2,.22,.7,brass,0,0,0,{p:sl});box(.5,4,.14,dark,.42,2,0,{p:sl});box(.42,3.8,.03,M(0xffffff,.5,0,{map:tex(84,760,g=>{g.fillStyle='#fbfbf7';g.fillRect(0,0,84,760);g.fillStyle='#111';g.font='600 22px Arial';for(let k=0;k<=36;k++){const y=740-k*20;g.fillRect(0,y,k%5===0?38:22,k%5===0?3:2);if(k%5===0)g.fillText(k,44,y+8);}})}),.42,2,.09,{p:sl});
+const ptM=M(0x3f4a52,.35,.6);const pt=new T.Group();sl.add(pt);cyl(.075,10,ptM,0,5,0,{p:pt});cyl(.075,1,ptM,-.5,0,0,{p:pt,ax:'x'});add(new T.SphereGeometry(.075,16,12),ptM,-1,0,0,{p:pt});cyl(.018,.03,dark,-1.05,0,0,{p:pt,ax:'x'});add(new T.SphereGeometry(.06,16,12),ptM,0,0,0,{p:pt});for(let i=0;i<4;i++)cyl(.012,.12,dark,-.55+i*.06,0,0,{p:pt,ax:'z'});
+const hold=box(1,.6,.5,dark,0,.4,0,{p:sl});const dg=document.createElement('canvas');dg.width=256;dg.height=128;const dx=dg.getContext('2d'),dt3=new T.CanvasTexture(dg);dt3.colorSpace=T.SRGBColorSpace;add(new T.PlaneGeometry(.84,.42),new T.MeshBasicMaterial({map:dt3}),0,.4,.26,{p:sl});
+// depth scale on the front glass
+box(.7,3,.02,M(0xffffff,.5,0,{map:tex(140,600,g=>{g.fillStyle='#fbfbf7';g.fillRect(0,0,140,600);g.fillStyle='#111';g.font='600 26px Arial';for(let k=0;k<=30;k++){const y=596-k*19.8;g.fillRect(0,y,k%5===0?56:32,k%5===0?4:2);if(k%5===0&&k)g.fillText(k,64,y+(k===30?22:10));}})}),XO+3.2,1.5,1.63);
+// inclined manometer on a stand: 1 unit = 50 mm along the tubes
+const mb=new T.Group();mb.position.set(XO+3.4,7.2,1.9);sc.add(mb);box(.25,1.2,.25,steel,.6,-.2,-.35,{p:mb});box(.25,1.2,.25,steel,5.4,-.2,-.35,{p:mb});box(6.9,4.9,.14,M(0xf0f2ef,.6),2.9,2.2,-.14,{p:mb});box(7.1,.16,.3,blue,2.9,-.3,-.1,{p:mb});
+const inc=new T.Group();inc.rotation.z=Math.PI/6;mb.add(inc);const tubeM=new T.MeshStandardMaterial({color:0xe3f0f4,roughness:.08,transparent:true,opacity:.35});soft.push(tubeM);const fillM=M(0x3aa3c6,.15);const mf=[.42,-.12].map(o=>{cyl(.11,6.2,tubeM,3.1,o,.05,{p:inc,ax:'x'});return cyl(.08,1,fillM,0,o,.05,{p:inc,ax:'x'});});
+add(new T.PlaneGeometry(6.1,.28),M(0xffffff,.5,0,{map:tex(1220,56,g=>{g.fillStyle='#fbfbf7';g.fillRect(0,0,1220,56);g.fillStyle='#111';g.font='600 24px Arial';g.textAlign='center';for(let k=0;k<=60;k++){const x=10+k*20;g.fillRect(x-1,0,2,k%10===0?26:k%2===0?18:10);if(k%10===0)g.fillText(k*5,Math.max(22,Math.min(1195,x)),52);}})}),3,.15,.02,{p:inc});
+const hz=[0,1].map(()=>{const h=new T.Mesh(new T.BufferGeometry(),tubeM);sc.add(h);return h;});let hk='';
+// venturimeter in the supply pipe, with gauge
+{const l=add(new T.LatheGeometry([[.78,-3.2],[.78,-2.6],[.42,-1],[.42,-.4],[.78,2.6],[.78,3.2]].map(p=>new T.Vector2(p[0],p[1])),36),brass,-23,-9.4,6.2);l.rotation.z=Math.PI/2;[-3.2,3.2].forEach(d=>cyl(1.15,.25,steel,-23+d,-9.4,6.2,{ax:'x'}));[-2.9,.7].forEach(d=>{const h=add(new T.TubeGeometry(new T.CatmullRomCurve3([[-23+d,-8.7,6.2],[-23+d,-7.6,6.4],[-23+(d<0?-.4:.4),-6.9,6.4],[-23+(d<0?-.3:.3),-5.6,6.3]].map(p=>new T.Vector3(...p))),30,.07,8),steel,0,0,0);});
+  box(.3,5,.3,steel,-23,-8.5,5.6);cyl(1.35,.4,dark,-23,-4.6,6.2,{ax:'z'});add(new T.CircleGeometry(1.24,48),M(0xffffff,.4,0,{map:tex(512,512,g=>{g.fillStyle='#fdfdfb';g.fillRect(0,0,512,512);g.translate(256,256);g.fillStyle=g.strokeStyle='#111';g.textAlign='center';g.font='600 40px Arial';for(let i=0;i<=50;i+=2){const a=Math.PI*.75+i/50*Math.PI*1.5,l=i%10===0?36:18;g.lineWidth=i%10===0?7:4;g.beginPath();g.moveTo(Math.cos(a)*236,Math.sin(a)*236);g.lineTo(Math.cos(a)*(236-l),Math.sin(a)*(236-l));g.stroke();if(i%10===0)g.fillText(i,Math.cos(a)*165,Math.sin(a)*165+14);}g.font='30px Arial';g.fillText('cm water',0,120);})}),-23,-4.6,6.42);}
+const nd=new T.Group();nd.position.set(-23,-4.6,6.46);sc.add(nd);box(1.1,.06,.03,red,.42,0,0,{p:nd});cyl(.1,.08,dark,-23,-4.6,6.47,{ax:'z'});
+// tracers, and lines of tiny bubbles that take the shape of the velocity profile
+const cloud=(n,size,op,col)=>{const g=new T.BufferGeometry(),p=new Float32Array(n*3);g.setAttribute('position',new T.BufferAttribute(p,3));const m=new T.Points(g,new T.PointsMaterial({color:col,size,transparent:true,opacity:op,depthWrite:false}));m.frustumCulled=false;sc.add(m);return{g,p,n,m};};
+const trc=cloud(420,.05,.6,0xffffff),td=Array.from({length:420},()=>[Math.random()*100-20,Math.random(),Math.random()]);
+const NL=9,NB=34,bl=cloud(NL*NB,.085,.95,0xffffff),bx=Array.from({length:NL},(_,i)=>({a:-i*.55,x:new Float32Array(NB)}));
+
+const V={all:()=>[32,-3,0,118,.2,1.22],sec:()=>[45.5,4.2,0,20,.3,1.28],pit:()=>[43.7,S.D*6,0,7.5,.28,1.32],man:()=>[XO+6.2,9.2,1.9,11,.05,1.5],ven:()=>[-20,-7,6.2,17,.35,1.3],tail:()=>[80,-2,1,26,.45,1.2]};
+let cur='sec';const now={t:new T.Vector3(33,-1,0),r:96,a:.42,p:1.25},off={r:1,a:0,p:0};
+const bar=document.getElementById('views');const view=window.labView=k=>{cur=k;off.r=1;off.a=off.p=0;bar.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===k));};
+bar.onclick=e=>{if(e.target.dataset.v)view(e.target.dataset.v);};
+const zoom=f=>off.r=Math.max(.35,Math.min(2.2,off.r*f));document.getElementById('zin').onclick=()=>zoom(.8);document.getElementById('zout').onclick=()=>zoom(1.25);
+cv.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();zoom(e.deltaY>0?1.1:.9);}},{passive:false});
+const ray=new T.Raycaster(),mp=new T.Vector2(),pick=e=>{const b=cv.getBoundingClientRect();mp.set((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2);ray.setFromCamera(mp,cam);const h=ray.intersectObjects(hot)[0];return h&&h.object.userData.act;};
+let dr=null;cv.onpointerdown=e=>{dr={x:e.clientX,y:e.clientY,m:0};cv.setPointerCapture(e.pointerId);};
+cv.onpointermove=e=>{if(dr){const dx=e.clientX-dr.x,dy=e.clientY-dr.y;dr.m+=Math.abs(dx)+Math.abs(dy);dr.x=e.clientX;dr.y=e.clientY;off.a-=dx*.006;off.p-=dy*.005;}else cv.classList.toggle('hot',!!pick(e));};
+cv.addEventListener('pointerup',e=>{if(dr&&dr.m<5){const a=pick(e);if(a)window.labAct[a]();}dr=null;});cv.onpointercancel=()=>dr=null;
+const tags=[['Head tank',-25,8,0],['Pitot tube carriage',45,12.5,0],['Tailgate',80,7.6,0],['Pump',-1,-12.5,6.2],['Venturimeter',-24,-2.4,6.2],['Inlet valve',-13,-5.4,6.2]].map(d=>{const e=document.createElement('div');e.className='tag';e.textContent=d[0];stage.appendChild(e);return{e,p:new T.Vector3(d[1],d[2],d[3])};});
+let ly=-1;const cur3=a=>new T.TubeGeometry(new T.CatmullRomCurve3(a.map(p=>new T.Vector3(...p))),40,.06,8);
+let sz='';const tv=new T.Vector3(),dA=window.depthAt,rA=window.rollerAt,wA=window.wobble;
+window.render3D=(t,dt)=>{
+  const w=stage.clientWidth,h=stage.clientHeight;if(!w)return;if(sz!==w+'x'+h){sz=w+'x'+h;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1.2?52:38;cam.updateProjectionMatrix();}
+  const v=V[cur](),k=1-Math.exp(-dt*4);off.p=Math.max(.35-v[5],Math.min(1.54-v[5],off.p));
+  now.t.lerp(tv.set(v[0],v[1],v[2]),k);now.r+=(v[3]*off.r-now.r)*k;now.a+=(v[4]+off.a-now.a)*k;now.p+=(v[5]+off.p-now.p)*k;
+  cam.position.set(now.t.x+now.r*Math.sin(now.p)*Math.sin(now.a),Math.max(FY+1,now.t.y+now.r*Math.cos(now.p)),now.t.z+now.r*Math.sin(now.p)*Math.cos(now.a));cam.lookAt(now.t);
+  const sh=Math.max(12,Math.min(66,now.r*.8)),q=sun.shadow.camera;sun.target.position.copy(now.t);sun.position.set(now.t.x-28,now.t.y+62,now.t.z+42);if(Math.abs(q.right-sh)>.5){q.left=q.bottom=-sh;q.right=q.top=sh;q.updateProjectionMatrix();}
+  psw.material.emissiveIntensity=S.pump?1:0;vw.rotation.z+=(S.valve*.12-vw.rotation.z)*k;tg.position.y=S.p*10-1.6;
+  const d=S.D*10,on=S.Q>1e-4;ch.scale.y=d;ch.position.y=d/2;hw.visible=true;hw.scale.y=d+.4;hw.position.y=(d-.4)/2;tw.visible=false;
+  const pa=sg.attributes.position;for(let i=0;i<pa.count;i++){const x=pa.getX(i);pa.setY(i,on?.018*Math.sin(x*1.6-t*5)+.012*Math.sin(x*3.7+pa.getZ(i)*2-t*8):0);}pa.needsUpdate=true;sg.computeVertexNormals();surf.position.y=d+.01;
+  const zt=1-S.s;sl.position.z+=(zt-sl.position.z)*Math.min(1,k*1.5);const yt=S.y/10-6.8;pt.position.y+=(yt-pt.position.y)*Math.min(1,k*1.5);
+  if(S.y!==ly){ly=S.y;dx.fillStyle='#b9c7a6';dx.fillRect(0,0,256,128);dx.fillStyle='#1c2417';dx.font='700 78px ui-monospace,monospace';dx.textAlign='right';dx.fillText(ly.toFixed(1),190,90);dx.font='34px Arial';dx.fillText('cm',244,90);dt3.needsUpdate=true;}
+  const key=sl.position.z.toFixed(2)+pt.position.y.toFixed(2);if(key!==hk){hk=key;const tx=XO,ty=6.8+pt.position.y+10,tz=sl.position.z;hz.forEach((h,i)=>{const o=i?-.12:.42,c=Math.cos(Math.PI/6),s=.5,ex=XO+3.4-o*s,ey=7.2+o*c;h.geometry.dispose();h.geometry=cur3([[tx,ty-i*.3,tz],[tx+.8,ty-.5-i*.4,tz+.4],[tx+1.9,(ty+ey)/2-i*.4,(tz+1.9)/2+.3],[ex-.8,ey-.7+i*.1,1.95],[ex,ey,1.95]]);});}
+  [S.Rt,S.Rs].forEach((v,i)=>{const L=Math.max(.02,Math.min(305,v)/50);mf[i].scale.y=L;mf[i].position.x=L/2;});nd.rotation.z=-(Math.PI*.75+Math.min(50,S.hv)/50*Math.PI*1.5);
+  const zv=S.s;trc.m.visible=bl.m.visible=on;if(on){td.forEach((q,i)=>{const y=q[1]*S.D*.97;q[0]+=window.uAt(1,y)*10*dt;if(q[0]>80){q[0]=-17;q[1]=Math.random();}trc.p[i*3]=q[0];trc.p[i*3+1]=y*10;trc.p[i*3+2]=(q[2]*2-1)*1.4;});trc.g.attributes.position.needsUpdate=true;
+    bx.forEach((b,i)=>{b.a+=dt;if(b.a>NL*.55){b.a-=NL*.55;b.x.fill(0);}for(let j=0;j<NB;j++){const y=(j+.4)/NB*S.D*.97,n=(i*NB+j)*3;if(b.a>0)b.x[j]+=window.uAt(zv,y)*10*dt;bl.p[n]=XO-9+b.x[j];bl.p[n+1]=b.a>0?y*10:-60;bl.p[n+2]=1-zv;}});bl.g.attributes.position.needsUpdate=true;}
+  fall.visible=S.Q>4e-4;if(fall.visible){const y0=S.p*10+(d-S.p*10)*.75,v0=Math.max(3,S.Q/.3/Math.max(.01,S.D)*10),fp=fg.attributes.position,yE=TB+.1;for(let i=0;i<=FN;i++){const s=i/FN,y=y0-(y0-yE)*s*s,x=80.1+v0*Math.sqrt(2*(y0-y)/98.1);for(let j=0;j<=6;j++)fp.setXYZ(j*(FN+1)+i,x+.07*s*Math.sin(j*2+t*17+s*12),y,(j/6-.5)*2.9*(1-.12*s));}fp.needsUpdate=true;fg.computeVertexNormals();}
+  const show=cur==='all';tags.forEach(g=>{tv.copy(g.p).project(cam);g.e.style.display=show&&Math.abs(tv.x)<.95&&Math.abs(tv.y)<.8?'':'none';g.e.style.left=(tv.x+1)/2*w+'px';g.e.style.top=(1-tv.y)/2*h+'px';});
+  R.render(sc,cam);
+};
 }
-
-function refresh(){
-  const r=readings();
-  document.getElementById('vValve').textContent=document.getElementById('valve').value;
-  document.getElementById('vY').textContent=(+document.getElementById('py').value).toFixed(1);
-  document.getElementById('oRt').textContent=r.Rt.toFixed(1)+' mm';
-  document.getElementById('oRs').textContent=r.Rs.toFixed(1)+' mm';
-  document.getElementById('oDh').textContent=r.dhMeas.toFixed(1)+' mm';
-  document.getElementById('oU').textContent=r.uMeas.toFixed(3)+' m/s';
-  document.getElementById('oQref').textContent=(Qtrue()*1000*(1+noiseFor(9.7,0.01))).toFixed(2)+' L/s';
-}
-['valve','py'].forEach(id=>document.getElementById(id).addEventListener('input',refresh));
-
-// ================= actions =================
-function recordAt(yCm){
-  document.getElementById('py').value=yCm;
-  const r=readings();
-  obs.push({sec, y:yCm, Rt:r.Rt, Rs:r.Rs, dh:r.dhMeas, u:r.uMeas});
-  noiseSeed+=0.19;
-}
-document.getElementById('recBtn').addEventListener('click',()=>{ recordAt(+document.getElementById('py').value); renderAll(); });
-document.getElementById('travBtn').addEventListener('click',()=>{
-  const ys=[0.3,1.5,3,4.5,6,7.5,9,10.5,12,13.5,14.7];
-  // drop existing points on this vertical, then record the standard 11
-  obs=obs.filter(o=>o.sec!==sec);
-  ys.forEach(y=>recordAt(y));
-  renderAll();
-});
-document.getElementById('clrBtn').addEventListener('click',()=>{ obs=[]; renderAll(); });
-[0,1,2].forEach(i=>document.getElementById('sec'+(i+1)).addEventListener('click',()=>{
-  sec=i;
-  [0,1,2].forEach(j=>document.getElementById('sec'+(j+1)).classList.toggle('active',j===i));
-  refresh(); drawChart();
-}));
-
-// ================= computation =================
-function vertStats(si){
-  const pts=obs.filter(o=>o.sec===si).sort((a,b)=>a.y-b.y);
-  if(pts.length<3) return null;
-  // trapezoid: bed anchor (0,0), points, extend last to surface
-  const seq=[[0,0],...pts.map(p=>[p.y/100,p.u]),[D,pts[pts.length-1].u]];
-  let integ=0;
-  for(let i=0;i<seq.length-1;i++) integ+=(seq[i+1][0]-seq[i][0])*(seq[i+1][1]+seq[i][1])/2;
-  const vmean=integ/D;
-  const interp=(yq)=>{ // linear interpolation of u at height yq (m)
-    for(let i=0;i<seq.length-1;i++){
-      if(yq>=seq[i][0]&&yq<=seq[i+1][0]){
-        const t=(yq-seq[i][0])/Math.max(1e-9,seq[i+1][0]-seq[i][0]);
-        return seq[i][1]+t*(seq[i+1][1]-seq[i][1]);
-      }
-    }
-    return null;
-  };
-  const u06=interp(0.4*D);                                  // 0.6 depth below surface
-  const u28=(interp(0.8*D)+interp(0.2*D))/2;                // 0.2 & 0.8 below surface
-  return {n:pts.length,vmean,u06,u28};
-}
-function renderAll(){ renderTable(); renderResults(); drawChart(); refresh(); }
-function renderTable(){
-  const tb=document.getElementById('obsRows');
-  if(!obs.length){ tb.innerHTML='<tr><td colspan="7" style="color:var(--muted)">No points yet — position the pitot tube and press “Record point”, or Auto-traverse a vertical.</td></tr>'; return; }
-  tb.innerHTML=obs.map((o,i)=>'<tr><td>'+(i+1)+'</td><td>'+(o.sec+1)+'</td><td>'+o.y.toFixed(1)+'</td><td>'+o.Rt.toFixed(1)+
-    '</td><td>'+o.Rs.toFixed(1)+'</td><td>'+o.dh.toFixed(1)+'</td><td>'+o.u.toFixed(3)+'</td></tr>').join('');
-}
-function renderResults(){
-  const A=B*D/3;
-  let Q=0, done=0;
-  const rows=[0,1,2].map(si=>{
-    const st=vertStats(si);
-    if(!st) return '<tr><td>'+(si+1)+'</td><td colspan="6" style="color:var(--muted)">need ≥3 points (use Auto-traverse)</td></tr>';
-    done++; Q+=st.vmean*A;
-    const e1=(st.u06/st.vmean-1)*100, e2=(st.u28/st.vmean-1)*100;
-    return '<tr><td>'+(si+1)+'</td><td>'+st.n+'</td><td>'+st.vmean.toFixed(3)+'</td><td>'+st.u06.toFixed(3)+
-      '</td><td>'+(e1>=0?'+':'')+e1.toFixed(1)+'</td><td>'+st.u28.toFixed(3)+'</td><td>'+(e2>=0?'+':'')+e2.toFixed(1)+'</td></tr>';
-  });
-  document.getElementById('ruleRows').innerHTML=rows.join('');
-  const Qref=Qtrue()*1000*(1+noiseFor(9.7,0.01));
-  document.getElementById('rQref').textContent=Qref.toFixed(2);
-  if(done===3){
-    document.getElementById('rQ').textContent=(Q*1000).toFixed(2);
-    document.getElementById('rErr').textContent=((Q*1000/Qref-1)*100).toFixed(1)+' %';
-  } else {
-    document.getElementById('rQ').textContent='—';
-    document.getElementById('rErr').textContent=done+'/3 verticals';
-  }
-}
-
-// ================= rig animation =================
-const rig=document.getElementById('rig'),rc=rig.getContext('2d');
-const RW=rig.width,RH=rig.height;
-let phase=0;
-function drawRig(){
-  requestAnimationFrame(drawRig);
-  phase+=1;
-  rc.clearRect(0,0,RW,RH);
-
-  // ---- cross-section (looking downstream) ----
-  const chX=40, chW=330, bedY=RH-50, SC=(bedY-90)/0.15;   // px per m of depth
-  // walls & bed
-  rc.fillStyle='#e2e8f0';
-  rc.fillRect(chX-12,60,12,bedY-60+12); rc.fillRect(chX+chW,60,12,bedY-60+12); rc.fillRect(chX-12,bedY,chW+24,12);
-  rc.strokeStyle='#94a3b8'; rc.strokeRect(chX-12,60,chW+24,bedY-60+12);
-  // water
-  const surfY=bedY-0.15*SC;
-  rc.fillStyle='#7dd3fc'; rc.fillRect(chX,surfY,chW,bedY-surfY);
-  // shimmer
-  rc.strokeStyle='rgba(255,255,255,.6)'; rc.lineWidth=1;
-  for(let i=0;i<5;i++){ const x=chX+((i*73+phase)%chW); rc.beginPath(); rc.moveTo(x,surfY+2); rc.lineTo(x+9,surfY+2); rc.stroke(); }
-  // mid-verticals
-  rc.setLineDash([5,4]); rc.strokeStyle='#0369a1'; rc.lineWidth=1.2;
-  [0,1,2].forEach(i=>{
-    const x=chX+chW*(i*2+1)/6;
-    rc.beginPath(); rc.moveTo(x,surfY); rc.lineTo(x,bedY); rc.stroke();
-    rc.setLineDash([]); rc.fillStyle= i===sec?'#0284c7':'#64748b'; rc.font=(i===sec?'bold ':'')+'10px Inter'; rc.textAlign='center';
-    rc.fillText('v'+(i+1),x,bedY+14); rc.setLineDash([5,4]); rc.textAlign='left';
-  });
-  rc.setLineDash([]);
-  rc.fillStyle='#334155'; rc.font='11px Inter';
-  rc.fillText('channel cross-section at station O · B = 0.30 m · depth 15 cm',chX-8,52);
-
-  // pitot tube at selected vertical & height
-  const px=chX+chW*(sec*2+1)/6, yCm=+document.getElementById('py').value;
-  const tipY=bedY-(yCm/100)*SC;
-  rc.strokeStyle='#334155'; rc.lineWidth=3;
-  rc.beginPath(); rc.moveTo(px,26); rc.lineTo(px,tipY); rc.stroke();       // vertical stem
-  rc.beginPath(); rc.moveTo(px,tipY); rc.lineTo(px-16,tipY); rc.stroke();  // horizontal limb (into flow)
-  rc.fillStyle='#dc2626'; rc.beginPath(); rc.arc(px-16,tipY,3,0,7); rc.fill();
-  // carrier
-  rc.fillStyle='#475569'; rc.fillRect(px-24,16,48,10);
-  rc.fillStyle='#334155'; rc.font='10px Inter';
-  rc.fillText('pitot-static tube · y = '+yCm.toFixed(1)+' cm',px-58,RH-16);
-
-  // ---- inclined manometer panel (right) ----
-  const mx=430, my=70;
-  rc.fillStyle='#fff'; rc.fillRect(mx-14,my-30,210,190);
-  rc.strokeStyle='#94a3b8'; rc.strokeRect(mx-14,my-30,210,190);
-  rc.fillStyle='#334155'; rc.font='10px Inter';
-  rc.fillText('inclined tubes · 30°',mx-4,my-16);
-  const r=readings();
-  const ang=Math.PI/6;                        // 30°
-  [['R_t',r.Rt,'#0284c7',0],['R_s',r.Rs,'#0369a1',44]].forEach(([lbl,val,col,off])=>{
-    const x0=mx+off*0.9, y0=my+130;
-    const len=170;
-    // tube
-    rc.save(); rc.translate(x0,y0); rc.rotate(-ang);
-    rc.strokeStyle='#94a3b8'; rc.lineWidth=1.5; rc.strokeRect(0,-6,len,12);
-    // water column length ∝ reading (scale 0.8 px/mm)
-    rc.fillStyle='#7dd3fc'; rc.fillRect(1.5,-4.5,Math.min(len-3,val*0.8),9);
-    rc.restore();
-    rc.fillStyle=col; rc.font='bold 10px Inter';
-    rc.fillText(lbl+' = '+val.toFixed(1)+' mm',x0+66,y0+24-off*0.28);
-  });
-  rc.fillStyle='#0369a1'; rc.font='bold 11px Inter';
-  rc.fillText('Δh = '+r.dhMeas.toFixed(1)+' mm → u = '+r.uMeas.toFixed(3)+' m/s',mx-4,my+152);
-}
-requestAnimationFrame(drawRig);
-
-// ================= profile chart =================
-const ch=document.getElementById('chart'),cc=ch.getContext('2d');
-const CW=ch.width,CH=ch.height, M={l:56,r:16,t:18,b:42};
-const UMAX=0.65;
-function drawChart(){
-  cc.clearRect(0,0,CW,CH);
-  const X=u=>M.l+u/UMAX*(CW-M.l-M.r), Y=y=>CH-M.b-(y/0.15)*(CH-M.t-M.b);
-  cc.strokeStyle='#e2e8f0'; cc.lineWidth=1; cc.fillStyle='#64748b'; cc.font='10px Inter'; cc.textAlign='center';
-  for(let u=0;u<=UMAX;u+=0.1){ cc.beginPath(); cc.moveTo(X(u),M.t); cc.lineTo(X(u),CH-M.b); cc.stroke(); cc.fillText(u.toFixed(1),X(u),CH-M.b+14); }
-  cc.textAlign='right';
-  for(let y=0;y<=0.15+1e-9;y+=0.03){ cc.beginPath(); cc.moveTo(M.l,Y(y)); cc.lineTo(CW-M.r,Y(y)); cc.stroke(); cc.fillText((y*100).toFixed(0),M.l-5,Y(y)+3); }
-  cc.textAlign='center'; cc.fillStyle='#334155'; cc.font='11px Inter';
-  cc.fillText('point velocity u (m/s)',CW/2,CH-8);
-  cc.save(); cc.translate(14,CH/2); cc.rotate(-Math.PI/2); cc.fillText('height above bed y (cm)',0,0); cc.restore();
-  cc.strokeStyle='#94a3b8'; cc.strokeRect(M.l,M.t,CW-M.l-M.r,CH-M.t-M.b);
-  // rule levels: 0.2, 0.6, 0.8 depth below surface = y = 0.8D, 0.4D, 0.2D
-  [[0.8,'0.2·depth'],[0.4,'0.6·depth'],[0.2,'0.8·depth']].forEach(([f,lbl])=>{
-    cc.strokeStyle='#dc2626'; cc.setLineDash([5,4]); cc.lineWidth=1;
-    cc.beginPath(); cc.moveTo(M.l,Y(f*0.15)); cc.lineTo(CW-M.r,Y(f*0.15)); cc.stroke(); cc.setLineDash([]);
-    cc.fillStyle='#dc2626'; cc.font='9px Inter'; cc.textAlign='left';
-    cc.fillText(lbl,CW-M.r-58,Y(f*0.15)-3);
-  });
-  const cols=['#059669','#0284c7','#d97706'];
-  // true profiles
-  [0,1,2].forEach(si=>{
-    cc.strokeStyle=cols[si]; cc.lineWidth=1.4; cc.globalAlpha=0.55;
-    cc.beginPath(); let first=true;
-    for(let y=0.001;y<=0.15;y+=0.003){
-      const u=uTrue(si,y);
-      first?cc.moveTo(X(u),Y(y)):cc.lineTo(X(u),Y(y)); first=false;
-    }
-    cc.stroke(); cc.globalAlpha=1;
-  });
-  // recorded points
-  obs.forEach(o=>{
-    cc.fillStyle=cols[o.sec];
-    cc.beginPath(); cc.arc(X(o.u),Y(o.y/100),3.6,0,7); cc.fill();
-    cc.strokeStyle='#fff'; cc.lineWidth=1; cc.stroke();
-  });
-  // legend
-  cc.textAlign='left'; cc.font='10px Inter';
-  [0,1,2].forEach(si=>{ cc.fillStyle=cols[si]; cc.fillRect(M.l+8,M.t+8+si*14,9,9);
-    cc.fillStyle='#334155'; cc.fillText('vertical '+(si+1),M.l+21,M.t+16+si*14); });
-}
-drawChart();
-renderResults();
-refresh();
 </script>
 </body>
 </html>
