@@ -1,214 +1,82 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Other Activities | Dr. Pramod Soni</title>
+  <title>Activities | Dr. Pramod Soni</title>
+  <meta name="description" content="Awards, expert lectures, professional memberships, skills and media coverage."/>
+  <meta property="og:title" content="Activities | Dr. Pramod Soni"/>
+  <meta property="og:description" content="Awards, expert lectures, professional memberships, skills and media coverage."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content="https://pramodsoni.in/assets/profile/Pramod_Photo.jpg"/>
+  <meta name="theme-color" content="#0a3b43"/>
   <link rel="stylesheet" href="style.css"/>
-  <style>
-    .other-hero {
-      background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
-      border-radius: var(--radius);
-      padding: 28px 32px;
-      color: white;
-      margin-bottom: 4px;
-    }
-    .other-hero h1 { color: white; font-size: 1.7rem; margin-bottom: 6px; }
-    .other-hero p  { color: rgba(255,255,255,.82); margin: 0; font-size: .95rem; }
-    .stat-row { display: flex; gap: 28px; margin-top: 16px; flex-wrap: wrap; }
-    .stat-row .n { font-size: 1.6rem; font-weight: 700; color: white; }
-    .stat-row .l { font-size: .75rem; color: rgba(255,255,255,.7); text-transform: uppercase; letter-spacing: .05em; }
-
-    /* Talk cards */
-    .talk-card {
-      display: flex;
-      gap: 14px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--line);
-      font-size: .9rem;
-      line-height: 1.55;
-    }
-    .talk-card:last-child { border-bottom: none; }
-    .talk-year {
-      min-width: 44px;
-      font-size: .75rem;
-      font-weight: 700;
-      color: white;
-      background: var(--accent);
-      border-radius: 999px;
-      padding: 3px 0;
-      text-align: center;
-      height: fit-content;
-      margin-top: 2px;
-      flex-shrink: 0;
-    }
-    .talk-body .talk-title { font-weight: 600; color: var(--text); }
-    .talk-body .talk-venue { font-size: .82rem; color: var(--muted); margin-top: 3px; }
-
-    /* Skill chips */
-    .skill-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-    }
-    .skill-chip {
-      display: inline-block;
-      background: #f1f5f9;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 4px 14px;
-      font-size: .82rem;
-      font-weight: 500;
-      color: var(--text);
-    }
-    .skill-chip.highlight { background: #dbeafe; border-color: #bfdbfe; color: #1d4ed8; }
-
-    /* Award cards */
-    .award-card {
-      display: flex;
-      gap: 14px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--line);
-      align-items: flex-start;
-    }
-    .award-card:last-child { border-bottom: none; }
-    .award-year {
-      min-width: 44px;
-      font-size: .75rem;
-      font-weight: 700;
-      background: #fef9c3;
-      color: #92400e;
-      border-radius: 999px;
-      padding: 3px 0;
-      text-align: center;
-      flex-shrink: 0;
-    }
-    .award-body { font-size: .9rem; line-height: 1.5; color: var(--text); }
-
-    /* Membership cards */
-    .membership-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 10px;
-      margin-top: 8px;
-    }
-    .membership-card {
-      background: #f8fafc;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 14px 16px;
-    }
-    .membership-card .mem-name { font-weight: 600; font-size: .92rem; color: var(--text); }
-    .membership-card .mem-id   { font-size: .78rem; color: var(--muted); margin-top: 3px; }
-
-    /* News links */
-    .news-card {
-      display: flex;
-      gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--line);
-      align-items: flex-start;
-    }
-    .news-card:last-child { border-bottom: none; }
-    .news-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 2px; }
-    .news-card a { font-size: .9rem; font-weight: 500; color: var(--accent); text-decoration: none; }
-    .news-card a:hover { text-decoration: underline; }
-    .news-card .news-src { font-size: .78rem; color: var(--muted); margin-top: 3px; }
-
-    /* STP / programme list */
-    .prog-list { list-style: none; padding: 0; margin: 0; }
-    .prog-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--line);
-      font-size: .9rem;
-    }
-    .prog-list li:last-child { border-bottom: none; }
-    .prog-list li::before {
-      content: "&#9656;";
-      color: var(--accent);
-      font-size: .8rem;
-      margin-top: 3px;
-      flex-shrink: 0;
-    }
-  </style>
 </head>
-<script>
-document.addEventListener('DOMContentLoaded', function(){
-  var links = document.querySelectorAll('.nav-links a');
-  var current = window.location.pathname.split('/').pop() || 'index.html';
-  links.forEach(function(a){ if(a.getAttribute('href')===current) a.classList.add('active'); });
-  document.getElementById('navToggle').addEventListener('click', function(){
-    document.getElementById('navLinks').classList.toggle('open');
-  });
-});
-</script>
-<body>
-<nav class="navbar">
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="navbar" aria-label="Main">
   <div class="wrap nav-inner">
     <a href="index.html" class="nav-brand">Dr. Pramod Soni</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
     </button>
     <div class="nav-links" id="navLinks">
       <a href="index.html">Home</a>
-      <a href="Other_Activities.html">Other Activities</a>
       <a href="publications.html">Publications</a>
       <a href="projects.html">Projects</a>
       <a href="teaching.html">Teaching</a>
       <a href="students.html">Students</a>
       <a href="administration.html">Administration</a>
-      <a href="Important_Links.html">Important Links</a>
+      <a href="Other_Activities.html" class="active" aria-current="page">Activities</a>
+      <a href="Important_Links.html">Resources</a>
     </div>
   </div>
 </nav>
 
-<main class="wrap">
-
-  <div class="other-hero">
-    <h1>Other Activities</h1>
-    <p>Awards, expert lectures, professional memberships &amp; outreach</p>
-    <div class="stat-row">
-      <div><div class="n">7</div><div class="l">Awards</div></div>
-      <div><div class="n">9+</div><div class="l">Expert Talks</div></div>
-      <div><div class="n">3</div><div class="l">Memberships</div></div>
+<header class="page-head">
+  <div class="wrap">
+    <h1>Activities</h1>
+    <p>Awards, expert lectures, professional memberships, skills and media coverage.</p>
+    <div class="figs">
+      <div><b>7</b><span>awards</span></div>
+      <div><b>9+</b><span>expert talks</span></div>
+      <div><b>3</b><span>memberships</span></div>
     </div>
   </div>
+</header>
 
+<main class="wrap" id="main">
   <!-- Awards -->
   <section class="card">
     <h2>Awards &amp; Achievements</h2>
 
     <div class="award-card">
       <span class="award-year">2016</span>
-      <div class="award-body">&#127942; <strong>Certificate of Appreciation</strong> — from Director, IIT Kanpur for receiving excellent student feedback during the summer course ESO208A (Introduction to Numerical Methods and Analysis).</div>
+      <div class="award-body"><strong>Certificate of Appreciation</strong> — from Director, IIT Kanpur for receiving excellent student feedback during the summer course ESO208A (Introduction to Numerical Methods and Analysis).</div>
     </div>
     <div class="award-card">
       <span class="award-year">2015</span>
-      <div class="award-body">&#127942; <strong>Best Poster Award</strong> — Monsoon Simulation and Prediction category, Annual Monsoon Workshop Pune (IMSP), India Institute of Tropical Meteorology (IITM), Pune.</div>
+      <div class="award-body"><strong>Best Poster Award</strong> — Monsoon Simulation and Prediction category, Annual Monsoon Workshop Pune (IMSP), India Institute of Tropical Meteorology (IITM), Pune.</div>
     </div>
     <div class="award-card">
       <span class="award-year">2014–16</span>
-      <div class="award-body">&#127942; <strong>Winner, Institute Pool Championship</strong> — IIT Kanpur (three consecutive years).</div>
+      <div class="award-body"><strong>Winner, Institute Pool Championship</strong> — IIT Kanpur (three consecutive years).</div>
     </div>
     <div class="award-card">
       <span class="award-year">2012</span>
-      <div class="award-body">&#127942; <strong>Academic Excellence Achievement Award</strong> — Highest CPI during M.Tech in Civil Engineering, IIT Kanpur.</div>
+      <div class="award-body"><strong>Academic Excellence Achievement Award</strong> — Highest CPI during M.Tech in Civil Engineering, IIT Kanpur.</div>
     </div>
     <div class="award-card">
       <span class="award-year">2011</span>
-      <div class="award-body">&#127942; <strong>First Prize, Snooker Inter-Hall Tournament</strong> — IIT Kanpur.</div>
+      <div class="award-body"><strong>First Prize, Snooker Inter-Hall Tournament</strong> — IIT Kanpur.</div>
     </div>
     <div class="award-card">
       <span class="award-year">2011</span>
-      <div class="award-body">&#127942; <strong>DAAD Masters Sandwich Program</strong> — Awarded DAAD Scholarship for research visit to KIT-IMK-IFU, Garmisch, Germany.</div>
+      <div class="award-body"><strong>DAAD Masters Sandwich Program</strong> — Awarded DAAD Scholarship for research visit to KIT-IMK-IFU, Garmisch, Germany.</div>
     </div>
     <div class="award-card">
       <span class="award-year">2010</span>
-      <div class="award-body">&#127942; <strong>Second Prize, Billiards Inter-Hall Tournament</strong> — IIT Kanpur.</div>
+      <div class="award-body"><strong>Second Prize, Billiards Inter-Hall Tournament</strong> — IIT Kanpur.</div>
     </div>
   </section>
 
@@ -323,9 +191,9 @@ document.addEventListener('DOMContentLoaded', function(){
   <!-- Skills -->
   <section class="card">
     <h2>Skills</h2>
-    <p style="font-size:.88rem; color:var(--muted); margin-bottom:14px;">Software, programming languages, and technical competencies:</p>
+    <p class="lead">Software, programming languages, and technical competencies:</p>
 
-    <h3 style="font-size:.85rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin:0 0 8px;">Hydrological &amp; Hydraulic Modelling</h3>
+    <h3 class="skill-group">Hydrological &amp; Hydraulic Modelling</h3>
     <div class="skill-grid">
       <span class="skill-chip highlight">HEC-RAS</span>
       <span class="skill-chip highlight">SWAT</span>
@@ -335,7 +203,7 @@ document.addEventListener('DOMContentLoaded', function(){
       <span class="skill-chip">EPA SWMM</span>
     </div>
 
-    <h3 style="font-size:.85rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin:16px 0 8px;">GIS &amp; Remote Sensing</h3>
+    <h3 class="skill-group">GIS &amp; Remote Sensing</h3>
     <div class="skill-grid">
       <span class="skill-chip highlight">Google Earth Engine</span>
       <span class="skill-chip highlight">QGIS</span>
@@ -343,7 +211,7 @@ document.addEventListener('DOMContentLoaded', function(){
       <span class="skill-chip">ERDAS</span>
     </div>
 
-    <h3 style="font-size:.85rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin:16px 0 8px;">Programming &amp; Data</h3>
+    <h3 class="skill-group">Programming &amp; Data</h3>
     <div class="skill-grid">
       <span class="skill-chip highlight">Python</span>
       <span class="skill-chip highlight">R</span>
@@ -354,7 +222,7 @@ document.addEventListener('DOMContentLoaded', function(){
       <span class="skill-chip">HTML / CSS / JavaScript</span>
     </div>
 
-    <h3 style="font-size:.85rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin:16px 0 8px;">Languages</h3>
+    <h3 class="skill-group">Languages</h3>
     <div class="skill-grid">
       <span class="skill-chip">English (Proficient)</span>
       <span class="skill-chip">Hindi (Native)</span>
@@ -364,10 +232,10 @@ document.addEventListener('DOMContentLoaded', function(){
   <!-- Media & Outreach -->
   <section class="card">
     <h2>Media &amp; Digital Outreach</h2>
-    <p style="font-size:.88rem; color:var(--muted); margin-bottom:12px;">News coverage and press releases related to research and projects:</p>
+    <p class="lead">News coverage and press releases related to research and projects:</p>
 
     <div class="news-card">
-      <span class="news-icon">&#128240;</span>
+      
       <div>
         <a href="https://infra.economictimes.indiatimes.com/news/water/india-denmark-launch-smart-laboratory-on-clean-rivers/112703686" target="_blank" rel="noreferrer">India, Denmark launch Smart Laboratory on Clean Rivers</a>
         <div class="news-src">Economic Times Infrastructure</div>
@@ -375,7 +243,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
 
     <div class="news-card">
-      <span class="news-icon">&#128240;</span>
+      
       <div>
         <a href="https://www.domain-b.com/environment-1/india-denmark-partner-to-rejuvenate-river-varuna" target="_blank" rel="noreferrer">India, Denmark partner to rejuvenate river Varuna</a>
         <div class="news-src">domain-b.com</div>
@@ -383,7 +251,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
 
     <div class="news-card">
-      <span class="news-icon">&#127963;</span>
+      
       <div>
         <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2047505&reg=3&lang=2" target="_blank" rel="noreferrer">Strategic Alliance between NMCG, IIT (BHU) and Denmark unveils innovative Smart Laboratory on Clean Rivers (SLCR) Project in Varanasi</a>
         <div class="news-src">Press Information Bureau (PIB), Government of India</div>
@@ -391,7 +259,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
 
     <div class="news-card">
-      <span class="news-icon">&#128240;</span>
+      
       <div>
         <a href="https://epaper.amarujala.com/allahabad-city/2026-09-24/01.html?format=img&ed_code=allahabad-city" target="_blank" rel="noreferrer">IERT Students Get Guidance for GATE and JAM 2027 (&#2310;&#2312;&#2312;&#2310;&#2352;&#2335;&#2368; &#2350;&#2375;&#2306; &#2357;&#2367;&#2342;&#2381;&#2351;&#2366;&#2352;&#2381;&#2341;&#2367;&#2351;&#2379;&#2306; &#2325;&#2379; &#2327;&#2375;&#2335; &#2324;&#2352; &#2332;&#2376;&#2350; 2027 &#2325;&#2375; &#2354;&#2367;&#2319; &#2350;&#2366;&#2352;&#2381;&#2327;&#2342;&#2352;&#2381;&#2358;&#2344;)</a>
         <div class="news-src">Amar Ujala &mdash; Prayagraj City edition, 24 Sep 2026</div>
@@ -401,10 +269,32 @@ document.addEventListener('DOMContentLoaded', function(){
 
 </main>
 
-<footer class="site-footer">
-  <p>&copy; 2026 Dr. Pramod Soni &nbsp;&bull;&nbsp; Assistant Professor, Civil Engineering, IIT (BHU) Varanasi
-  &nbsp;&bull;&nbsp; <a href="mailto:pramod.civ@iitbhu.ac.in">pramod.civ@iitbhu.ac.in</a></p>
+<footer class="site-footer" id="contact">
+  <div class="foot">
+    <div>
+      <h2>Dr. Pramod Soni</h2>
+      <p>Assistant Professor (Grade-I)<br>Department of Civil Engineering<br>IIT (BHU) Varanasi, India</p>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <ul>
+        <li><a href="mailto:pramod.civ@iitbhu.ac.in">pramod.civ@iitbhu.ac.in</a></li>
+        <li><a href="tel:+919532810930">+91-9532810930</a></li>
+        <li>Office: <a href="tel:+915427165300">0542-716-5300</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Profiles</h3>
+      <ul>
+        <li><a href="cv.html">Curriculum vitae</a></li>
+        <li><a href="https://scholar.google.co.in/citations?user=Ov7VtAYAAAAJ&amp;hl=en" target="_blank" rel="noreferrer">Google Scholar</a></li>
+        <li><a href="https://www.linkedin.com/in/dr-pramod-soni-13a7701a/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+        <li><a href="https://www.iitbhu.ac.in/dept/civ/people/pramodciv" target="_blank" rel="noreferrer">IIT (BHU) profile</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot-end">&copy; 2026 Dr. Pramod Soni</p>
 </footer>
+<script src="site.js"></script>
 </body>
 </html>
-

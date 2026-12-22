@@ -1,105 +1,51 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Projects | Dr. Pramod Soni</title>
+  <meta name="description" content="Research grants, consultancy for government and industry, and physical models."/>
+  <meta property="og:title" content="Projects | Dr. Pramod Soni"/>
+  <meta property="og:description" content="Research grants, consultancy for government and industry, and physical models."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content="https://pramodsoni.in/assets/profile/Pramod_Photo.jpg"/>
+  <meta name="theme-color" content="#0a3b43"/>
   <link rel="stylesheet" href="style.css"/>
-  <style>
-    .projects-hero {
-      background: linear-gradient(135deg, #065f46 0%, #10b981 100%);
-      border-radius: var(--radius);
-      padding: 28px 32px;
-      color: white;
-      margin-bottom: 4px;
-    }
-    .projects-hero h1 { color: white; font-size: 1.7rem; margin-bottom: 6px; }
-    .projects-hero p  { color: rgba(255,255,255,.82); margin: 0; font-size: .95rem; }
-    .stat-row { display: flex; gap: 28px; margin-top: 16px; flex-wrap: wrap; }
-    .stat-row .n { font-size: 1.6rem; font-weight: 700; color: white; }
-    .stat-row .l { font-size: .75rem; color: rgba(255,255,255,.7); text-transform: uppercase; letter-spacing: .05em; }
-
-    .project-card {
-      background: #f8fafc;
-      border: 1px solid var(--line);
-      border-left: 4px solid var(--accent);
-      border-radius: 12px;
-      padding: 18px 20px;
-      margin-bottom: 12px;
-      transition: box-shadow .2s, transform .15s;
-    }
-    .project-card:hover { box-shadow: 0 6px 20px rgba(15,23,42,.10); transform: translateY(-2px); }
-    .project-card h3 { font-size: .97rem; font-weight: 700; color: var(--text); margin: 0 0 10px; line-height: 1.45; }
-
-    .project-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-    .meta-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: .75rem;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-    .badge-agency  { background: #dbeafe; color: #1d4ed8; }
-    .badge-value   { background: #dcfce7; color: #15803d; }
-    .badge-status  { background: #fef9c3; color: #92400e; }
-
-    .consultancy-card {
-      background: #f8fafc;
-      border: 1px solid var(--line);
-      border-left: 4px solid #8b5cf6;
-      border-radius: 12px;
-      padding: 16px 20px;
-      margin-bottom: 10px;
-    }
-    .consultancy-card h3 { font-size: .92rem; font-weight: 600; color: var(--text); margin: 0; line-height: 1.45; }
-    .consultancy-card ul { margin: 8px 0 0 16px; padding: 0; font-size: .85rem; color: var(--muted); }
-    .consultancy-card ul li { margin-bottom: 3px; }
-  </style>
 </head>
-<script>
-document.addEventListener('DOMContentLoaded', function(){
-  var links = document.querySelectorAll('.nav-links a');
-  var current = window.location.pathname.split('/').pop() || 'index.html';
-  links.forEach(function(a){ if(a.getAttribute('href')===current) a.classList.add('active'); });
-  document.getElementById('navToggle').addEventListener('click', function(){
-    document.getElementById('navLinks').classList.toggle('open');
-  });
-});
-</script>
-<body>
-<nav class="navbar">
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="navbar" aria-label="Main">
   <div class="wrap nav-inner">
     <a href="index.html" class="nav-brand">Dr. Pramod Soni</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
     </button>
     <div class="nav-links" id="navLinks">
       <a href="index.html">Home</a>
-      <a href="Other_Activities.html">Other Activities</a>
       <a href="publications.html">Publications</a>
-      <a href="projects.html">Projects</a>
+      <a href="projects.html" class="active" aria-current="page">Projects</a>
       <a href="teaching.html">Teaching</a>
       <a href="students.html">Students</a>
       <a href="administration.html">Administration</a>
-      <a href="Important_Links.html">Important Links</a>
+      <a href="Other_Activities.html">Activities</a>
+      <a href="Important_Links.html">Resources</a>
     </div>
   </div>
 </nav>
 
-<main class="wrap">
-
-  <div class="projects-hero">
+<header class="page-head">
+  <div class="wrap">
     <h1>Projects</h1>
-    <p>Department of Civil Engineering &nbsp;&bull;&nbsp; IIT (BHU) Varanasi</p>
-    <div class="stat-row">
-      <div><div class="n">7</div><div class="l">Research Projects</div></div>
-      <div><div class="n">&#8377;20 Cr+</div><div class="l">Funding Secured</div></div>
-      <div><div class="n">130+</div><div class="l">Consultancy Projects</div></div>
+    <p>Research grants, consultancy for government and industry, and physical models.</p>
+    <div class="figs">
+      <div><b>7</b><span>research projects</span></div>
+      <div><b>&#8377;20 Cr+</b><span>funding secured</span></div>
+      <div><b>130+</b><span>consultancy projects</span></div>
     </div>
   </div>
+</header>
 
+<main class="wrap" id="main">
   <!-- ── Research Projects ─────────────────── -->
   <section class="card">
     <h2>Research Projects</h2>
@@ -107,8 +53,8 @@ document.addEventListener('DOMContentLoaded', function(){
     <div class="project-card">
       <h3>KrishiJal-AI: A Physics-Guided Explainable AI Framework for Seasonal Agro-hydrological Forecasting and Decision Support in a Pilot Agricultural River Basin</h3>
       <div class="project-meta">
-        <span class="meta-badge badge-agency">&#127970; IIT (BHU) Challenge Grant 2026 &middot; Agri-Tech theme</span>
-        <span class="meta-badge badge-value">&#8377; Rs. 35 Lacs</span>
+        <span class="meta-badge badge-agency">IIT (BHU) Challenge Grant 2026 &middot; Agri-Tech theme</span>
+        <span class="meta-badge badge-value">&#8377;35 Lacs</span>
         <span class="meta-badge badge-status">PI: Dr. Pramod Soni</span>
       </div>
       <p style="font-size:.82rem; color:var(--muted); margin:8px 0 0;">Co-PIs: Dr. Ajay Pratap (CSE, IIT BHU), Dr. Gaurav Baranwal (Computer Science, BHU), Dr. Nikhil Kumar Singh (Agronomy, BHU). Sanctioned December 2026.</p>
@@ -117,47 +63,47 @@ document.addEventListener('DOMContentLoaded', function(){
     <div class="project-card">
       <h3>Development of a Climate Resilient River Basin Management Plan for the Barak River Basin based on EU Framework and Indian Experience</h3>
       <div class="project-meta">
-        <span class="meta-badge badge-agency">&#127970; GIZ</span>
+        <span class="meta-badge badge-agency">GIZ</span>
       </div>
     </div>
 
     <div class="project-card">
       <h3>Decision Support System for Water Resource Management, SLCR</h3>
       <div class="project-meta">
-        <span class="meta-badge badge-agency">&#127970; Namami Gange</span>
-        <span class="meta-badge badge-value">&#8377; Rs. 4.35 Crores</span>
+        <span class="meta-badge badge-agency">Namami Gange</span>
+        <span class="meta-badge badge-value">&#8377;4.35 Crores</span>
       </div>
     </div>
 
     <div class="project-card">
       <h3>Establishment of Secretariat for Smart Laboratory on Clean Rivers (SLCR) in Varanasi</h3>
       <div class="project-meta">
-        <span class="meta-badge badge-agency">&#127970; Namami Gange</span>
-        <span class="meta-badge badge-value">&#8377; Rs. 15.4 Crores</span>
+        <span class="meta-badge badge-agency">Namami Gange</span>
+        <span class="meta-badge badge-value">&#8377;15.4 Crores</span>
       </div>
     </div>
 
     <div class="project-card">
       <h3>Regionalization of Hydrological Model Parameters for Indian Rivers</h3>
       <div class="project-meta">
-        <span class="meta-badge badge-agency">&#127970; AICTE CRS</span>
-        <span class="meta-badge badge-value">&#8377; Rs. 9 Lacs</span>
+        <span class="meta-badge badge-agency">AICTE CRS</span>
+        <span class="meta-badge badge-value">&#8377;9 Lacs</span>
       </div>
     </div>
 
     <div class="project-card">
       <h3>Use of Artificial Neural Network in Regionalization of SWAT Parameters</h3>
       <div class="project-meta">
-        <span class="meta-badge badge-agency">&#127970; TEQIP</span>
-        <span class="meta-badge badge-value">&#8377; Rs. 1.5 Lacs</span>
+        <span class="meta-badge badge-agency">TEQIP</span>
+        <span class="meta-badge badge-value">&#8377;1.5 Lacs</span>
       </div>
     </div>
 
     <div class="project-card">
       <h3>Mapping Ground Water Quality, Potential Recharge Zones and Farmer-need based Groundwater Recharge Structures in District Mahoba, Bundelkhand, UP</h3>
       <div class="project-meta">
-        <span class="meta-badge badge-agency">&#127970; Department of Science and Technology</span>
-        <span class="meta-badge badge-value">&#8377; Rs. 15 Lacs</span>
+        <span class="meta-badge badge-agency">Department of Science and Technology</span>
+        <span class="meta-badge badge-value">&#8377;15 Lacs</span>
       </div>
     </div>
   </section>
@@ -165,12 +111,12 @@ document.addEventListener('DOMContentLoaded', function(){
   <!-- ── Consultancy Projects ─────────────────── -->
   <section class="card">
     <h2>Consultancy &amp; Expert Services</h2>
-    <p style="font-size:.88rem; color:var(--muted); margin-bottom:16px;">
+    <p class="lead">
       Extensive consultancy experience (130+ projects) for government agencies, PSUs, MES, NBCC, NMCG, and industry across the following areas of expertise:
     </p>
 
     <div class="consultancy-card">
-      <h3>&#127754; Hydrology &amp; Bridge Hydrology Reports</h3>
+      <h3>Hydrology &amp; Bridge Hydrology Reports</h3>
       <ul>
         <li>Hydrological analyses and design flood estimation for river bridges, culverts, and road crossings across UP, Bihar, Rajasthan, and Himachal Pradesh</li>
         <li>Catchment area delineation, flood frequency analysis, and discharge estimation for ungauged and gauged sites</li>
@@ -181,7 +127,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
 
     <div class="consultancy-card">
-      <h3>&#128200; Hydraulic Design Studies</h3>
+      <h3>Hydraulic Design Studies</h3>
       <ul>
         <li>Hydraulic design of open channels, drains, RCC pipe drains, and box culverts (multiple projects across UP)</li>
         <li>Design and vetting of intake wells, pumping mains, and rising mains for water supply schemes (6 MLD to 100+ km pipelines)</li>
@@ -195,7 +141,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
 
     <div class="consultancy-card">
-      <h3>&#127757; Dam Safety &amp; Dam Break Studies</h3>
+      <h3>Dam Safety &amp; Dam Break Studies</h3>
       <ul>
         <li>Dam safety assessments and structural review for multiple dams: Sirsi, Ghori, Sukhra, Adwa, and Modha dams</li>
         <li>Dam break analysis using HEC-RAS for inundation mapping and emergency action planning</li>
@@ -205,7 +151,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
 
     <div class="consultancy-card">
-      <h3>&#127754; Physical &amp; Numerical River Modelling</h3>
+      <h3>Physical &amp; Numerical River Modelling</h3>
       <ul>
         <li>Physical hydraulic river model studies for river reach characterisation (Farukhabad reach, Sarda River)</li>
         <li>HEC-RAS 1D/2D numerical modelling for flood inundation mapping, sediment transport, and water quality</li>
@@ -215,7 +161,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
 
     <div class="consultancy-card">
-      <h3>&#128167; Water &amp; Wastewater Treatment Design</h3>
+      <h3>Water &amp; Wastewater Treatment Design</h3>
       <ul>
         <li>Sewage Treatment Plant (STP) process design and vetting across multiple capacities: 6 MLD, 20 MLD, 32 MLD, 33 MLD, 42 MLD, 50 MLD, and larger plants</li>
         <li>Water Treatment Plant (WTP) design and review (Tapovan Intake Well &amp; WTP, Aurangabad 20 MLD)</li>
@@ -225,7 +171,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
 
     <div class="consultancy-card">
-      <h3>&#127981; Environmental, Biodiversity &amp; Groundwater Studies</h3>
+      <h3>Environmental, Biodiversity &amp; Groundwater Studies</h3>
       <ul>
         <li>Biodiversity and ecological studies for industrial projects (Adani Green, coal mines — Kanchenmuda Nala, Sodepur ECL)</li>
         <li>Scientific investigation of mine-wise water availability and community use potential (ECL, multiple mines)</li>
@@ -236,7 +182,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
 
     <div class="consultancy-card">
-      <h3>&#127959; Technical Vetting &amp; DPR Evaluation</h3>
+      <h3>Technical Vetting &amp; DPR Evaluation</h3>
       <ul>
         <li>Technical vetting of DPRs for hydrology, hydraulics, water supply, drainage, and sewerage across government and public sector projects</li>
         <li>Proof checking of MEP drawings and Design Basis Reports for AIIMS West Campus (Pkg-I &amp; II), NBCC Centurion Park, MES Hydraulic projects</li>
@@ -250,19 +196,41 @@ document.addEventListener('DOMContentLoaded', function(){
   <!-- ── Physical Models ─────────────────── -->
   <section class="card">
     <h2>Physical Models &amp; Exhibits</h2>
-    <div class="project-card" style="border-left-color: #0891b2;">
+    <div class="project-card">
       <h3>Ganga Basin Model &mdash; Live Physical Model on Logarithmic Scale</h3>
-      <p style="font-size:.88rem; color:var(--muted); margin: 8px 0 12px;">Housed in the Ganga Research Laboratory, IIT (BHU) Varanasi. Designed by Dr. Pramod Soni.</p>
+      <p class="lead">Housed in the Ganga Research Laboratory, IIT (BHU) Varanasi. Designed by Dr. Pramod Soni.</p>
       <a href="ganga_model.html" class="link-btn">View Model Details &rarr;</a>
     </div>
   </section>
 
 </main>
 
-<footer class="site-footer">
-  <p>&copy; 2026 Dr. Pramod Soni &nbsp;&bull;&nbsp; Assistant Professor, Civil Engineering, IIT (BHU) Varanasi
-  &nbsp;&bull;&nbsp; <a href="mailto:pramod.civ@iitbhu.ac.in">pramod.civ@iitbhu.ac.in</a></p>
+<footer class="site-footer" id="contact">
+  <div class="foot">
+    <div>
+      <h2>Dr. Pramod Soni</h2>
+      <p>Assistant Professor (Grade-I)<br>Department of Civil Engineering<br>IIT (BHU) Varanasi, India</p>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <ul>
+        <li><a href="mailto:pramod.civ@iitbhu.ac.in">pramod.civ@iitbhu.ac.in</a></li>
+        <li><a href="tel:+919532810930">+91-9532810930</a></li>
+        <li>Office: <a href="tel:+915427165300">0542-716-5300</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Profiles</h3>
+      <ul>
+        <li><a href="cv.html">Curriculum vitae</a></li>
+        <li><a href="https://scholar.google.co.in/citations?user=Ov7VtAYAAAAJ&amp;hl=en" target="_blank" rel="noreferrer">Google Scholar</a></li>
+        <li><a href="https://www.linkedin.com/in/dr-pramod-soni-13a7701a/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+        <li><a href="https://www.iitbhu.ac.in/dept/civ/people/pramodciv" target="_blank" rel="noreferrer">IIT (BHU) profile</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot-end">&copy; 2026 Dr. Pramod Soni</p>
 </footer>
+<script src="site.js"></script>
 </body>
 </html>
-

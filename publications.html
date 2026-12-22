@@ -4,790 +4,361 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Publications | Dr. Pramod Soni</title>
+  <meta name="description" content="Journal articles, conference papers, book chapters and a textbook on hydrology, climate, water quality and hydraulics."/>
+  <meta property="og:title" content="Publications | Dr. Pramod Soni"/>
+  <meta property="og:description" content="Journal articles, conference papers, book chapters and a textbook on hydrology, climate, water quality and hydraulics."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content="https://pramodsoni.in/assets/profile/Pramod_Photo.jpg"/>
+  <meta name="theme-color" content="#0a3b43"/>
   <link rel="stylesheet" href="style.css"/>
-  <style>
-    .pub-hero {
-      background: linear-gradient(135deg, #312e81 0%, #4f46e5 100%);
-      border-radius: var(--radius);
-      padding: 28px 32px;
-      color: white;
-      margin-bottom: 4px;
-    }
-    .pub-hero h1 { color: white; font-size: 1.7rem; margin-bottom: 6px; }
-    .pub-hero p  { color: rgba(255,255,255,.82); margin: 0; font-size: .95rem; }
-    .stat-row { display: flex; gap: 28px; margin-top: 16px; flex-wrap: wrap; }
-    .stat-row .n { font-size: 1.6rem; font-weight: 700; color: white; }
-    .stat-row .l { font-size: .75rem; color: rgba(255,255,255,.7); text-transform: uppercase; letter-spacing: .05em; }
-
-    .section-label-pub {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: .75rem;
-      font-weight: 700;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      padding: 3px 12px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-    }
-    .label-journal { background: #dbeafe; color: #1d4ed8; }
-    .label-conf    { background: #dcfce7; color: #15803d; }
-    .label-book    { background: #fef9c3; color: #92400e; }
-    .label-authored{ background: #ede9fe; color: #6d28d9; }
-
-    /* Publication card */
-    .pub-card {
-      display: flex;
-      gap: 16px;
-      padding: 16px 0;
-      border-bottom: 1px solid var(--line);
-    }
-    .pub-card:last-child { border-bottom: none; }
-
-    .pub-num {
-      min-width: 32px;
-      height: 32px;
-      background: var(--accent);
-      color: white;
-      font-size: .8rem;
-      font-weight: 700;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    .pub-body { flex: 1; min-width: 0; }
-    .pub-title {
-      font-size: .93rem;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.5;
-      margin-bottom: 4px;
-    }
-    .pub-authors {
-      font-size: .82rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .pub-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-    .pub-journal {
-      display: inline-block;
-      background: #eff6ff;
-      color: var(--accent);
-      font-size: .75rem;
-      font-weight: 600;
-      padding: 2px 10px;
-      border-radius: 999px;
-    }
-    .pub-details {
-      font-size: .78rem;
-      color: var(--muted);
-    }
-    .pub-year {
-      display: inline-block;
-      background: #f1f5f9;
-      color: #475569;
-      font-size: .72rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-    .pub-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: .75rem;
-      font-weight: 600;
-      color: var(--accent);
-      text-decoration: none;
-      background: #eff6ff;
-      padding: 2px 10px;
-      border-radius: 999px;
-      transition: background .15s;
-    }
-    .pub-link:hover { background: #dbeafe; }
-  </style>
 </head>
-<script>
-document.addEventListener('DOMContentLoaded', function(){
-  var links = document.querySelectorAll('.nav-links a');
-  var current = window.location.pathname.split('/').pop() || 'index.html';
-  links.forEach(function(a){ if(a.getAttribute('href')===current) a.classList.add('active'); });
-  document.getElementById('navToggle').addEventListener('click', function(){
-    document.getElementById('navLinks').classList.toggle('open');
-  });
-});
-</script>
-<body>
-<nav class="navbar">
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="navbar" aria-label="Main">
   <div class="wrap nav-inner">
     <a href="index.html" class="nav-brand">Dr. Pramod Soni</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
     </button>
     <div class="nav-links" id="navLinks">
       <a href="index.html">Home</a>
-      <a href="Other_Activities.html">Other Activities</a>
-      <a href="publications.html">Publications</a>
+      <a href="publications.html" class="active" aria-current="page">Publications</a>
       <a href="projects.html">Projects</a>
       <a href="teaching.html">Teaching</a>
       <a href="students.html">Students</a>
       <a href="administration.html">Administration</a>
-      <a href="Important_Links.html">Important Links</a>
+      <a href="Other_Activities.html">Activities</a>
+      <a href="Important_Links.html">Resources</a>
     </div>
   </div>
 </nav>
 
-<main class="wrap">
-
-  <div class="pub-hero">
+<header class="page-head">
+  <div class="wrap">
     <h1>Publications</h1>
-    <p>Department of Civil Engineering &nbsp;&bull;&nbsp; IIT (BHU) Varanasi</p>
-    <div class="stat-row">
-      <div><div class="n">29</div><div class="l">Journal Articles</div></div>
-      <div><div class="n">11</div><div class="l">Conference Papers</div></div>
-      <div><div class="n">4</div><div class="l">Book Chapters</div></div>
-      <div><div class="n">1</div><div class="l">Authored Books</div></div>
+    <p>Journal articles, conference papers, book chapters and a textbook on hydrology, climate, water quality and hydraulics.</p>
+    <div class="figs">
+      <div><b>29</b><span>journal articles</span></div>
+      <div><b>11</b><span>conference papers</span></div>
+      <div><b>4</b><span>book chapters</span></div>
+      <div><b>1</b><span>textbook</span></div>
     </div>
   </div>
+</header>
 
-  <!-- ── Journal Articles ─────────────────── -->
-  <section class="card">
-    <h2>Journal Articles</h2>
-    <span class="section-label-pub label-journal">Peer-Reviewed Journals</span>
-
-    <div class="pub-card">
-      <div class="pub-num">1</div>
-      <div class="pub-body">
-        <div class="pub-title">Air Pollution and Crop Productivity across Monsoon Agroecosystems: Direct Crop Injury, Aerosol–Rainfall Interactions, and Water-Related Risks</div>
-        <div class="pub-authors">Maurya S., Soni P.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2026</span>
-          <span class="pub-journal">Agricultural and Forest Meteorology</span>
-          <span class="pub-details">Accepted</span>
-        </div>
-      </div>
+<main class="wrap" id="main">
+  <div class="pub-tools">
+    <input id="pubSearch" type="search" placeholder="Search title, author, journal or year" aria-label="Search publications"/>
+    <button type="button" data-type="" aria-pressed="true">All</button>
+    <button type="button" data-type="journal" aria-pressed="false">Journals</button>
+    <button type="button" data-type="conference" aria-pressed="false">Conferences</button>
+    <button type="button" data-type="chapter" aria-pressed="false">Chapters</button>
+    <button type="button" data-type="book" aria-pressed="false">Book</button>
+  </div>
+  <p id="pubCount" role="status">Showing 45 of 45</p>
+  <section class="year">
+    <h2>2026</h2>
+    <div>
+      <article class="pub" data-type="book" data-year="2026"><img src="assets/Hydraulic Engineering_UG_Eng_3rd Yr_watermark_1.jpg" alt="Hydraulic Engineering book cover"/><div>
+        <h3>Hydraulic Engineering</h3>
+        <p><strong>Soni P.</strong></p>
+        <p>Textbook. <em>AICTE Model Curriculum — III Year Degree Level</em>, Reviewed by Dr. Manish Pandey &nbsp;|&nbsp; IIT (BHU) Varanasi <a href="https://ekumbh.aicte-india.org/allbook.php" target="_blank" rel="noreferrer">View &#8599;</a></p>
+      </div></article>
+      <article class="pub" data-type="journal" data-year="2026"><div>
+        <h3>Air Pollution and Crop Productivity across Monsoon Agroecosystems: Direct Crop Injury, Aerosol–Rainfall Interactions, and Water-Related Risks</h3>
+        <p>Maurya S., <strong>Soni P.</strong></p>
+        <p>Journal article. <em>Agricultural and Forest Meteorology</em>, Accepted</p>
+      </div></article>
+      <article class="pub" data-type="journal" data-year="2026"><div>
+        <h3>Retrieving electrical conductivity and water temperature from Sentinel-2 imagery using machine learning: application to Indo-Gangetic Rivers of Eastern Uttar Pradesh</h3>
+        <p>Chitravanshi A., <strong>Soni P.</strong></p>
+        <p>Journal article. <em>Water Quality Research Journal</em>, Accepted</p>
+      </div></article>
+      <article class="pub" data-type="journal" data-year="2026"><div>
+        <h3>CMIP6 model ranking and machine learning&ndash;assisted ensemble evaluation using a multi-variable integrated MCDM&ndash;GDM framework</h3>
+        <p>Narahari M., Rawal N. R., <strong>Soni P.</strong>, Maurya S.</p>
+        <p>Journal article. <em>Journal of Water and Climate Change</em>, 17(9), 2578–2595 <a href="https://doi.org/10.2166/wcc.2026.131" target="_blank" rel="noreferrer">DOI &#8599;</a></p>
+      </div></article>
+      <article class="pub" data-type="journal" data-year="2026"><div>
+        <h3>Assessment of High-Resolution Groundwater Storage Anomaly Using Machine Learning Models in the State of Jharkhand</h3>
+        <p>Kumar M., Swargiary D., <strong>Soni P.</strong></p>
+        <p>Journal article. <em>Water Practice &amp; Technology</em>, 21(10), 5889–5909</p>
+      </div></article>
+      <article class="pub" data-type="journal" data-year="2026"><div>
+        <h3>Coupling SWAT simulations with advanced machine learning models for district-level crop yield prediction in the Varuna River Basin</h3>
+        <p>Kushwaha S., Maurya S., <strong>Soni P.</strong></p>
+        <p>Journal article. <em>Journal of Water and Climate Change</em>, jwc2026549</p>
+      </div></article>
+      <article class="pub" data-type="journal" data-year="2026"><div>
+        <h3>Seasonal dynamics and transition patterns of land use land cover in Sher River Basin, Madhya Pradesh</h3>
+        <p>Tiwari K. K., Gupta R. D., <strong>Soni P.</strong></p>
+        <p>Journal article. <em>Environmental Monitoring and Assessment</em>, 198(5), 537</p>
+      </div></article>
+      <article class="pub" data-type="journal" data-year="2026"><div>
+        <h3>Comparative analysis of meteorological and air quality variables in urban and semi-urban environments: a case study of Varanasi and Azamgarh</h3>
+        <p>Maurya S., <strong>Soni P.</strong>, Chitravanshi A., Prabhankar P., Ansari A., Quaff A. R.</p>
+        <p>Journal article. <em>Air Quality, Atmosphere &amp; Health</em>, 19(3), 57</p>
+      </div></article>
+      <article class="pub" data-type="journal" data-year="2026"><div>
+        <h3>Modelling uncertainty in WRF-based extreme rainfall simulations over India: a review toward integrated atmosphere-chemistry-hydrology frameworks</h3>
+        <p>Maurya S., <strong>Soni P.</strong></p>
+        <p>Journal article. <em>Atmospheric Research</em>, 109152</p>
+      </div></article>
+      <article class="pub" data-type="journal" data-year="2026"><div>
+        <h3>Comparative assessment of WRF-simulated raindrop size distribution using disdrometer observations in Varanasi</h3>
+        <p>Maurya S., <strong>Soni P.</strong></p>
+        <p>Journal article. <em>Theoretical and Applied Climatology</em>, 157(3), 179</p>
+      </div></article>
+      <article class="pub" data-type="journal" data-year="2026"><div>
+        <h3>Assessing drought trends and prediction using GCMs: a case study of South Bihar</h3>
+        <p>Prakash H., <strong>Soni P.</strong>, Pandey K. K.</p>
+        <p>Journal article. <em>MAUSAM</em>, 77(3), 939–960</p>
+      </div></article>
+      <article class="pub" data-type="conference" data-year="2026"><div>
+        <h3>Remote sensing based pH estimation in Eastern Uttar Pradesh using Sentinel-2 and machine learning</h3>
+        <p>Chitravanshi A., <strong>Soni P.</strong>, Tiwari N.</p>
+        <p>Conference paper. <em>IEEE AIEI 2026</em></p>
+      </div></article>
+      <article class="pub" data-type="conference" data-year="2026"><div>
+        <h3>AI-engineering integration of rainfall microphysics and vegetation indicators for agricultural intelligence over Varanasi, India</h3>
+        <p>Maurya S., <strong>Soni P.</strong></p>
+        <p>Conference paper. <em>IEEE AIEI 2026</em></p>
+      </div></article>
+      <article class="pub" data-type="conference" data-year="2026"><div>
+        <h3>Delineation of groundwater potential zones in the Varuna River Basin, India, using an integrated GIS and Fuzzy-AHP approach</h3>
+        <p>Tiwari A., <strong>Soni P.</strong></p>
+        <p>Conference paper. <em>IEEE InGARSS 2026</em></p>
+      </div></article>
+      <article class="pub" data-type="conference" data-year="2026"><div>
+        <h3>Downscaling and bias-correcting satellite precipitation using a hybrid machine learning framework for flood modelling in ungauged basins</h3>
+        <p>Prakash H., <strong>Soni P.</strong>, Pandey K. K.</p>
+        <p>Conference paper. <em>Copernicus Meetings</em></p>
+      </div></article>
     </div>
-
-    <div class="pub-card">
-      <div class="pub-num">2</div>
-      <div class="pub-body">
-        <div class="pub-title">Retrieving electrical conductivity and water temperature from Sentinel-2 imagery using machine learning: application to Indo-Gangetic Rivers of Eastern Uttar Pradesh</div>
-        <div class="pub-authors">Chitravanshi A., Soni P.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2026</span>
-          <span class="pub-journal">Water Quality Research Journal</span>
-          <span class="pub-details">Accepted</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">3</div>
-      <div class="pub-body">
-        <div class="pub-title">CMIP6 model ranking and machine learning&ndash;assisted ensemble evaluation using a multi-variable integrated MCDM&ndash;GDM framework</div>
-        <div class="pub-authors">Narahari M., Rawal N. R., Soni P., Maurya S.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2026</span>
-          <span class="pub-journal">Journal of Water and Climate Change</span>
-          <span class="pub-details">17(9), 2578–2595</span>
-          <a href="https://doi.org/10.2166/wcc.2026.131" target="_blank" rel="noreferrer" class="pub-link">DOI &#8599;</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">4</div>
-      <div class="pub-body">
-        <div class="pub-title">Assessment of High-Resolution Groundwater Storage Anomaly Using Machine Learning Models in the State of Jharkhand</div>
-        <div class="pub-authors">Kumar M., Swargiary D., Soni P.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2026</span>
-          <span class="pub-journal">Water Practice &amp; Technology</span>
-          <span class="pub-details">21(10), 5889–5909</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">5</div>
-      <div class="pub-body">
-        <div class="pub-title">Coupling SWAT simulations with advanced machine learning models for district-level crop yield prediction in the Varuna River Basin</div>
-        <div class="pub-authors">Kushwaha S., Maurya S., Soni P.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2026</span>
-          <span class="pub-journal">Journal of Water and Climate Change</span>
-          <span class="pub-details">jwc2026549</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">6</div>
-      <div class="pub-body">
-        <div class="pub-title">Seasonal dynamics and transition patterns of land use land cover in Sher River Basin, Madhya Pradesh</div>
-        <div class="pub-authors">Tiwari K. K., Gupta R. D., Soni P.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2026</span>
-          <span class="pub-journal">Environmental Monitoring and Assessment</span>
-          <span class="pub-details">198(5), 537</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">7</div>
-      <div class="pub-body">
-        <div class="pub-title">Comparative analysis of meteorological and air quality variables in urban and semi-urban environments: a case study of Varanasi and Azamgarh</div>
-        <div class="pub-authors">Maurya S., Soni P., Chitravanshi A., Prabhankar P., Ansari A., Quaff A. R.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2026</span>
-          <span class="pub-journal">Air Quality, Atmosphere &amp; Health</span>
-          <span class="pub-details">19(3), 57</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">8</div>
-      <div class="pub-body">
-        <div class="pub-title">Modelling uncertainty in WRF-based extreme rainfall simulations over India: a review toward integrated atmosphere-chemistry-hydrology frameworks</div>
-        <div class="pub-authors">Maurya S., Soni P.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2026</span>
-          <span class="pub-journal">Atmospheric Research</span>
-          <span class="pub-details">109152</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">9</div>
-      <div class="pub-body">
-        <div class="pub-title">Comparative assessment of WRF-simulated raindrop size distribution using disdrometer observations in Varanasi</div>
-        <div class="pub-authors">Maurya S., Soni P.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2026</span>
-          <span class="pub-journal">Theoretical and Applied Climatology</span>
-          <span class="pub-details">157(3), 179</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">10</div>
-      <div class="pub-body">
-        <div class="pub-title">Intensification of fluoride removal using electrocoagulation reactor with rotating fins and rings electrodes (aluminium and iron) in different configurations</div>
-        <div class="pub-authors">Meena R. R., Singh R. M., Soni P.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2025</span>
-          <span class="pub-journal">Chemical Engineering and Processing – Process Intensification</span>
-          <a class="pub-link" href="https://doi.org/10.1016/j.cep.2025.110463" target="_blank" rel="noreferrer">DOI &#8599;</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">11</div>
-      <div class="pub-body">
-        <div class="pub-title">Monitoring terrestrial water storage using GRACE/GRACE-FO data over India: a review</div>
-        <div class="pub-authors">Kumar M., Soni P., Swargiary D.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2025</span>
-          <span class="pub-journal">Iranian Journal of Science and Technology, Transactions of Civil Engineering</span>
-          <span class="pub-details">49(3), 2225–2239</span>
-          <a class="pub-link" href="https://doi.org/10.1007/s40996-024-01623-2" target="_blank" rel="noreferrer">DOI &#8599;</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">12</div>
-      <div class="pub-body">
-        <div class="pub-title">Peak discharge estimation for ungauged basins: a review</div>
-        <div class="pub-authors">Prakash H., Pandey K. K., Soni P.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2025</span>
-          <span class="pub-journal">Journal of Water and Climate Change</span>
-          <span class="pub-details">16(11), 3483–3507</span>
-          <a class="pub-link" href="https://doi.org/10.2166/wcc.2025.153" target="_blank" rel="noreferrer">DOI &#8599;</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">13</div>
-      <div class="pub-body">
-        <div class="pub-title">Assessing drought trends and prediction using GCMs: a case study of South Bihar</div>
-        <div class="pub-authors">Prakash H., Soni P., Pandey K. K.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2026</span>
-          <span class="pub-journal">MAUSAM</span>
-          <span class="pub-details">77(3), 939–960</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">14</div>
-      <div class="pub-body">
-        <div class="pub-title">The impact of data uncertainty on identifying precipitation trends in India</div>
-        <div class="pub-authors">Soni P.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2024</span>
-          <span class="pub-journal">MAUSAM</span>
-          <span class="pub-details">75(3), 895–904</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">15</div>
-      <div class="pub-body">
-        <div class="pub-title">HRU-based downscaling of GRACE-TWS to quantify the hydrogeological fluxes and specific yield in the Lower Middle Ganga Basin</div>
-        <div class="pub-authors">Kumar R., Gaur S., Soni P., Maurya P., Ohri A.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2024</span>
-          <span class="pub-journal">Journal of Hydrology</span>
-          <span class="pub-details">639, 131591</span>
-          <a class="pub-link" href="https://doi.org/10.1016/j.jhydrol.2024.131591" target="_blank" rel="noreferrer">DOI &#8599;</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">16</div>
-      <div class="pub-body">
-        <div class="pub-title">Fluoride removal using a rotating anode electro-coagulation reactor: parametric optimization, isotherms and kinetic studies, economic analysis and sludge characterization</div>
-        <div class="pub-authors">Meena R. R., Singh R. M., Soni P., Kumar R., Kumar S.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2024</span>
-          <span class="pub-journal">Journal of Environmental Management</span>
-          <span class="pub-details">370, 122600</span>
-          <a class="pub-link" href="https://doi.org/10.1016/j.jenvman.2024.122600" target="_blank" rel="noreferrer">DOI &#8599;</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">17</div>
-      <div class="pub-body">
-        <div class="pub-title">Groundwater analysis using Gravity Recovery, Climate Experiment and Google Earth Engine: Bundelkhand region, India</div>
-        <div class="pub-authors">Singh V. K., Pandey H. K., Singh S. K., Soni P.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2023</span>
-          <span class="pub-journal">Physics and Chemistry of the Earth, Parts A/B/C</span>
-          <span class="pub-details">130, 103401</span>
-          <a class="pub-link" href="https://doi.org/10.1016/j.pce.2023.103401" target="_blank" rel="noreferrer">DOI &#8599;</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">18</div>
-      <div class="pub-body">
-        <div class="pub-title">Hydrodynamic simulation and analysis using computational fluid dynamics: electrochemical reactors and redox flow batteries</div>
-        <div class="pub-authors">Meena R. R., Kumar S., Soni P.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2023</span>
-          <span class="pub-journal">ChemBioEng Reviews</span>
-          <span class="pub-details">10(5), 670–683</span>
-          <a class="pub-link" href="https://doi.org/10.1002/cben.202200055" target="_blank" rel="noreferrer">DOI &#8599;</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">19</div>
-      <div class="pub-body">
-        <div class="pub-title">Rainfall triggered slope instability analysis with changing climate</div>
-        <div class="pub-authors">Dhanai P., Singh V. P., Soni P.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2022</span>
-          <span class="pub-journal">Indian Geotechnical Journal</span>
-          <span class="pub-details">52(2), 477–492</span>
-          <a class="pub-link" href="https://doi.org/10.1007/s40098-021-00581-0" target="_blank" rel="noreferrer">DOI &#8599;</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">20</div>
-      <div class="pub-body">
-        <div class="pub-title">Impact of renewed solar dimming on streamflow generation in monsoon dominated tropical river basins</div>
-        <div class="pub-authors">Soni P., Srivastava R., Tripathi S.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2022</span>
-          <span class="pub-journal">Journal of Hydro-environment Research</span>
-          <span class="pub-details">41, 12–24</span>
-          <a class="pub-link" href="https://www.sciencedirect.com/science/article/abs/pii/S1570644322000119" target="_blank" rel="noreferrer">Link &#8599;</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">21</div>
-      <div class="pub-body">
-        <div class="pub-title">A methodological comparison on spatiotemporal prediction of criteria air pollutants</div>
-        <div class="pub-authors">Singh P., Vaishya R. C., Soni P., Medhi H.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2022</span>
-          <span class="pub-journal">Asian Journal of Atmospheric Environment</span>
-          <span class="pub-details">16(1), 2021087</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">22</div>
-      <div class="pub-body">
-        <div class="pub-title">Runoff estimation using digital image processing for residential areas</div>
-        <div class="pub-authors">Soni P., Medhi H., Sagar A., Garg P., Singh A., Karna U.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2022</span>
-          <span class="pub-journal">AQUA — Water Infrastructure, Ecosystems and Society</span>
-          <span class="pub-details">71(8), 938–948</span>
-          <a class="pub-link" href="https://doi.org/10.2166/aqua.2022.070" target="_blank" rel="noreferrer">DOI &#8599;</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">23</div>
-      <div class="pub-body">
-        <div class="pub-title">Wheat crop yield estimation using geomatics tools in Saharanpur District</div>
-        <div class="pub-authors">Gupta A. K., Soni P.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2022</span>
-          <span class="pub-journal">Indian Journal of Agricultural Research</span>
-          <span class="pub-details">56(5), 519–526</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">24</div>
-      <div class="pub-body">
-        <div class="pub-title">Optimization of WD-XRF analytical technique to measure elemental abundance in PM2.5 dust collected on quartz-fibre filter</div>
-        <div class="pub-authors">Gupta S., Soni P., Gupta A. K.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2021</span>
-          <span class="pub-journal">Atmospheric Pollution Research</span>
-          <span class="pub-details">12(3), 345–351</span>
-          <a class="pub-link" href="https://www.sciencedirect.com/science/article/abs/pii/S1309104221000027" target="_blank" rel="noreferrer">Link &#8599;</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">25</div>
-      <div class="pub-body">
-        <div class="pub-title">Effects of COVID-19 lockdown phases in India: an atmospheric perspective</div>
-        <div class="pub-authors">Soni P.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2021</span>
-          <span class="pub-journal">Environment, Development and Sustainability</span>
-          <span class="pub-details">23(8), 12044–12055</span>
-          <a class="pub-link" href="https://doi.org/10.1007/s10668-020-01156-4" target="_blank" rel="noreferrer">DOI &#8599;</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">26</div>
-      <div class="pub-body">
-        <div class="pub-title">A comparison of regionalization methods in monsoon dominated tropical river basins</div>
-        <div class="pub-authors">Soni P., Tripathi S., Srivastava R.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2021</span>
-          <span class="pub-journal">Journal of Water and Climate Change</span>
-          <span class="pub-details">12(5), 1975–1996</span>
-          <a class="pub-link" href="https://doi.org/10.2166/wcc.2021.298" target="_blank" rel="noreferrer">DOI &#8599;</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">27</div>
-      <div class="pub-body">
-        <div class="pub-title">Implication of data uncertainty in the detection of surface radiation trends and observational evidence of renewed solar dimming over India</div>
-        <div class="pub-authors">Soni P., Srivastava R., Tripathi S.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2019</span>
-          <span class="pub-journal">Theoretical and Applied Climatology</span>
-          <span class="pub-details">137(3), 2663–2680</span>
-          <a class="pub-link" href="https://doi.org/10.1007/s00704-018-2743-7" target="_blank" rel="noreferrer">DOI &#8599;</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">28</div>
-      <div class="pub-body">
-        <div class="pub-title">Radiative effects of black carbon aerosols on Indian monsoon: a study using WRF-Chem model</div>
-        <div class="pub-authors">Soni P., Tripathi S. N., Srivastava R.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2018</span>
-          <span class="pub-journal">Theoretical and Applied Climatology</span>
-          <span class="pub-details">132(1), 115–134</span>
-          <a class="pub-link" href="https://doi.org/10.1007/s00704-017-2057-1" target="_blank" rel="noreferrer">DOI &#8599;</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">29</div>
-      <div class="pub-body">
-        <div class="pub-title">Observational evidence of streamflow trends in India</div>
-        <div class="pub-authors">Soni P., Srivastava R., Tripathi S.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2017</span>
-          <span class="pub-journal">Modelling of Environmental and Water Resources Systems</span>
-        </div>
-      </div>
-    </div>
-
   </section>
-
-  <!-- ── Conference Papers ─────────────────── -->
-  <section class="card">
-    <h2>Conference Papers</h2>
-    <span class="section-label-pub label-conf">Proceedings &amp; Abstracts</span>
-
-    <div class="pub-card">
-      <div class="pub-num">1</div>
-      <div class="pub-body">
-        <div class="pub-title">Remote sensing based pH estimation in Eastern Uttar Pradesh using Sentinel-2 and machine learning</div>
-        <div class="pub-authors">Chitravanshi A., Soni P., Tiwari N.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2026</span>
-          <span class="pub-journal">IEEE AIEI 2026</span>
-        </div>
-      </div>
+  <section class="year">
+    <h2>2025</h2>
+    <div>
+      <article class="pub" data-type="journal" data-year="2025"><div>
+        <h3>Intensification of fluoride removal using electrocoagulation reactor with rotating fins and rings electrodes (aluminium and iron) in different configurations</h3>
+        <p>Meena R. R., Singh R. M., <strong>Soni P.</strong></p>
+        <p>Journal article. <em>Chemical Engineering and Processing – Process Intensification</em> <a href="https://doi.org/10.1016/j.cep.2025.110463" target="_blank" rel="noreferrer">DOI &#8599;</a></p>
+      </div></article>
+      <article class="pub" data-type="journal" data-year="2025"><div>
+        <h3>Monitoring terrestrial water storage using GRACE/GRACE-FO data over India: a review</h3>
+        <p>Kumar M., <strong>Soni P.</strong>, Swargiary D.</p>
+        <p>Journal article. <em>Iranian Journal of Science and Technology, Transactions of Civil Engineering</em>, 49(3), 2225–2239 <a href="https://doi.org/10.1007/s40996-024-01623-2" target="_blank" rel="noreferrer">DOI &#8599;</a></p>
+      </div></article>
+      <article class="pub" data-type="journal" data-year="2025"><div>
+        <h3>Peak discharge estimation for ungauged basins: a review</h3>
+        <p>Prakash H., Pandey K. K., <strong>Soni P.</strong></p>
+        <p>Journal article. <em>Journal of Water and Climate Change</em>, 16(11), 3483–3507 <a href="https://doi.org/10.2166/wcc.2025.153" target="_blank" rel="noreferrer">DOI &#8599;</a></p>
+      </div></article>
+      <article class="pub" data-type="conference" data-year="2025"><div>
+        <h3>Steady flow analysis performed for flood inundation mapping using HEC-RAS</h3>
+        <p>Narahari M., Rawal N. R., <strong>Soni P.</strong></p>
+        <p>Conference paper. <em>Flood Forecasting &amp; Hydraulic Structures: Select Proceedings of HYDRO 2023</em>, p. 95</p>
+      </div></article>
+      <article class="pub" data-type="conference" data-year="2025"><div>
+        <h3>Machine learning approaches for prediction of the coefficient of discharge of broad crested weirs</h3>
+        <p>Chitravanshi A., <strong>Soni P.</strong></p>
+        <p>Conference paper. <em>AIMS 2025 — International Conference on AI and Materials for Sustainability</em></p>
+      </div></article>
+      <article class="pub" data-type="chapter" data-year="2025"><div>
+        <h3>Sustainable environmental waste management strategies: the study of urban solid waste management's development</h3>
+        <p>Kumar P., Meena R. R., <strong>Soni P.</strong></p>
+        <p>Book chapter. <em>Innovative Technologies for Waste Management</em></p>
+      </div></article>
+      <article class="pub" data-type="chapter" data-year="2025"><div>
+        <h3>Electrochemical processes for arsenic mitigation</h3>
+        <p>Meena R. R., Rathva H., <strong>Soni P.</strong></p>
+        <p>Book chapter. <em>Emerging and Innovative Arsenic Removal Technologies for a Sustainable Future</em>, 107–128</p>
+      </div></article>
     </div>
-
-    <div class="pub-card">
-      <div class="pub-num">2</div>
-      <div class="pub-body">
-        <div class="pub-title">AI-engineering integration of rainfall microphysics and vegetation indicators for agricultural intelligence over Varanasi, India</div>
-        <div class="pub-authors">Maurya S., Soni P.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2026</span>
-          <span class="pub-journal">IEEE AIEI 2026</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">3</div>
-      <div class="pub-body">
-        <div class="pub-title">Delineation of groundwater potential zones in the Varuna River Basin, India, using an integrated GIS and Fuzzy-AHP approach</div>
-        <div class="pub-authors">Tiwari A., Soni P.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2026</span>
-          <span class="pub-journal">IEEE InGARSS 2026</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">4</div>
-      <div class="pub-body">
-        <div class="pub-title">Downscaling and bias-correcting satellite precipitation using a hybrid machine learning framework for flood modelling in ungauged basins</div>
-        <div class="pub-authors">Prakash H., Soni P., Pandey K. K.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2026</span>
-          <span class="pub-journal">Copernicus Meetings</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">5</div>
-      <div class="pub-body">
-        <div class="pub-title">Steady flow analysis performed for flood inundation mapping using HEC-RAS</div>
-        <div class="pub-authors">Narahari M., Rawal N. R., Soni P.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2025</span>
-          <span class="pub-journal">Flood Forecasting &amp; Hydraulic Structures: Select Proceedings of HYDRO 2023</span>
-          <span class="pub-details">p. 95</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">6</div>
-      <div class="pub-body">
-        <div class="pub-title">Machine learning approaches for prediction of the coefficient of discharge of broad crested weirs</div>
-        <div class="pub-authors">Chitravanshi A., Soni P.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2025</span>
-          <span class="pub-journal">AIMS 2025 — International Conference on AI and Materials for Sustainability</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">7</div>
-      <div class="pub-body">
-        <div class="pub-title">ANN for urban flood flow modelling using real time data</div>
-        <div class="pub-authors">Kumar K., Gupta R. D., Soni P.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2023</span>
-          <span class="pub-journal">Hydro 2023</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">8</div>
-      <div class="pub-body">
-        <div class="pub-title">Assessment of surface run-off for Brahmani-Baitarani river basin</div>
-        <div class="pub-authors">Narahari M., Rawal N., Soni P.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2023</span>
-          <span class="pub-journal">RHHAR-2023</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">9</div>
-      <div class="pub-body">
-        <div class="pub-title">Study the effect of urbanization on groundwater balance in agroclimatic zone using ANN</div>
-        <div class="pub-authors">Kumar K., Gupta R. D., Soni P.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2023</span>
-          <span class="pub-journal">RHHAR-2023</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">10</div>
-      <div class="pub-body">
-        <div class="pub-title">Impact of renewed solar dimming on hydrology of river basins in Peninsular India</div>
-        <div class="pub-authors">Srivastava R., Soni P., Tripathi S.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2017</span>
-          <span class="pub-journal">AGU Fall Meeting Abstracts</span>
-          <span class="pub-details">GC23A–1041</span>
-          <a class="pub-link" href="https://ui.adsabs.harvard.edu/abs/2017AGUFMGC23A1041S/abstract" target="_blank" rel="noreferrer">Link &#8599;</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">11</div>
-      <div class="pub-body">
-        <div class="pub-title">Performance of WRF-Chem model during monsoon season over India</div>
-        <div class="pub-authors">Soni P., Tripathi S. N., Srivastava R.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2015</span>
-          <span class="pub-journal">Annual Monsoon Workshop Pune</span>
-          <span class="pub-details">&#127942; Best Poster Award — IITM Pune</span>
-        </div>
-      </div>
-    </div>
-
   </section>
-
-  <!-- ── Book Chapters ─────────────────── -->
-  <section class="card">
-    <h2>Book Chapters</h2>
-    <span class="section-label-pub label-book">Books &amp; Chapters</span>
-
-    <div class="pub-card">
-      <div class="pub-num">1</div>
-      <div class="pub-body">
-        <div class="pub-title">Sustainable environmental waste management strategies: the study of urban solid waste management's development</div>
-        <div class="pub-authors">Kumar P., Meena R. R., Soni P.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2025</span>
-          <span class="pub-journal">Innovative Technologies for Waste Management</span>
-        </div>
-      </div>
+  <section class="year">
+    <h2>2024</h2>
+    <div>
+      <article class="pub" data-type="journal" data-year="2024"><div>
+        <h3>The impact of data uncertainty on identifying precipitation trends in India</h3>
+        <p><strong>Soni P.</strong></p>
+        <p>Journal article. <em>MAUSAM</em>, 75(3), 895–904</p>
+      </div></article>
+      <article class="pub" data-type="journal" data-year="2024"><div>
+        <h3>HRU-based downscaling of GRACE-TWS to quantify the hydrogeological fluxes and specific yield in the Lower Middle Ganga Basin</h3>
+        <p>Kumar R., Gaur S., <strong>Soni P.</strong>, Maurya P., Ohri A.</p>
+        <p>Journal article. <em>Journal of Hydrology</em>, 639, 131591 <a href="https://doi.org/10.1016/j.jhydrol.2024.131591" target="_blank" rel="noreferrer">DOI &#8599;</a></p>
+      </div></article>
+      <article class="pub" data-type="journal" data-year="2024"><div>
+        <h3>Fluoride removal using a rotating anode electro-coagulation reactor: parametric optimization, isotherms and kinetic studies, economic analysis and sludge characterization</h3>
+        <p>Meena R. R., Singh R. M., <strong>Soni P.</strong>, Kumar R., Kumar S.</p>
+        <p>Journal article. <em>Journal of Environmental Management</em>, 370, 122600 <a href="https://doi.org/10.1016/j.jenvman.2024.122600" target="_blank" rel="noreferrer">DOI &#8599;</a></p>
+      </div></article>
+      <article class="pub" data-type="chapter" data-year="2024"><div>
+        <h3>Electrocoagulation of fluoride from water with Fe-based ion electrode</h3>
+        <p>Meena R. R., Kumar S., <strong>Soni P.</strong></p>
+        <p>Book chapter. <em>Advanced Treatment Technologies for Fluoride Removal in Water: Water Purification</em>, 159–180 <a href="https://doi.org/10.1007/978-3-031-38845-3_9" target="_blank" rel="noreferrer">DOI &#8599;</a></p>
+      </div></article>
     </div>
-
-    <div class="pub-card">
-      <div class="pub-num">2</div>
-      <div class="pub-body">
-        <div class="pub-title">Electrochemical processes for arsenic mitigation</div>
-        <div class="pub-authors">Meena R. R., Rathva H., Soni P.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2025</span>
-          <span class="pub-journal">Emerging and Innovative Arsenic Removal Technologies for a Sustainable Future</span>
-          <span class="pub-details">107–128</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">3</div>
-      <div class="pub-body">
-        <div class="pub-title">Electrocoagulation of fluoride from water with Fe-based ion electrode</div>
-        <div class="pub-authors">Meena R. R., Kumar S., Soni P.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2024</span>
-          <span class="pub-journal">Advanced Treatment Technologies for Fluoride Removal in Water: Water Purification</span>
-          <span class="pub-details">159–180</span>
-          <a class="pub-link" href="https://doi.org/10.1007/978-3-031-38845-3_9" target="_blank" rel="noreferrer">DOI &#8599;</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-card">
-      <div class="pub-num">4</div>
-      <div class="pub-body">
-        <div class="pub-title">Understanding the relationship between normalized difference vegetation index and meteorological attribute using clustering algorithm</div>
-        <div class="pub-authors">Medhi H., Soni P., Vidhyarthi V.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2022</span>
-          <span class="pub-journal">Smart Sensors, Actuators and Decision Support Systems for Precision Agriculture</span>
-        </div>
-      </div>
-    </div>
-
   </section>
-
-  <!-- ── Authored Books ─────────────────── -->
-  <section class="card">
-    <h2>Authored Books</h2>
-    <span class="section-label-pub label-authored">Textbooks</span>
-
-    <div class="pub-card" style="align-items:flex-start;gap:20px;">
-      <div class="pub-num">1</div>
-      <img src="assets/Hydraulic Engineering_UG_Eng_3rd Yr_watermark_1.jpg" alt="Hydraulic Engineering book cover"
-           style="width:110px;min-width:110px;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,0.18);margin-top:2px;">
-      <div class="pub-body">
-        <div class="pub-title">Hydraulic Engineering</div>
-        <div class="pub-authors">Soni P.</div>
-        <div class="pub-meta">
-          <span class="pub-year">2026</span>
-          <span class="pub-journal">AICTE Model Curriculum — III Year Degree Level</span>
-          <span class="pub-details">Reviewed by Dr. Manish Pandey &nbsp;|&nbsp; IIT (BHU) Varanasi</span>
-          <a class="pub-link" href="https://ekumbh.aicte-india.org/allbook.php" target="_blank" rel="noreferrer">Link &#8599;</a>
-        </div>
-      </div>
+  <section class="year">
+    <h2>2023</h2>
+    <div>
+      <article class="pub" data-type="journal" data-year="2023"><div>
+        <h3>Groundwater analysis using Gravity Recovery, Climate Experiment and Google Earth Engine: Bundelkhand region, India</h3>
+        <p>Singh V. K., Pandey H. K., Singh S. K., <strong>Soni P.</strong></p>
+        <p>Journal article. <em>Physics and Chemistry of the Earth, Parts A/B/C</em>, 130, 103401 <a href="https://doi.org/10.1016/j.pce.2023.103401" target="_blank" rel="noreferrer">DOI &#8599;</a></p>
+      </div></article>
+      <article class="pub" data-type="journal" data-year="2023"><div>
+        <h3>Hydrodynamic simulation and analysis using computational fluid dynamics: electrochemical reactors and redox flow batteries</h3>
+        <p>Meena R. R., Kumar S., <strong>Soni P.</strong></p>
+        <p>Journal article. <em>ChemBioEng Reviews</em>, 10(5), 670–683 <a href="https://doi.org/10.1002/cben.202200055" target="_blank" rel="noreferrer">DOI &#8599;</a></p>
+      </div></article>
+      <article class="pub" data-type="conference" data-year="2023"><div>
+        <h3>ANN for urban flood flow modelling using real time data</h3>
+        <p>Kumar K., Gupta R. D., <strong>Soni P.</strong></p>
+        <p>Conference paper. <em>Hydro 2023</em></p>
+      </div></article>
+      <article class="pub" data-type="conference" data-year="2023"><div>
+        <h3>Assessment of surface run-off for Brahmani-Baitarani river basin</h3>
+        <p>Narahari M., Rawal N., <strong>Soni P.</strong></p>
+        <p>Conference paper. <em>RHHAR-2023</em></p>
+      </div></article>
+      <article class="pub" data-type="conference" data-year="2023"><div>
+        <h3>Study the effect of urbanization on groundwater balance in agroclimatic zone using ANN</h3>
+        <p>Kumar K., Gupta R. D., <strong>Soni P.</strong></p>
+        <p>Conference paper. <em>RHHAR-2023</em></p>
+      </div></article>
     </div>
-
   </section>
-
+  <section class="year">
+    <h2>2022</h2>
+    <div>
+      <article class="pub" data-type="journal" data-year="2022"><div>
+        <h3>Rainfall triggered slope instability analysis with changing climate</h3>
+        <p>Dhanai P., Singh V. P., <strong>Soni P.</strong></p>
+        <p>Journal article. <em>Indian Geotechnical Journal</em>, 52(2), 477–492 <a href="https://doi.org/10.1007/s40098-021-00581-0" target="_blank" rel="noreferrer">DOI &#8599;</a></p>
+      </div></article>
+      <article class="pub" data-type="journal" data-year="2022"><div>
+        <h3>Impact of renewed solar dimming on streamflow generation in monsoon dominated tropical river basins</h3>
+        <p><strong>Soni P.</strong>, Srivastava R., Tripathi S.</p>
+        <p>Journal article. <em>Journal of Hydro-environment Research</em>, 41, 12–24 <a href="https://www.sciencedirect.com/science/article/abs/pii/S1570644322000119" target="_blank" rel="noreferrer">View &#8599;</a></p>
+      </div></article>
+      <article class="pub" data-type="journal" data-year="2022"><div>
+        <h3>A methodological comparison on spatiotemporal prediction of criteria air pollutants</h3>
+        <p>Singh P., Vaishya R. C., <strong>Soni P.</strong>, Medhi H.</p>
+        <p>Journal article. <em>Asian Journal of Atmospheric Environment</em>, 16(1), 2021087</p>
+      </div></article>
+      <article class="pub" data-type="journal" data-year="2022"><div>
+        <h3>Runoff estimation using digital image processing for residential areas</h3>
+        <p><strong>Soni P.</strong>, Medhi H., Sagar A., Garg P., Singh A., Karna U.</p>
+        <p>Journal article. <em>AQUA — Water Infrastructure, Ecosystems and Society</em>, 71(8), 938–948 <a href="https://doi.org/10.2166/aqua.2022.070" target="_blank" rel="noreferrer">DOI &#8599;</a></p>
+      </div></article>
+      <article class="pub" data-type="journal" data-year="2022"><div>
+        <h3>Wheat crop yield estimation using geomatics tools in Saharanpur District</h3>
+        <p>Gupta A. K., <strong>Soni P.</strong></p>
+        <p>Journal article. <em>Indian Journal of Agricultural Research</em>, 56(5), 519–526</p>
+      </div></article>
+      <article class="pub" data-type="chapter" data-year="2022"><div>
+        <h3>Understanding the relationship between normalized difference vegetation index and meteorological attribute using clustering algorithm</h3>
+        <p>Medhi H., <strong>Soni P.</strong>, Vidhyarthi V.</p>
+        <p>Book chapter. <em>Smart Sensors, Actuators and Decision Support Systems for Precision Agriculture</em></p>
+      </div></article>
+    </div>
+  </section>
+  <section class="year">
+    <h2>2021</h2>
+    <div>
+      <article class="pub" data-type="journal" data-year="2021"><div>
+        <h3>Optimization of WD-XRF analytical technique to measure elemental abundance in PM2.5 dust collected on quartz-fibre filter</h3>
+        <p>Gupta S., <strong>Soni P.</strong>, Gupta A. K.</p>
+        <p>Journal article. <em>Atmospheric Pollution Research</em>, 12(3), 345–351 <a href="https://www.sciencedirect.com/science/article/abs/pii/S1309104221000027" target="_blank" rel="noreferrer">View &#8599;</a></p>
+      </div></article>
+      <article class="pub" data-type="journal" data-year="2021"><div>
+        <h3>Effects of COVID-19 lockdown phases in India: an atmospheric perspective</h3>
+        <p><strong>Soni P.</strong></p>
+        <p>Journal article. <em>Environment, Development and Sustainability</em>, 23(8), 12044–12055 <a href="https://doi.org/10.1007/s10668-020-01156-4" target="_blank" rel="noreferrer">DOI &#8599;</a></p>
+      </div></article>
+      <article class="pub" data-type="journal" data-year="2021"><div>
+        <h3>A comparison of regionalization methods in monsoon dominated tropical river basins</h3>
+        <p><strong>Soni P.</strong>, Tripathi S., Srivastava R.</p>
+        <p>Journal article. <em>Journal of Water and Climate Change</em>, 12(5), 1975–1996 <a href="https://doi.org/10.2166/wcc.2021.298" target="_blank" rel="noreferrer">DOI &#8599;</a></p>
+      </div></article>
+    </div>
+  </section>
+  <section class="year">
+    <h2>2019</h2>
+    <div>
+      <article class="pub" data-type="journal" data-year="2019"><div>
+        <h3>Implication of data uncertainty in the detection of surface radiation trends and observational evidence of renewed solar dimming over India</h3>
+        <p><strong>Soni P.</strong>, Srivastava R., Tripathi S.</p>
+        <p>Journal article. <em>Theoretical and Applied Climatology</em>, 137(3), 2663–2680 <a href="https://doi.org/10.1007/s00704-018-2743-7" target="_blank" rel="noreferrer">DOI &#8599;</a></p>
+      </div></article>
+    </div>
+  </section>
+  <section class="year">
+    <h2>2018</h2>
+    <div>
+      <article class="pub" data-type="journal" data-year="2018"><div>
+        <h3>Radiative effects of black carbon aerosols on Indian monsoon: a study using WRF-Chem model</h3>
+        <p><strong>Soni P.</strong>, Tripathi S. N., Srivastava R.</p>
+        <p>Journal article. <em>Theoretical and Applied Climatology</em>, 132(1), 115–134 <a href="https://doi.org/10.1007/s00704-017-2057-1" target="_blank" rel="noreferrer">DOI &#8599;</a></p>
+      </div></article>
+    </div>
+  </section>
+  <section class="year">
+    <h2>2017</h2>
+    <div>
+      <article class="pub" data-type="journal" data-year="2017"><div>
+        <h3>Observational evidence of streamflow trends in India</h3>
+        <p><strong>Soni P.</strong>, Srivastava R., Tripathi S.</p>
+        <p>Journal article. <em>Modelling of Environmental and Water Resources Systems</em></p>
+      </div></article>
+      <article class="pub" data-type="conference" data-year="2017"><div>
+        <h3>Impact of renewed solar dimming on hydrology of river basins in Peninsular India</h3>
+        <p>Srivastava R., <strong>Soni P.</strong>, Tripathi S.</p>
+        <p>Conference paper. <em>AGU Fall Meeting Abstracts</em>, GC23A–1041 <a href="https://ui.adsabs.harvard.edu/abs/2017AGUFMGC23A1041S/abstract" target="_blank" rel="noreferrer">View &#8599;</a></p>
+      </div></article>
+    </div>
+  </section>
+  <section class="year">
+    <h2>2015</h2>
+    <div>
+      <article class="pub" data-type="conference" data-year="2015"><div>
+        <h3>Performance of WRF-Chem model during monsoon season over India</h3>
+        <p><strong>Soni P.</strong>, Tripathi S. N., Srivastava R.</p>
+        <p>Conference paper. <em>Annual Monsoon Workshop Pune</em> <span class="award">Best Poster Award — IITM Pune</span></p>
+      </div></article>
+    </div>
+  </section>
 </main>
 
-<footer class="site-footer">
-  <p>&copy; 2026 Dr. Pramod Soni &nbsp;&bull;&nbsp; Assistant Professor, Civil Engineering, IIT (BHU) Varanasi
-  &nbsp;&bull;&nbsp; <a href="mailto:pramod.civ@iitbhu.ac.in">pramod.civ@iitbhu.ac.in</a></p>
+<footer class="site-footer" id="contact">
+  <div class="foot">
+    <div>
+      <h2>Dr. Pramod Soni</h2>
+      <p>Assistant Professor (Grade-I)<br>Department of Civil Engineering<br>IIT (BHU) Varanasi, India</p>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <ul>
+        <li><a href="mailto:pramod.civ@iitbhu.ac.in">pramod.civ@iitbhu.ac.in</a></li>
+        <li><a href="tel:+919532810930">+91-9532810930</a></li>
+        <li>Office: <a href="tel:+915427165300">0542-716-5300</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Profiles</h3>
+      <ul>
+        <li><a href="cv.html">Curriculum vitae</a></li>
+        <li><a href="https://scholar.google.co.in/citations?user=Ov7VtAYAAAAJ&amp;hl=en" target="_blank" rel="noreferrer">Google Scholar</a></li>
+        <li><a href="https://www.linkedin.com/in/dr-pramod-soni-13a7701a/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+        <li><a href="https://www.iitbhu.ac.in/dept/civ/people/pramodciv" target="_blank" rel="noreferrer">IIT (BHU) profile</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot-end">&copy; 2026 Dr. Pramod Soni</p>
 </footer>
+<script src="site.js"></script>
 </body>
 </html>
-

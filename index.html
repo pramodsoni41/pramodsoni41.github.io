@@ -5,100 +5,75 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Dr. Pramod Soni | Assistant Professor, Civil Engineering, IIT (BHU) Varanasi</title>
   <meta name="description" content="Personal academic website of Dr. Pramod Soni, Assistant Professor (Grade-I) in Civil Engineering at IIT (BHU) Varanasi. Research in hydrology, water resources, and environmental modelling."/>
+  <meta property="og:title" content="Dr. Pramod Soni | Assistant Professor, Civil Engineering, IIT (BHU) Varanasi"/>
+  <meta property="og:description" content="Personal academic website of Dr. Pramod Soni, Assistant Professor (Grade-I) in Civil Engineering at IIT (BHU) Varanasi. Research in hydrology, water resources, and environmental modelling."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content="https://pramodsoni.in/assets/profile/Pramod_Photo.jpg"/>
+  <meta name="theme-color" content="#0a3b43"/>
   <link rel="stylesheet" href="style.css"/>
 </head>
-<body>
-
-<nav class="navbar">
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="navbar" aria-label="Main">
   <div class="wrap nav-inner">
     <a href="index.html" class="nav-brand">Dr. Pramod Soni</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
     </button>
     <div class="nav-links" id="navLinks">
-      <a href="index.html" class="active">Home</a>
-      <a href="Other_Activities.html">Other Activities</a>
+      <a href="index.html" class="active" aria-current="page">Home</a>
       <a href="publications.html">Publications</a>
       <a href="projects.html">Projects</a>
       <a href="teaching.html">Teaching</a>
       <a href="students.html">Students</a>
       <a href="administration.html">Administration</a>
-      <a href="Important_Links.html">Important Links</a>
+      <a href="Other_Activities.html">Activities</a>
+      <a href="Important_Links.html">Resources</a>
     </div>
   </div>
 </nav>
 
-<header class="wrap header">
-  <div class="hero">
-    <div class="hero-flex">
-
-      <div class="hero-text">
-        <h1>Dr. Pramod Soni</h1>
-        <p class="subtitle">Assistant Professor (Grade-I) &mdash; Civil Engineering</p>
-        <p class="meta">IIT (BHU) Varanasi &nbsp;&bull;&nbsp; Varanasi, India</p>
-
-        <div class="links">
-          <a class="link-btn primary" href="cv.html" target="_blank">&#128196; Curriculum Vitae</a>
-          <a class="link-btn" href="https://www.iitbhu.ac.in/dept/civ/people/pramodciv" target="_blank" rel="noreferrer">&#127979; IIT BHU Profile</a>
-          <a class="link-btn" href="https://scholar.google.co.in/citations?user=Ov7VtAYAAAAJ&hl=en" target="_blank" rel="noreferrer">&#128218; Google Scholar</a>
-          <a class="link-btn" href="https://www.linkedin.com/in/dr-pramod-soni-13a7701a/" target="_blank" rel="noreferrer">&#128101; LinkedIn</a>
-          <a class="link-btn" href="https://slcrdss.in/" target="_blank" rel="noreferrer">&#127754; DSS</a>
-          <a class="link-btn" href="https://www.slcrvaranasi.com/" target="_blank" rel="noreferrer">&#127966; SLCR</a>
-          <a class="link-btn" href="rain_forecast.html">&#127783; Rainfall Forecast</a>
-          <a class="link-btn" href="brick-break.html">&#129521; Brick Break Game</a>
-          <a class="link-btn" href="https://pramodsoni.in/omr/" target="_blank" rel="noreferrer">&#128394; OMR</a>
-        </div>
-
-        <div class="contact">
-          <span>&#9993; pramod.civ@iitbhu.ac.in</span>
-          <span>&#128222; +91-9532810930</span>
-          <span>&#128336; Office: 0542-716-5300</span>
-        </div>
+<header class="hero">
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <div>
+      <h1>Dr. Pramod Soni</h1>
+      <p class="role">Assistant Professor (Grade-I), Civil Engineering<br>IIT (BHU) Varanasi</p>
+      <p class="what">Hydrology, hydraulics and river basins, studied with physical models, numerical simulation and machine learning.</p>
+      <div class="go">
+        <a class="btn" href="cv.html">Curriculum vitae</a>
+        <a href="https://scholar.google.co.in/citations?user=Ov7VtAYAAAAJ&amp;hl=en" target="_blank" rel="noreferrer">Google Scholar</a>
+        <a href="https://www.linkedin.com/in/dr-pramod-soni-13a7701a/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="mailto:pramod.civ@iitbhu.ac.in">Email</a>
       </div>
-
-      <div class="hero-photo">
-        <img src="assets/profile/Pramod_Photo.jpg" alt="Dr. Pramod Soni"/>
-      </div>
-
     </div>
+    <div class="disc"><img src="assets/web/portrait.webp" alt="Portrait of Dr. Pramod Soni" width="800" height="1000"/></div>
   </div>
+  <p class="cap">Potential flow past a circular cylinder</p>
 </header>
 
-<!-- Stats bar -->
-<div class="wrap">
-  <div class="stats-bar">
-    <div class="stat-card">
-      <div class="stat-num">45</div>
-      <div class="stat-label">Publications</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-num">10</div>
-      <div class="stat-label">PhD Students</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-num">7</div>
-      <div class="stat-label">Research Projects</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-num">&#8377;20 Cr+</div>
-      <div class="stat-label">Funding Secured</div>
-    </div>
+<div class="facts">
+  <div class="wrap figs">
+    <a href="publications.html"><b>45</b><span>publications</span></a>
+    <a href="students.html"><b>10</b><span>PhD students</span></a>
+    <a href="projects.html"><b>7</b><span>research projects</span></a>
+    <a href="projects.html"><b>&#8377;20 Cr+</b><span>funding secured</span></a>
   </div>
 </div>
 
-<main class="wrap">
+<div class="rain" id="rain" hidden>
+  <div class="wrap"><b id="rainNow"></b><span id="rainSum"></span><a href="rain_forecast.html">Live rainfall dashboard</a></div>
+</div>
 
-  <section class="card">
-    <h2>About</h2>
-    <p>I work in <strong>Hydraulics &amp; Water Resources Engineering (HWRE)</strong> with interests in hydrological and hydraulic modelling,
-    water quality assessment, river systems, climate change impacts, and decision support tools.
-    My research spans atmospheric science, aerosol–climate interactions, remote sensing, GIS, and machine learning applications in environmental sciences.</p>
-  </section>
-
-  <div class="grid">
-    <section class="card">
-      <h2>Research Interests</h2>
-      <ul>
+<main id="main">
+<div class="wrap">
+  <section class="card prose" id="research">
+    <h2>Research</h2>
+    <p>I work in <strong>Hydraulics &amp; Water Resources Engineering (HWRE)</strong> with interests in hydrological and hydraulic modelling, water quality assessment, river systems, climate change impacts, and decision support tools. My research spans atmospheric science, aerosol–climate interactions, remote sensing, GIS, and machine learning applications in environmental sciences.</p>
+    <div class="two">
+      <div>
+        <h3>Interests</h3>
+        <ul>
         <li>Hydrological modelling (SWAT, HEC-RAS, WRF/WRF-Chem)</li>
         <li>River basin planning &amp; decision support systems</li>
         <li>Water quality monitoring and treatment</li>
@@ -106,152 +81,138 @@
         <li>Machine learning in environmental sciences</li>
         <li>Aerosol–climate interactions &amp; atmospheric science</li>
       </ul>
-    </section>
-
-    <section class="card">
-      <h2>Key Highlights</h2>
-      <ul>
+      </div>
+      <div>
+        <h3>Highlights</h3>
+        <ul>
         <li>GIZ-funded Barak River Basin Management Plan (KWMI, DPSIR framework)</li>
         <li>Smart Laboratory on Clean Rivers (SLCR) &mdash; Secretariat &amp; DSS</li>
-        <li>Namami Gange projects totalling Rs. 19.75 Crores</li>
+        <li>Namami Gange projects totalling &#8377;19.75 Crores</li>
         <li>Hydraulic design vetting &amp; consultancy (CPHEEO/IS codes)</li>
         <li>Best Poster Award, IITM Annual Monsoon Workshop, Pune (2015)</li>
       </ul>
-    </section>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="model">
+  <div class="wrap">
+    <h2>The Ganga Basin, in one room</h2>
+    <p>A live physical model of the Ganga Basin on a logarithmic scale, housed in the Ganga Research Laboratory, IIT (BHU) Varanasi. Designed by Dr. Pramod Soni.</p>
+    <a class="btn" href="ganga_model.html">See the model</a>
   </div>
+</section>
 
+<div class="wrap">
   <section class="card">
-    <h2>Highlights</h2>
-    <div class="slider" data-autoplay="true" data-interval="3500">
-      <div class="slides">
-        <div class="slide active"><img src="assets/slideshow/2026-04-13_091853.png" alt="Slide 1"/></div>
-        <div class="slide"><img src="assets/slideshow/2026-03-09_183514.png" alt="Slide 2"/></div>
-        <div class="slide"><img src="assets/slideshow/Slide11.PNG" alt="Slide 3"/></div>
-        <div class="slide"><img src="assets/slideshow/Slide10.PNG" alt="Slide 4"/></div>
-        <div class="slide"><img src="assets/slideshow/Slide8.PNG" alt="Slide 5"/></div>
-        <div class="slide"><img src="assets/slideshow/Slide7.PNG" alt="Slide 6"/></div>
-        <div class="slide"><img src="assets/slideshow/Slide6.PNG" alt="Slide 7"/></div>
-        <div class="slide"><img src="assets/slideshow/Slide5.PNG" alt="Slide 8"/></div>
-        <div class="slide"><img src="assets/slideshow/Slide4.PNG" alt="Slide 9"/></div>
-        <div class="slide"><img src="assets/slideshow/Slide3.PNG" alt="Slide 10"/></div>
-        <div class="slide"><img src="assets/slideshow/Slide2.PNG" alt="Slide 11"/></div>
-        <div class="slide"><img src="assets/slideshow/Slide1.PNG" alt="Slide 12"/></div>
-      </div>
-      <button class="nav prev" aria-label="Previous slide">&#8249;</button>
-      <button class="nav next" aria-label="Next slide">&#8250;</button>
-      <div class="dots">
-        <button class="dot active" aria-label="Go to slide 1"></button>
-        <button class="dot" aria-label="Go to slide 2"></button>
-        <button class="dot" aria-label="Go to slide 3"></button>
-        <button class="dot" aria-label="Go to slide 4"></button>
-        <button class="dot" aria-label="Go to slide 5"></button>
-        <button class="dot" aria-label="Go to slide 6"></button>
-        <button class="dot" aria-label="Go to slide 7"></button>
-        <button class="dot" aria-label="Go to slide 8"></button>
-        <button class="dot" aria-label="Go to slide 9"></button>
-        <button class="dot" aria-label="Go to slide 10"></button>
-        <button class="dot" aria-label="Go to slide 11"></button>
-        <button class="dot" aria-label="Go to slide 12"></button>
-      </div>
+    <h2>Tools and platforms</h2>
+    <div class="course-grid">
+      <a class="course-card" href="teaching.html#labs"><div class="course-name">Virtual hydraulics laboratory</div><div class="course-type">12 interactive experiments that follow the lab-manual procedure.</div></a>
+      <a class="course-card" href="rain_forecast.html"><div class="course-name">Live rainfall dashboard</div><div class="course-type">Real-time disdrometer readings at IIT (BHU) with a machine-learning nowcast.</div></a>
+      <a class="course-card" href="https://slcrdss.in/" target="_blank" rel="noreferrer"><div class="course-name">Decision support system</div><div class="course-type">Water resource management platform built for SLCR.</div></a>
+      <a class="course-card" href="https://www.slcrvaranasi.com/" target="_blank" rel="noreferrer"><div class="course-name">Smart Laboratory on Clean Rivers</div><div class="course-type">The India&ndash;Denmark river laboratory in Varanasi.</div></a>
+      <a class="course-card" href="https://pramodsoni.in/omr/" target="_blank" rel="noreferrer"><div class="course-name">OMR</div><div class="course-type">Optical mark recognition tool.</div></a>
+      <a class="course-card" href="teaching.html#games"><div class="course-name">Simulators and games</div><div class="course-type">11 browser games on hydrology and fluid mechanics.</div></a>
     </div>
   </section>
+  <section class="card">
+    <h2>Recent publications</h2>
+    <div>
+      <article class="pub" data-type="journal" data-year="2026"><div>
+        <h3>Air Pollution and Crop Productivity across Monsoon Agroecosystems: Direct Crop Injury, Aerosol–Rainfall Interactions, and Water-Related Risks</h3>
+        <p>Maurya S., <strong>Soni P.</strong></p>
+        <p>Journal article. <em>Agricultural and Forest Meteorology</em>, Accepted</p>
+      </div></article>
+      <article class="pub" data-type="journal" data-year="2026"><div>
+        <h3>Retrieving electrical conductivity and water temperature from Sentinel-2 imagery using machine learning: application to Indo-Gangetic Rivers of Eastern Uttar Pradesh</h3>
+        <p>Chitravanshi A., <strong>Soni P.</strong></p>
+        <p>Journal article. <em>Water Quality Research Journal</em>, Accepted</p>
+      </div></article>
+      <article class="pub" data-type="journal" data-year="2026"><div>
+        <h3>CMIP6 model ranking and machine learning&ndash;assisted ensemble evaluation using a multi-variable integrated MCDM&ndash;GDM framework</h3>
+        <p>Narahari M., Rawal N. R., <strong>Soni P.</strong>, Maurya S.</p>
+        <p>Journal article. <em>Journal of Water and Climate Change</em>, 17(9), 2578–2595 <a href="https://doi.org/10.2166/wcc.2026.131" target="_blank" rel="noreferrer">DOI &#8599;</a></p>
+      </div></article>
+      <article class="pub" data-type="journal" data-year="2026"><div>
+        <h3>Assessment of High-Resolution Groundwater Storage Anomaly Using Machine Learning Models in the State of Jharkhand</h3>
+        <p>Kumar M., Swargiary D., <strong>Soni P.</strong></p>
+        <p>Journal article. <em>Water Practice &amp; Technology</em>, 21(10), 5889–5909</p>
+      </div></article>
+      <article class="pub" data-type="journal" data-year="2026"><div>
+        <h3>Coupling SWAT simulations with advanced machine learning models for district-level crop yield prediction in the Varuna River Basin</h3>
+        <p>Kushwaha S., Maurya S., <strong>Soni P.</strong></p>
+        <p>Journal article. <em>Journal of Water and Climate Change</em>, jwc2026549</p>
+      </div></article>
+      <a class="btn" href="publications.html">All 45 publications</a>
+    </div>
+  </section>
+</div>
 
-  <div class="grid">
-    <section class="card">
-      <h2>Employment</h2>
-      <div class="item">
-        <span class="period">April 2023 &ndash; Present</span>
-        <h3>Assistant Professor (Grade-I)</h3>
-        <p>IIT (BHU) Varanasi &mdash; Dept. of Civil Engineering</p>
-      </div>
-      <div class="item">
-        <span class="period">Sep 2022 &ndash; April 2023</span>
-        <h3>Assistant Professor</h3>
-        <p>NIT Jamshedpur &mdash; Dept. of Civil Engineering</p>
-      </div>
-      <div class="item">
-        <span class="period">June 2019 &ndash; Sep 2022</span>
-        <h3>Assistant Professor</h3>
-        <p>MNNIT Allahabad, Prayagraj &mdash; Dept. of Civil Engineering</p>
-      </div>
-      <div class="item">
-        <span class="period">Jan 2018 &ndash; June 2019</span>
-        <h3>Assistant Professor</h3>
-        <p>M.B.M. Engineering College, Jodhpur &mdash; TEQIP-III (World Bank)</p>
-      </div>
-      <div class="item">
-        <span class="period">Sep 2011 &ndash; May 2012</span>
-        <h3>DAAD Fellow</h3>
-        <p>KIT-IMK-IFU, Garmisch, Germany</p>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>Education</h2>
-      <div class="item">
-        <span class="period">2012 &ndash; 2018</span>
-        <h3>Ph.D.</h3>
-        <p>IIT Kanpur &mdash; Hydraulics &amp; Water Resources Engineering</p>
-      </div>
-      <div class="item">
-        <span class="period">2010 &ndash; 2012</span>
-        <h3>M.Tech.</h3>
-        <p>IIT Kanpur &mdash; Hydraulics &amp; Water Resources Engineering</p>
-      </div>
-      <div class="item">
-        <span class="period">2006 &ndash; 2010</span>
-        <h3>B.E.</h3>
-        <p>M.B.M. Engineering College, JNVU, Jodhpur &mdash; Civil Engineering</p>
-      </div>
-    </section>
+<section class="reel" aria-labelledby="reelh">
+  <div class="wrap reel-top">
+    <h2 id="reelh">From the projects</h2>
+    <div><button type="button" data-move="-1" aria-label="Previous">&#8249;</button> <button type="button" data-move="1" aria-label="Next">&#8250;</button></div>
   </div>
+  <div class="strip-x" id="strip" tabindex="0" aria-label="Project pictures">
+    <figure><a href="assets/slideshow/Slide2.PNG"><img src="assets/web/Slide2.webp" width="960" height="540" alt="Barak River Basin management plan, funded by GIZ" loading="lazy"/></a><figcaption>Barak River Basin management plan, funded by GIZ</figcaption></figure>
+    <figure><a href="assets/slideshow/Slide5.PNG"><img src="assets/web/Slide5.webp" width="960" height="540" alt="Secretariat for the Smart Laboratory on Clean Rivers, Namami Gange" loading="lazy"/></a><figcaption>Secretariat for the Smart Laboratory on Clean Rivers, Namami Gange</figcaption></figure>
+    <figure><a href="assets/slideshow/Slide4.PNG"><img src="assets/web/Slide4.webp" width="960" height="540" alt="Decision support system for water resource management" loading="lazy"/></a><figcaption>Decision support system for water resource management</figcaption></figure>
+    <figure><a href="assets/slideshow/Slide6.PNG"><img src="assets/web/Slide6.webp" width="960" height="540" alt="Groundwater quality and recharge zones, Mahoba district, Bundelkhand" loading="lazy"/></a><figcaption>Groundwater quality and recharge zones, Mahoba district, Bundelkhand</figcaption></figure>
+    <figure><a href="assets/slideshow/Slide3.PNG"><img src="assets/web/Slide3.webp" width="960" height="540" alt="Regionalization of hydrological model parameters for Indian rivers" loading="lazy"/></a><figcaption>Regionalization of hydrological model parameters for Indian rivers</figcaption></figure>
+    <figure><a href="assets/slideshow/Slide11.PNG"><img src="assets/web/Slide11.webp" width="960" height="540" alt="Raindrop size distribution over Varanasi: WRF against disdrometer" loading="lazy"/></a><figcaption>Raindrop size distribution over Varanasi: WRF against disdrometer</figcaption></figure>
+    <figure><a href="assets/slideshow/Slide8.PNG"><img src="assets/web/Slide8.webp" width="960" height="540" alt="Review of GRACE and GRACE-FO water storage studies over India" loading="lazy"/></a><figcaption>Review of GRACE and GRACE-FO water storage studies over India</figcaption></figure>
+    <figure><a href="assets/slideshow/2026-03-09_183514.png"><img src="assets/web/2026-03-09_183514.webp" width="926" height="796" alt="Air quality in Varanasi and Azamgarh, published in Air Quality, Atmosphere &amp; Health" loading="lazy"/></a><figcaption>Air quality in Varanasi and Azamgarh, published in Air Quality, Atmosphere &amp; Health</figcaption></figure>
+    <figure><a href="assets/slideshow/2026-04-13_091853.png"><img src="assets/web/2026-04-13_091853.webp" width="626" height="718" alt="Urbanization and groundwater forecasting using machine learning" loading="lazy"/></a><figcaption>Urbanization and groundwater forecasting using machine learning</figcaption></figure>
+    <figure><a href="assets/slideshow/Slide10.PNG"><img src="assets/web/Slide10.webp" width="960" height="540" alt="Laboratory and campus facilities" loading="lazy"/></a><figcaption>Laboratory and campus facilities</figcaption></figure>
+    <figure><a href="assets/slideshow/Slide7.PNG"><img src="assets/web/Slide7.webp" width="960" height="540" alt="PhD students" loading="lazy"/></a><figcaption>PhD students</figcaption></figure>
+  </div>
+</section>
 
+<div class="wrap">
   <section class="card">
-    <h2>Recent Publications</h2>
-    <div class="publications">
-      <ol>
-        <li>Maurya S., Soni P. (2026). Air Pollution and Crop Productivity across Monsoon Agroecosystems: Direct Crop Injury, Aerosol&ndash;Rainfall Interactions, and Water-Related Risks. <em>Agricultural and Forest Meteorology</em>, Accepted.</li>
-        <li>Chitravanshi A., Soni P. (2026). Retrieving electrical conductivity and water temperature from Sentinel-2 imagery using machine learning: application to Indo-Gangetic Rivers of Eastern Uttar Pradesh. <em>Water Quality Research Journal</em>, Accepted.</li>
-        <li>Narahari M., Rawal N. R., Soni P., Maurya S. (2026). CMIP6 model ranking and machine learning&ndash;assisted ensemble evaluation using a multi-variable integrated MCDM&ndash;GDM framework. <em>Journal of Water and Climate Change</em>, 17(9), 2578&ndash;2595.</li>
-        <li>Kumar M., Swargiary D., Soni P. (2026). Assessment of High-Resolution Groundwater Storage Anomaly Using Machine Learning Models in the State of Jharkhand. <em>Water Practice &amp; Technology</em>, 21(10), 5889&ndash;5909.</li>
-        <li>Kushwaha S., Maurya S., Soni P. (2026). Coupling SWAT simulations with advanced machine learning models for district-level crop yield prediction in the Varuna River Basin. <em>Journal of Water and Climate Change</em>, jwc2026549.</li>
-      </ol>
-    </div>
-    <p style="margin-top:12px"><a href="publications.html" class="link-btn">View all publications &rarr;</a></p>
-  </section>
-
-  <section class="card">
-    <h2>Physical Models &amp; Exhibits</h2>
-    <div class="item">
-      <h3>Ganga Basin Model</h3>
-      <p>A live physical model of the Ganga Basin on a logarithmic scale, housed in the Ganga Research Laboratory, IIT (BHU) Varanasi. Designed by Dr. Pramod Soni.</p>
-      <p style="margin-top:10px"><a href="ganga_model.html" class="link-btn">View Details &rarr;</a></p>
+    <h2>Career</h2>
+    <div>
+    <div class="tl"><time>April 2023 &ndash; Present</time><div><b>Assistant Professor (Grade-I)</b><span>IIT (BHU) Varanasi &mdash; Dept. of Civil Engineering</span></div></div>
+    <div class="tl"><time>Sep 2022 &ndash; April 2023</time><div><b>Assistant Professor</b><span>NIT Jamshedpur &mdash; Dept. of Civil Engineering</span></div></div>
+    <div class="tl"><time>June 2019 &ndash; Sep 2022</time><div><b>Assistant Professor</b><span>MNNIT Allahabad, Prayagraj &mdash; Dept. of Civil Engineering</span></div></div>
+    <div class="tl"><time>Jan 2018 &ndash; June 2019</time><div><b>Assistant Professor</b><span>M.B.M. Engineering College, Jodhpur &mdash; TEQIP-III (World Bank)</span></div></div>
+    <div class="tl"><time>Sep 2011 &ndash; May 2012</time><div><b>DAAD Fellow</b><span>KIT-IMK-IFU, Garmisch, Germany</span></div></div>
+    <h3 class="sub">Education</h3>
+    <div class="tl"><time>2012 &ndash; 2018</time><div><b>Ph.D.</b><span>IIT Kanpur &mdash; Hydraulics &amp; Water Resources Engineering</span></div></div>
+    <div class="tl"><time>2010 &ndash; 2012</time><div><b>M.Tech.</b><span>IIT Kanpur &mdash; Hydraulics &amp; Water Resources Engineering</span></div></div>
+    <div class="tl"><time>2006 &ndash; 2010</time><div><b>B.E.</b><span>M.B.M. Engineering College, JNVU, Jodhpur &mdash; Civil Engineering</span></div></div>
     </div>
   </section>
-
+</div>
 </main>
 
-<footer class="site-footer">
-  <p>&copy; 2026 Dr. Pramod Soni &nbsp;&bull;&nbsp; Assistant Professor, Civil Engineering, IIT (BHU) Varanasi
-  &nbsp;&bull;&nbsp; <a href="mailto:pramod.civ@iitbhu.ac.in">pramod.civ@iitbhu.ac.in</a></p>
+<footer class="site-footer" id="contact">
+  <div class="foot">
+    <div>
+      <h2>Dr. Pramod Soni</h2>
+      <p>Assistant Professor (Grade-I)<br>Department of Civil Engineering<br>IIT (BHU) Varanasi, India</p>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <ul>
+        <li><a href="mailto:pramod.civ@iitbhu.ac.in">pramod.civ@iitbhu.ac.in</a></li>
+        <li><a href="tel:+919532810930">+91-9532810930</a></li>
+        <li>Office: <a href="tel:+915427165300">0542-716-5300</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Profiles</h3>
+      <ul>
+        <li><a href="cv.html">Curriculum vitae</a></li>
+        <li><a href="https://scholar.google.co.in/citations?user=Ov7VtAYAAAAJ&amp;hl=en" target="_blank" rel="noreferrer">Google Scholar</a></li>
+        <li><a href="https://www.linkedin.com/in/dr-pramod-soni-13a7701a/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+        <li><a href="https://www.iitbhu.ac.in/dept/civ/people/pramodciv" target="_blank" rel="noreferrer">IIT (BHU) profile</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot-end">&copy; 2026 Dr. Pramod Soni</p>
 </footer>
-
-<script>
-// Mobile nav toggle
-document.getElementById('navToggle').addEventListener('click', function () {
-  document.getElementById('navLinks').classList.toggle('open');
-});
-
-// Active nav link
-(function () {
-  const links = document.querySelectorAll('.nav-links a');
-  const current = window.location.pathname.split('/').pop() || 'index.html';
-  links.forEach(a => {
-    if (a.getAttribute('href') === current) a.classList.add('active');
-  });
-})();
-</script>
-<script src="slider.js"></script>
-
+<script src="site.js"></script>
 </body>
 </html>
