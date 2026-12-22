@@ -1,130 +1,57 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Students | Dr. Pramod Soni</title>
-  <link rel="stylesheet" href="style.css"/>
-  <style>
-    .students-hero {
-      background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
-      border-radius: var(--radius);
-      padding: 28px 32px;
-      color: white;
-      margin-bottom: 4px;
-    }
-    .students-hero h1 { color: white; font-size: 1.7rem; margin-bottom: 6px; }
-    .students-hero p  { color: rgba(255,255,255,.82); margin: 0; font-size: .95rem; }
-    .stat-row { display: flex; gap: 28px; margin-top: 16px; flex-wrap: wrap; }
-    .stat-row .n { font-size: 1.6rem; font-weight: 700; color: white; }
-    .stat-row .l { font-size: .75rem; color: rgba(255,255,255,.7); text-transform: uppercase; letter-spacing: .05em; }
-
-    /* Section labels */
-    .section-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: .78rem;
-      font-weight: 700;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      padding: 3px 12px;
-      border-radius: 999px;
-      margin: 16px 0 12px;
-    }
-    .label-phd     { background: #dbeafe; color: #1d4ed8; }
-    .label-mtech   { background: #ede9fe; color: #6d28d9; }
-    .label-btech   { background: #fef9c3; color: #92400e; }
-    .label-ext     { background: #fce7f3; color: #be185d; }
-    .label-ongoing { background: #dcfce7; color: #15803d; }
-    .label-completed { background: #f1f5f9; color: #475569; }
-
-    /* Student cards */
-    .student-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 12px;
-    }
-    .student-card {
-      background: #f8fafc;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 16px 18px;
-      transition: box-shadow .2s, transform .15s;
-    }
-    .student-card:hover { box-shadow: 0 6px 20px rgba(15,23,42,.10); transform: translateY(-2px); }
-    .student-card.ongoing { border-left: 3px solid #059669; }
-    .student-card.completed { border-left: 3px solid #94a3b8; }
-
-    .student-name { font-size: .97rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
-    .student-period {
-      display: inline-block;
-      font-size: .72rem; font-weight: 600;
-      background: #e0f2fe; color: #0369a1;
-      border-radius: 999px; padding: 1px 8px;
-      margin-bottom: 6px;
-    }
-    .student-card.completed .student-period { background: #f1f5f9; color: #64748b; }
-    .student-topic { font-size: .83rem; color: var(--muted); line-height: 1.5; }
-    .student-note  { font-size: .75rem; color: #6d28d9; margin-top: 4px; font-style: italic; }
-
-    /* Compact list for B.Tech */
-    .btech-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-    .btech-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); font-size: .85rem; vertical-align: top; }
-    .btech-table tr:last-child td { border-bottom: none; }
-    .btech-table td:first-child { font-weight: 600; color: var(--text); width: 55%; }
-    .btech-table td:last-child { color: var(--muted); font-size: .8rem; }
-    .btech-table tr:hover td { background: #f8fafc; }
-  </style>
+  <meta name="description" content="Doctoral, master's and undergraduate research supervised in hydrology, water quality and climate."/>
+  <meta property="og:title" content="Students | Dr. Pramod Soni"/>
+  <meta property="og:description" content="Doctoral, master's and undergraduate research supervised in hydrology, water quality and climate."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content="https://pramodsoni.in/assets/profile/Pramod_Photo.jpg"/>
+  <meta name="theme-color" content="#0a3b43"/>
+  <link rel="stylesheet" href="style.css?v=2"/>
 </head>
-<script>
-document.addEventListener('DOMContentLoaded', function(){
-  var links = document.querySelectorAll('.nav-links a');
-  var current = window.location.pathname.split('/').pop() || 'index.html';
-  links.forEach(function(a){ if(a.getAttribute('href')===current) a.classList.add('active'); });
-  document.getElementById('navToggle').addEventListener('click', function(){
-    document.getElementById('navLinks').classList.toggle('open');
-  });
-});
-</script>
-<body>
-<nav class="navbar">
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="navbar" aria-label="Main">
   <div class="wrap nav-inner">
     <a href="index.html" class="nav-brand">Dr. Pramod Soni</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
     </button>
     <div class="nav-links" id="navLinks">
       <a href="index.html">Home</a>
-      <a href="Other_Activities.html">Other Activities</a>
       <a href="publications.html">Publications</a>
       <a href="projects.html">Projects</a>
       <a href="teaching.html">Teaching</a>
-      <a href="students.html">Students</a>
+      <a href="students.html" class="active" aria-current="page">Students</a>
       <a href="administration.html">Administration</a>
-      <a href="Important_Links.html">Important Links</a>
+      <a href="Other_Activities.html">Activities</a>
+      <a href="Important_Links.html">Resources</a>
     </div>
   </div>
 </nav>
 
-<main class="wrap">
-
-  <div class="students-hero">
-    <h1>Students Supervised</h1>
-    <p>Department of Civil Engineering &nbsp;&bull;&nbsp; IIT (BHU) Varanasi</p>
-    <div class="stat-row">
-      <div><div class="n">8</div><div class="l">PhD Ongoing</div></div>
-      <div><div class="n">2</div><div class="l">PhD Completed</div></div>
-      <div><div class="n">16+</div><div class="l">M.Tech.</div></div>
-      <div><div class="n">30+</div><div class="l">B.Tech. Projects</div></div>
+<header class="page-head">
+  <div class="wrap">
+    <h1>Students</h1>
+    <p>Doctoral, master's and undergraduate research supervised in hydrology, water quality and climate.</p>
+    <div class="figs">
+      <div><b>8</b><span>PhD ongoing</span></div>
+      <div><b>2</b><span>PhD completed</span></div>
+      <div><b>16+</b><span>M.Tech.</span></div>
+      <div><b>30+</b><span>B.Tech. projects</span></div>
     </div>
   </div>
+</header>
 
+<main class="wrap" id="main">
   <!-- ── Ph.D. ─────────────────────────────── -->
   <section class="card">
     <h2>Ph.D. Students</h2>
 
-    <span class="section-label label-phd label-ongoing">&#9679; Ongoing</span>
+    <span class="section-label label-phd label-ongoing">Ongoing</span>
     <div class="student-grid">
       <div class="student-card ongoing">
         <div class="student-name">Saurabh Maurya</div>
@@ -170,7 +97,7 @@ document.addEventListener('DOMContentLoaded', function(){
       </div>
     </div>
 
-    <span class="section-label label-phd label-completed" style="margin-top:18px;">&#10003; Completed</span>
+    <span class="section-label label-phd label-completed">Completed</span>
     <div class="student-grid">
       <div class="student-card completed">
         <div class="student-name">Dr. Megavath Narahari</div>
@@ -191,7 +118,7 @@ document.addEventListener('DOMContentLoaded', function(){
   <section class="card">
     <h2>M.Tech. Students</h2>
 
-    <span class="section-label label-mtech label-ongoing">&#9679; Ongoing</span>
+    <span class="section-label label-mtech label-ongoing">Ongoing</span>
     <div class="student-grid">
       <div class="student-card ongoing">
         <div class="student-name">Sampat Meena</div>
@@ -210,7 +137,7 @@ document.addEventListener('DOMContentLoaded', function(){
       </div>
     </div>
 
-    <span class="section-label label-mtech label-completed" style="margin-top:18px;">&#10003; Completed</span>
+    <span class="section-label label-mtech label-completed">Completed</span>
     <div class="student-grid">
       <div class="student-card completed">
         <div class="student-name">Shailesh Kushwaha</div>
@@ -288,7 +215,7 @@ document.addEventListener('DOMContentLoaded', function(){
   <section class="card">
     <h2>B.Tech. Projects</h2>
 
-    <span class="section-label label-btech label-ongoing">&#9679; 2025–26</span>
+    <span class="section-label label-btech label-ongoing">2025–26</span>
     <table class="btech-table">
       <tr><td>Harshit Patel (24065047)</td><td>Dam Break Analysis using HEC-RAS</td></tr>
       <tr><td>Abhyudaya Singh (24065008)</td><td>Inland River Water Quality Modeling</td></tr>
@@ -306,7 +233,7 @@ document.addEventListener('DOMContentLoaded', function(){
       <tr><td>Mayank Singh (23065124)</td><td>Sub-daily Rainfall Analysis over Varuna River Basin</td></tr>
     </table>
 
-    <span class="section-label label-btech label-completed" style="margin-top:18px;">&#10003; 2024–25</span>
+    <span class="section-label label-btech label-completed">2024–25</span>
     <table class="btech-table">
       <tr><td>Nitish Kumar Maurya (20065067), Umesh Harsana (20065109)</td><td>River Meandering Analysis Project</td></tr>
       <tr><td>Dinesh Singh, Harshit Bangari, Bhuvnesh Gaur</td><td>Flood Risk Zone Mapping using ArcGIS</td></tr>
@@ -317,7 +244,7 @@ document.addEventListener('DOMContentLoaded', function(){
       <tr><td>Shridhar Kumar (21065100)</td><td>Application of ANN in Rainfall–Runoff Modeling</td></tr>
     </table>
 
-    <span class="section-label label-btech label-completed" style="margin-top:18px;">&#10003; 2020–2022</span>
+    <span class="section-label label-btech label-completed">2020–2022</span>
     <table class="btech-table">
       <tr><td>Mahesh Chandra Verma, Nishant Rai, Balram Yogi, Kuldeep Bhamu (2020)</td><td>Impact of Climate Change on Water Resources using ANN</td></tr>
       <tr><td>Anitya Sagar, Pulkit Garg, Abhay Singh, Umesh Karna (2021)</td><td>Design of Rainwater Harvesting Structure for MNNIT Allahabad Campus</td></tr>
@@ -341,10 +268,32 @@ document.addEventListener('DOMContentLoaded', function(){
 
 </main>
 
-<footer class="site-footer">
-  <p>&copy; 2026 Dr. Pramod Soni &nbsp;&bull;&nbsp; Assistant Professor, Civil Engineering, IIT (BHU) Varanasi
-  &nbsp;&bull;&nbsp; <a href="mailto:pramod.civ@iitbhu.ac.in">pramod.civ@iitbhu.ac.in</a></p>
+<footer class="site-footer" id="contact">
+  <div class="foot">
+    <div>
+      <h2>Dr. Pramod Soni</h2>
+      <p>Assistant Professor (Grade-I)<br>Department of Civil Engineering<br>IIT (BHU) Varanasi, India</p>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <ul>
+        <li><a href="mailto:pramod.civ@iitbhu.ac.in">pramod.civ@iitbhu.ac.in</a></li>
+        <li><a href="tel:+919532810930">+91-9532810930</a></li>
+        <li>Office: <a href="tel:+915427165300">0542-716-5300</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Profiles</h3>
+      <ul>
+        <li><a href="cv.html">Curriculum vitae</a></li>
+        <li><a href="https://scholar.google.co.in/citations?user=Ov7VtAYAAAAJ&amp;hl=en" target="_blank" rel="noreferrer">Google Scholar</a></li>
+        <li><a href="https://www.linkedin.com/in/dr-pramod-soni-13a7701a/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+        <li><a href="https://www.iitbhu.ac.in/dept/civ/people/pramodciv" target="_blank" rel="noreferrer">IIT (BHU) profile</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot-end">&copy; 2026 Dr. Pramod Soni</p>
 </footer>
+<script src="site.js?v=2"></script>
 </body>
 </html>
-

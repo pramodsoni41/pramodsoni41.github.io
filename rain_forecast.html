@@ -5,16 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Live Rain Dashboard | Dr. Pramod Soni</title>
   <meta name="description" content="Live disdrometer rainfall dashboard: real-time ML nowcast with probability band, GFS 3-day outlook, daily & weekly rainfall, and drop-size distribution."/>
-  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="style.css?v=2"/>
   <style>
     :root{
       --rf-bg:#f6f8fb; --rf-card:#fff; --rf-line:#e5e9f0; --rf-ink:#0f172a; --rf-mut:#64748b;
-      --rf-soft:#f1f5f9; --rf-blue:#2563eb; --rf-amber:#ea7317; --rf-grid:#eef2f7;
+      --rf-soft:#f1f5f9; --rf-blue:#0b6570; --rf-amber:#ea7317; --rf-grid:#eef2f7;
       --rf-shadow:0 1px 3px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.05);
-    }
-    @media (prefers-color-scheme:dark){
-      :root{--rf-bg:#0b1220; --rf-card:#131c2e; --rf-line:#243046; --rf-ink:#e8edf6; --rf-mut:#93a1b8;
-        --rf-soft:#0f1829; --rf-grid:#1c2740; --rf-shadow:0 1px 3px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);}
     }
     .rf-wrap{max-width:1080px;margin:0 auto;padding:8px 16px 48px}
     .rf-title{font-size:1.9rem;font-weight:800;color:var(--rf-ink);margin:10px 0 2px;letter-spacing:-.01em}
@@ -56,13 +52,13 @@
     <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
     <div class="nav-links" id="navLinks">
       <a href="index.html">Home</a>
-      <a href="Other_Activities.html">Other Activities</a>
       <a href="publications.html">Publications</a>
       <a href="projects.html">Projects</a>
       <a href="teaching.html">Teaching</a>
       <a href="students.html">Students</a>
       <a href="administration.html">Administration</a>
-      <a href="Important_Links.html">Important Links</a>
+      <a href="Other_Activities.html">Activities</a>
+      <a href="Important_Links.html">Resources</a>
       <a href="rain_forecast.html" class="active">Live Rain</a>
     </div>
   </div>
@@ -70,7 +66,7 @@
 
 <div class="rf-wrap">
   <h2 class="sr-only">Live rainfall dashboard: ML nowcast, GFS outlook, daily and weekly totals, and drop-size distribution.</h2>
-  <div class="rf-title">🌧️ Live Rainfall Dashboard</div>
+  <div class="rf-title">Live Rainfall Dashboard</div>
   <p class="rf-sub">Thies LNM disdrometer at IIT (BHU) Varanasi &mdash; real-time machine-learning nowcast, GFS outlook, rainfall history, and drop-size distribution.</p>
   <div class="rf-live"><span class="rf-pulse"></span><span id="rf-updated">connecting…</span></div>
 

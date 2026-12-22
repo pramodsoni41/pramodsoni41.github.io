@@ -1,125 +1,46 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Ganga Basin Model | Dr. Pramod Soni</title>
-  <link rel="stylesheet" href="style.css"/>
-  <style>
-    .model-hero {
-      background: linear-gradient(135deg, #1f3c88 0%, #2563eb 100%);
-      border-radius: 18px;
-      padding: 28px;
-      margin-top: 16px;
-      color: white;
-      border: none;
-    }
-    .model-hero h1 { margin: 0 0 8px; font-size: 1.9rem; color: white; }
-    .model-hero .badge {
-      display: inline-block;
-      background: rgba(255,255,255,0.18);
-      border: 1px solid rgba(255,255,255,0.35);
-      border-radius: 999px;
-      padding: 3px 14px;
-      font-size: 0.85rem;
-      margin-bottom: 10px;
-    }
-    .model-hero p { color: rgba(255,255,255,0.82); margin: 4px 0 0; }
-
-    .team-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-top: 12px;
-    }
-    .team-card {
-      background: #f8fafc;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 16px;
-    }
-    .team-card h3 { margin: 0 0 6px; font-size: 0.95rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-    .team-card p { margin: 0; font-size: 1rem; }
-    .team-card .role { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
-
-    .facts-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-top: 12px;
-    }
-    @media (max-width: 640px) { .facts-grid { grid-template-columns: 1fr; } }
-
-    .gallery-placeholder {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-    .gallery-slot {
-      background: #f1f5f9;
-      border: 2px dashed var(--line);
-      border-radius: 12px;
-      height: 160px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    .spec-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-    .spec-table td { padding: 9px 10px; border-bottom: 1px solid #e5e7eb; }
-    .spec-table tr:last-child td { border-bottom: none; }
-    .spec-table td:first-child { color: var(--muted); font-size: 0.9rem; white-space: nowrap; width: 140px; }
-    .spec-table td:last-child { font-weight: 500; }
-  </style>
+  <meta name="description" content="A live physical model of the whole basin on a logarithmic scale, at the Ganga Research Laboratory, IIT (BHU) Varanasi."/>
+  <meta property="og:title" content="Ganga Basin Model | Dr. Pramod Soni"/>
+  <meta property="og:description" content="A live physical model of the whole basin on a logarithmic scale, at the Ganga Research Laboratory, IIT (BHU) Varanasi."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content="https://pramodsoni.in/assets/profile/Pramod_Photo.jpg"/>
+  <meta name="theme-color" content="#0a3b43"/>
+  <link rel="stylesheet" href="style.css?v=2"/>
 </head>
-<script>
-(function () {
-  var links = document.querySelectorAll('.nav-links a');
-  var current = window.location.pathname.split('/').pop() || 'index.html';
-  links.forEach(function(a){ if(a.getAttribute('href')===current) a.classList.add('active'); });
-})();
-document.addEventListener('DOMContentLoaded', function(){
-  document.getElementById('navToggle').addEventListener('click', function(){
-    document.getElementById('navLinks').classList.toggle('open');
-  });
-});
-</script>
-<body>
-<nav class="navbar">
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="navbar" aria-label="Main">
   <div class="wrap nav-inner">
     <a href="index.html" class="nav-brand">Dr. Pramod Soni</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
     </button>
     <div class="nav-links" id="navLinks">
       <a href="index.html">Home</a>
-      <a href="Other_Activities.html">Other Activities</a>
       <a href="publications.html">Publications</a>
-      <a href="projects.html">Projects</a>
+      <a href="projects.html" class="active" aria-current="page">Projects</a>
       <a href="teaching.html">Teaching</a>
       <a href="students.html">Students</a>
       <a href="administration.html">Administration</a>
-      <a href="Important_Links.html">Important Links</a>
+      <a href="Other_Activities.html">Activities</a>
+      <a href="Important_Links.html">Resources</a>
     </div>
   </div>
 </nav>
 
-<main class="wrap">
-
-  <p style="margin-bottom:0; font-size:0.9rem;">
-    <a href="projects.html">&#8592; Back to Projects</a>
-  </p>
-
-  <!-- Hero -->
-  <div class="model-hero">
-    <span class="badge">Physical Model &nbsp;·&nbsp; Logarithmic Scale</span>
+<header class="page-head">
+  <div class="wrap">
     <h1>Ganga Basin Model</h1>
-    <p>Live basin model &nbsp;·&nbsp; Ganga Research Laboratory, IIT (BHU) Varanasi</p>
+    <p>A live physical model of the whole basin on a logarithmic scale, at the Ganga Research Laboratory, IIT (BHU) Varanasi. <a href="projects.html">Back to projects</a></p>
   </div>
+</header>
 
+<main class="wrap" id="main">
   <!-- About the Ganga Basin -->
   <section class="card">
     <h2>About the Ganga Basin</h2>
@@ -136,7 +57,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </p>
     <div class="facts-grid">
       <div>
-        <h3 style="margin:0 0 8px; font-size:1rem; color:#1f3c88;">Basin Facts</h3>
+        <h3>Basin Facts</h3>
         <table class="spec-table">
           <tr><td>Origin</td><td>Gangotri Glacier, Uttarakhand</td></tr>
           <tr><td>Length</td><td>~2,525 km</td></tr>
@@ -146,7 +67,7 @@ document.addEventListener('DOMContentLoaded', function(){
         </table>
       </div>
       <div>
-        <h3 style="margin:0 0 8px; font-size:1rem; color:#1f3c88;">Major Tributaries</h3>
+        <h3>Major Tributaries</h3>
         <table class="spec-table">
           <tr><td>Right bank</td><td>Yamuna, Chambal, Betwa, Son</td></tr>
           <tr><td>Left bank</td><td>Ghaghra, Gandak, Kosi, Mahananda</td></tr>
@@ -157,7 +78,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
   </section>
 
-  <!-- About the Model -->
+<!-- About the Model -->
   <section class="card">
     <h2>About the Model</h2>
     <p>
@@ -172,7 +93,7 @@ document.addEventListener('DOMContentLoaded', function(){
       stakeholders to intuitively understand the spatial organisation of the basin, tributary junctions,
       flood plains, and the broader hydrological landscape.
     </p>
-    <table class="spec-table" style="margin-top:14px;">
+    <table class="spec-table">
       <tr><td>Scale type</td><td>Logarithmic Scale</td></tr>
       <tr><td>Model type</td><td>Live Ganga Basin Model</td></tr>
       <tr><td>River system</td><td>Full Ganga Basin (including major tributaries)</td></tr>
@@ -180,7 +101,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </table>
   </section>
 
-  <!-- Team -->
+<!-- Team -->
   <section class="card">
     <h2>Team</h2>
     <div class="team-grid">
@@ -189,62 +110,54 @@ document.addEventListener('DOMContentLoaded', function(){
         <p><strong>Dr. Pramod Soni</strong></p>
         <p class="role">Assistant Professor (Grade-I), Department of Civil Engineering, IIT (BHU) Varanasi</p>
       </div>
-      <div class="team-card">
-        <h3>Printer / Fabricator</h3>
-        
-          <p style="color:var(--muted); font-style:italic;">To be updated</p>
-        
-      </div>
-      <div class="team-card">
-        <h3>Painter</h3>
-        
-          <p style="color:var(--muted); font-style:italic;">To be updated</p>
-        
-      </div>
-    </div>
+
+</div>
   </section>
 
-  <!-- Photo Gallery -->
+<!-- Photo Gallery -->
   <section class="card">
     <h2>Photo Gallery</h2>
-    
-      <div class="gallery-placeholder">
-        
-          <img src="assets/ganga_model/2026-05-01_125945.png" alt="Perspective view — full Ganga Basin model"
-               style="width:100%; border-radius:10px; object-fit:cover; height:200px; border:1px solid var(--line);">
-        
-          <img src="assets/ganga_model/2026-05-01_125957.png" alt="Top-angle view showing basin extent"
-               style="width:100%; border-radius:10px; object-fit:cover; height:200px; border:1px solid var(--line);">
-        
-          <img src="assets/ganga_model/2026-05-01_130004.png" alt="South-facing perspective"
-               style="width:100%; border-radius:10px; object-fit:cover; height:200px; border:1px solid var(--line);">
-        
-          <img src="assets/ganga_model/2026-05-01_130011.png" alt="Elevation profile — side view"
-               style="width:100%; border-radius:10px; object-fit:cover; height:200px; border:1px solid var(--line);">
-        
-          <img src="assets/ganga_model/2026-05-01_130020.png" alt="Top-down view — river network and drainage"
-               style="width:100%; border-radius:10px; object-fit:cover; height:200px; border:1px solid var(--line);">
 
-          <img src="assets/ganga_model/ganga_model_new1.jpg" alt="Close-up perspective of Ganga Basin model with terrain detail"
-               style="width:100%; border-radius:10px; object-fit:cover; height:200px; border:1px solid var(--line);">
+<div class="gallery">
+      <img src="assets/ganga_model/ganga_model_new1.jpg" alt="Close-up perspective of Ganga Basin model with terrain detail" loading="lazy">
+      <img src="assets/ganga_model/ganga_model_new2.jpg" alt="Full overhead view of Ganga Basin model showing drainage network" loading="lazy">
+      <img src="assets/ganga_model/2026-05-01_125945.png" alt="Perspective view — full Ganga Basin model" loading="lazy">
+      <img src="assets/ganga_model/2026-05-01_125957.png" alt="Top-angle view showing basin extent" loading="lazy">
+      <img src="assets/ganga_model/2026-05-01_130004.png" alt="South-facing perspective" loading="lazy">
+      <img src="assets/ganga_model/2026-05-01_130011.png" alt="Elevation profile — side view" loading="lazy">
+      <img src="assets/ganga_model/2026-05-01_130020.png" alt="Top-down view — river network and drainage" loading="lazy">
+    </div>
 
-          <img src="assets/ganga_model/ganga_model_new2.jpg" alt="Full overhead view of Ganga Basin model showing drainage network"
-               style="width:100%; border-radius:10px; object-fit:cover; height:200px; border:1px solid var(--line);">
-
-      </div>
-    
-  </section>
+</section>
 
 </main>
 
-<footer class="wrap footer">
-  <small>© Dr. Pramod Soni</small>
+<footer class="site-footer" id="contact">
+  <div class="foot">
+    <div>
+      <h2>Dr. Pramod Soni</h2>
+      <p>Assistant Professor (Grade-I)<br>Department of Civil Engineering<br>IIT (BHU) Varanasi, India</p>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <ul>
+        <li><a href="mailto:pramod.civ@iitbhu.ac.in">pramod.civ@iitbhu.ac.in</a></li>
+        <li><a href="tel:+919532810930">+91-9532810930</a></li>
+        <li>Office: <a href="tel:+915427165300">0542-716-5300</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Profiles</h3>
+      <ul>
+        <li><a href="cv.html">Curriculum vitae</a></li>
+        <li><a href="https://scholar.google.co.in/citations?user=Ov7VtAYAAAAJ&amp;hl=en" target="_blank" rel="noreferrer">Google Scholar</a></li>
+        <li><a href="https://www.linkedin.com/in/dr-pramod-soni-13a7701a/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+        <li><a href="https://www.iitbhu.ac.in/dept/civ/people/pramodciv" target="_blank" rel="noreferrer">IIT (BHU) profile</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot-end">&copy; 2026 Dr. Pramod Soni</p>
 </footer>
-
-
-<footer class="site-footer">
-  <p>&copy; 2026 Dr. Pramod Soni &nbsp;&bull;&nbsp; Assistant Professor, Civil Engineering, IIT (BHU) Varanasi
-  &nbsp;&bull;&nbsp; <a href="mailto:pramod.civ@iitbhu.ac.in">pramod.civ@iitbhu.ac.in</a></p>
-</footer>
+<script src="site.js?v=2"></script>
 </body>
 </html>

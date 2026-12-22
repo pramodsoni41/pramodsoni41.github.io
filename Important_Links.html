@@ -3,140 +3,50 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Important Links | Dr. Pramod Soni</title>
-  <link rel="stylesheet" href="style.css"/>
-  <style>
-    .links-hero {
-      background: linear-gradient(135deg, #134e4a 0%, #0d9488 100%);
-      border-radius: var(--radius);
-      padding: 28px 32px;
-      color: white;
-      margin-bottom: 4px;
-    }
-    .links-hero h1 { color: white; font-size: 1.7rem; margin-bottom: 6px; }
-    .links-hero p  { color: rgba(255,255,255,.82); margin: 0; font-size: .95rem; }
-    .stat-row { display: flex; gap: 28px; margin-top: 16px; flex-wrap: wrap; }
-    .stat-row .n { font-size: 1.6rem; font-weight: 700; color: white; }
-    .stat-row .l { font-size: .75rem; color: rgba(255,255,255,.7); text-transform: uppercase; letter-spacing: .05em; }
-
-    .section-label-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: .75rem;
-      font-weight: 700;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      padding: 3px 12px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-    }
-    .label-tools   { background: #dbeafe; color: #1d4ed8; }
-    .label-data    { background: #dcfce7; color: #15803d; }
-    .label-models  { background: #ede9fe; color: #6d28d9; }
-    .label-standards { background: #fef9c3; color: #92400e; }
-    .label-content { background: #fce7f3; color: #9d174d; }
-    .label-fun     { background: #ffedd5; color: #c2410c; }
-
-    .tetris-frame {
-      width: 100%;
-      border: none;
-      border-radius: 10px;
-      background: #101418;
-      display: block;
-      min-height: 520px;
-    }
-
-    .link-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--line);
-      text-decoration: none;
-      color: inherit;
-      transition: background .12s;
-    }
-    .link-item:last-child { border-bottom: none; }
-    .link-icon {
-      font-size: 1.3rem;
-      flex-shrink: 0;
-      margin-top: 2px;
-      width: 28px;
-      text-align: center;
-    }
-    .link-body { flex: 1; min-width: 0; }
-    .link-title {
-      font-size: .93rem;
-      font-weight: 600;
-      color: var(--accent);
-      line-height: 1.4;
-      text-decoration: none;
-    }
-    .link-title:hover { text-decoration: underline; }
-    .link-desc {
-      font-size: .82rem;
-      color: var(--muted);
-      margin-top: 3px;
-      line-height: 1.5;
-    }
-    .link-arrow {
-      font-size: .75rem;
-      color: var(--muted);
-      flex-shrink: 0;
-      margin-top: 4px;
-    }
-  </style>
+  <title>Resources | Dr. Pramod Soni</title>
+  <meta name="description" content="Lecture material, data sources, modelling software and design standards for water resources engineering."/>
+  <meta property="og:title" content="Resources | Dr. Pramod Soni"/>
+  <meta property="og:description" content="Lecture material, data sources, modelling software and design standards for water resources engineering."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content="https://pramodsoni.in/assets/profile/Pramod_Photo.jpg"/>
+  <meta name="theme-color" content="#0a3b43"/>
+  <link rel="stylesheet" href="style.css?v=2"/>
 </head>
-<script>
-document.addEventListener('DOMContentLoaded', function(){
-  var links = document.querySelectorAll('.nav-links a');
-  var current = window.location.pathname.split('/').pop() || 'index.html';
-  links.forEach(function(a){ if(a.getAttribute('href')===current) a.classList.add('active'); });
-  document.getElementById('navToggle').addEventListener('click', function(){
-    document.getElementById('navLinks').classList.toggle('open');
-  });
-});
-</script>
-<body>
-<nav class="navbar">
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="navbar" aria-label="Main">
   <div class="wrap nav-inner">
     <a href="index.html" class="nav-brand">Dr. Pramod Soni</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
     </button>
     <div class="nav-links" id="navLinks">
       <a href="index.html">Home</a>
-      <a href="Other_Activities.html">Other Activities</a>
       <a href="publications.html">Publications</a>
       <a href="projects.html">Projects</a>
       <a href="teaching.html">Teaching</a>
       <a href="students.html">Students</a>
       <a href="administration.html">Administration</a>
-      <a href="Important_Links.html">Important Links</a>
+      <a href="Other_Activities.html">Activities</a>
+      <a href="Important_Links.html" class="active" aria-current="page">Resources</a>
     </div>
   </div>
 </nav>
 
-<main class="wrap">
-
-  <div class="links-hero">
-    <h1>Important Links</h1>
-    <p>Department of Civil Engineering &nbsp;&bull;&nbsp; IIT (BHU) Varanasi</p>
-    <div class="stat-row">
-      <div><div class="n">6</div><div class="l">Categories</div></div>
-      <div><div class="n">20+</div><div class="l">Curated Resources</div></div>
-      <div><div class="n">Free</div><div class="l">Open Access</div></div>
-    </div>
+<header class="page-head">
+  <div class="wrap">
+    <h1>Resources</h1>
+    <p>Lecture material, data sources, modelling software and design standards for water resources engineering.</p>
   </div>
+</header>
 
+<main class="wrap" id="main">
   <!-- My Content -->
-  <section class="card" style="margin-top:16px;">
+  <section class="card">
     <h2>My Content</h2>
-    <span class="section-label-link label-content">Lecture &amp; Teaching Material</span>
 
     <div class="link-item">
-      <div class="link-icon">📊</div>
+      
       <div class="link-body">
         <a class="link-title" href="https://docs.google.com/presentation/d/1bTTts_oZ6PT7v4YZQq_dh4Df0uhkq8AT/edit?usp=sharing&ouid=101185824637306476048&rtpof=true&sd=true" target="_blank" rel="noreferrer">
           Presentation and Lecture Material
@@ -147,7 +57,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
 
     <div class="link-item">
-      <div class="link-icon">💻</div>
+      
       <div class="link-body">
         <a class="link-title" href="https://github.com/pramodsoni41/watershed_delineation_python" target="_blank" rel="noreferrer">
           Watershed Delineation using Python (pysheds) — GitHub
@@ -161,10 +71,9 @@ document.addEventListener('DOMContentLoaded', function(){
   <!-- Watershed & Hydro Tools -->
   <section class="card">
     <h2>Watershed Delineation &amp; Hydro Tools</h2>
-    <span class="section-label-link label-tools">GIS &amp; Spatial Tools</span>
 
     <div class="link-item">
-      <div class="link-icon">🌍</div>
+      
       <div class="link-body">
         <a class="link-title" href="https://mghydro.com/watersheds/" target="_blank" rel="noreferrer">
           HydroSHEDS / MG Hydro – Watershed Delineation
@@ -175,7 +84,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
 
     <div class="link-item">
-      <div class="link-icon">💧</div>
+      
       <div class="link-body">
         <a class="link-title" href="https://global-surface-water.appspot.com/map" target="_blank" rel="noreferrer">
           Global Surface Water Explorer (JRC)
@@ -186,7 +95,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
 
     <div class="link-item">
-      <div class="link-icon">🗺️</div>
+      
       <div class="link-body">
         <a class="link-title" href="https://qgis.org/en/site/" target="_blank" rel="noreferrer">
           QGIS (Free &amp; Open Source GIS)
@@ -197,7 +106,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
 
     <div class="link-item">
-      <div class="link-icon">🛰️</div>
+      
       <div class="link-body">
         <a class="link-title" href="https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1-arc-second-global" target="_blank" rel="noreferrer">
           SRTM DEM (USGS EROS) — 1 Arc-Second Global
@@ -211,10 +120,9 @@ document.addEventListener('DOMContentLoaded', function(){
   <!-- Meteorological Data -->
   <section class="card">
     <h2>Meteorological Data (India &amp; Global)</h2>
-    <span class="section-label-link label-data">Climate &amp; Rainfall Data</span>
 
     <div class="link-item">
-      <div class="link-icon">🌧️</div>
+      
       <div class="link-body">
         <a class="link-title" href="https://imdlib.readthedocs.io/en/latest/" target="_blank" rel="noreferrer">
           IMDLib – Python Library for IMD Gridded Data
@@ -225,7 +133,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
 
     <div class="link-item">
-      <div class="link-icon">☁️</div>
+      
       <div class="link-body">
         <a class="link-title" href="https://cds.climate.copernicus.eu/" target="_blank" rel="noreferrer">
           Copernicus Climate Data Store (ERA5)
@@ -236,7 +144,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
 
     <div class="link-item">
-      <div class="link-icon">🌧️</div>
+      
       <div class="link-body">
         <a class="link-title" href="https://gpm.nasa.gov/data" target="_blank" rel="noreferrer">
           NASA GPM Data Portal (IMERG)
@@ -247,7 +155,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
 
     <div class="link-item">
-      <div class="link-icon">🌡️</div>
+      
       <div class="link-body">
         <a class="link-title" href="https://power.larc.nasa.gov/" target="_blank" rel="noreferrer">
           NASA POWER
@@ -261,10 +169,9 @@ document.addEventListener('DOMContentLoaded', function(){
   <!-- Remote Sensing -->
   <section class="card">
     <h2>Remote Sensing &amp; Land Use / Land Cover</h2>
-    <span class="section-label-link label-models">Satellite &amp; GEE</span>
 
     <div class="link-item">
-      <div class="link-icon">🌐</div>
+      
       <div class="link-body">
         <a class="link-title" href="https://earthengine.google.com/" target="_blank" rel="noreferrer">
           Google Earth Engine (GEE)
@@ -275,7 +182,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
 
     <div class="link-item">
-      <div class="link-icon">🛰️</div>
+      
       <div class="link-body">
         <a class="link-title" href="https://earthexplorer.usgs.gov/" target="_blank" rel="noreferrer">
           USGS EarthExplorer
@@ -286,7 +193,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
 
     <div class="link-item">
-      <div class="link-icon">🛰️</div>
+      
       <div class="link-body">
         <a class="link-title" href="https://dataspace.copernicus.eu/" target="_blank" rel="noreferrer">
           Copernicus Data Space (Sentinel)
@@ -300,10 +207,9 @@ document.addEventListener('DOMContentLoaded', function(){
   <!-- Hydrological / Hydraulic Modelling -->
   <section class="card">
     <h2>Hydrological &amp; Hydraulic Modelling</h2>
-    <span class="section-label-link label-models">Simulation Software</span>
 
     <div class="link-item">
-      <div class="link-icon">🌊</div>
+      
       <div class="link-body">
         <a class="link-title" href="https://www.hec.usace.army.mil/software/hec-ras/" target="_blank" rel="noreferrer">
           HEC-RAS (USACE)
@@ -314,7 +220,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
 
     <div class="link-item">
-      <div class="link-icon">💧</div>
+      
       <div class="link-body">
         <a class="link-title" href="https://swat.tamu.edu/" target="_blank" rel="noreferrer">
           SWAT (Soil &amp; Water Assessment Tool)
@@ -325,7 +231,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
 
     <div class="link-item">
-      <div class="link-icon">🧪</div>
+      
       <div class="link-body">
         <a class="link-title" href="https://www.epa.gov/water-research/storm-water-management-model-swmm" target="_blank" rel="noreferrer">
           EPA SWMM
@@ -339,10 +245,9 @@ document.addEventListener('DOMContentLoaded', function(){
   <!-- Standards & References -->
   <section class="card">
     <h2>Design Standards &amp; Reference Manuals</h2>
-    <span class="section-label-link label-standards">Codes, IS &amp; IRC Standards</span>
 
     <div class="link-item">
-      <div class="link-icon">📘</div>
+      
       <div class="link-body">
         <a class="link-title" href="https://cpcb.nic.in/" target="_blank" rel="noreferrer">
           CPCB (Central Pollution Control Board)
@@ -353,7 +258,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
 
     <div class="link-item">
-      <div class="link-icon">📗</div>
+      
       <div class="link-body">
         <a class="link-title" href="https://bis.gov.in/" target="_blank" rel="noreferrer">
           BIS Standards Portal
@@ -364,7 +269,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
 
     <div class="link-item">
-      <div class="link-icon">📗</div>
+      
       <div class="link-body">
         <a class="link-title" href="https://drive.google.com/file/d/1vGtMxQxoHXRgxJeQha_VoEKbj491Edk8/view?usp=drive_link" target="_blank" rel="noreferrer">
           CPHEEO — Manual on Storm Water Drainage Vol-I
@@ -375,7 +280,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
 
     <div class="link-item">
-      <div class="link-icon">📗</div>
+      
       <div class="link-body">
         <a class="link-title" href="https://drive.google.com/file/d/1xLl8GK_SwOkqaqKer1x5oSEeMYRlhewW/view?usp=sharing" target="_blank" rel="noreferrer">
           CPHEEO — Manual on Storm Water Drainage Vol-II
@@ -386,7 +291,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
 
     <div class="link-item">
-      <div class="link-icon">🌉</div>
+      
       <div class="link-body">
         <a class="link-title" href="https://drive.google.com/file/d/1v2crOp9OYbhP-1HI3K0eRSe4usdAUgin/view?usp=sharing" target="_blank" rel="noreferrer">
           IRC:5-2024 — Road Bridges, Section I (General Features of Design)
@@ -397,7 +302,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
 
     <div class="link-item">
-      <div class="link-icon">🌉</div>
+      
       <div class="link-body">
         <a class="link-title" href="https://drive.google.com/file/d/1t7JIfXiHq8ogN97vDGGRCttDSTxtV1O8/view?usp=drive_link" target="_blank" rel="noreferrer">
           IRC:SP:13-2022 — Guidelines for Design of Small Bridges and Culverts
@@ -408,7 +313,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
 
     <div class="link-item">
-      <div class="link-icon">🌊</div>
+      
       <div class="link-body">
         <a class="link-title" href="https://www.cwc.gov.in/regional-flood-estimation-report" target="_blank" rel="noreferrer">
           CWC — Regional Flood Estimation Reports
@@ -419,7 +324,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
 
     <div class="link-item">
-      <div class="link-icon">🚰</div>
+      
       <div class="link-body">
         <a class="link-title" href="https://drive.google.com/file/d/1TQqUpBWvW0z87IuSsFuPNlHF932pqERa/view?usp=sharing" target="_blank" rel="noreferrer">
           CPHEEO — Manual on Water Supply &amp; Treatment Systems (Drink from Tap), Part A, 4th Ed.
@@ -430,7 +335,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
 
     <div class="link-item">
-      <div class="link-icon">🔧</div>
+      
       <div class="link-body">
         <a class="link-title" href="https://drive.google.com/file/d/1gnLUe9WTnNKb8Cdh3GZMOWyKgPnsEEfa/view?usp=sharing" target="_blank" rel="noreferrer">
           CPHEEO — Manual on Water Supply &amp; Treatment Systems (Drink from Tap), Part B, 2nd Ed.
@@ -441,147 +346,60 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
   </section>
 
-  <!-- Entertainment -->
+  <!-- For fun -->
   <section class="card">
-    <h2>Entertainment</h2>
-    <span class="section-label-link label-fun">Just for Fun</span>
+    <h2>For fun</h2>
     <div class="link-item">
-      <div class="link-icon">🎮</div>
+      
       <div class="link-body">
         <a class="link-title" href="tetris-name.html" target="_blank" rel="noreferrer">
           Block Drop — Tetris Name Reveal
         </a>
-        <div class="link-desc">Type any name (A–Z, 0–9, up to 10 characters) and watch Tetris blocks fall to spell it out. Opens in a new window.</div>
+        <div class="link-desc">Type any name (A–Z, 0–9, up to 10 characters) and watch Tetris blocks fall to spell it out.</div>
       </div>
       <div class="link-arrow">&#8599;</div>
     </div>
     <div class="link-item">
-      <div class="link-icon">🧱</div>
+      
       <div class="link-body">
         <a class="link-title" href="brick-break.html" target="_blank" rel="noreferrer">
           Brick Break — Thousands of Tiny Bricks
         </a>
-        <div class="link-desc">Smash through up to 13,000 tiny bricks across 19 shaped levels, your own text, or random layouts. Catch hidden power-ups (multiball, fireball, wide paddle), set off bombs, and find the gap in the wall. Has an autoplay mode. Opens in a new window.</div>
+        <div class="link-desc">Smash through up to 13,000 tiny bricks across 19 shaped levels, your own text, or random layouts. Catch hidden power-ups (multiball, fireball, wide paddle), set off bombs, and find the gap in the wall. Has an autoplay mode.</div>
       </div>
       <div class="link-arrow">&#8599;</div>
     </div>
-    <div class="link-item">
-      <div class="link-icon">🌊</div>
-      <div class="link-body">
-        <a class="link-title" href="dam_master_game.html" target="_blank" rel="noreferrer">
-          Dam Master — Flood Routing
-        </a>
-        <div class="link-desc">Run a reservoir through a monsoon flood: open and close four spillway gates using the inflow forecast so the town downstream stays dry, the dam never overtops, and the reservoir ends full. Teaches reservoir routing, flood cushion, attenuation and lag, with 5 scenarios plus random storms. Opens in a new window.</div>
-      </div>
-      <div class="link-arrow">&#8599;</div>
-    </div>
-    <div class="link-item">
-      <div class="link-icon">💧</div>
-      <div class="link-body">
-        <a class="link-title" href="water_balance_game.html" target="_blank" rel="noreferrer">
-          Watershed Water-Balance Simulator
-        </a>
-        <div class="link-desc">Interactive rainfall–runoff game: drag the controls to split a storm into runoff, ET, soil storage and recharge (SCS Curve Number method), then take on the Design Challenge mode. Opens in a new window.</div>
-      </div>
-      <div class="link-arrow">&#8599;</div>
-    </div>
-    <div class="link-item">
-      <div class="link-icon">🌊</div>
-      <div class="link-body">
-        <a class="link-title" href="bernoulli_flow_game.html" target="_blank" rel="noreferrer">
-          Bernoulli Flow Lab
-        </a>
-        <div class="link-desc">Fluid-mechanics game: push fluid through a venturi and watch continuity, Bernoulli's pressure drop, Reynolds number and cavitation come alive — with laminar/suction/cavitation Flow Challenges. Opens in a new window.</div>
-      </div>
-      <div class="link-arrow">&#8599;</div>
-    </div>
-    <div class="link-item">
-      <div class="link-icon">⚫</div>
-      <div class="link-body">
-        <a class="link-title" href="fluid_properties_game.html" target="_blank" rel="noreferrer">
-          Falling-Sphere Viscometer
-        </a>
-        <div class="link-desc">Fluid-properties game: drop a sphere through viscous fluid and measure viscosity from its terminal velocity (Stokes' law) — explore density, specific gravity, buoyancy and the viscosity–temperature effect. Some spheres float! Opens in a new window.</div>
-      </div>
-      <div class="link-arrow">&#8599;</div>
-    </div>
-    <div class="link-item">
-      <div class="link-icon">🌀</div>
-      <div class="link-body">
-        <a class="link-title" href="cavitation_run_game.html" target="_blank" rel="noreferrer">
-          Cavitation Run
-        </a>
-        <div class="link-desc">Arcade game (CE-211): drive the flow through a narrowing pipe and keep the throat pressure above the vapour pressure — squeeze too hard and cavitation destroys your pump. Opens in a new window.</div>
-      </div>
-      <div class="link-arrow">&#8599;</div>
-    </div>
-    <div class="link-item">
-      <div class="link-icon">🔨</div>
-      <div class="link-body">
-        <a class="link-title" href="water_hammer_game.html" target="_blank" rel="noreferrer">
-          Water-Hammer Valve
-        </a>
-        <div class="link-desc">Timing game (CE-211): close the valve fast for score, but feather it so the water-hammer surge (Joukowsky) stays below the pipe's burst rating. Opens in a new window.</div>
-      </div>
-      <div class="link-arrow">&#8599;</div>
-    </div>
-    <div class="link-item">
-      <div class="link-icon">🧪</div>
-      <div class="link-body">
-        <a class="link-title" href="newtonian_sort_game.html" target="_blank" rel="noreferrer">
-          Newtonian or Not?
-        </a>
-        <div class="link-desc">Sorting game (CE-211): read each fluid's shear-stress curve and classify it as Newtonian, non-Newtonian, ideal plastic or thixotropic. Opens in a new window.</div>
-      </div>
-      <div class="link-arrow">&#8599;</div>
-    </div>
-    <div class="link-item">
-      <div class="link-icon">🔍</div>
-      <div class="link-body">
-        <a class="link-title" href="guess_fluid_game.html" target="_blank" rel="noreferrer">
-          Guess the Fluid
-        </a>
-        <div class="link-desc">Wordle-style deduction (CE-211): identify the mystery fluid in six tries from higher/lower clues on density, viscosity, surface tension and specific gravity. Opens in a new window.</div>
-      </div>
-      <div class="link-arrow">&#8599;</div>
-    </div>
-    <div class="link-item">
-      <div class="link-icon">🫧</div>
-      <div class="link-body">
-        <a class="link-title" href="surface_tension_duel_game.html" target="_blank" rel="noreferrer">
-          Droplet · Bubble · Jet Duel
-        </a>
-        <div class="link-desc">Surface-tension puzzle (CE-211): predict which of a droplet (2σ/r), soap bubble (4σ/r) or jet (σ/r) holds the higher internal pressure. Opens in a new window.</div>
-      </div>
-      <div class="link-arrow">&#8599;</div>
-    </div>
-    <div class="link-item">
-      <div class="link-icon">🧗</div>
-      <div class="link-body">
-        <a class="link-title" href="capillary_climb_game.html" target="_blank" rel="noreferrer">
-          Capillary Climb
-        </a>
-        <div class="link-desc">Capillarity puzzle (CE-211): tune the tube bore, liquid and contact angle so the meniscus hits the target line — water rises, mercury depresses (h = 2σcosθ/wr). Opens in a new window.</div>
-      </div>
-      <div class="link-arrow">&#8599;</div>
-    </div>
-    <div class="link-item">
-      <div class="link-icon">🎮</div>
-      <div class="link-body">
-        <a class="link-title" href="flow-router_1.html" target="_blank" rel="noreferrer">
-          Flow Router
-        </a>
-        <div class="link-desc">Puzzle game: draw ramps to route falling water into the turbine and charge it to 100%, with limited ramp material and a Manning-style channel-roughness slider across five levels. Opens in a new window.</div>
-      </div>
-      <div class="link-arrow">&#8599;</div>
-    </div>
+    <p style="margin-top:20px">Looking for the hydraulics games and virtual labs? They are on the <a href="teaching.html#games">Teaching page</a>.</p>
   </section>
 
 </main>
 
-<footer class="site-footer">
-  <p>&copy; 2026 Dr. Pramod Soni &nbsp;&bull;&nbsp; Assistant Professor, Civil Engineering, IIT (BHU) Varanasi
-  &nbsp;&bull;&nbsp; <a href="mailto:pramod.civ@iitbhu.ac.in">pramod.civ@iitbhu.ac.in</a></p>
+<footer class="site-footer" id="contact">
+  <div class="foot">
+    <div>
+      <h2>Dr. Pramod Soni</h2>
+      <p>Assistant Professor (Grade-I)<br>Department of Civil Engineering<br>IIT (BHU) Varanasi, India</p>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <ul>
+        <li><a href="mailto:pramod.civ@iitbhu.ac.in">pramod.civ@iitbhu.ac.in</a></li>
+        <li><a href="tel:+919532810930">+91-9532810930</a></li>
+        <li>Office: <a href="tel:+915427165300">0542-716-5300</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Profiles</h3>
+      <ul>
+        <li><a href="cv.html">Curriculum vitae</a></li>
+        <li><a href="https://scholar.google.co.in/citations?user=Ov7VtAYAAAAJ&amp;hl=en" target="_blank" rel="noreferrer">Google Scholar</a></li>
+        <li><a href="https://www.linkedin.com/in/dr-pramod-soni-13a7701a/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+        <li><a href="https://www.iitbhu.ac.in/dept/civ/people/pramodciv" target="_blank" rel="noreferrer">IIT (BHU) profile</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot-end">&copy; 2026 Dr. Pramod Soni</p>
 </footer>
+<script src="site.js?v=2"></script>
 </body>
 </html>

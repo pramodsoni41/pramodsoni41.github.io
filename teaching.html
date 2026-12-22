@@ -1,125 +1,54 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Teaching | Dr. Pramod Soni</title>
-  <link rel="stylesheet" href="style.css"/>
-  <style>
-    .course-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 14px;
-      margin-top: 14px;
-    }
-    .course-card {
-      background: #f8fafc;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 16px 18px;
-      transition: box-shadow .2s, transform .15s;
-    }
-    .course-card:hover {
-      box-shadow: 0 6px 20px rgba(15,23,42,.10);
-      transform: translateY(-2px);
-    }
-    .course-code {
-      display: inline-block;
-      background: #dbeafe;
-      color: var(--accent);
-      font-size: .75rem;
-      font-weight: 700;
-      letter-spacing: .04em;
-      padding: 2px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-    .course-name {
-      font-size: .95rem;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.4;
-    }
-    .course-type {
-      font-size: .78rem;
-      color: var(--muted);
-      margin-top: 5px;
-    }
-    .level-badge {
-      display: inline-block;
-      font-size: .72rem;
-      font-weight: 700;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      padding: 2px 10px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    .level-ug   { background: #dcfce7; color: #15803d; }
-    .level-pg   { background: #ede9fe; color: #6d28d9; }
-    .level-lab  { background: #fef9c3; color: #92400e; }
-    .teaching-intro {
-      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
-      border-radius: var(--radius);
-      padding: 28px 32px;
-      color: white;
-      margin-bottom: 4px;
-    }
-    .teaching-intro h1 { color: white; font-size: 1.7rem; margin-bottom: 6px; }
-    .teaching-intro p  { color: rgba(255,255,255,.82); margin: 0; font-size: .95rem; }
-    .stat-row {
-      display: flex; gap: 28px; margin-top: 16px; flex-wrap: wrap;
-    }
-    .stat-row div { text-align: center; }
-    .stat-row .n { font-size: 1.6rem; font-weight: 700; color: white; }
-    .stat-row .l { font-size: .75rem; color: rgba(255,255,255,.7); text-transform: uppercase; letter-spacing: .05em; }
-  </style>
+  <meta name="description" content="Courses in hydraulics and hydrology, with virtual laboratories and simulators anyone can run in a browser."/>
+  <meta property="og:title" content="Teaching | Dr. Pramod Soni"/>
+  <meta property="og:description" content="Courses in hydraulics and hydrology, with virtual laboratories and simulators anyone can run in a browser."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content="https://pramodsoni.in/assets/profile/Pramod_Photo.jpg"/>
+  <meta name="theme-color" content="#0a3b43"/>
+  <link rel="stylesheet" href="style.css?v=2"/>
 </head>
-<script>
-document.addEventListener('DOMContentLoaded', function(){
-  var links = document.querySelectorAll('.nav-links a');
-  var current = window.location.pathname.split('/').pop() || 'index.html';
-  links.forEach(function(a){ if(a.getAttribute('href')===current) a.classList.add('active'); });
-  document.getElementById('navToggle').addEventListener('click', function(){
-    document.getElementById('navLinks').classList.toggle('open');
-  });
-});
-</script>
-<body>
-<nav class="navbar">
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="navbar" aria-label="Main">
   <div class="wrap nav-inner">
     <a href="index.html" class="nav-brand">Dr. Pramod Soni</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
     </button>
     <div class="nav-links" id="navLinks">
       <a href="index.html">Home</a>
-      <a href="Other_Activities.html">Other Activities</a>
       <a href="publications.html">Publications</a>
       <a href="projects.html">Projects</a>
-      <a href="teaching.html">Teaching</a>
+      <a href="teaching.html" class="active" aria-current="page">Teaching</a>
       <a href="students.html">Students</a>
       <a href="administration.html">Administration</a>
-      <a href="Important_Links.html">Important Links</a>
+      <a href="Other_Activities.html">Activities</a>
+      <a href="Important_Links.html">Resources</a>
     </div>
   </div>
 </nav>
 
-<main class="wrap">
-
-  <div class="teaching-intro">
+<header class="page-head">
+  <div class="wrap">
     <h1>Teaching</h1>
-    <p>Department of Civil Engineering &nbsp;&bull;&nbsp; IIT (BHU) Varanasi</p>
-    <div class="stat-row">
-      <div><div class="n">15+</div><div class="l">Courses Taught</div></div>
-      <div><div class="n">UG &amp; PG</div><div class="l">Levels</div></div>
-      <div><div class="n">IIT BHU</div><div class="l">Current Institute</div></div>
+    <p>Courses in hydraulics and hydrology, with virtual laboratories and simulators anyone can run in a browser.</p>
+    <div class="figs">
+      <div><b>15+</b><span>courses taught</span></div>
+      <div><b>12</b><span>virtual lab experiments</span></div>
+      <div><b>11</b><span>simulators and games</span></div>
     </div>
   </div>
+</header>
 
+<main class="wrap" id="main">
   <!-- IIT (BHU) Varanasi -->
-  <section class="card" style="margin-top:16px;">
-    <h2>IIT (BHU) Varanasi &nbsp;<small style="font-size:.8rem;font-weight:400;color:var(--muted)">2023 &ndash; Present</small></h2>
+  <section class="card">
+    <h2>IIT (BHU) Varanasi <small style="font-size:.8rem;font-weight:400;color:var(--muted)">2023 &ndash; Present</small></h2>
 
     <span class="level-badge level-ug">Undergraduate (UG)</span>
     <div class="course-grid">
@@ -140,7 +69,7 @@ document.addEventListener('DOMContentLoaded', function(){
       </div>
     </div>
 
-    <span class="level-badge level-pg" style="margin-top:18px;">Postgraduate (PG)</span>
+    <span class="level-badge level-pg">Postgraduate (PG)</span>
     <div class="course-grid">
       <div class="course-card">
         <span class="course-code">CE-515</span>
@@ -154,7 +83,7 @@ document.addEventListener('DOMContentLoaded', function(){
       </div>
     </div>
 
-    <span class="level-badge level-lab" style="margin-top:18px;">Laboratory</span>
+    <span class="level-badge level-lab">Laboratory</span>
     <div class="course-grid">
       <div class="course-card">
         <span class="course-code">CE-610</span>
@@ -164,83 +93,122 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
   </section>
 
-  <!-- Interactive Teaching Tools -->
-  <section class="card">
-    <h2>Interactive Teaching Tools</h2>
-    <p style="font-size:.88rem;color:var(--muted);margin-bottom:14px;">Browser-based simulators and games for classroom demonstrations and self-study.</p>
+  <!-- Virtual Laboratories -->
+  <section class="card" id="labs">
+    <h2>Virtual Laboratories <small style="font-size:.8rem;font-weight:400;color:var(--muted)">CE-311 Open Channel Flow</small></h2>
+    <p class="lead">Interactive re-creations of the laboratory experiments — set the apparatus, run the flume, take readings and compute results, following the lab-manual procedure.</p>
     <div class="course-grid">
-      <a class="course-card" href="water_balance_game.html" style="display:block;">
-        <span class="course-code">HYDROLOGY</span>
-        <div class="course-name">&#128167; Watershed Water-Balance Simulator</div>
-        <div class="course-type">Rainfall&ndash;runoff partitioning via the SCS Curve Number method, with a gamified Design Challenge mode.</div>
+      <a class="course-card" href="lab_hydraulic_jump.html">
+        <span class="course-code">Experiment 1</span>
+        <div class="course-name">Formation of a Hydraulic Jump (3D)</div>
+        <div class="course-type">Run a 10 m glass-walled 3D flume: set the flow and sluice gate, hold the jump with the tailgate, then measure y&#8321;, y&#8322;, length and discharge yourself to find the Froude number and energy loss.</div>
+      </a>
+      <a class="course-card" href="lab_pipe_friction.html">
+        <span class="course-code">Experiment 2</span>
+        <div class="course-name">Energy Losses in Pipes (3D)</div>
+        <div class="course-type">Work on a 3D pipe friction apparatus: bleed the air, read the manometers, pressure gauge, thermometer and measuring cylinder yourself, and plot f against Re from laminar to turbulent flow.</div>
+      </a>
+      <a class="course-card" href="lab_flow_meters.html">
+        <span class="course-code">Experiment 3</span>
+        <div class="course-name">Flow Meter Characteristics (3D)</div>
+        <div class="course-type">Send the same flow through a venturi meter, orifice plate and rotameter on a 3D apparatus: read nine manometer tubes and the float yourself, then compare accuracy and energy loss with a timed collection.</div>
+      </a>
+      <a class="course-card" href="lab_rectangular_notch.html">
+        <span class="course-code">Experiment 4</span>
+        <div class="course-name">Flow over a Rectangular Notch (3D)</div>
+        <div class="course-type">The same 3D bench with a 30 mm rectangular notch: set the datum at the crest, read the point gauge and vernier at each head, time the volumetric tank, then find C<sub>d</sub> from the Q&ndash;H<sup>3/2</sup> plot.</div>
+      </a>
+      <a class="course-card" href="lab_pelton_turbine.html">
+        <span class="course-code">Experiment 5</span>
+        <div class="course-name">Pelton Wheel Turbine (3D)</div>
+        <div class="course-type">Run a 3D Pelton wheel from free speed to stall with a band brake: read the tachometer, spring balances, pressure gauge and tank yourself, then compare torque, power and efficiency with the ideal wheel.</div>
+      </a>
+      <a class="course-card" href="lab_velocity_area.html">
+        <span class="course-code">Experiment 6</span>
+        <div class="course-name">Discharge by Velocity Method (3D)</div>
+        <div class="course-type">Traverse a Pitot-static tube over three verticals of a 3D flume, read the inclined manometer yourself, build the velocity profiles and find the discharge. Then check the 0.6 depth and 0.2 and 0.8 depth rules.</div>
+      </a>
+      <a class="course-card" href="lab_bernoulli.html">
+        <span class="course-code">Experiment 7</span>
+        <div class="course-name">Validity of Bernoulli's Theorem</div>
+        <div class="course-type">Tapered venturi duct with six manometers and a traversing total-head probe: watch pressure trade for velocity, compare calculated vs measured total head, and locate the energy loss in the diffuser.</div>
+      </a>
+      <a class="course-card" href="lab_jet_impact.html">
+        <span class="course-code">Experiment 8</span>
+        <div class="course-name">Impact of a Jet</div>
+        <div class="course-type">Momentum-equation verification: balance a vertical jet against pan weights on flat, 120&deg; and hemispherical deflectors, and fit the W&ndash;v&sup2; slopes against &rho;A(1&minus;cos&theta;) in the 1 : 1.5 : 2 ratio.</div>
+      </a>
+      <a class="course-card" href="lab_orifice.html">
+        <span class="course-code">Experiment 9</span>
+        <div class="course-name">Flow through a Circular Orifice</div>
+        <div class="course-type">Constant-head tank with a sharp-edged 12 mm orifice: trace the jet parabola with a hook gauge for C<sub>v</sub>, time the discharge for C<sub>d</sub>, and split out the vena-contracta coefficient C<sub>c</sub> = C<sub>d</sub>/C<sub>v</sub>.</div>
+      </a>
+      <a class="course-card" href="lab_v_notch.html">
+        <span class="course-code">Experiment 10</span>
+        <div class="course-name">Flow over a V-Notch (3D)</div>
+        <div class="course-type">Work a 3D hydraulics bench yourself: run the pump, bring the point gauge to the water surface, read the vernier, time the volumetric tank, then find C<sub>d</sub> and the head&ndash;discharge relation for a 90&deg; notch.</div>
+      </a>
+      <a class="course-card" href="lab_standing_wave_flume.html">
+        <span class="course-code">Experiment 11</span>
+        <div class="course-name">Standing Wave Flume Calibration</div>
+        <div class="course-type">Critical flow at a venturi-flume throat gives a one-gauge discharge relation Q = C<sub>f</sub>&middot;1.705&middot;B&middot;H<sup>3/2</sup>: measure head and discharge, watch the standing wave, and calibrate the flume graphically and by calculation.</div>
+      </a>
+      <a class="course-card" href="lab_pipe_fittings.html">
+        <span class="course-code">Experiment 12</span>
+        <div class="course-name">Minor Losses in Bends &amp; Fittings</div>
+        <div class="course-type">Mitre, elbow, short and long bends, enlargement, contraction and a gate valve on manometer pairs: apply the kinetic correction where the bore changes and extract each fitting's loss coefficient K.</div>
       </a>
     </div>
   </section>
 
-  <!-- Virtual Laboratories -->
-  <section class="card">
-    <h2>Virtual Laboratories &nbsp;<small style="font-size:.8rem;font-weight:400;color:var(--muted)">CE-311 Open Channel Flow</small></h2>
-    <p style="font-size:.88rem;color:var(--muted);margin-bottom:14px;">Interactive re-creations of the laboratory experiments — set the apparatus, run the flume, take readings and compute results, following the lab-manual procedure.</p>
+  <!-- Simulators and games -->
+  <section class="card" id="games">
+    <h2>Simulators and games</h2>
+    <p class="lead">Browser-based simulators and games for classroom demonstrations and self-study.</p>
     <div class="course-grid">
-      <a class="course-card" href="lab_hydraulic_jump.html" style="display:block;">
-        <span class="course-code">EXPERIMENT 1</span>
-        <div class="course-name">&#127754; Formation of a Hydraulic Jump (3D)</div>
-        <div class="course-type">Run a 10 m glass-walled 3D flume: set the flow and sluice gate, hold the jump with the tailgate, then measure y&#8321;, y&#8322;, length and discharge yourself to find the Froude number and energy loss.</div>
+      <a class="course-card" href="dam_master_game.html">
+        <div class="course-name">Dam Master — Flood Routing</div>
+        <div class="course-type">Run a reservoir through a monsoon flood: open and close four spillway gates using the inflow forecast so the town downstream stays dry, the dam never overtops, and the reservoir ends full. Teaches reservoir routing, flood cushion, attenuation and lag, with 5 scenarios plus random storms.</div>
       </a>
-      <a class="course-card" href="lab_pipe_friction.html" style="display:block;">
-        <span class="course-code">EXPERIMENT 2</span>
-        <div class="course-name">&#128295; Energy Losses in Pipes (3D)</div>
-        <div class="course-type">Work on a 3D pipe friction apparatus: bleed the air, read the manometers, pressure gauge, thermometer and measuring cylinder yourself, and plot f against Re from laminar to turbulent flow.</div>
+      <a class="course-card" href="water_balance_game.html">
+        <div class="course-name">Watershed Water-Balance Simulator</div>
+        <div class="course-type">Drag the controls to split a storm into runoff, ET, soil storage and recharge (SCS Curve Number method), then take on the Design Challenge mode.</div>
       </a>
-      <a class="course-card" href="lab_flow_meters.html" style="display:block;">
-        <span class="course-code">EXPERIMENT 3</span>
-        <div class="course-name">&#128208; Flow Meter Characteristics (3D)</div>
-        <div class="course-type">Send the same flow through a venturi meter, orifice plate and rotameter on a 3D apparatus: read nine manometer tubes and the float yourself, then compare accuracy and energy loss with a timed collection.</div>
+      <a class="course-card" href="bernoulli_flow_game.html">
+        <div class="course-name">Bernoulli Flow Lab</div>
+        <div class="course-type">Push fluid through a venturi and watch continuity, Bernoulli's pressure drop, Reynolds number and cavitation come alive — with laminar/suction/cavitation Flow Challenges.</div>
       </a>
-      <a class="course-card" href="lab_rectangular_notch.html" style="display:block;">
-        <span class="course-code">EXPERIMENT 4</span>
-        <div class="course-name">&#9985; Flow over a Rectangular Notch (3D)</div>
-        <div class="course-type">The same 3D bench with a 30 mm rectangular notch: set the datum at the crest, read the point gauge and vernier at each head, time the volumetric tank, then find C<sub>d</sub> from the Q&ndash;H<sup>3/2</sup> plot.</div>
+      <a class="course-card" href="fluid_properties_game.html">
+        <div class="course-name">Falling-Sphere Viscometer</div>
+        <div class="course-type">Drop a sphere through viscous fluid and measure viscosity from its terminal velocity (Stokes' law) — explore density, specific gravity, buoyancy and the viscosity–temperature effect. Some spheres float!</div>
       </a>
-      <a class="course-card" href="lab_pelton_turbine.html" style="display:block;">
-        <span class="course-code">EXPERIMENT 5</span>
-        <div class="course-name">&#9881;&#65039; Pelton Wheel Turbine (3D)</div>
-        <div class="course-type">Run a 3D Pelton wheel from free speed to stall with a band brake: read the tachometer, spring balances, pressure gauge and tank yourself, then compare torque, power and efficiency with the ideal wheel.</div>
+      <a class="course-card" href="cavitation_run_game.html">
+        <div class="course-name">Cavitation Run</div>
+        <div class="course-type">Drive the flow through a narrowing pipe and keep the throat pressure above the vapour pressure — squeeze too hard and cavitation destroys your pump. (CE-211)</div>
       </a>
-      <a class="course-card" href="lab_velocity_area.html" style="display:block;">
-        <span class="course-code">EXPERIMENT 6</span>
-        <div class="course-name">&#127754; Discharge by Velocity Method (3D)</div>
-        <div class="course-type">Traverse a Pitot-static tube over three verticals of a 3D flume, read the inclined manometer yourself, build the velocity profiles and find the discharge. Then check the 0.6 depth and 0.2 and 0.8 depth rules.</div>
+      <a class="course-card" href="water_hammer_game.html">
+        <div class="course-name">Water-Hammer Valve</div>
+        <div class="course-type">Close the valve fast for score, but feather it so the water-hammer surge (Joukowsky) stays below the pipe's burst rating. (CE-211)</div>
       </a>
-      <a class="course-card" href="lab_bernoulli.html" style="display:block;">
-        <span class="course-code">EXPERIMENT 7</span>
-        <div class="course-name">&#128200; Validity of Bernoulli's Theorem (3D)</div>
-        <div class="course-type">Send water through a clear 3D tapered duct, read six manometer tubes, slide a total head probe along it, and turn the duct round to see where energy is lost and where Bernoulli's equation holds.</div>
+      <a class="course-card" href="newtonian_sort_game.html">
+        <div class="course-name">Newtonian or Not?</div>
+        <div class="course-type">Read each fluid's shear-stress curve and classify it as Newtonian, non-Newtonian, ideal plastic or thixotropic. (CE-211)</div>
       </a>
-      <a class="course-card" href="lab_jet_impact.html" style="display:block;">
-        <span class="course-code">EXPERIMENT 8</span>
-        <div class="course-name">&#128167; Impact of a Jet</div>
-        <div class="course-type">Momentum-equation verification: balance a vertical jet against pan weights on flat, 120&deg; and hemispherical deflectors, and fit the W&ndash;v&sup2; slopes against &rho;A(1&minus;cos&theta;) in the 1 : 1.5 : 2 ratio.</div>
+      <a class="course-card" href="guess_fluid_game.html">
+        <div class="course-name">Guess the Fluid</div>
+        <div class="course-type">Identify the mystery fluid in six tries from higher/lower clues on density, viscosity, surface tension and specific gravity. (CE-211)</div>
       </a>
-      <a class="course-card" href="lab_orifice.html" style="display:block;">
-        <span class="course-code">EXPERIMENT 9</span>
-        <div class="course-name">&#127919; Flow through a Circular Orifice</div>
-        <div class="course-type">Constant-head tank with a sharp-edged 12 mm orifice: trace the jet parabola with a hook gauge for C<sub>v</sub>, time the discharge for C<sub>d</sub>, and split out the vena-contracta coefficient C<sub>c</sub> = C<sub>d</sub>/C<sub>v</sub>.</div>
+      <a class="course-card" href="surface_tension_duel_game.html">
+        <div class="course-name">Droplet · Bubble · Jet Duel</div>
+        <div class="course-type">Predict which of a droplet (2σ/r), soap bubble (4σ/r) or jet (σ/r) holds the higher internal pressure. (CE-211)</div>
       </a>
-      <a class="course-card" href="lab_v_notch.html" style="display:block;">
-        <span class="course-code">EXPERIMENT 10</span>
-        <div class="course-name">&#128208; Flow over a V-Notch (3D)</div>
-        <div class="course-type">Work a 3D hydraulics bench yourself: run the pump, bring the point gauge to the water surface, read the vernier, time the volumetric tank, then find C<sub>d</sub> and the head&ndash;discharge relation for a 90&deg; notch.</div>
+      <a class="course-card" href="capillary_climb_game.html">
+        <div class="course-name">Capillary Climb</div>
+        <div class="course-type">Tune the tube bore, liquid and contact angle so the meniscus hits the target line — water rises, mercury depresses (h = 2σcosθ/wr). (CE-211)</div>
       </a>
-      <a class="course-card" href="lab_standing_wave_flume.html" style="display:block;">
-        <span class="course-code">EXPERIMENT 11</span>
-        <div class="course-name">&#127940; Standing Wave Flume Calibration</div>
-        <div class="course-type">Critical flow at a venturi-flume throat gives a one-gauge discharge relation Q = C<sub>f</sub>&middot;1.705&middot;B&middot;H<sup>3/2</sup>: measure head and discharge, watch the standing wave, and calibrate the flume graphically and by calculation.</div>
-      </a>
-      <a class="course-card" href="lab_pipe_fittings.html" style="display:block;">
-        <span class="course-code">EXPERIMENT 12</span>
-        <div class="course-name">&#128296; Minor Losses in Bends &amp; Fittings</div>
-        <div class="course-type">Mitre, elbow, short and long bends, enlargement, contraction and a gate valve on manometer pairs: apply the kinetic correction where the bore changes and extract each fitting's loss coefficient K.</div>
+      <a class="course-card" href="flow-router_1.html">
+        <div class="course-name">Flow Router</div>
+        <div class="course-type">Draw ramps to route falling water into the turbine and charge it to 100%, with limited ramp material and a Manning-style channel-roughness slider across five levels.</div>
       </a>
     </div>
   </section>
@@ -249,7 +217,7 @@ document.addEventListener('DOMContentLoaded', function(){
   <section class="card">
     <h2>Previous Institutes</h2>
 
-    <p style="font-size:.88rem;color:var(--muted);margin-bottom:14px;">Courses taught at MNNIT Allahabad, NIT Jamshedpur, and M.B.M. Engineering College.</p>
+    <p class="lead">Courses taught at MNNIT Allahabad, NIT Jamshedpur, and M.B.M. Engineering College.</p>
 
     <div class="course-grid">
       <div class="course-card">
@@ -298,10 +266,32 @@ document.addEventListener('DOMContentLoaded', function(){
 
 </main>
 
-<footer class="site-footer">
-  <p>&copy; 2026 Dr. Pramod Soni &nbsp;&bull;&nbsp; Assistant Professor, Civil Engineering, IIT (BHU) Varanasi
-  &nbsp;&bull;&nbsp; <a href="mailto:pramod.civ@iitbhu.ac.in">pramod.civ@iitbhu.ac.in</a></p>
+<footer class="site-footer" id="contact">
+  <div class="foot">
+    <div>
+      <h2>Dr. Pramod Soni</h2>
+      <p>Assistant Professor (Grade-I)<br>Department of Civil Engineering<br>IIT (BHU) Varanasi, India</p>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <ul>
+        <li><a href="mailto:pramod.civ@iitbhu.ac.in">pramod.civ@iitbhu.ac.in</a></li>
+        <li><a href="tel:+919532810930">+91-9532810930</a></li>
+        <li>Office: <a href="tel:+915427165300">0542-716-5300</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Profiles</h3>
+      <ul>
+        <li><a href="cv.html">Curriculum vitae</a></li>
+        <li><a href="https://scholar.google.co.in/citations?user=Ov7VtAYAAAAJ&amp;hl=en" target="_blank" rel="noreferrer">Google Scholar</a></li>
+        <li><a href="https://www.linkedin.com/in/dr-pramod-soni-13a7701a/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+        <li><a href="https://www.iitbhu.ac.in/dept/civ/people/pramodciv" target="_blank" rel="noreferrer">IIT (BHU) profile</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot-end">&copy; 2026 Dr. Pramod Soni</p>
 </footer>
+<script src="site.js?v=2"></script>
 </body>
 </html>
-
