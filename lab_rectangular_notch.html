@@ -4,46 +4,59 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Virtual Lab · Experiment 4: Flow over a Rectangular Notch | Dr. Pramod Soni</title>
-  <meta name="description" content="Interactive virtual lab for CE-311: calibrate rectangular and V-notch sharp-crested weirs — set the point-gauge datum, measure head and discharge, observe the nappe and determine the coefficient of discharge."/>
+  <meta name="description" content="Perform the rectangular notch experiment in 3D: run the hydraulics bench, set the point gauge, read the vernier, time the volumetric collection and determine the coefficient of discharge."/>
   <link rel="stylesheet" href="style.css"/>
   <style>
-    .lab-hero{background:linear-gradient(135deg,#075985 0%,#0ea5e9 100%);border-radius:18px;padding:26px 28px;margin-top:16px;color:#fff}
-    .lab-hero h1{margin:0 0 6px;font-size:1.7rem;color:#fff}
-    .lab-hero .badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 14px;font-size:.82rem;margin-bottom:10px}
-    .lab-hero p{color:rgba(255,255,255,.92);margin:4px 0 0;max-width:760px}
-    .sim{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
-    @media(max-width:880px){.sim{grid-template-columns:1fr}}
-    canvas#rig{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:linear-gradient(#f0f9ff,#f8fafc)}
-    canvas#chart{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:#fff}
-    .mode-tabs{display:flex;gap:8px;margin-bottom:12px}
-    .mode-tabs button{flex:1;padding:9px 10px;border:1px solid var(--line);background:var(--card);border-radius:10px;font:inherit;font-weight:600;color:var(--muted);cursor:pointer;font-size:.85rem}
-    .mode-tabs button.active{background:#0284c7;color:#fff;border-color:#0284c7}
-    .ctrl{margin-bottom:14px}
-    .ctrl label{display:flex;justify-content:space-between;font-weight:600;font-size:.88rem;margin-bottom:5px}
-    .ctrl label .val{color:#0284c7;font-variant-numeric:tabular-nums}
-    input[type=range]{width:100%;accent-color:#0284c7}
-    .readout{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
-    .readout .row{display:flex;justify-content:space-between;padding:4px 0;font-size:.88rem;border-bottom:1px dashed var(--line)}
-    .readout .row:last-child{border-bottom:none}
-    .readout .row b{font-variant-numeric:tabular-nums;color:#0369a1}
-    .btn{padding:9px 14px;border:none;border-radius:10px;background:#0284c7;color:#fff;font:inherit;font-weight:700;cursor:pointer;font-size:.88rem}
-    .btn:hover{background:#0369a1}
-    .btn:disabled{opacity:.45;cursor:not-allowed}
-    .btn.ghost{background:#fff;color:#0284c7;border:1px solid var(--line)}
-    .status{padding:8px 12px;border-radius:10px;font-weight:700;font-size:.84rem;text-align:center;margin-top:8px}
-    .status.clear{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
-    .status.depressed{background:#fffbeb;color:#92400e;border:1px solid #fde68a}
-    .status.clinging{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
-    .status.spill{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
-    table.obs{width:100%;border-collapse:collapse;margin-top:10px;font-size:.82rem}
-    table.obs th,table.obs td{border:1px solid var(--line);padding:5px 6px;text-align:center;font-variant-numeric:tabular-nums}
-    table.obs th{background:#f1f5f9;color:var(--muted);font-weight:600;font-size:.72rem}
-    table.obs tr:nth-child(even) td{background:#f8fafc}
+    main.wrap{max-width:1240px}
+    .lab-hero{background:linear-gradient(135deg,#075985 0%,#0ea5e9 100%);border-radius:18px;padding:22px 28px;margin-top:12px;color:#fff}
+    .lab-hero h1{margin:0 0 6px;font-size:1.6rem;color:#fff}
+    .lab-hero p{color:rgba(255,255,255,.92);margin:4px 0 0;max-width:820px}
+    .lab-hero .badge{display:inline-block;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:3px 14px;font-size:.82rem;margin-bottom:10px}
+    .bench{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
+    .stage{position:relative;border-radius:14px;overflow:hidden;background:#cfd8df;border:1px solid var(--line);aspect-ratio:16/10}
+    .stage canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+    .stage canvas.hot{cursor:pointer}
+    .views{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 20px)}
+    .views button{border:0;border-radius:8px;background:rgba(15,23,42,.72);color:#fff;font:600 .76rem Inter,sans-serif;padding:7px 11px;cursor:pointer}
+    .views button.on{background:#0284c7}
+    .tag{position:absolute;transform:translate(-50%,-100%);background:rgba(15,23,42,.78);color:#fff;font-size:.68rem;font-weight:600;padding:2px 7px;border-radius:6px;pointer-events:none;white-space:nowrap}
+    .stagebar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:10px;padding:8px 12px;background:rgba(15,23,42,.72);color:#fff;font-size:.8rem;font-weight:600}
+    .nogl{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:30px;color:#334155}
+    .strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+    .panel{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);min-width:0}
+    .panel h3{margin:0 0 8px;font-size:.88rem}
+    .panel canvas{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line)}
+    .hint{font-size:.76rem;color:var(--muted);margin:6px 0 0;line-height:1.45}
+    .row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+    .b{padding:8px 11px;border:1px solid #0284c7;border-radius:9px;background:#0284c7;color:#fff;font:600 .82rem Inter,sans-serif;cursor:pointer}
+    .b:hover{background:#0369a1}.b:disabled{opacity:.4;cursor:not-allowed}
+    .b.g{background:transparent;color:#0284c7;border-color:var(--line)}
+    .b.on{background:#15803d;border-color:#15803d;color:#fff}
+    .b.r{background:#b91c1c;border-color:#b91c1c}
+    .b:focus-visible,.views button:focus-visible{outline:3px solid #f59e0b;outline-offset:1px}
+    input[type=range]{width:100%;accent-color:#0284c7;margin:6px 0}
+    .lcd{font:700 1.5rem ui-monospace,monospace;background:#1c2b22;color:#a7f3c0;border-radius:8px;padding:6px 10px;text-align:center;margin-bottom:8px}
+    ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+    ol.steps li{counter-increment:s;position:relative;padding:5px 0 5px 30px;font-size:.82rem;color:var(--muted);line-height:1.4}
+    ol.steps li:before{content:counter(s);position:absolute;left:0;top:5px;width:20px;height:20px;border-radius:50%;background:#e2e8f0;color:#334155;font-weight:700;font-size:.7rem;display:grid;place-items:center}
+    ol.steps li.now{color:var(--text);font-weight:600}ol.steps li.now:before{background:#0284c7;color:#fff}
+    ol.steps li.done:before{content:"✓";background:#15803d;color:#fff}
+    .note label{display:grid;grid-template-columns:1fr 84px 62px;gap:6px;align-items:center;font-size:.8rem;font-weight:600;margin-bottom:7px}
+    .note input{width:100%;box-sizing:border-box;padding:7px;border:1px solid var(--line);border-radius:8px;font:600 .88rem ui-monospace,monospace}
+    .note input.ok{border-color:#15803d;background:#f0fdf4}
+    .note .b{padding:7px 4px}
+    #msg{font-size:.8rem;border-radius:9px;padding:8px 10px;margin:8px 0;background:#eff6ff;color:#1e3a8a;line-height:1.4}
+    #msg.bad{background:#fef2f2;color:#991b1b}#msg.good{background:#f0fdf4;color:#166534}
+    table.obs{width:100%;border-collapse:collapse;font-size:.82rem}
+    table.obs th,table.obs td{border:1px solid var(--line);padding:6px;text-align:center;font-variant-numeric:tabular-nums}
+    table.obs th{background:#f1f5f9;color:#475569;font-size:.74rem}
     .eqn{font-family:ui-monospace,monospace;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:.9rem}
-    details.qa{margin-top:8px}details.qa summary{cursor:pointer;font-weight:600;color:#0369a1;padding:6px 0}
-    .pill{display:inline-block;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;border-radius:999px;padding:2px 12px;font-weight:700;font-size:.8rem;margin:2px 2px 2px 0}
-    .fitbox{background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;padding:10px 14px;margin-top:10px;font-size:.92rem}
-    .fitbox b{color:#0369a1;font-variant-numeric:tabular-nums}
+    .res{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+    #chart{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:8px}
+    details.qa summary{cursor:pointer;font-weight:600;color:#0369a1;padding:6px 0}
+    @media(max-width:960px){.bench,.res{grid-template-columns:1fr}}
+    @media(max-width:680px){.strip{grid-template-columns:1fr}.stage{aspect-ratio:1/1}.tag{display:none}}
+    @media print{.navbar,.site-footer,.noprint,.lab-hero p{display:none!important}.card{box-shadow:none;break-inside:avoid}}
   </style>
 </head>
 <body>
@@ -52,394 +65,431 @@
   <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
   <div class="nav-links" id="navLinks">
     <a href="index.html">Home</a><a href="Other_Activities.html">Other Activities</a><a href="publications.html">Publications</a>
-    <a href="projects.html">Projects</a><a href="teaching.html">Teaching</a><a href="students.html">Students</a>
+    <a href="projects.html">Projects</a><a href="teaching.html" class="active">Teaching</a><a href="students.html">Students</a>
     <a href="administration.html">Administration</a><a href="Important_Links.html">Important Links</a>
   </div>
 </div></nav>
 
 <main class="wrap">
-  <p style="margin-bottom:0;font-size:.9rem;"><a href="teaching.html">&#8592; Back to Teaching</a></p>
+  <p class="noprint" style="margin-bottom:0;font-size:.9rem"><a href="teaching.html">&#8592; Back to Teaching</a></p>
   <div class="lab-hero">
     <span class="badge">CE-311 Open Channel Flow Laboratory · Experiment 4</span>
-    <h1>&#9985; Flow over a Rectangular Notch</h1>
-    <p>A virtual re-creation of the sharp-crested weir experiment on the hydraulics bench. Set the point-gauge datum at
-       the crest, step the head up in increments, measure discharge with the volumetric tank, watch the <strong>nappe</strong>
-       change character — then determine the <strong>coefficient of discharge</strong> from your Q&nbsp;vs&nbsp;H<sup>n</sup> plot.
-       Repeat with the V-notch and see why it wins at low flows.</p>
+    <h1>To determine the characteristics of flow over a rectangular notch</h1>
+    <p>You operate the bench and take every reading yourself: point gauge, vernier, sight glass and stopwatch. Nothing is read for you, so careful work gives a good C<sub>d</sub>.</p>
   </div>
 
   <section class="card">
-    <h2>Objective</h2>
-    <p>To determine the characteristics of flow over a rectangular weir (and a 90° V-notch): the head–discharge
-       relationship, the coefficient of discharge C<sub>d</sub>, and the behaviour of the nappe.</p>
-    <h2 style="margin-top:14px">Theory</h2>
-    <p>Applying the energy equation from upstream to the weir crest — with the usual simplifying assumptions — gives:</p>
-    <p class="eqn">Rectangular notch: Q = C<sub>d</sub>·(2/3)·√(2g)·b·H<sup>3/2</sup> &nbsp;•&nbsp;
-       V-notch: Q = C<sub>d</sub>·(8/15)·√(2g)·tan(θ/2)·H<sup>5/2</sup> &nbsp;•&nbsp; H = h − h₀</p>
-    <p>C<sub>d</sub> absorbs everything the ideal theory neglects — the approach velocity, the contraction of the nappe,
-       viscosity and surface tension. It must be found by experiment: plot Q against H<sup>3/2</sup> (rectangular) or
-       H<sup>5/2</sup> (V-notch); the slope of the straight line through the origin gives C<sub>d</sub>.</p>
-    <h2 style="margin-top:14px">Equipment</h2>
-    <p>F1-10 hydraulics bench; F1-13 rectangular and V-notch weir plates; vernier hook &amp; point gauge on an
-       instrument carrier; stopwatch.</p>
-    <p>
-      <span class="pill">Rectangular notch: b = 30 mm</span>
-      <span class="pill">V-notch: θ = 90°</span>
-      <span class="pill">Gauge ≥ 3H upstream of the plate</span>
-      <span class="pill">Collect ≥ 120 s per reading</span>
-    </p>
+    <h2>Objective and theory</h2>
+    <p>To find the head–discharge relationship of a sharp-crested rectangular notch (b = 30 mm) and its coefficient of discharge C<sub>d</sub>.</p>
+    <p class="eqn">Q = C<sub>d</sub> · (2/3) · √(2g) · b · H<sup>3/2</sup> &nbsp;&nbsp;with&nbsp;&nbsp; H = h − h₀ &nbsp;and&nbsp; Q = (V₂ − V₁)/t</p>
+    <p>h₀ is the gauge reading with water level with the notch crest, and h is the reading during flow. <strong>Apparatus:</strong> hydraulics bench, rectangular notch plate (b = 30 mm), stilling baffle, vernier point gauge, volumetric tank with sight glass, stopwatch.</p>
+  </section>
+
+  <section class="card noprint">
+    <h2>Perform the experiment</h2>
+    <div class="bench">
+      <div>
+        <div class="stage" id="stage">
+          <canvas id="gl" aria-label="3D view of the hydraulics bench with rectangular notch weir"></canvas>
+          <div class="nogl" id="nogl">The 3D view could not load. The instruments and controls below still work, so you can complete the experiment.</div>
+          <div class="views" id="views">
+            <button data-v="all" class="on">Whole bench</button><button data-v="notch">Notch</button><button data-v="gauge">Point gauge</button><button data-v="tank">Tank</button>
+            <button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button>
+          </div>
+          <div class="stagebar"><span id="flowTxt"></span><span id="clockTxt"></span></div>
+        </div>
+
+        <div class="strip">
+          <div class="panel">
+            <h3>Move the point gauge</h3>
+            <div class="row" id="gaugeBtns">
+              <button class="b g" data-d="2">▲ 2 mm</button><button class="b g" data-d="-2">▼ 2 mm</button>
+              <button class="b g" data-d="0.1">▲ fine</button><button class="b g" data-d="-0.1">▼ fine</button>
+            </div>
+            <p class="hint">Hold a button to keep moving. Lower the point until it just meets its reflection.</p>
+            <label style="font-size:.8rem;display:flex;gap:6px;margin-top:8px"><input type="checkbox" id="assist"> Demonstration mode (show true readings)</label>
+          </div>
+          <div class="panel">
+            <h3>Bench controls</h3>
+            <div class="row"><button class="b" id="plateBtn">Fit notch plate</button><button class="b g" id="pumpBtn">Pump: OFF</button></div>
+            <label for="valve" style="font-size:.8rem;font-weight:600;display:block;margin-top:10px">Flow control valve: <span id="vv">0</span>% open</label>
+            <input type="range" id="valve" min="0" max="100" value="0">
+            <div class="row"><button class="b g" id="ffBtn">⏩ Wait until level is steady</button></div>
+            <p class="hint">The level needs time to settle after each valve change. This button speeds up the waiting only.</p>
+          </div>
+          <div class="panel">
+            <h3>Volumetric tank and stopwatch</h3>
+            <div class="lcd" id="lcd">00:00.0</div>
+            <div class="row"><button class="b g" id="dumpBtn">Dump valve: OPEN</button><button class="b" id="swBtn">Start watch</button></div>
+            <div class="row" style="margin-top:7px"><button class="b g" id="spdBtn">Time ×1</button></div>
+            <p class="hint">Close the dump valve, start the watch once water shows in the glass, and stop it after 60–120 s, before 40 L.</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel"><h3>Procedure</h3><ol class="steps" id="steps">
+          <li>Fit the rectangular notch plate in its carrier.</li>
+          <li>Start the pump and open the valve until water flows over the notch.</li>
+          <li>Close the valve. Wait until the water drains down to the notch crest.</li>
+          <li>Bring the gauge to the surface, read the vernier and enter h₀.</li>
+          <li>Raise the gauge, open the valve and wait for a steady level.</li>
+          <li>Bring the gauge to the surface again and enter h.</li>
+          <li>Close the dump valve and time a collection. Enter V₁ and V₂.</li>
+          <li>Record. Open the dump valve, change the flow and repeat for at least 6 heads between about 10 and 45 mm.</li>
+        </ol></div>
+        <div class="panel note" style="margin-top:12px"><h3>Lab notebook</h3>
+          <label>Datum h₀ (mm)<input id="iH0" inputmode="decimal" autocomplete="off"><button class="b" id="nH0">Enter</button></label>
+          <label>Gauge h (mm)<input id="iH" inputmode="decimal" autocomplete="off"><button class="b" id="nH">Enter</button></label>
+          <label>V₁ (L)<input id="iV1" inputmode="decimal" autocomplete="off"><span></span></label>
+          <label>V₂ (L)<input id="iV2" inputmode="decimal" autocomplete="off"><button class="b" id="nV">Enter</button></label>
+          <div id="msg" role="status" aria-live="polite">Start with step 1.</div>
+          <button class="b" id="recBtn" style="width:100%" disabled>Record this observation</button>
+        </div>
+      </div>
+    </div>
+        <div class="strip">
+          <div class="panel"><h3>Point at the water surface</h3><canvas id="cTip" width="300" height="280"></canvas><p class="hint" id="tipHint"></p></div>
+          <div class="panel"><h3>Vernier scale (mm)</h3><canvas id="cVer" width="300" height="280"></canvas><p class="hint">Whole mm: last main mark below the vernier 0. Tenths: the vernier line that meets a main mark.</p></div>
+          <div class="panel"><h3>Sight glass (litres)</h3><canvas id="cGlass" width="300" height="280"></canvas><p class="hint">V₁ and V₂ are frozen when you start and stop the watch. Each small mark is 0.2 L.</p></div>
+        </div>
   </section>
 
   <section class="card">
-    <h2>Procedure — perform it here</h2>
-    <div class="sim">
+    <h2>Observations and results</h2>
+    <p class="row"><input id="stu" placeholder="Name and roll number (for the printed report)" aria-label="Name and roll number" style="flex:1;min-width:220px;padding:8px;border:1px solid var(--line);border-radius:8px;font:inherit"></p>
+    <div style="overflow-x:auto"><table class="obs"><thead><tr><th>No.</th><th>h₀ (mm)</th><th>h (mm)</th><th>H (mm)</th><th>V₂ − V₁ (L)</th><th>t (s)</th><th>Q (L/s)</th><th>H<sup>3/2</sup> (m<sup>3/2</sup>)</th><th>C<sub>d</sub></th><th>Nappe</th><th class="noprint"></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="row noprint" style="margin-top:10px"><button class="b g" id="csvBtn">Download CSV</button><button class="b g" id="printBtn">Print report</button><button class="b g" id="clrBtn">Clear all</button></div>
+    <div class="res" style="margin-top:16px">
       <div>
-        <canvas id="rig" width="640" height="340"></canvas>
-        <div class="status clear" id="nappeChip">—</div>
+        <div class="row noprint" id="tabs"><button class="b" data-c="lin">Q vs H^3/2</button><button class="b g" data-c="log">log Q vs log H</button><button class="b g" data-c="cd">Cd vs H</button></div>
+        <canvas id="chart" width="720" height="420"></canvas>
       </div>
-      <div>
-        <div class="mode-tabs">
-          <button id="tabRect" class="active">Rectangular notch</button>
-          <button id="tabVee">V-notch 90°</button>
-        </div>
-
-        <button class="btn ghost" id="datumBtn" style="width:100%">&#128204; Set datum h₀ (water level at crest, pump off)</button>
-
-        <div class="ctrl" style="margin-top:12px">
-          <label>Bench regulating valve <span class="val"><span id="vValve">40</span>%</span></label>
-          <input type="range" id="valve" min="4" max="100" step="1" value="40">
-          <div style="font-size:.76rem;color:var(--muted);margin-top:3px">Step the head up ~10 mm (rect) / ~5 mm (V) per test.</div>
-        </div>
-
-        <div class="readout">
-          <div class="row"><span>Datum h₀</span><b id="oH0">not set</b></div>
-          <div class="row"><span>Point gauge h</span><b id="oH">not read</b></div>
-          <div class="row"><span>Head H = h − h₀</span><b id="oHead">—</b></div>
-          <div class="row"><span>Timed collection (120 s)</span><b id="oCollect">not started</b></div>
-          <div class="row"><span>Q<sub>bench</sub></span><b id="oQ">—</b></div>
-        </div>
-
-        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
-          <button class="btn" id="gaugeBtn">&#128207; Read gauge</button>
-          <button class="btn" id="collectBtn">&#9201; Collect</button>
-          <button class="btn" id="recBtn" disabled>Record</button>
-          <button class="btn ghost" id="clrBtn">Clear</button>
-        </div>
-      </div>
+      <div class="panel" id="resBox"></div>
     </div>
   </section>
 
   <section class="card">
-    <h2>Observations &amp; Computations</h2>
-    <p style="font-size:.86rem;color:var(--muted)">Take ~7 readings per notch. H = h − h₀;
-       C<sub>d</sub> = Q / (K·H<sup>n</sup>) where K = (2/3)√(2g)·b for the rectangular notch (n = 3/2) and
-       K = (8/15)√(2g)·tan(θ/2) for the V-notch (n = 5/2). Note the nappe type at each head.</p>
-    <div style="overflow-x:auto">
-    <table class="obs">
-      <thead><tr>
-        <th>No.</th><th>Notch</th><th>h₀ (mm)</th><th>h (mm)</th><th>H (mm)</th><th>H<sup>n</sup> (m<sup>n</sup>)</th>
-        <th>Vol (L)</th><th>t (s)</th><th>Q (L/s)</th><th>C<sub>d</sub></th><th>Nappe</th>
-      </tr></thead>
-      <tbody id="obsRows"><tr><td colspan="11" style="color:var(--muted)">No readings yet — set the datum, adjust the valve, read the gauge, collect, then Record.</td></tr></tbody>
-    </table>
-    </div>
-
-    <h2 style="margin-top:16px">Calibration plot — Q vs H<sup>n</sup></h2>
-    <p style="font-size:.86rem;color:var(--muted)">A straight line through the origin confirms the theoretical exponent;
-       its slope gives C<sub>d</sub>. The dashed line is the textbook value for comparison.</p>
-    <canvas id="chart" width="620" height="360"></canvas>
-    <div class="fitbox" id="fitBox">Record at least two readings on the selected notch to fit C<sub>d</sub>.</div>
-  </section>
-
-  <section class="card">
-    <h2>Report Questions &amp; Precautions</h2>
-    <details class="qa"><summary>What are the limitations of the theory?</summary>
-      <p>The derivation assumes an ideal fluid (no viscosity or surface tension), negligible approach velocity, uniform
-         upstream velocity distribution, atmospheric pressure throughout the nappe, and no contraction — none strictly
-         true. All the neglected effects are swept into C<sub>d</sub>, which is why it must be measured.</p></details>
-    <details class="qa"><summary>Why is there wider variation of C<sub>d</sub> at lower flow rates?</summary>
-      <p>At small heads, surface tension and viscosity are proportionally much stronger — the nappe may cling to the
-         plate instead of springing clear, changing the flow pattern entirely. Measurement errors are also relatively
-         larger: a ±0.3 mm gauge error on a 8 mm head is ~4%, and H enters the formula raised to the 1.5 or 2.5 power.</p></details>
-    <details class="qa"><summary>Nappe types</summary>
-      <p><strong>Springing clear:</strong> the sheet leaves the crest cleanly with air beneath — the condition the theory
-         assumes. <strong>Depressed:</strong> partial vacuum under the nappe pulls it down, increasing discharge slightly.
-         <strong>Clinging:</strong> at very low heads the nappe adheres to the downstream face — C<sub>d</sub> becomes
-         erratic and the calibration is unreliable.</p></details>
-    <details class="qa"><summary>Why use a V-notch at low flows?</summary>
-      <p>With Q ∝ H<sup>5/2</sup>, a small discharge still produces a usefully large, accurately measurable head, and
-         the notch keeps a proper springing nappe. A rectangular notch at the same low flow runs at a few millimetres of
-         head, where gauge error and surface tension ruin the accuracy.</p></details>
-    <p style="margin-top:10px"><strong>Precautions:</strong> level the bench before starting; measure the head at least
-       3H upstream of the plate (the surface draws down near the crest); let the level stabilise before reading; collect
-       for at least 120 seconds; do not let water spill over the plate top beside the notch.</p>
+    <h2>Discussion and precautions</h2>
+    <details class="qa"><summary>Why does C<sub>d</sub> rise at small heads?</summary><p>Surface tension and viscosity matter more when the stream is thin, and a 0.2 mm gauge error is a larger fraction of H. Since H is raised to 3/2, a 1% error in H gives about 1.5% in Q.</p></details>
+    <details class="qa"><summary>What are end contractions?</summary><p>Water approaching from the sides cannot turn sharply at the notch edges, so the stream becomes narrower than b. This is one reason why C<sub>d</sub> is well below 1.</p></details>
+    <details class="qa"><summary>When is a V-notch better?</summary><p>At small discharges. A rectangular notch then runs at only a few millimetres of head, where gauge error and surface tension are large. Compare with <a href="lab_v_notch.html">Experiment 10, the V-notch</a>.</p></details>
+    <details class="qa"><summary>Why is the gauge placed upstream of the plate?</summary><p>The surface draws down as water accelerates towards the notch. The gauge must stand at least 3 to 4 times the maximum head upstream. Here it is 200 mm away.</p></details>
+    <details class="qa"><summary>Does the log–log slope come out as exactly 1.5?</summary><p>Usually slightly less, because C<sub>d</sub> is not constant but falls gently as the head increases.</p></details>
+    <p><strong>Precautions:</strong> let the level settle before every reading; approach the surface from above; read the scales at eye level; do not touch the valve between the head reading and the collection; do not let water spill over the top of the plate.</p>
+    <p class="hint">Simulation basis: the Kindsvater–Carter form Q = 0.588·(2/3)·√(2g)·(b + 2.4 mm)·(H + 1 mm)<sup>3/2</sup>, extended to small heads for teaching. The bench dimensions are representative.</p>
   </section>
 </main>
-
 <footer class="site-footer"><p>&copy; 2026 Dr. Pramod Soni &nbsp;&bull;&nbsp; Assistant Professor, Civil Engineering, IIT (BHU) Varanasi &nbsp;&bull;&nbsp; <a href="mailto:pramod.civ@iitbhu.ac.in">pramod.civ@iitbhu.ac.in</a></p></footer>
 
 <script>
-document.getElementById('navToggle').addEventListener('click',function(){document.getElementById('navLinks').classList.toggle('open');});
-(function(){var l=document.querySelectorAll('.nav-links a'),c=location.pathname.split('/').pop()||'index.html';l.forEach(function(a){if(a.getAttribute('href')===c)a.classList.add('active');});})();
-
-// ================= model =================
-const G=9.81, B=0.03, P=0.08;                       // notch width, crest height
-const KR=(2/3)*Math.sqrt(2*G)*B;                    // rect constant
-const KV=(8/15)*Math.sqrt(2*G)*Math.tan(Math.PI/4); // 90° V constant
-let notch='rect';                                    // 'rect' | 'vee'
-let obs=[], h0=null, hRead=null, collectRes=null, collecting=false, collectStart=0, noiseSeed=0;
-
-function noiseFor(k,amp){ const s=Math.sin((k+noiseSeed)*127.1)*43758.5453; return ((s-Math.floor(s))*2-1)*amp; }
-function cdTrue(H){ return notch==='rect' ? 0.602+0.0832*H/P+0.02*Math.exp(-H/0.008) : 0.585; }
-function Kn(){ return notch==='rect'?KR:KV; }
-function nExp(){ return notch==='rect'?1.5:2.5; }
-
-function trueState(){
-  const valve=+document.getElementById('valve').value/100;
-  const Q=(notch==='rect' ? 0.04+valve*0.48 : 0.03+valve*0.60)/1000;   // m³/s
-  let H=0.02;
-  for(let i=0;i<25;i++) H=Math.pow(Q/(cdTrue(H)*Kn()),1/nExp());
-  const nappe = H<0.008?'clinging':(H<0.015?'depressed':'springing clear');
-  return {Q,H,nappe,spill: H>0.046};
+const $=id=>document.getElementById(id);
+$('navToggle').onclick=()=>$('navLinks').classList.toggle('open');
+/* ---------- physics: SI for flow, mm for levels above the channel bed ---------- */
+const NB=0.03,K=2/3*Math.sqrt(2*9.81)*NB, CREST=80, AREA=0.15, VMAX=40;
+const S=window.LAB={plate:false,pump:false,valve:0,level:62,q:0,qin:0,rate:0,dump:true,vol:0,tip:125,speed:1,ff:false,time:0,
+  off:Math.round(300+Math.random()*500)/10, sw:{on:false,t:0,v1:null,v2:null}, h0:null,h:null,col:null,obs:[],step:0};
+const Qw=H=>H<=0.05?0:H<6?Qw(6)*H/6:0.588*K*(NB+0.0024)/NB*Math.pow(H/1000+0.001,1.5);
+const head=()=>S.level-CREST;
+const nappe=H=>H<0.3?'no flow':H<8?'clinging':H<15?'depressed':'springing clear';
+function advance(dt){
+  S.time+=dt;
+  S.qin=S.pump?0.75e-3*Math.pow(S.valve/100,1.5):0;
+  S.q=S.plate?Qw(head()):0;
+  const old=S.level;
+  if(S.plate) S.level=Math.min(131,S.level+(S.qin-S.q)/AREA*1000*dt);
+  S.rate=(S.level-old)/dt;
+  S.vol=S.dump?Math.max(0,S.vol-5*dt):Math.min(VMAX,S.vol+S.q*1000*dt);
+  if(S.sw.on){S.sw.t+=dt; if(S.vol>=VMAX){S.sw.on=false;S.sw.v1=S.sw.v2=null;say('The tank filled before you stopped the watch. Open the dump valve and time a shorter collection.','bad');}}
 }
-
-function refresh(){
-  const st=trueState();
-  document.getElementById('vValve').textContent=document.getElementById('valve').value;
-  document.getElementById('oH0').textContent= h0==null?'not set':h0.toFixed(1)+' mm';
-  document.getElementById('oH').textContent= hRead==null?'not read':hRead.toFixed(1)+' mm';
-  document.getElementById('oHead').textContent=(h0!=null&&hRead!=null)?(hRead-h0).toFixed(1)+' mm':'—';
-  document.getElementById('oCollect').textContent= collectRes? collectRes.vol.toFixed(1)+' L in '+collectRes.t.toFixed(0)+' s':'not started';
-  document.getElementById('oQ').textContent= collectRes? (collectRes.Qb*1000).toFixed(3)+' L/s':'—';
-  const chip=document.getElementById('nappeChip');
-  if(st.spill){ chip.className='status spill'; chip.textContent='⚠ Water nearly spilling over the plate top — close the valve!'; }
-  else{
-    chip.className='status '+(st.nappe==='springing clear'?'clear':st.nappe);
-    chip.textContent='Nappe: '+st.nappe+'  ·  H ≈ '+(st.H*1000).toFixed(0)+' mm';
-  }
-  document.getElementById('recBtn').disabled=!(h0!=null&&hRead!=null&&collectRes&&!st.spill);
+const steady=()=>S.qin>0?Math.abs(S.qin-S.q)<0.004*S.qin:head()<0.12;
+function step(real){
+  let left=Math.min(real,0.1)*(S.ff?60:S.speed);
+  while(left>1e-6){const d=Math.min(0.05,left);advance(d);left-=d;if(S.ff&&steady()){S.ff=false;say('The level is steady.','good');break;}}
 }
-document.getElementById('valve').addEventListener('input',()=>{ hRead=null; collectRes=null; refresh(); });
+window.stepLab=step;
 
-// ---- actions ----
-document.getElementById('datumBtn').addEventListener('click',()=>{
-  h0=80+noiseFor(3.1,0.2); hRead=null; collectRes=null; noiseSeed+=0.11; refresh();
+/* ---------- controls ---------- */
+function say(t,c){$('msg').textContent=t;$('msg').className=c||'';}
+function voidRun(){if(S.h||S.col)say('The flow changed, so the head and volume must be read again.');S.h=null;S.col=null;S.sw={on:false,t:0,v1:null,v2:null};['iH','iV1','iV2'].forEach(i=>{$(i).value='';$(i).className='';});}
+const act=window.labAct={
+  plate(){if(S.plate)return;S.plate=true;say('Plate fitted. Start the pump and open the valve.','good');},
+  pump(){if(!S.plate)return say('Fit the notch plate first.','bad');S.pump=!S.pump;voidRun();},
+  dump(){S.dump=!S.dump;if(S.dump&&S.sw.on){S.sw.on=false;S.sw.v1=null;say('You opened the dump valve during timing. Repeat the collection.','bad');}},
+};
+$('plateBtn').onclick=act.plate;$('pumpBtn').onclick=act.pump;$('dumpBtn').onclick=act.dump;
+$('valve').oninput=e=>{S.valve=+e.target.value;S.ff=false;voidRun();};
+$('ffBtn').onclick=()=>{if(!S.plate)return say('Fit the notch plate first.','bad');if(S.qin===0&&S.level<CREST)return say('Water is still below the notch. Fill the channel first.','bad');if(S.sw.on)return say('Finish the timed collection first.','bad');S.ff=!S.ff;};
+$('spdBtn').onclick=()=>{S.speed={1:5,5:10,10:1}[S.speed];};
+$('swBtn').onclick=()=>{const w=S.sw;
+  if(!w.on){if(S.dump)return say('Close the dump valve so that water collects.','bad');if(S.q<=0)return say('There is no flow to collect.','bad');if(S.vol>=VMAX-1)return say('The tank is full. Open the dump valve to empty it.','bad');
+    S.ff=false;S.col=null;S.sw={on:true,t:0,v1:S.vol,v2:null};$('iV1').value=$('iV2').value='';$('iV1').className=$('iV2').className='';}
+  else{w.on=false;w.v2=S.vol;say('Read V₁ and V₂ from the frozen glasses and enter them.');}};
+let hold;
+$('gaugeBtns').querySelectorAll('button').forEach(b=>{
+  const go=()=>{S.tip=Math.round(Math.max(64,Math.min(132,S.tip+ +b.dataset.d))*10)/10;};
+  b.onpointerdown=()=>{go();clearInterval(hold);hold=setTimeout(()=>{hold=setInterval(go,90);},300);};
+  b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};
 });
-document.getElementById('gaugeBtn').addEventListener('click',()=>{
-  const st=trueState();
-  hRead=80+st.H*1000+noiseFor(+document.getElementById('valve').value*7.3,0.3);
-  refresh();
-});
-document.getElementById('collectBtn').addEventListener('click',()=>{
-  if(collecting) return;
-  collecting=true; collectStart=performance.now();
-  setTimeout(()=>{
-    collecting=false;
-    const st=trueState();
-    const t=120*(1+noiseFor(+document.getElementById('valve').value*3.7,0.005));
-    const vol=st.Q*1000*120*(1+noiseFor(+document.getElementById('valve').value*11.9,0.012));
-    collectRes={vol,t,Qb:vol/t/1000};
-    refresh();
-  },1650);
-});
-document.getElementById('recBtn').addEventListener('click',()=>{
-  const H=(hRead-h0)/1000;
-  if(H<=0) return;
-  const Hn=Math.pow(H,nExp());
-  const cd=collectRes.Qb/(Kn()*Hn);
-  const st=trueState();
-  obs.push({notch,h0,h:hRead,H:H*1000,Hn,vol:collectRes.vol,t:collectRes.t,Q:collectRes.Qb,cd,nappe:st.nappe});
-  hRead=null; collectRes=null; noiseSeed+=0.37;
-  renderTable(); refresh();
-});
-document.getElementById('clrBtn').addEventListener('click',()=>{ obs=[]; renderTable(); });
+['pointerup','pointercancel','blur'].forEach(e=>addEventListener(e,()=>{clearTimeout(hold);clearInterval(hold);}));
 
-function setNotch(n){
-  notch=n; hRead=null; collectRes=null; h0=null;
-  document.getElementById('tabRect').classList.toggle('active',n==='rect');
-  document.getElementById('tabVee').classList.toggle('active',n==='vee');
-  renderTable(); refresh();
+/* ---------- notebook ---------- */
+const num=id=>parseFloat($(id).value.replace(',','.'));
+function gaugeOK(id){const x=num(id);
+  if(!isFinite(x))return say('Type the vernier reading first.','bad');
+  if(Math.abs(S.tip-S.level)>0.25)return say('The point is not at the water surface. Adjust the gauge and read again.','bad');
+  if(Math.abs(x-S.tip-S.off)>0.15)return say('That does not match the vernier. Read the scale again.','bad');
+  return true;}
+$('nH0').onclick=()=>{
+  if(S.qin>0||Math.abs(head())>0.2)return say('For the datum, the inflow must be closed and the water exactly at the notch crest.','bad');
+  if(!gaugeOK('iH0'))return;S.h0=num('iH0');$('iH0').className='ok';say('Datum noted. Open the valve for the first head.','good');};
+$('nH').onclick=()=>{
+  if(S.h0===null)return say('Take the datum reading h₀ first.','bad');
+  if(!(S.qin>0)||!steady())return say('The level is not steady yet. Wait, then read again.','bad');
+  if(head()>48)return say('Water is spilling over the plate. Close the valve a little.','bad');
+  if(!gaugeOK('iH'))return;S.h=num('iH');$('iH').className='ok';say('Head noted: H = '+(S.h-S.h0).toFixed(1)+' mm. Now measure the discharge.','good');};
+$('nV').onclick=()=>{const w=S.sw,a=num('iV1'),b=num('iV2');
+  if(w.v2===null||w.v1===null)return say('Time a collection first.','bad');
+  if(!steady())return say('The level was not steady. Wait and collect again.','bad');
+  if(!isFinite(a)||!isFinite(b))return say('Enter both V₁ and V₂.','bad');
+  if(Math.abs(a-w.v1)>0.25)return say('V₁ does not match the first frozen glass.','bad');
+  if(Math.abs(b-w.v2)>0.25)return say('V₂ does not match the second frozen glass.','bad');
+  if(b<=a)return say('The collected volume is zero. Collect for longer.','bad');
+  S.col={v:b-a,t:w.t};$('iV1').className=$('iV2').className='ok';
+  say(w.t<60&&b-a<15?'Noted, but this was a short collection. 60 s or more reduces the error.':'Volume noted: '+(b-a).toFixed(1)+' L in '+w.t.toFixed(1)+' s.','good');};
+$('recBtn').onclick=()=>{const H=S.h-S.h0;if(H<=0)return;
+  S.obs.push({h0:S.h0,h:S.h,H,v:S.col.v,t:S.col.t,Q:S.col.v/S.col.t,n:nappe(H)});voidRun();S.dump=true;save();results();
+  say('Observation '+S.obs.length+' recorded. The dump valve is open. Set the next head.','good');};
+const save=()=>{try{localStorage.setItem('rectnotch-obs',JSON.stringify(S.obs));}catch(e){}};
+try{S.obs=JSON.parse(localStorage.getItem('rectnotch-obs'))||[];}catch(e){}
+
+/* ---------- results ---------- */
+let mode='lin';
+const calc=o=>{const x=Math.pow(o.H/1000,1.5);return{x,cd:o.Q/1000/(K*x)};};
+function results(){
+  $('rows').innerHTML=S.obs.length?S.obs.map((o,i)=>{const c=calc(o);return`<tr><td>${i+1}</td><td>${o.h0.toFixed(1)}</td><td>${o.h.toFixed(1)}</td><td>${o.H.toFixed(1)}</td><td>${o.v.toFixed(1)}</td><td>${o.t.toFixed(1)}</td><td>${o.Q.toFixed(3)}</td><td>${c.x.toExponential(2)}</td><td>${c.cd.toFixed(3)}</td><td>${o.n}</td><td class="noprint"><button class="b g" style="padding:2px 8px" data-i="${i}" aria-label="Delete observation ${i+1}">✕</button></td></tr>`;}).join(''):'<tr><td colspan="11" style="color:var(--muted)">No observations yet. Record your first one from the lab notebook.</td></tr>';
+  const n=S.obs.length;let html='<h3>Result</h3>';
+  if(n<2)html+='<p class="hint">Record at least two different heads to see the fitted results.</p>';
+  else{const f=fit();html+=`<p>C<sub>d</sub> from slope: <b>${f.cd.toFixed(3)}</b><br>Mean C<sub>d</sub>: <b>${f.mean.toFixed(3)}</b></p>`+(f.n?`<p>Fitted relation (Q in m³/s, H in m):<br><b>Q = ${f.k.toFixed(3)} H<sup>${f.n.toFixed(2)}</sup></b><br><span class="hint">Theory gives an exponent of 1.50.</span></p>`:'')+(n<6?`<p class="hint">${6-n} more observation${n===5?'':'s'} recommended.</p>`:'<p class="hint">Typical C<sub>d</sub> for a narrow notch like this is about 0.60 to 0.68, and higher at small heads.</p>');}
+  $('resBox').innerHTML=html;chart();
 }
-document.getElementById('tabRect').addEventListener('click',()=>setNotch('rect'));
-document.getElementById('tabVee').addEventListener('click',()=>setNotch('vee'));
+$('rows').onclick=e=>{const b=e.target.closest('[data-i]');if(b){S.obs.splice(+b.dataset.i,1);save();results();}};
+function fit(){let xy=0,xx=0,m=0,a=0,b=0,c=0,d=0;const n=S.obs.length;
+  S.obs.forEach(o=>{const r=calc(o),q=o.Q/1000;xy+=r.x*q;xx+=r.x*r.x;m+=r.cd;const X=Math.log(o.H/1000),Y=Math.log(q);a+=X;b+=Y;c+=X*X;d+=X*Y;});
+  const D=n*c-a*a,s=D>1e-3?(n*d-a*b)/D:0;return{cd:xy/xx/K,mean:m/n,n:s,k:Math.exp((b-s*a)/n)};}
+function chart(){
+  const c=$('chart').getContext('2d'),W=720,HH=420,L=70,R=18,T=18,B=52,f=S.obs.length>1?fit():null;
+  c.clearRect(0,0,W,HH);c.fillStyle='#fff';c.fillRect(0,0,W,HH);
+  const th=H=>0.588*K*(NB+.0024)/NB*Math.pow(H/1000+.001,1.5)*1000;
+  const cfg={lin:{x:[0,.012],y:[0,.8],xt:[0,.002,.004,.006,.008,.01,.012],yt:[0,.2,.4,.6,.8],xl:'H^3/2  (×10⁻³ m^3/2)',yl:'Q (L/s)',p:o=>[calc(o).x,o.Q],ref:H=>[Math.pow(H/1000,1.5),th(H)],fx:v=>(v*1e3).toFixed(0),fit:H=>{const x=Math.pow(H/1000,1.5);return[x,f.cd*K*x*1000];}},
+    log:{log:1,x:[5,60],y:[.005,1],xt:[5,10,20,30,40,60],yt:[.005,.01,.05,.1,.5,1],xl:'H (mm), log scale',yl:'Q (L/s), log scale',p:o=>[o.H,o.Q],ref:H=>[H,th(H)],fx:v=>v,fit:H=>[H,f.k*Math.pow(H/1000,f.n)*1000]},
+    cd:{x:[0,50],y:[.4,.9],xt:[0,10,20,30,40,50],yt:[.4,.5,.6,.7,.8,.9],xl:'H (mm)',yl:'Cd',p:o=>[o.H,calc(o).cd],ref:H=>[H,th(H)/1000/(K*Math.pow(H/1000,1.5))],fx:v=>v,fit:H=>[H,f.mean]}}[mode];
+  const m=v=>cfg.log?Math.log(v):v,X=v=>L+(m(v)-m(cfg.x[0]))/(m(cfg.x[1])-m(cfg.x[0]))*(W-L-R),Y=v=>HH-B-(m(v)-m(cfg.y[0]))/(m(cfg.y[1])-m(cfg.y[0]))*(HH-T-B);
+  c.font='13px Inter,sans-serif';c.strokeStyle='#e2e8f0';c.fillStyle='#475569';c.lineWidth=1;
+  c.textAlign='center';cfg.xt.forEach(v=>{c.beginPath();c.moveTo(X(v),T);c.lineTo(X(v),HH-B);c.stroke();c.fillText(cfg.fx(v),X(v),HH-B+18);});
+  c.textAlign='right';cfg.yt.forEach(v=>{c.beginPath();c.moveTo(L,Y(v));c.lineTo(W-R,Y(v));c.stroke();c.fillText(v,L-8,Y(v)+4);});
+  c.textAlign='center';c.fillText(cfg.xl,(L+W-R)/2,HH-10);c.save();c.translate(18,HH/2);c.rotate(-Math.PI/2);c.fillText(cfg.yl,0,0);c.restore();
+  c.save();c.beginPath();c.rect(L,T,W-L-R,HH-T-B);c.clip();
+  const line=(g,col,dash)=>{c.strokeStyle=col;c.lineWidth=2;c.setLineDash(dash);c.beginPath();for(let H=6;H<=52;H++){const p=g(H);H===6?c.moveTo(X(p[0]),Y(p[1])):c.lineTo(X(p[0]),Y(p[1]));}c.stroke();c.setLineDash([]);};
+  if(f){line(cfg.ref,'#94a3b8',[6,5]);if(mode!=='log'||f.n)line(cfg.fit,'#0284c7',[]);}
+  S.obs.forEach(o=>{const p=cfg.p(o);c.fillStyle='#c2410c';c.beginPath();c.arc(X(p[0]),Y(p[1]),5.5,0,7);c.fill();});
+  c.restore();c.textAlign='left';c.fillStyle='#475569';
+  c.fillText(f?'● your readings   — '+(mode==='cd'?'your mean':'your fit')+'   - - Kindsvater–Carter':'Your readings will appear here',L+10,T+16);
+}
+$('tabs').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;mode=b.dataset.c;$('tabs').querySelectorAll('button').forEach(x=>x.className=x===b?'b':'b g');chart();};
+$('clrBtn').onclick=()=>{if(S.obs.length&&confirm('Delete all recorded observations?')){S.obs=[];save();results();}};
+$('printBtn').onclick=()=>print();
+$('csvBtn').onclick=()=>{const t='No,h0 (mm),h (mm),H (mm),Volume (L),t (s),Q (L/s),Cd,Nappe\n'+S.obs.map((o,i)=>[i+1,o.h0.toFixed(1),o.h.toFixed(1),o.H.toFixed(1),o.v.toFixed(1),o.t.toFixed(1),o.Q.toFixed(4),calc(o).cd.toFixed(3),o.n].join()).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='rectangular_notch_observations.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
 
-// ================= table / fit / chart =================
-function renderTable(){
-  const tb=document.getElementById('obsRows');
-  if(!obs.length){ tb.innerHTML='<tr><td colspan="11" style="color:var(--muted)">No readings yet — set the datum, adjust the valve, read the gauge, collect, then Record.</td></tr>'; }
-  else tb.innerHTML=obs.map((o,i)=>'<tr><td>'+(i+1)+'</td><td>'+(o.notch==='rect'?'Rect':'V-90°')+'</td><td>'+o.h0.toFixed(1)+'</td><td>'+o.h.toFixed(1)+
-    '</td><td>'+o.H.toFixed(1)+'</td><td>'+o.Hn.toExponential(3)+'</td><td>'+o.vol.toFixed(1)+'</td><td>'+o.t.toFixed(0)+
-    '</td><td>'+(o.Q*1000).toFixed(3)+'</td><td>'+o.cd.toFixed(3)+'</td><td>'+o.nappe+'</td></tr>').join('');
-  drawChart();
+/* ---------- close-up instruments ---------- */
+const g1=$('cTip').getContext('2d'),g2=$('cVer').getContext('2d'),g3=$('cGlass').getContext('2d');
+function drawTip(t){
+  const c=g1,W=300,H=280,y0=150,s=16,d=S.tip-S.level,A=$('assist').checked;
+  let gr=c.createLinearGradient(0,0,0,y0);gr.addColorStop(0,'#dfe7ec');gr.addColorStop(1,'#f6f9fa');c.fillStyle=gr;c.fillRect(0,0,W,y0);
+  gr=c.createLinearGradient(0,y0,0,H);gr.addColorStop(0,'#8cc6da');gr.addColorStop(1,'#2f7f9d');c.fillStyle=gr;c.fillRect(0,y0,W,H-y0);
+  const tip=y0-d*s,needle=(y,dir,al)=>{c.globalAlpha=al;const m=c.createLinearGradient(138,0,162,0);m.addColorStop(0,'#59646d');m.addColorStop(.4,'#f1f4f6');m.addColorStop(1,'#4b555d');c.fillStyle=m;c.beginPath();c.moveTo(150,y);c.lineTo(161,y-46*dir);c.lineTo(161,y-300*dir);c.lineTo(139,y-300*dir);c.lineTo(139,y-46*dir);c.closePath();c.fill();c.globalAlpha=1;};
+  if(d>-.05){c.save();c.beginPath();c.rect(0,y0,W,H);c.clip();needle(2*y0-tip,-1,.4);c.restore();needle(tip,1,1);}
+  else{needle(tip,1,1);c.fillStyle='rgba(75,155,185,.55)';c.fillRect(120,y0,60,H-y0);}
+  c.strokeStyle='#fff';c.lineWidth=2;c.beginPath();const bump=d<.05?9:0,rip=S.q>0?.7:0;
+  for(let x=0;x<=W;x+=4){const y=y0-bump*Math.exp(-Math.abs(x-150)/14)+Math.sin(x*.09+t*4)*rip;x?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();
+  $('tipHint').textContent=(d>8?'The point is well above the surface. Lower it.':d>.15?'Close. Use the fine adjustment.':d>=-.15?'The point meets its reflection. Read the vernier now.':'The point has broken the surface. Raise it and approach again from above.')+(A?' Gap '+d.toFixed(1)+' mm.':'');
+}
+function drawVer(){
+  const c=g2,W=300,y0=150,s=15,r=S.tip+S.off;
+  c.fillStyle='#d9dee2';c.fillRect(0,0,W,280);c.fillStyle='#f7f5ea';c.fillRect(30,0,120,280);c.fillStyle='#eceff1';c.fillRect(150,0,112,280);
+  c.strokeStyle='#1e293b';c.fillStyle='#1e293b';c.lineWidth=1.4;c.font='600 14px Inter,sans-serif';
+  const ln=(x1,x2,y)=>{c.beginPath();c.moveTo(x1,y);c.lineTo(x2,y);c.stroke();};
+  for(let m=Math.floor(r-10);m<=r+11;m++){const y=y0-(m-r)*s;ln(m%10===0?100:m%5===0?112:126,150,y);if(m%5===0){c.textAlign='right';c.fillText(m,m%10===0?94:106,y+5);}}
+  c.textAlign='left';for(let j=0;j<=10;j++){const y=y0-j*.9*s;ln(150,j%5===0?186:174,y);if(j%5===0)c.fillText(j,192,y+5);}
+  c.strokeStyle='#64748b';c.beginPath();c.moveTo(150,0);c.lineTo(150,280);c.stroke();
+  c.font='12px Inter,sans-serif';c.fillText('main',36,272);c.fillText('vernier',160,272);
+  if($('assist').checked){c.font='700 16px ui-monospace,monospace';c.fillStyle='#b91c1c';c.fillText(r.toFixed(1)+' mm',160,236);}
+}
+function drawGlass(){
+  const c=g3;c.fillStyle='#e6ebee';c.fillRect(0,0,300,280);
+  [['V₁ start',S.sw.v1],['V₂ stop',S.sw.v2],['now',S.vol]].forEach(([n,v],i)=>{
+    const x=8+i*98,y0=160,s=26;c.fillStyle='#fff';c.fillRect(x,26,88,246);
+    c.fillStyle='#334155';c.font='600 13px Inter,sans-serif';c.textAlign='center';c.fillText(n,x+44,18);
+    if(v===null){c.fillStyle='#94a3b8';c.fillText('–',x+44,150);return;}
+    c.save();c.beginPath();c.rect(x,26,88,246);c.clip();
+    const zero=y0+v*s;c.fillStyle='#5db4d3';c.fillRect(x+6,y0,24,Math.max(0,Math.min(272,zero)-y0));
+    c.strokeStyle='#64748b';c.lineWidth=1.5;c.strokeRect(x+6,20,24,260);c.strokeStyle='#0c4a6e';c.lineWidth=2.5;c.beginPath();c.moveTo(x+6,y0);c.lineTo(x+30,y0);c.stroke();
+    c.strokeStyle='#334155';c.fillStyle='#1e293b';c.lineWidth=1;c.textAlign='left';
+    for(let k=Math.max(0,Math.ceil((v-5)*5));k<=(v+6)*5&&k<=200;k++){const y=y0+(v-k/5)*s;c.beginPath();c.moveTo(x+31,y);c.lineTo(x+(k%5===0?48:39),y);c.stroke();if(k%5===0)c.fillText(k/5,x+52,y+5);}
+    if($('assist').checked){c.fillStyle='#b91c1c';c.font='700 13px ui-monospace,monospace';c.fillText(v.toFixed(2),x+48,266);}
+    c.restore();});
 }
 
-const ch=document.getElementById('chart'),cc=ch.getContext('2d');
-const CW=ch.width,CH=ch.height, M={l:60,r:16,t:16,b:44};
-function drawChart(){
-  cc.clearRect(0,0,CW,CH);
-  const pts=obs.filter(o=>o.notch===notch);
-  const n=nExp(), K=Kn();
-  const xmax=Math.max(notch==='rect'?0.012:0.0006, ...pts.map(o=>o.Hn))*1.15;
-  const ymax=Math.max(notch==='rect'?0.55:0.7, ...pts.map(o=>o.Q*1000))*1.15;
-  const X=v=>M.l+v/xmax*(CW-M.l-M.r), Y=v=>CH-M.b-v/ymax*(CH-M.t-M.b);
-  // grid
-  cc.strokeStyle='#e2e8f0'; cc.lineWidth=1; cc.fillStyle='#64748b'; cc.font='10px Inter'; cc.textAlign='center';
-  for(let i=0;i<=5;i++){
-    const xv=xmax*i/5, yv=ymax*i/5;
-    cc.beginPath(); cc.moveTo(X(xv),M.t); cc.lineTo(X(xv),CH-M.b); cc.stroke();
-    cc.fillText(xv.toExponential(1),X(xv),CH-M.b+14);
-    cc.textAlign='right';
-    cc.beginPath(); cc.moveTo(M.l,Y(yv)); cc.lineTo(CW-M.r,Y(yv)); cc.stroke();
-    cc.fillText(yv.toFixed(2),M.l-5,Y(yv)+3); cc.textAlign='center';
-  }
-  cc.fillStyle='#334155'; cc.font='11px Inter';
-  cc.fillText('H^'+(notch==='rect'?'1.5':'2.5')+'  (m^'+(notch==='rect'?'1.5':'2.5')+')',CW/2,CH-8);
-  cc.save(); cc.translate(14,CH/2); cc.rotate(-Math.PI/2); cc.fillText('Q (L/s)',0,0); cc.restore();
-  cc.strokeStyle='#94a3b8'; cc.strokeRect(M.l,M.t,CW-M.l-M.r,CH-M.t-M.b);
-  // theory line (textbook Cd)
-  const cdBook= notch==='rect'?0.62:0.585;
-  cc.strokeStyle='#94a3b8'; cc.setLineDash([6,5]); cc.lineWidth=1.5;
-  cc.beginPath(); cc.moveTo(X(0),Y(0)); cc.lineTo(X(xmax),Y(cdBook*K*xmax*1000)); cc.stroke(); cc.setLineDash([]);
-  cc.fillStyle='#64748b'; cc.textAlign='left';
-  cc.fillText('textbook Cd = '+cdBook,M.l+8,M.t+14);
-  // least-squares fit through origin
-  if(pts.length>=2){
-    let sxy=0,sxx=0;
-    pts.forEach(o=>{ sxy+=o.Hn*(o.Q*1000); sxx+=o.Hn*o.Hn; });
-    const slope=sxy/sxx, cdFit=slope/1000/K;
-    cc.strokeStyle='#0284c7'; cc.lineWidth=2;
-    cc.beginPath(); cc.moveTo(X(0),Y(0)); cc.lineTo(X(xmax),Y(slope*xmax)); cc.stroke();
-    const err=(cdFit/cdBook-1)*100;
-    document.getElementById('fitBox').innerHTML='Best-fit slope → <b>C<sub>d</sub> = '+cdFit.toFixed(3)+'</b> &nbsp;('+
-      (err>=0?'+':'')+err.toFixed(1)+'% vs textbook '+cdBook+') &nbsp;·&nbsp; n = '+ (notch==='rect'?'1.5':'2.5')+' assumed from theory';
-  } else {
-    document.getElementById('fitBox').innerHTML='Record at least two readings on the selected notch to fit C<sub>d</sub>.';
-  }
-  // points
-  pts.forEach(o=>{
-    cc.fillStyle= o.nappe==='springing clear'?'#059669':(o.nappe==='depressed'?'#d97706':'#dc2626');
-    cc.beginPath(); cc.arc(X(o.Hn),Y(o.Q*1000),4.5,0,7); cc.fill();
-    cc.strokeStyle='#fff'; cc.lineWidth=1.2; cc.stroke();
-  });
-  cc.textAlign='left';
+/* ---------- interface refresh ---------- */
+const fmt=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+(t%60<10?'0':'')+(Math.floor(t%60*10)/10).toFixed(1);
+function ui(t){
+  const H=head();
+  $('plateBtn').disabled=S.plate;$('plateBtn').textContent=S.plate?'Plate fitted':'Fit notch plate';
+  $('pumpBtn').textContent='Pump: '+(S.pump?'ON':'OFF');$('pumpBtn').className='b '+(S.pump?'on':'g');
+  $('dumpBtn').textContent='Dump valve: '+(S.dump?'OPEN':'CLOSED');$('dumpBtn').className='b '+(S.dump?'g':'on');
+  $('swBtn').textContent=S.sw.on?'Stop watch':'Start watch';$('swBtn').className='b '+(S.sw.on?'r':'');
+  $('spdBtn').textContent='Time ×'+S.speed;$('ffBtn').textContent=S.ff?'Waiting… (tap to stop)':'⏩ Wait until level is steady';
+  $('vv').textContent=S.valve;$('lcd').textContent=fmt(S.sw.t);
+  $('flowTxt').textContent=!S.plate?'Plate not fitted':H>48?'⚠ Water is spilling over the plate. Reduce the flow.':H<0?'Water is below the notch':'Nappe: '+nappe(H)+' · level '+(steady()?'steady':S.rate>0?'rising':'falling');
+  $('clockTxt').textContent=S.ff?'⏩ fast-forward':S.speed>1?'time ×'+S.speed:'';
+  $('recBtn').disabled=!(S.h&&S.col);
+  if(S.h0===null){S.step=!S.plate?0:S.qin>0?(H<3?1:2):H<-.2?1:H>.2?2:3;}
+  else S.step=S.h&&S.col?7:S.h?6:(S.qin>0&&steady())?5:4;
+  [...$('steps').children].forEach((li,i)=>li.className=i<S.step?'done':i===S.step?'now':'');
+  drawTip(t);drawVer();drawGlass();
 }
+let last=performance.now();
+function loop(n){requestAnimationFrame(loop);const dt=(n-last)/1000;last=n;step(Math.max(0,dt));ui(n/1000);if(window.render3D)window.render3D(n/1000,Math.min(dt,.1));}
+results();requestAnimationFrame(loop);
+</script>
 
-// ================= rig animation =================
-const rig=document.getElementById('rig'),rc=rig.getContext('2d');
-const RW=rig.width,RH=rig.height;
-const BED=RH-36, SC=2.4;                    // px per mm
-const PLX=430;                              // plate x
-let phase=0;
-function drawRig(){
-  requestAnimationFrame(drawRig);
-  const st=trueState(); phase+=0.8+st.Q*4000;
-  rc.clearRect(0,0,RW,RH);
+<script type="module">
+let T;
+try{T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');}catch(e){}
+const S=window.LAB,stage=document.getElementById('stage'),cv=document.getElementById('gl');
+let R;
+try{R=new T.WebGLRenderer({canvas:cv,antialias:true});}catch(e){document.getElementById('nogl').style.display='grid';}
+if(R){
+/* 1 unit = 100 mm. x: flow direction, y: up, z: towards the viewer. Plate at x = 0. */
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+const sc=new T.Scene();sc.background=new T.Color(0xc9d2d8);sc.fog=new T.Fog(0xc9d2d8,22,48);
+const cam=new T.PerspectiveCamera(38,1.6,.1,100);
+{ // soft room reflections
+  const e=new T.Scene();e.add(new T.Mesh(new T.BoxGeometry(20,12,20),new T.MeshBasicMaterial({color:0x8c989f,side:T.BackSide})));
+  [[0,5.8,0,9,.1,3],[0,5.8,6,9,.1,2],[-9.8,1,0,.1,5,9]].forEach(p=>{const m=new T.Mesh(new T.BoxGeometry(p[3],p[4],p[5]),new T.MeshBasicMaterial({color:new T.Color(6,6,6)}));m.position.set(p[0],p[1],p[2]);e.add(m);});
+  sc.environment=new T.PMREMGenerator(R).fromScene(e,.03).texture;}
+const sun=new T.DirectionalLight(0xfff4e2,2);sun.position.set(-5,11,8);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-10,right:10,top:9,bottom:-10});sun.shadow.bias=-.0006;sc.add(sun,new T.HemisphereLight(0xffffff,0x7a746a,.6));
+const M=(c,r=.5,m=0,o={})=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m,...o});
+const steel=M(0xc3c9cd,.28,.95),brass=M(0xc09a4c,.32,.9),grp=M(0x2f6f86,.45),pale=M(0xe3e6e4,.5),dark=M(0x2b3136,.6),red=M(0xb3261e,.4);
+const glass=new T.MeshStandardMaterial({color:0xdcebef,roughness:.05,transparent:true,opacity:.17,depthWrite:false,side:T.DoubleSide});
+const water=new T.MeshStandardMaterial({color:0x3b9cbd,roughness:.06,metalness:.05,transparent:true,opacity:.62,side:T.DoubleSide});
+const body=new T.MeshStandardMaterial({color:0x4aa6c4,roughness:.1,transparent:true,opacity:.42,depthWrite:false});
+const hot=[];
+const add=(g,m,x,y,z,o={})=>{const h=new T.Mesh(g,m);h.position.set(x,y,z);h.castShadow=m!==glass&&m!==water&&m!==body;h.receiveShadow=true;(o.p||sc).add(h);if(o.act){h.userData.act=o.act;hot.push(h);}return h;};
+const box=(w,h,d,m,x,y,z,o)=>add(new T.BoxGeometry(w,h,d),m,x,y,z,o);
+const cyl=(r,h,m,x,y,z,o={})=>{const c=add(new T.CylinderGeometry(o.r2??r,r,h,28),m,x,y,z,o);if(o.ax==='x')c.rotation.z=Math.PI/2;if(o.ax==='z')c.rotation.x=Math.PI/2;return c;};
+const tex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t;};
+// room
+const tiles=tex(256,256,g=>{g.fillStyle='#a9aca8';g.fillRect(0,0,256,256);for(let i=0;i<1500;i++){g.fillStyle=`rgba(${Math.random()<.5?'70,70,70':'235,235,230'},.13)`;g.fillRect(Math.random()*256,Math.random()*256,2,2);}g.strokeStyle='#878a87';g.lineWidth=3;g.strokeRect(0,0,256,256);});
+tiles.wrapS=tiles.wrapT=T.RepeatWrapping;tiles.repeat.set(16,16);
+const fl=add(new T.PlaneGeometry(80,80),M(0xffffff,.55,0,{map:tiles}),0,-7,0);fl.rotation.x=-Math.PI/2;
+add(new T.PlaneGeometry(80,26),M(0xd5d8d3,.95),0,6,-9);box(80,5,.1,M(0x8fa7a8,.8),0,-4.5,-8.95);
+// bench cabinet, under the channel
+box(6.3,6,3.1,grp,-3.25,-3.4,0);box(6.5,.3,3.3,pale,-3.25,-.3,0);box(11,.5,3,dark,-1,-6.7,0);
+add(new T.PlaneGeometry(2.6,.7),M(0xffffff,.6,0,{map:tex(520,140,g=>{g.fillStyle='#eef1ef';g.fillRect(0,0,520,140);g.fillStyle='#1f3f4c';g.font='700 44px Arial';g.fillText('HYDRAULICS BENCH',28,62);g.font='30px Arial';g.fillText('CE-311  Rectangular weir  b = 30 mm',28,108);})}),-4.6,-1.15,1.56);
+// open channel
+box(6.4,.15,2.7,pale,-3.1,-.07,0);box(6.3,1.7,.07,glass,-3.1,.85,1.29);box(6.3,1.7,.07,glass,-3.1,.85,-1.29);box(.12,1.7,2.6,pale,-6.2,.85,0);
+[1.29,-1.29].forEach(z=>{box(6.4,.08,.14,steel,-3.1,1.73,z);box(.14,1.75,.14,steel,.03,.85,z*1.03);});
+box(.14,.1,2.6,steel,.03,0,0);
+// perforated stilling baffle
+const perf=tex(256,170,g=>{g.fillStyle='#fff';g.fillRect(0,0,256,170);g.fillStyle='#000';for(let x=12;x<256;x+=20)for(let y=12;y<170;y+=20){g.beginPath();g.arc(x,y,6,0,7);g.fill();}});
+const baf=add(new T.PlaneGeometry(2.5,1.6),M(0xb9c0c4,.35,.8,{alphaMap:perf,alphaTest:.5,side:T.DoubleSide}),-4.6,.8,0);baf.rotation.y=Math.PI/2;
+cyl(.2,1,steel,-5.6,.05,0);cyl(.27,.1,brass,-5.6,.56,0);
+// weir plate: crest 80 mm, 30 mm wide, 50 mm deep notch
+const sh=new T.Shape();[[-1.25,0],[1.25,0],[1.25,1.3],[.15,1.3],[.15,.8],[-.15,.8],[-.15,1.3],[-1.25,1.3]].forEach((p,i)=>i?sh.lineTo(...p):sh.moveTo(...p));
+const plate=add(new T.ExtrudeGeometry(sh,{depth:.045,bevelEnabled:false}),M(0xd9b45f,.34,.55),0,2.2,0,{act:'plate'});plate.rotation.y=Math.PI/2;
+// point gauge, 200 mm upstream
+const GX=-2;box(.5,.12,2.8,steel,GX,1.83,0);box(.22,1.5,.2,dark,GX,2.6,-.16);box(.3,.5,.1,brass,GX,2.35,.13);
+const stem=new T.Group();sc.add(stem);
+cyl(.045,3,steel,GX,1.72,0,{p:stem});const cone=cyl(.045,.22,steel,GX,.11,0,{p:stem,r2:.045});cone.geometry=new T.ConeGeometry(.045,.22,24);cone.rotation.x=Math.PI;
+box(.1,1.9,.02,M(0xf4f2e4,.5,0,{map:tex(32,512,g=>{g.fillStyle='#f7f5ea';g.fillRect(0,0,32,512);g.fillStyle='#222';for(let i=0;i<100;i++)g.fillRect(0,i*5.12,i%10?i%5?9:14:24,1.3);})}),GX,2.1,.06,{p:stem});
+const knob=cyl(.16,.14,dark,GX+.22,2.35,.05,{ax:'x'});
+// valve wheel and pump switch
+const wheel=new T.Group();wheel.position.set(-1.7,-2.2,1.75);sc.add(wheel);cyl(.09,.5,steel,-1.7,-2.2,1.55,{ax:'z'});
+add(new T.TorusGeometry(.48,.07,12,36),red,0,0,0,{p:wheel});for(let i=0;i<3;i++){const s=box(.92,.07,.06,red,0,0,0,{p:wheel});s.rotation.z=i*Math.PI/3;}
+box(1,1.1,.14,pale,-4.6,-2.6,1.6);const sw=box(.34,.5,.14,M(0x15803d,.4,0,{emissive:0x22c55e,emissiveIntensity:0}),-4.6,-2.6,1.72,{act:'pump'});
+// volumetric tank: plan 4 x 2.5 units, so 10 L per unit depth
+const TB=-4.7;box(4.2,.12,2.7,pale,2.2,TB-.06,0);box(4.2,4.3,.06,glass,2.2,TB+2.15,1.29);box(4.2,4.3,.1,pale,2.2,TB+2.15,-1.31);box(.08,4.3,2.6,glass,4.28,TB+2.15,0);
+[[4.28,1.29],[4.28,-1.29],[.1,1.29]].forEach(p=>box(.12,4.4,.12,steel,p[0],TB+2.15,p[1]));box(4.3,.1,.14,steel,2.2,TB+4.32,1.29);box(3.9,1.6,2.5,grp,2.2,-5.62,0);
+const tw=box(4.08,1,2.5,body,2.2,TB,0),tt=add(new T.PlaneGeometry(4.08,2.5),water,2.2,TB,0);tt.rotation.x=-Math.PI/2;
+box(.36,4.1,.02,M(0xffffff,.5,0,{map:tex(80,900,g=>{g.fillStyle='#fff';g.fillRect(0,0,80,900);g.fillStyle='#111';g.font='600 24px Arial';for(let i=0;i<=40;i++){const y=890-i*21.9;g.fillRect(0,y,i%5?18:32,2.5);if(i%5===0)g.fillText(i,38,y+(i===40?20:8));}})}),3.75,TB+2.02,1.36);
+cyl(.07,4.1,glass,3.48,TB+2.05,1.42);const sg=cyl(.055,1,M(0x1f86ad,.2),3.48,TB,1.42);
+const lever=new T.Group();lever.position.set(.9,TB+4.4,1.36);sc.add(lever);box(.1,.8,.1,steel,0,.4,0,{p:lever,act:'dump'});add(new T.SphereGeometry(.14,20,16),red,0,.85,0,{p:lever,act:'dump'});cyl(.03,4.2,steel,.9,TB+2.2,1);
+const ball=add(new T.SphereGeometry(.24,20,16),dark,.9,TB+.1,1);
+// channel water
+const wb=box(6.12,1,2.5,body,-3.08,.3,0),NX=70,NZ=30,sg2=new T.PlaneGeometry(6.12,2.5,NX,NZ);sg2.rotateX(-Math.PI/2);const ws=add(sg2,water,-3.08,.6,0);
+// nappe
+const NS=44,NR=20,np=new Float32Array((NS+1)*NR*3),ni=[];
+for(let i=0;i<NS;i++)for(let j=0;j<NR;j++){const a=i*NR+j,b=i*NR+(j+1)%NR;ni.push(a,b,a+NR,b,b+NR,a+NR);}
+const ng=new T.BufferGeometry();ng.setAttribute('position',new T.BufferAttribute(np,3));ng.setIndex(ni);
+const nm=new T.Mesh(ng,new T.MeshStandardMaterial({color:0x8fcfe2,roughness:.05,metalness:.1,transparent:true,opacity:.78,side:T.DoubleSide}));nm.frustumCulled=false;sc.add(nm);
+// splash
+const PN=160,pp=new Float32Array(PN*3),pv=Array.from({length:PN},()=>({l:0,x:0,y:0,z:0}));
+const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(pp,3));const pts=new T.Points(pg,new T.PointsMaterial({color:0xf3fbfd,size:.05,transparent:true,opacity:.85}));pts.frustumCulled=false;sc.add(pts);
 
-  // bench + channel bed
-  rc.fillStyle='#e2e8f0'; rc.fillRect(0,BED,RW,RH-BED);
-  rc.strokeStyle='#94a3b8'; rc.strokeRect(0,BED,RW,RH-BED);
-  rc.fillStyle='#64748b'; rc.font='11px Inter'; rc.fillText('hydraulics bench channel',10,RH-14);
+/* camera */
+const V={all:[[-.7,-1.1,0],18.5,.42,1.27],notch:[[.25,.85,0],4.2,1.05,1.2],gauge:[[-1.7,1.3,0],5,.2,1.3],tank:[[2.4,-2.4,.6],8.5,.3,1.32]};
+const now={t:new T.Vector3(...V.all[0]),r:17,a:.9,p:1.15},goal={t:new T.Vector3(...V.all[0]),r:V.all[1],a:V.all[2],p:V.all[3]};
+const bar=document.getElementById('views');
+const view=window.labView=k=>{const v=V[k];goal.t.set(...v[0]);goal.r=v[1];goal.a=v[2];goal.p=v[3];bar.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===k));};
+bar.onclick=e=>{const b=e.target;if(b.dataset.v)view(b.dataset.v);};
+const zoom=f=>goal.r=Math.max(2,Math.min(24,goal.r*f));document.getElementById('zin').onclick=()=>zoom(.8);document.getElementById('zout').onclick=()=>zoom(1.25);
+cv.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();zoom(e.deltaY>0?1.1:.9);}},{passive:false});
+const ray=new T.Raycaster(),mp=new T.Vector2();
+const pick=e=>{const b=cv.getBoundingClientRect();mp.set((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2);ray.setFromCamera(mp,cam);const h=ray.intersectObjects(hot)[0];return h&&h.object.userData.act;};
+let dr=null;
+cv.onpointerdown=e=>{dr={x:e.clientX,y:e.clientY,m:0};cv.setPointerCapture(e.pointerId);};
+cv.onpointermove=e=>{if(dr){const dx=e.clientX-dr.x,dy=e.clientY-dr.y;dr.m+=Math.abs(dx)+Math.abs(dy);dr.x=e.clientX;dr.y=e.clientY;goal.a-=dx*.006;goal.p=Math.max(.35,Math.min(1.55,goal.p-dy*.005));}else cv.classList.toggle('hot',!!pick(e));};
+cv.onpointerup=e=>{if(dr&&dr.m<5){const a=pick(e);if(a)window.labAct[a]();}dr=null;};cv.onpointercancel=()=>dr=null;
+/* labels, whole-bench view only */
+const tags=[['Point gauge',GX-.9,2.75,0],['Stilling baffle',-4.6,1.95,0],['Notch plate',.1,1.95,0],['Flow valve',-1.7,-1.5,1.7],['Pump switch',-4.6,-1.95,1.7],['Dump valve',.9,.75,1.4],['Sight glass',3.6,-.15,1.4]].map(d=>{const e=document.createElement('div');e.className='tag';e.textContent=d[0];stage.appendChild(e);return{e,p:new T.Vector3(d[1],d[2],d[3])};});
 
-  const crest=BED-80*SC;                     // crest 80 mm above bed · 2.4 px/mm
-  const surf=crest-st.H*1000*SC;             // water surface upstream
-
-  // upstream water body (up to the plate)
-  rc.fillStyle='#7dd3fc';
-  rc.fillRect(20,surf,PLX-20,BED-surf);
-  // surface drawdown near plate
-  rc.fillStyle='#f0f9ff';
-  rc.beginPath();
-  rc.moveTo(PLX-60,surf);
-  rc.quadraticCurveTo(PLX-18,surf+st.H*1000*SC*0.18,PLX,crest-2);
-  rc.lineTo(PLX,surf); rc.closePath(); rc.fill();
-
-  // stilling baffle
-  rc.fillStyle='#475569';
-  for(let y=surf+8;y<BED-6;y+=14) rc.fillRect(120,y,5,8);
-  rc.fillStyle='#334155'; rc.font='10px Inter'; rc.fillText('stilling baffle',96,Math.max(surf-6,14));
-
-  // weir plate
-  rc.fillStyle='#334155'; rc.fillRect(PLX,crest,7,BED-crest);
-  rc.fillStyle='#0369a1'; rc.font='10px Inter'; rc.fillText('weir plate',PLX-16,BED+14);
-
-  // nappe: springs clear / depressed / clinging by H
-  const Hpx=st.H*1000*SC;
-  rc.fillStyle='rgba(56,189,248,.85)';
-  rc.beginPath();
-  if(st.nappe==='clinging'){
-    rc.moveTo(PLX,crest);
-    rc.lineTo(PLX+7,crest);
-    rc.lineTo(PLX+9,BED); rc.lineTo(PLX,BED);
-  } else {
-    const spring= st.nappe==='springing clear'? 1:0.55;
-    rc.moveTo(PLX,crest-Hpx*0.75);
-    rc.quadraticCurveTo(PLX+40*spring, crest+8, PLX+52*spring+8, BED);
-    rc.lineTo(PLX+22*spring+4, BED);
-    rc.quadraticCurveTo(PLX+16*spring, crest+16, PLX+2,crest);
-  }
-  rc.closePath(); rc.fill();
-  if(st.nappe==='springing clear'){ // air gap marker
-    rc.fillStyle='#f0f9ff'; rc.font='9px Inter'; rc.fillText('air',PLX+12,BED-18);
-  }
-
-  // collecting tank under nappe
-  const vx=PLX+70,vw=70,vb=BED-2,vh=64;
-  rc.strokeStyle='#334155'; rc.lineWidth=2; rc.strokeRect(vx,vb-vh,vw,vh);
-  let fillFrac=0.15;
-  if(collecting){
-    const ct=(performance.now()-collectStart)/1000;
-    fillFrac=0.15+Math.min(1,ct/1.6)*0.75;
-    document.getElementById('oCollect').textContent='collecting… '+Math.min(ct/1.6*120,120).toFixed(0)+' s';
-  } else if(collectRes) fillFrac=0.9;
-  rc.fillStyle='#7dd3fc'; rc.fillRect(vx+2,vb-2-(vh-4)*fillFrac,vw-4,(vh-4)*fillFrac);
-  rc.fillStyle='#334155'; rc.font='10px Inter'; rc.fillText('volumetric tank',vx-4,vb-vh-6);
-
-  // point gauge (>=3H upstream)
-  const gx=PLX-Math.max(60,st.H*1000*SC*1.3+40);
-  rc.fillStyle='#475569'; rc.fillRect(gx-26,16,72,10);            // carrier
-  rc.fillRect(gx-2,26,4,surf-26-2);                               // stem
-  rc.beginPath(); rc.moveTo(gx,surf-2); rc.lineTo(gx-4,surf-10); rc.lineTo(gx+4,surf-10); rc.closePath();
-  rc.fillStyle='#dc2626'; rc.fill();                              // point
-  rc.fillStyle='#334155'; rc.font='10px Inter'; rc.fillText('point gauge',gx-24,12);
-
-  // flow arrows upstream
-  rc.fillStyle='rgba(255,255,255,.8)';
-  for(let i=0;i<12;i++){
-    const x=30+((i*33+phase)%(PLX-120));
-    const y=surf+10+(i%4)*(BED-surf-20)/4;
-    if(x<PLX-30) rc.fillRect(x,y,7,2.5);
-  }
-
-  // dimension labels
-  rc.strokeStyle='#0369a1'; rc.lineWidth=1;
-  rc.beginPath(); rc.moveTo(PLX+22,crest); rc.lineTo(PLX+22,surf); rc.stroke();
-  rc.fillStyle='#0369a1'; rc.font='bold 10px Inter';
-  rc.fillText('H = '+(st.H*1000).toFixed(0)+' mm',PLX-108,Math.max(surf-8,12));
-  rc.fillText('crest',PLX+12,crest+4);
-
-  // front-view inset of the notch plate
-  const ix=26,iy=20,iw=120,ih=96;
-  rc.fillStyle='#fff'; rc.fillRect(ix,iy,iw,ih);
-  rc.strokeStyle='#94a3b8'; rc.strokeRect(ix,iy,iw,ih);
-  rc.fillStyle='#cbd5e1'; rc.fillRect(ix+6,iy+16,iw-12,ih-22);
-  const cx=ix+iw/2, cy=iy+ih-30;                                  // crest point on inset
-  rc.fillStyle='#fff';
-  if(notch==='rect'){ rc.fillRect(cx-18,iy+16,36,cy-iy-16+14); }
-  else { rc.beginPath(); rc.moveTo(cx,cy+14); rc.lineTo(cx-34,iy+16); rc.lineTo(cx+34,iy+16); rc.closePath(); rc.fill(); }
-  // water level line in inset
-  const lvl=cy+14-st.H*1000*0.9;
-  rc.fillStyle='rgba(56,189,248,.6)';
-  if(notch==='rect'){ rc.fillRect(cx-18,lvl,36,cy+14-lvl); }
-  else {
-    rc.save(); rc.beginPath(); rc.moveTo(cx,cy+14); rc.lineTo(cx-34,iy+16); rc.lineTo(cx+34,iy+16); rc.closePath(); rc.clip();
-    rc.fillRect(cx-34,lvl,68,cy+14-lvl); rc.restore();
-  }
-  rc.fillStyle='#334155'; rc.font='9px Inter';
-  rc.fillText(notch==='rect'?'front view · b = 30 mm':'front view · θ = 90°',ix+8,iy+11);
+let sz='';const tv=new T.Vector3();
+window.render3D=(t,dt)=>{
+  const w=stage.clientWidth,h=stage.clientHeight;if(!w)return;if(sz!==w+'x'+h){sz=w+'x'+h;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1.2?50:38;cam.updateProjectionMatrix();}
+  const k=1-Math.exp(-dt*5);now.t.lerp(goal.t,k);now.r+=(goal.r-now.r)*k;now.a+=(goal.a-now.a)*k;now.p+=(goal.p-now.p)*k;
+  cam.position.set(now.t.x+now.r*Math.sin(now.p)*Math.sin(now.a),now.t.y+now.r*Math.cos(now.p),now.t.z+now.r*Math.sin(now.p)*Math.cos(now.a));cam.lookAt(now.t);
+  // apparatus
+  plate.position.y+=((S.plate?0:1.6)-plate.position.y)*k;stem.position.y=S.tip/100;knob.rotation.x=S.tip*.8;wheel.rotation.z+=(-S.valve*.12-wheel.rotation.z)*k;
+  sw.material.emissiveIntensity=S.pump?1:0;lever.rotation.z+=((S.dump?-.7:.35)-lever.rotation.z)*k;ball.position.y+=(TB+(S.dump?.5:.1)-ball.position.y)*k;
+  const lv=S.level/100,H=Math.max(0,S.level-80)/100,mv=S.q*1000;
+  wb.scale.y=lv-.015;wb.position.y=(lv-.015)/2+.005;
+  const a=sg2.attributes.position;for(let i=0;i<a.count;i++){const x=a.getX(i)-3.08,z=a.getZ(i),d=(x*x+z*z)/(2.2*H*H+1e-4);
+    a.setY(i,-.15*H*Math.exp(-d)+(S.qin>0?.007*Math.sin(x*9-t*5)*Math.cos(z*7+t*3)*(x<-4.6?3:.4):0));}
+  a.needsUpdate=true;sg2.computeVertexNormals();ws.position.y=lv;
+  const vh=S.vol/10;tw.visible=tt.visible=sg.visible=vh>.01;tw.scale.y=Math.max(.01,vh);tw.position.y=TB+vh/2;tt.position.y=TB+vh+.004;sg.scale.y=Math.max(.01,vh);sg.position.y=TB+vh/2;
+  // falling sheet
+  const mm=H*100;nm.visible=S.plate&&mm>.3;const yEnd=TB+vh;let ix=0;
+  if(nm.visible){const cling=mm<8,v0=cling?0:Math.sqrt(2*9.81*H/10)*(mm<15?.42:.62),h0=H*.85;
+    for(let i=0;i<=NS;i++){const s=i/NS,yc=.8-(.8-yEnd)*s*s,drop=.8-yc,tm=Math.sqrt(2*drop/10/9.81),x=cling?.055+.02*Math.min(1,drop*8):v0*tm*10+.02;
+      const acc=1/Math.sqrt(1+drop/(H+.02)*1.3),b=Math.min(1,drop/(2.2*H+.05)),hw=.145*(1-.3*b),th=h0*Math.max(.09,acc*.8);
+      for(let j=0;j<NR;j++){const u=j/NR,m=NR/2;let z,y;if(j<m){z=-1+2*j/(m-1);y=1;}else{z=1-2*(j-m)/(m-1);y=0;}
+        const an=Math.PI*(1-2*u),ez=Math.cos(an),ey=.5+.5*Math.sin(an);z=z*(1-b)+ez*b;y=y*(1-b)+ey*b;
+        const wob=b*.03*Math.min(1,H*4)*Math.sin(drop*7-t*16+j),o=(i*NR+j)*3;
+        np[o]=x+(cling?y*.05*(1-b*.4):y*th*b*.9)+wob;np[o+1]=yc+y*(cling?h0*(1-b):h0*(1-b)+th*b*.4);np[o+2]=z*hw+wob;}
+      ix=x;}
+    ng.attributes.position.needsUpdate=true;ng.computeVertexNormals();}
+  // spray where the sheet lands
+  pts.visible=nm.visible;let born=nm.visible?Math.ceil(mv*14):0;
+  pv.forEach((p,i)=>{if(p.l<=0&&born>0&&Math.random()<.5){born--;p.l=.35+Math.random()*.3;p.x=(Math.random()-.5)*2.4;p.z=(Math.random()-.5)*2.4;p.y=1.2+Math.random()*2.6*Math.min(1,H*3);pp[i*3]=ix+.1;pp[i*3+1]=yEnd+.03;pp[i*3+2]=(Math.random()-.5)*.25;}
+    if(p.l>0){p.l-=dt;p.y-=12*dt;pp[i*3]=Math.max(.1,pp[i*3]+p.x*dt);pp[i*3+1]=Math.max(yEnd,pp[i*3+1]+p.y*dt);pp[i*3+2]+=p.z*dt;}else pp[i*3+1]=-50;});
+  pg.attributes.position.needsUpdate=true;
+  const show=now.r>13;tags.forEach(g=>{tv.copy(g.p).project(cam);g.e.style.display=show&&tv.z<1?'':'none';g.e.style.left=(tv.x+1)/2*w+'px';g.e.style.top=(1-tv.y)/2*h+'px';});
+  R.render(sc,cam);
+};
 }
-requestAnimationFrame(drawRig);
-
-renderTable(); refresh();
 </script>
 </body>
 </html>
