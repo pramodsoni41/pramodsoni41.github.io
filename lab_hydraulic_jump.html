@@ -218,9 +218,11 @@ function advance(dt){
   if(S.sw.on){S.sw.t+=dt;if(S.vol>=HMAX){S.sw.on=false;S.sw.v1=S.sw.v2=null;say('The tank filled before you stopped the watch. Open the drain and time a shorter rise.','bad');}}
 }
 const steady=()=>S.q>2e-4&&Math.abs(S.Q-S.q*BW)<.006*S.Q&&Math.abs(tailTarget()-S.yt)<.0008&&Math.abs(S.xT-S.xj)<.015;
-function step(real){let left=Math.min(real,.1)*(S.ff?20:1);while(left>1e-6){const d=Math.min(.05,left);advance(d);left-=d;if(S.ff&&steady()){S.ff=false;say(S.state==='jump'?'The jump is steady. Take your readings.':'The flow is steady, but '+why(),'good');break;}}}
+const settling=()=>S.pump&&S.valve>0&&!S.sw.on&&!steady();let wasSettling=false;
+function step(real){const se=settling();if(wasSettling&&!se&&steady()&&!S.sw.on&&!S.ff)say('The flow is steady: '+why(),S.state==='jump'?'good':'');wasSettling=se;
+  let left=Math.min(real,.1)*(S.ff?20:se?5:1);while(left>1e-6){const d=Math.min(.05,left);advance(d);left-=d;if(S.ff&&steady()){S.ff=false;say('The flow is steady: '+why(),S.state==='jump'?'good':'');break;}}}
 window.stepLab=step;
-const why=()=>({jump:'a jump stands in the flume.',drown:'the jump has drowned the gate. Lower the tailgate.',swept:'the jump is swept downstream. Raise the tailgate.',noctrl:'the sluice gate is not holding back the water. Lower the gate or open the valve more.',dry:'there is no flow.'})[S.state];
+const why=()=>({jump:'a jump stands in the flume. Take your readings.',drown:'the jump has drowned the gate. Lower the tailgate.',swept:'the jump is swept downstream. Raise the tailgate.',noctrl:'the sluice gate is not holding back the water. Lower the gate or open the valve more.',dry:'there is no flow.'})[S.state];
 /* mean water depth (m) at x */
 const depth=window.depthAt=x=>{
   if(x<0)return S.yu;if(S.state==='dry'||S.state==='noctrl')return lerpA(S.sub,x);
@@ -279,7 +281,7 @@ const calc=o=>{const q=o.Q/BW,V=q/o.y1,F=V/Math.sqrt(G*o.y1),E=(o.y2-o.y1)**3/(4
 function results(){
   $('rows').innerHTML=S.obs.length?S.obs.map((o,i)=>{const c=calc(o);return'<tr>'+[i+1,(o.Q*1000).toFixed(2),(o.y1*100).toFixed(2),(o.y2*100).toFixed(2),c.V.toFixed(2),c.F.toFixed(2),c.R.toFixed(2),(c.yt*100).toFixed(2),(c.h*100).toFixed(1),(o.L*100).toFixed(0),(c.E*100).toFixed(1),c.k].map(v=>'<td>'+v+'</td>').join('')+`<td class="noprint"><button class="b g" style="padding:2px 8px" data-i="${i}" aria-label="Delete jump ${i+1}">✕</button></td></tr>`;}).join(''):'<tr><td colspan="13" style="color:var(--muted)">No jumps recorded yet. Record your first one from the lab notebook.</td></tr>';
   const n=S.obs.length,C=S.obs.map(calc),av=f=>C.reduce((s,c,i)=>s+f(c,S.obs[i]),0)/n;
-  $('resBox').innerHTML='<h3>Result</h3>'+(n?`<p>Average height of jump: <b>${(av(c=>c.h)*100).toFixed(1)} cm</b><br>Average length of jump: <b>${(av((c,o)=>o.L)*100).toFixed(0)} cm</b><br>Average energy loss: <b>${(av(c=>c.E)*100).toFixed(1)} cm of water</b></p><p>Measured y₂ differs from theory by <b>${(av((c,o)=>Math.abs(o.y2/c.yt-1))*100).toFixed(1)}%</b> on average.</p>`+(n<6?`<p class="hint">Record ${6-n} more, with different Froude numbers.</p>`:''):'<p class="hint">Results appear after the first recorded jump.</p>');
+  $('resBox').innerHTML='<h3>Result</h3>'+(n?`<p>Average height of jump: <b>${(av(c=>c.h)*100).toFixed(1)} cm</b><br>Average length of jump: <b>${(av((c,o)=>o.L)*100).toFixed(0)} cm</b><br>Average energy loss: <b>${(av(c=>c.E)*100).toFixed(1)} cm of water</b></p><p>Measured y₂ differs from theory by <b>${(av((c,o)=>Math.abs(o.y2/c.yt-1))*100).toFixed(1)}%</b> on average.</p>`+(n<6?`<p class="hint">Record ${6-n} more, with different Froude numbers. A jump close to the gate has a higher Froude number.</p>`:''):'<p class="hint">Results appear after the first recorded jump.</p>');
   chart();}
 $('rows').onclick=e=>{const b=e.target.closest('[data-i]');if(b){S.obs.splice(+b.dataset.i,1);save();results();}};
 function chart(){
@@ -368,7 +370,7 @@ function ui(t,dt){
   $('vv').textContent=S.valve;$('vg').textContent=(S.a*100).toFixed(1);$('vt').textContent=(S.p*100).toFixed(1);$('lcd').textContent=fmt(S.sw.t);
   const st=steady();
   $('flowTxt').textContent=S.over?'⚠ Water is overtopping the flume. Reduce the flow or open the gate.':S.state==='dry'?(S.pump&&S.valve?'Filling…':'No flow'):S.state==='jump'?(st?'Jump is steady':Math.abs(S.xT-S.xj)<.03?'Jump is settling':S.xT>S.xj?'Jump is moving downstream':'Jump is moving upstream'):S.state==='drown'?'Jump has drowned the gate: lower the tailgate':S.state==='swept'?'Jump is swept downstream: raise the tailgate':'Gate is not holding back the water';
-  $('clockTxt').textContent=S.ff?'⏩ fast-forward':S.yu>.02?'Upstream depth about '+Math.round(S.yu*100)+' cm':'';
+  $('clockTxt').textContent=S.ff||settling()?'⏩ settling, sped up':S.yu>.02?'Upstream depth about '+Math.round(S.yu*100)+' cm':'';
   $('recBtn').disabled=!full();const r=S.run,k=S.r0===null?0:S.state==='dry'||S.state==='noctrl'||S.over?1:!(S.state==='jump'&&st)?2:!r.Q?3:!r.y1?4:!r.y2?5:!r.L?6:7;
   [...$('steps').children].forEach((li,i)=>li.className=i<k?'done':i===k?'now':'');
   drawTip(t);drawVer();drawGlass();drawSide(t,dt);}
@@ -459,7 +461,7 @@ const ray=new T.Raycaster(),mp=new T.Vector2(),pick=e=>{const b=cv.getBoundingCl
 let dr=null;cv.onpointerdown=e=>{dr={x:e.clientX,y:e.clientY,m:0};cv.setPointerCapture(e.pointerId);};
 cv.onpointermove=e=>{if(dr){const dx=e.clientX-dr.x,dy=e.clientY-dr.y;dr.m+=Math.abs(dx)+Math.abs(dy);dr.x=e.clientX;dr.y=e.clientY;off.a-=dx*.006;off.p-=dy*.005;}else cv.classList.toggle('hot',!!pick(e));};
 cv.addEventListener('pointerup',e=>{if(dr&&dr.m<5){const a=pick(e);if(a)window.labAct[a]();}dr=null;});cv.onpointercancel=()=>dr=null;
-const tags=[['Head tank',-25,8,0],['Sluice gate',0,15.5,0],['Pointer gauge',0,11.5,0,1],['Tailgate',80,7.6,0],['Collecting tank',91,-.8,5],['Pump',-3,-6.6,6.2],['Delivery valve',-14,-5.6,6.2]].map(d=>{const e=document.createElement('div');e.className='tag';e.textContent=d[0];stage.appendChild(e);return{e,p:new T.Vector3(d[1],d[2],d[3]),f:d[4]};});
+const tags=[['Head tank',-25,8,0],['Sluice gate',0,15.5,0],['Pointer gauge',0,11.5,0,1],['Tailgate',80,7.6,0],['Collecting tank',91,-.8,5],['Pump',-1,-12.5,6.2],['Delivery valve',-14,-5.6,6.2]].map(d=>{const e=document.createElement('div');e.className='tag';e.textContent=d[0];stage.appendChild(e);return{e,p:new T.Vector3(d[1],d[2],d[3]),f:d[4]};});
 
 let sz='';const tv=new T.Vector3(),dA=window.depthAt,rA=window.rollerAt,wA=window.wobble;
 window.render3D=(t,dt)=>{

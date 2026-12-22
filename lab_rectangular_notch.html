@@ -115,7 +115,7 @@
             <label for="valve" style="font-size:.8rem;font-weight:600;display:block;margin-top:10px">Flow control valve: <span id="vv">0</span>% open</label>
             <input type="range" id="valve" min="0" max="100" value="0">
             <div class="row"><button class="b g" id="ffBtn">⏩ Wait until level is steady</button></div>
-            <p class="hint">After you close the valve, water stored above the notch keeps flowing until it drains (about 5 s, sped up). After other changes, use this button to skip the wait.</p>
+            <p class="hint">After you close the valve, water stored above the notch keeps flowing until it drains (about 5 s, sped up). After other changes the level settles in 5 to 20 s, also sped up. The button skips the wait.</p>
           </div>
           <div class="panel">
             <h3>Volumetric tank and stopwatch</h3>
@@ -205,12 +205,16 @@ function advance(dt){
 const steady=()=>S.qin>0?Math.abs(S.qin-S.q)<0.004*S.qin:head()<0.12;
 // inflow shut, but water stored above the notch still has to run out: speed this up
 const draining=()=>S.plate&&!(S.pump&&S.valve>0)&&head()>0.05&&!S.sw.on;
-let wasDraining=false;
+// after a valve change the level creeps to its new value: speed that up too, unless the watch is running
+const settling=()=>S.plate&&S.pump&&S.valve>0&&head()>0&&!S.sw.on&&!steady();
+let wasDraining=false,wasSettling=false;
 function step(real){
   const dr=draining();
   if(wasDraining&&!dr&&head()<=0.05)say('The flow has stopped and the water is at the notch crest. Take the datum reading h₀.','good');
   wasDraining=dr;
-  let left=Math.min(real,0.1)*(S.ff?60:dr?40:S.speed);
+  const se=settling();if(wasSettling&&!se&&steady()&&S.qin>0&&!S.sw.on&&!S.ff)say('The level is steady. '+(S.h0===null?'Now close the valve to take the datum.':'Take the gauge reading h.'),'good');
+  wasSettling=se;
+  let left=Math.min(real,0.1)*(S.ff?60:dr?40:se?12:S.speed);
   while(left>1e-6){const d=Math.min(0.05,left);advance(d);left-=d;if(S.ff&&steady()){S.ff=false;say('The level is steady.','good');break;}}
 }
 window.stepLab=step;
@@ -357,8 +361,8 @@ function ui(t){
   $('swBtn').textContent=S.sw.on?'Stop watch':'Start watch';$('swBtn').className='b '+(S.sw.on?'r':'');
   $('spdBtn').textContent='Time ×'+S.speed;$('ffBtn').textContent=S.ff?'Waiting… (tap to stop)':'⏩ Wait until level is steady';
   $('vv').textContent=S.valve;$('lcd').textContent=fmt(S.sw.t);
-  $('flowTxt').textContent=!S.plate?'Plate not fitted':H>48?'⚠ Water is spilling over the plate. Reduce the flow.':draining()?'Inflow closed. Water stored above the notch is draining out…':S.plate&&S.qin===0&&Math.abs(H)<=.05?'No flow. Water is at the notch crest':H<0?'Water is below the notch':'Nappe: '+nappe(H)+' · level '+(steady()?'steady':S.rate>0?'rising':'falling');
-  $('clockTxt').textContent=S.ff||draining()?'⏩ fast-forward':S.speed>1?'time ×'+S.speed:'';
+  $('flowTxt').textContent=!S.plate?'Plate not fitted':H>48?'⚠ Water is spilling over the plate. Reduce the flow.':draining()?'Inflow closed. Water stored above the notch is draining out…':S.plate&&S.qin===0&&Math.abs(H)<=.05?'No flow. Water is at the notch crest':H<0?'Water is below the notch':'Nappe: '+nappe(H)+(steady()?' · level is steady':' · level '+(S.rate>0?'rising':'falling')+', please wait…');
+  $('clockTxt').textContent=S.ff||draining()||settling()?'⏩ fast-forward':S.speed>1?'time ×'+S.speed:'';
   $('recBtn').disabled=!(S.h&&S.col);
   if(S.h0===null){S.step=!S.plate?0:S.qin>0?(H<3?1:2):H<-.2?1:H>.2?2:3;}
   else S.step=S.h&&S.col?7:S.h?6:(S.qin>0&&steady())?5:4;
