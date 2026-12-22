@@ -18,6 +18,8 @@
     .rf-live{display:inline-flex;align-items:center;gap:7px;font-size:.8rem;font-weight:700;color:var(--rf-mut);
       background:var(--rf-soft);border:1px solid var(--rf-line);border-radius:999px;padding:4px 11px}
     .rf-pulse{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:rfp 2s infinite}
+    .rf-pulse.off{background:#9ca3af;animation:none}
+    .rf-now[hidden]{display:none}
     @keyframes rfp{0%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}70%{box-shadow:0 0 0 7px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
     .rf-card{background:var(--rf-card);border:1px solid var(--rf-line);border-radius:16px;box-shadow:var(--rf-shadow);padding:18px 20px;margin:16px 0}
     .rf-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
@@ -75,8 +77,8 @@
     <div class="rf-h"><h2 id="rf-status" class="rf-statusline"><span class="rf-dot" style="background:#9ca3af"></span>Loading…</h2>
       <span class="rf-note" id="rf-fnote"></span></div>
     <div id="rf-summary" class="rf-chips"></div>
-    <canvas id="cForecast" height="300" aria-label="Rain intensity nowcast with probability band"></canvas>
-    <div class="rf-legend">
+    <canvas class="rf-now" id="cForecast" height="300" aria-label="Rain intensity nowcast with probability band"></canvas>
+    <div class="rf-legend rf-now">
       <span><span class="rf-sw" style="background:#1f4e79"></span>Observed</span>
       <span><span class="rf-sw" style="background:#f59e0b"></span>Median nowcast</span>
       <span><span class="rf-sw" style="background:#fed7aa"></span>P10–P90 (possible)</span>
@@ -85,7 +87,7 @@
   </div>
 
   <!-- GFS OUTLOOK -->
-  <div class="rf-card">
+  <div class="rf-card rf-now">
     <div class="rf-h"><h2>3-day outlook — GFS global model</h2><span class="rf-note" id="gfs-note"></span></div>
     <div class="rf-tiles" id="gfs-days" style="grid-template-columns:repeat(3,1fr)"></div>
     <canvas id="cGfs" height="200" aria-label="GFS hourly precipitation next 24 hours"></canvas>
@@ -129,7 +131,8 @@ const FORECAST_URL = DEV ? LOCAL_URL : GIST_URL;
 
 const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
 const tip = document.getElementById('rf-tip');
-function setup(cv){const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;
+function setup(cv){cv.dataset.h??=cv.getAttribute('height');cv.style.height=cv.dataset.h+'px'; // keep the height written in the HTML
+  const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;
   cv.width=W*dpr;cv.height=H*dpr;const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);return {x,W,H};}
 function rr(x,X,y,w,h,r){r=Math.min(r,w/2,h);X.beginPath();X.moveTo(x+r,y);X.arcTo(x+w,y,x+w,y+h,r);
   X.lineTo(x+w,y+h);X.lineTo(x,y+h);X.lineTo(x,y+r);X.arcTo(x,y,x+w,y,r);X.closePath();}
@@ -191,9 +194,17 @@ function drawForecast(cv,d){
 }
 
 function render(d){
-  document.getElementById('rf-updated').textContent='Live · data '+d.now.replace('T',' ');
+  // Readings arrive every minute (IST). After 30 minutes without one, say so instead of "Live".
+  const taken=new Date(d.now+'+05:30'), offline=!((Date.now()-taken)/60000<=STALE_MIN);
+  const when=taken.toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'})+' IST';
+  document.getElementById('rf-updated').textContent=(offline?'Offline · last reading ':'Live · data ')+when;
+  document.querySelector('.rf-pulse').classList.toggle('off',offline);
+  document.querySelectorAll('.rf-now').forEach(e=>e.hidden=offline);
   const st=document.getElementById('rf-status'), sm=document.getElementById('rf-summary'), fn=document.getElementById('rf-fnote');
-  if(d.status==='raining'){const s=d.summary,sv=s.survival,chip=(k,l)=>`<span class="rf-chip">${l}: <b>${Math.round(100*sv[k])}%</b></span>`;
+  if(offline){
+    st.innerHTML='<span class="rf-dot" style="background:#9ca3af"></span>Station offline';
+    fn.textContent=''; sm.innerHTML='<span>No new readings since '+when+'. Totals and charts below are as of that time.</span>';
+  }else if(d.status==='raining'){const s=d.summary,sv=s.survival,chip=(k,l)=>`<span class="rf-chip">${l}: <b>${Math.round(100*sv[k])}%</b></span>`;
     st.innerHTML='<span class="rf-dot" style="background:#ea7317"></span>Raining now';
     fn.textContent=`${s.minutes_into_event} min into this spell`;
     sm.innerHTML=`<span class="rf-chip">Intensity: <b>${s.current_intensity}</b> mm/h</span>`+
@@ -206,9 +217,9 @@ function render(d){
     sm.innerHTML=`<span class="rf-chip">Intensity: <b>${s.current_intensity??'–'}</b> mm/h</span>`;
   }else{st.innerHTML='<span class="rf-dot" style="background:#2563eb"></span>No rain right now';
     fn.textContent='nowcast band appears when rain starts'; sm.innerHTML='';}
-  drawForecast(document.getElementById('cForecast'),d);
+  if(!offline) drawForecast(document.getElementById('cForecast'),d);
 
-  if(d.gfs){const g=d.gfs;
+  if(d.gfs&&!offline){const g=d.gfs;
     document.getElementById('gfs-note').textContent=`${g.source} · next 24h ≈ ${g.next24_mm} mm, peak ${g.peak_prob}% · updated ${g.updated.replace('T',' ')}`;
     document.getElementById('gfs-days').innerHTML=g.daily.map(x=>
       `<div class="rf-tile"><div class="v">${x.mm} <small>mm</small></div><div class="k">${x.d}</div>`+
@@ -256,6 +267,7 @@ function render(d){
   }
 }
 
+const STALE_MIN=30;
 let LAST=null;
 async function load(){
   try{const sep=FORECAST_URL.indexOf('?')>=0?'&':'?';

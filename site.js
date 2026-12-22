@@ -55,9 +55,9 @@
       .then(r => r.json())
       .then(d => {
         const age = (Date.now() - new Date(d.now + '+05:30')) / 60000;
-        if (!(age < 180) || !d.totals) return;
+        if (!(age <= 30) || !d.totals) return;
         document.getElementById('rainNow').textContent =
-          d.current_intensity > 0 ? `Raining, ${d.current_intensity} mm/h` : 'No rain right now';
+          d.status === 'raining' || d.status === 'warmup' ? `Raining now, ${d.summary?.current_intensity ?? 0} mm/h` : 'No rain right now';
         document.getElementById('rainSum').textContent =
           `Today ${d.totals.today} mm, this month ${d.totals.month} mm, this year ${d.totals.year} mm`;
         rain.hidden = false;
