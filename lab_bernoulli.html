@@ -91,7 +91,7 @@
     <p>A flowing fluid holds energy as pressure, velocity and elevation. Bernoulli's theorem says that their sum stays constant along a streamline if the flow is steady, the fluid is incompressible and there is no friction loss.</p>
     <p class="eqn">h + v²/2g + z = constant &nbsp;•&nbsp; v = Q/A &nbsp;•&nbsp; calculated total head = h + v²/2g &nbsp;•&nbsp; measured total head = probe reading</p>
     <p>The duct is horizontal, so z is the same everywhere and drops out. If the theorem holds, the total head is the same at all six tappings.</p>
-    <p><strong>Apparatus:</strong> hydraulics bench with collecting tank; Bernoulli apparatus with a reversible clear test section, six tappings, total head probe and seven manometer tubes; hand air pump; stopwatch.</p>
+    <p><strong>Apparatus:</strong> hydraulics bench with built-in collecting tank and sight scale; Bernoulli apparatus with a reversible clear test section, six tappings, total head probe and seven manometer tubes; hand air pump; stopwatch.</p>
     <div style="overflow-x:auto"><table class="obs"><thead><tr><th>Tapping</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead><tbody><tr><td>Diameter (mm)</td><td>25.0</td><td>13.9</td><td>11.8</td><td>10.7</td><td>10.0</td><td>25.0</td></tr><tr><td>Distance from tapping 1 (mm)</td><td>0</td><td>60.3</td><td>68.7</td><td>73.2</td><td>81.1</td><td>141.5</td></tr></tbody></table></div>
     <p style="margin-top:8px"><strong>Position 1:</strong> water enters at tapping 1, so the duct narrows gently and widens steeply. <strong>Position 2:</strong> the test section is turned round, so water enters at tapping 6 and the duct widens gently.</p>
   </section>
@@ -104,7 +104,7 @@
           <canvas id="gl" aria-label="3D view of the Bernoulli apparatus"></canvas>
           <div class="nogl" id="nogl">The 3D view could not load. The instruments and controls below still work, so you can complete the experiment.</div>
           <div class="views" id="views">
-            <button data-v="all" class="on">Whole apparatus</button><button data-v="duct">Test section</button><button data-v="man">Manometers</button><button data-v="prb">Probe</button><button data-v="tank">Tank</button>
+            <button data-v="all" class="on">Whole apparatus</button><button data-v="duct">Test section</button><button data-v="man">Manometers</button><button data-v="prb">Probe</button><button data-v="tank">Tank scale</button>
             <button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button>
           </div>
           <div class="stagebar"><span id="flowTxt"></span><span id="clockTxt"></span></div>
@@ -157,7 +157,7 @@
     <div class="strip">
       <div class="panel"><h3 id="tubeT">Tube 1, magnified (mm)</h3><canvas id="cTube" width="300" height="300"></canvas><p class="hint">Each small mark is 1 mm. Read the bottom of the curved surface.</p></div>
       <div class="panel"><h3>Probe tube, magnified (mm)</h3><canvas id="cProbe" width="300" height="300"></canvas><p class="hint">This tube shows the total head at the probe tip.</p></div>
-      <div class="panel"><h3>Collecting tank scale (L)</h3><canvas id="cGlass" width="300" height="300"></canvas><p class="hint">V₁ and V₂ are frozen when you start and stop the watch. Each small mark is 0.1 L.</p></div>
+      <div class="panel"><h3>Bench tank scale (L)</h3><canvas id="cGlass" width="300" height="300"></canvas><p class="hint">V₁ and V₂ are frozen when you start and stop the watch. Each small mark is 0.1 L.</p></div>
     </div>
   </section>
 
@@ -180,7 +180,7 @@
     <details class="qa"><summary>Where is the pressure lowest?</summary><p>At the narrowest section, tapping 5, where the velocity is highest.</p></details>
     <details class="qa"><summary>Why do the calculated and measured total heads differ?</summary><p>The calculated value depends on the timed discharge, and an error of 1% in Q gives about 2% in v²/2g. It also uses the mean velocity, while a real probe reads the velocity at the centre of the duct.</p></details>
     <p><strong>Precautions:</strong> level the apparatus; remove all air bubbles; keep every level on the scale; do not pump or release air during a set of readings; stop the pump before you undo the couplings; let the levels settle after moving the probe.</p>
-    <p class="hint">Simulation basis: wall friction factor 0.025, and diffuser loss coefficients of 0.30 for the steep end and 0.16 for the gentle end. The supply head is representative. The 3D test section is drawn four times larger than the real one.</p>
+    <p class="hint">Simulation basis: wall friction factor 0.025, and diffuser loss coefficients of 0.30 for the steep end and 0.16 for the gentle end. The supply head is representative. The 3D test section is drawn 2.5 times larger than the real one.</p>
   </section>
 </main>
 <footer class="site-footer"><p>&copy; 2026 Dr. Pramod Soni &nbsp;&bull;&nbsp; Assistant Professor, Civil Engineering, IIT (BHU) Varanasi &nbsp;&bull;&nbsp; <a href="mailto:pramod.civ@iitbhu.ac.in">pramod.civ@iitbhu.ac.in</a></p></footer>
@@ -338,8 +338,8 @@ const steel=M(0xc3c9cd,.28,.95),brass=M(0xc09a4c,.32,.9),grp=M(0x2f6f86,.45),pal
 const glass=new T.MeshStandardMaterial({color:0xdcebef,roughness:.05,transparent:true,opacity:.17,depthWrite:false,side:T.DoubleSide});
 const water=new T.MeshStandardMaterial({color:0x3b9cbd,roughness:.06,metalness:.05,transparent:true,opacity:.62,side:T.DoubleSide});
 const body=new T.MeshStandardMaterial({color:0x4aa6c4,roughness:.1,transparent:true,opacity:.42,depthWrite:false});
-const hot=[];
-const add=(g,m,x,y,z,o={})=>{const h=new T.Mesh(g,m);h.position.set(x,y,z);h.castShadow=m!==glass&&m!==water&&m!==body;h.receiveShadow=true;(o.p||sc).add(h);if(o.act){h.userData.act=o.act;hot.push(h);}return h;};
+const hot=[];let root=sc;
+const add=(g,m,x,y,z,o={})=>{const h=new T.Mesh(g,m);h.position.set(x,y,z);h.castShadow=m!==glass&&m!==water&&m!==body;h.receiveShadow=true;(o.p||root).add(h);if(o.act){h.userData.act=o.act;hot.push(h);}return h;};
 const box=(w,h,d,m,x,y,z,o)=>add(new T.BoxGeometry(w,h,d),m,x,y,z,o);
 const cyl=(r,h,m,x,y,z,o={})=>{const c=add(new T.CylinderGeometry(o.r2??r,r,h,28),m,x,y,z,o);if(o.ax==='x')c.rotation.z=Math.PI/2;if(o.ax==='z')c.rotation.x=Math.PI/2;return c;};
 const tex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t;};
@@ -348,49 +348,80 @@ const panel=M(0x3d6275,.55),clear=new T.MeshStandardMaterial({color:0xe3f0f4,rou
 const hose=(pts,r,m,o)=>add(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p))),60,r,10),m,0,0,0,o);
 const pipeM=new T.MeshStandardMaterial({color:0xdfeff5,roughness:.05,transparent:true,opacity:.34,side:T.DoubleSide,depthWrite:false}),wet=new T.MeshStandardMaterial({color:0x3f9fc0,roughness:.1,transparent:true,opacity:.5,depthWrite:false});
 const ns=h=>{h.castShadow=false;return h;};
-// room
-const tiles=tex(256,256,g=>{g.fillStyle='#a9aca8';g.fillRect(0,0,256,256);g.strokeStyle='#878a87';g.lineWidth=3;g.strokeRect(0,0,256,256);});tiles.wrapS=tiles.wrapT=T.RepeatWrapping;tiles.repeat.set(16,16);
-add(new T.PlaneGeometry(100,100),M(0xffffff,.55,0,{map:tiles}),0,-8.5,0).rotation.x=-Math.PI/2;add(new T.PlaneGeometry(100,40),M(0xd5d8d3,.95),0,11,-9);box(100,5,.1,M(0x8fa7a8,.8),0,-6,-8.95);
-// bench
-box(11.4,.45,5.4,pale,-.6,-.23,.4);box(10.8,7.4,4.9,grp,-.6,-4.2,.4);box(10.4,.4,4.6,dark,-.6,-8.2,.4);
-box(1.2,1.2,.14,pale,-4.6,-2.4,2.92);const psw=box(.4,.6,.16,M(0x15803d,.4,0,{emissive:0x22c55e,emissiveIntensity:0}),-4.6,-2.4,3.05,{act:'pump'});
-add(new T.PlaneGeometry(4.4,.8),M(0xffffff,.6,0,{map:tex(880,160,g=>{g.fillStyle='#eef1ef';g.fillRect(0,0,880,160);g.fillStyle='#1f3f4c';g.font='700 54px Arial';g.fillText('HYDRAULICS BENCH',40,72);g.font='38px Arial';g.fillText('Bernoulli apparatus',40,126);})}),-.6,-1.6,2.87);
-// test section, drawn 4 times larger: 1 unit = 25 mm. s = distance along the flow
-const PY=1.65,PZ=.9,DX0=-4.4,sx=s=>DX0+s/25,lathe=(p,m,g)=>{const h=new T.Mesh(new T.LatheGeometry(p.map(([x,r])=>new T.Vector2(r,-x)),44),m);h.rotation.z=Math.PI/2;h.position.set(0,PY,PZ);g.add(h);return h;};
-const MZ=3.7,BZ=-1,tX=i=>-5+i*.9+(i===6?.3:0);
-const acry=new T.MeshStandardMaterial({color:0xe6f2f6,roughness:.04,transparent:true,opacity:.2,depthWrite:false});
-const secs=[0,1].map(p=>{const g=new T.Group();sc.add(g);const pr=[];for(let s=-12;s<=154;s+=2)pr.push([sx(s),window.diaAt(s,p)/50]);lathe(pr,wet,g);lathe(pr.map(([x,r])=>[x,r+.012]),pipeM,g);
-  for(let i=0;i<6;i++){const s=window.tapS(i,p),x=sx(s),r=window.diaAt(s,p)/50;ns(cyl(.028,.75-r,blue,x,PY+(.75+r)/2,PZ,{p:g}));cyl(.05,.22,brass,x,PY+.82,PZ,{p:g});const q=(i%2?.12:-.05);
-    ns(hose([[x,PY+.92,PZ],[x+(tX(i)-x)*.12,PY+1.25+q,PZ-.1],[tX(i)+(x-tX(i))*.35,MZ-.85+q,BZ+.85],[tX(i),MZ-.45,BZ+.22],[tX(i),MZ-.18,BZ+.08]],.036,clear,{p:g}));}
-  ns(cyl(.76,.07,red,p?sx(150):sx(-8),PY,PZ,{ax:'x',p:g}));return g;});
-{const b=ns(cyl(.72,6.64,acry,(sx(-12)+sx(154))/2,PY,PZ,{ax:'x'}));b.renderOrder=2;}
-[sx(-15),sx(157)].forEach(x=>{const n=add(new T.CylinderGeometry(.9,.9,.34,8),brass,x,PY,PZ,{act:'rev'});n.rotation.z=Math.PI/2;box(.3,PY-.7,.5,dark,x,(PY-.7)/2,PZ);box(.3,.5,.9,dark,x,PY-.95,PZ);});
-box(8.2,.14,1.5,dark,-1.6,.07,PZ);
-cyl(.42,.7,M(0xaeb6bb,.35,.6),sx(-15)-.5,PY,PZ,{ax:'x'});const CX=sx(157)+.62;cyl(.5,.9,M(0xaeb6bb,.35,.6),CX,PY,PZ,{ax:'x'});cyl(.2,.3,brass,CX+.6,PY,PZ,{ax:'x'});
-hose([[sx(-15)-.8,PY,PZ],[-5.95,PY-.05,PZ+.1],[-6.3,.9,PZ+.5],[-6.35,-1.2,PZ+.5],[-6.2,-3,PZ+.2],[-5.6,-3.6,.6]],.2,M(0x4b7f5a,.5));
-// outlet, valve and spout over the tank
-hose([[CX,PY-.4,PZ],[CX+.02,PY-.8,PZ],[CX+.3,.5,PZ],[3.6,.45,PZ]],.17,M(0xdce6e9,.35));cyl(.27,.8,brass,4,.45,PZ,{ax:'x'});cyl(.06,.4,steel,4,.8,PZ);const vw=new T.Group();vw.position.set(4,1,PZ);sc.add(vw);add(new T.TorusGeometry(.4,.06,12,32),red,0,0,0,{p:vw}).rotation.x=Math.PI/2;box(.76,.06,.07,red,0,0,0,{p:vw});box(.07,.06,.76,red,0,0,0,{p:vw});hose([[4.4,.45,PZ],[5.9,.44,PZ],[6.45,.3,PZ],[6.6,-.1,PZ]],.15,steel);
+// ---------- the laboratory: cream wall, green window panes, stone floor, blackboard ----------
+const noise=(w,h,base,spots,n)=>tex(w,h,g=>{g.fillStyle=base;g.fillRect(0,0,w,h);for(let i=0;i<n;i++){g.fillStyle=spots[i%spots.length];const r=3+Math.random()*Math.random()*w*.1;g.beginPath();g.ellipse(Math.random()*w,Math.random()*h,r,r*(.3+Math.random()*.7),Math.random()*3,0,Math.PI*2);g.fill();}});
+const WZ=-7,FY=-8.6;sc.background=new T.Color(0xd9d6cc);sc.fog.color.set(0xd9d6cc);
+{const f=noise(1024,1024,'#77776f',['rgba(40,40,36,.07)','rgba(190,186,172,.06)','rgba(95,82,62,.06)'],600);f.wrapS=f.wrapT=T.RepeatWrapping;f.repeat.set(6,4);add(new T.PlaneGeometry(130,80),M(0xc4c4be,.6,0,{map:f}),0,FY,20).rotation.x=-Math.PI/2;for(let i=0;i<6;i++)box(.07,.02,80,M(0x3c3c37,.9),-42+i*15,FY+.01,20);[2,14].forEach(z=>box(130,.02,.07,M(0x3c3c37,.9),0,FY+.01,z));}
+add(new T.PlaneGeometry(130,44),M(0xe6e2d6,.95),0,FY+22,WZ);{const s=add(new T.PlaneGeometry(130,7),M(0xb09a80,1,0,{transparent:true,opacity:.28}),0,FY+3.5,WZ+.02);s.castShadow=false;box(130,.9,.12,M(0x5d5d57,.9),0,FY+.45,WZ+.06);}
+const wood=M(0x5a3820,.6),pane=[0,1].map(i=>{const m=tex(256,160,g=>{g.fillStyle=i?'#12823f':'#1c9a1c';g.fillRect(0,0,256,160);for(let k=0;k<240;k++){g.fillStyle=k%2?'rgba(120,235,70,.16)':'rgba(5,80,12,.16)';g.fillRect(Math.random()*256,Math.random()*160,3+Math.random()*10,10+Math.random()*50);}});return M(0xffffff,.4,0,{map:m,emissive:0xffffff,emissiveMap:m,emissiveIntensity:.5});});
+const win=x=>{box(6.6,13.4,.5,wood,x,6.3,WZ+.1);[-1.55,1.55].forEach((d,s)=>{box(3,12.6,.3,wood,x+d,6.3,WZ+.35);for(let i=0;i<5;i++)box(2.3,1.9,.1,pane[i===1&&!s?1:0],x+d,1.4+i*2.45,WZ+.5);});box(7.6,.4,1.4,M(0xcfcabb,.9),x,-.65,WZ+.7);};
+const board=(x,f)=>{box(13,7,.2,M(0xaeb4b6,.4,.5),x,4.8,WZ+.15);add(new T.PlaneGeometry(12.6,6.6),M(0xffffff,.85,0,{map:tex(1260,660,g=>{g.fillStyle='#21443a';g.fillRect(0,0,1260,660);for(let i=0;i<60;i++){g.fillStyle='rgba(255,255,255,.018)';g.beginPath();g.ellipse(Math.random()*1260,Math.random()*660,120,40,Math.random()*3,0,Math.PI*2);g.fill();}g.strokeStyle=g.fillStyle='rgba(240,244,238,.82)';g.lineWidth=4;g.font='italic 40px "Segoe Print","Comic Sans MS",cursive';f(g);})}),x,4.8,WZ+.27);box(5,.15,.5,M(0xaeb4b6,.4,.5),x,1.3,WZ+.4);};
+// ---------- hydraulics bench: white moulded body, orange top, open tank on the right ----------
+const org=M(0xe2541a,.32),orgD=M(0xc9481a,.4),wht=M(0xebe8df,.55),blk=M(0x1b1e21,.45,.15),rub=M(0x24272a,.7),pvc=M(0x545b62,.45,.05),pvcD=M(0x3d444a,.5,.05),hoseM=M(0x7b6a52,.45),SY=-5.5,SL=.09;
+const bench=main=>{const A=a=>main?{act:a}:{};
+  box(12.1,3.9,.45,wht,-.6,-2.6,3.18);box(12.1,3.9,.45,wht,-.6,-2.6,-2.58);box(.45,3.9,6.2,wht,-6.42,-2.6,.3);box(.45,3.9,6.2,wht,5.22,-2.6,.3);
+  [[11.8,-4.98,5.95],[11.5,-6.25,5.7],[11.1,-7.45,5.4]].forEach(p=>box(p[0],1.24,p[2],wht,-.6,p[1],.3));box(1.1,.7,.1,M(0x3b3a36,.9),1.2,-7.75,3.02);[-5.4,4.2].forEach(x=>[-1.6,2.3].forEach(z=>cyl(.36,.24,rub,x,FY+.36,z,{ax:'z'})));
+  box(12.5,.75,.42,org,-.6,-.27,3.36);box(12.5,.75,.42,org,-.6,-.27,-2.76);box(.42,.75,6.5,org,-6.64,-.27,.3);box(.42,.75,6.5,org,5.44,-.27,.3);
+  box(9.2,.3,3.9,org,-1.9,-.15,1.3);box(9.2,1.2,.15,orgD,-1.9,-.6,-.63);box(9.2,.15,2,orgD,-1.9,-1.2,-1.6);box(9.2,1.2,.1,orgD,-1.9,-.6,-2.38);box(.1,1.2,2,orgD,-6.4,-.6,-1.6);box(.15,1.1,.7,blk,1.9,-.62,-1.0);
+  box(.15,4.1,3.9,orgD,2.68,-2.05,1.3);box(.15,3.2,2,orgD,2.68,-2.85,-1.6);box(2.5,3.9,.1,orgD,3.9,-2,-2.36);box(2.5,3.9,.1,orgD,3.9,-2,2.96);box(.1,3.9,5.4,orgD,5.0,-2,.3);box(2.4,.15,5.4,orgD,3.9,-4.3,.3);
+  box(2.5,4.7,.05,M(0xcac5b6,.7),-4.3,-3.85,3.41);[-5.56,-3.04].forEach(x=>box(.07,4.8,.1,M(0xf5f3ec,.5),x,-3.85,3.43));
+  ns(cyl(.09,3.95,clear,-5.28,-3.72,3.52));box(.52,3.95,.05,M(0xffffff,.5,0,{map:tex(140,1066,g=>{g.fillStyle='#fbfbf8';g.fillRect(0,0,140,1066);g.fillStyle='#111';g.font='600 30px Arial';const u=1066/3.95;for(let i=0;i<=40;i++){const y=1066-(SY+i*SL+5.695)*u;g.fillRect(0,y-1,i%5===0?50:28,i%5===0?4:2);if(i%5===0)g.fillText(i,62,y+10);}})}),-4.9,-3.72,3.47);cyl(.14,.3,blk,-5.28,-5.85,3.5);
+  box(1.05,1.35,.3,M(0xc9c7bc,.5),-3.85,-2.45,3.52,A('pump'));box(.85,.72,.06,M(0x30363b,.2),-3.85,-2.52,3.69,A('pump'));add(new T.PlaneGeometry(.3,.24),new T.MeshBasicMaterial({map:tex(100,80,g=>{g.fillStyle='#f4cf1c';g.fillRect(0,0,100,80);g.fillStyle='#111';g.beginPath();g.moveTo(50,10);g.lineTo(88,70);g.lineTo(12,70);g.fill();g.fillStyle='#f4cf1c';g.fillRect(46,30,8,22);g.fillRect(46,57,8,7);})}),-3.62,-1.95,3.68);
+  cyl(.13,.3,steel,-3.8,-4.05,3.55,{ax:'z'});cyl(.3,.2,blk,-3.8,-4.05,3.78,{ax:'z'});for(let i=0;i<3;i++)cyl(.13,.22,blk,-3.8+.24*Math.cos(i*2.09+.5),-4.05+.24*Math.sin(i*2.09+.5),3.78,{ax:'z'});cyl(.13,.05,M(0x3f8fc0,.4),-3.75,-5.55,3.45,{ax:'z'});
+  hose([[-4.2,-3.1,3.6],[-4.45,-4,3.7],[-4.5,-6,3.75],[-4.8,-8,3.8],[-5.6,FY+.08,3.7],[-8,FY+.07,1],[-9.5,FY+.07,-3],[-9.8,-6,WZ+.2],[-9.8,-3,WZ+.2]],.05,rub);
+  add(new T.PlaneGeometry(1.9,.7),M(0xffffff,.45,.1,{map:tex(380,140,g=>{g.fillStyle='#b9bfc4';g.fillRect(0,0,380,140);g.fillStyle='#e2541a';g.fillRect(16,14,110,30);g.fillStyle='#27408f';g.fillRect(140,14,110,30);g.fillStyle='#1b2430';g.font='700 34px Arial';g.fillText('HYDRAULICS',18,86);g.fillText('BENCH',18,122);})}),4.1,-1.35,3.42);
+  cyl(.2,.5,blk,-5.7,-.9,-1.6);};
+bench(true);root=new T.Group();root.position.set(19,0,-2.4);sc.add(root);bench(false);root=sc;box(.9,1.2,.12,M(0xdcd8cc,.7),-9.8,-2.6,WZ+.06);
+const psw=box(.2,.14,.06,M(0x15803d,.4,0,{emissive:0x22c55e,emissiveIntensity:0}),-4.12,-1.95,3.69,{act:'pump'}),sg=ns(cyl(.065,1,M(0x2f93bd,.2),-5.28,SY,3.52));
+const lever=new T.Group();sc.add(lever);cyl(.06,4.4,steel,3.3,-2,1.9,{p:lever,act:'dump'});cyl(.2,.5,blk,3.3,.3,1.9,{p:lever,act:'dump',r2:.14});cyl(.45,.2,blk,3.3,-4.1,1.9,{p:lever});
+const twM=new T.MeshStandardMaterial({color:0x3f8ea6,roughness:.05,transparent:true,opacity:.86}),tw=ns(box(2.25,.06,5.2,twM,3.88,-4,.3)),chn=ns(box(9,.08,1.6,new T.MeshStandardMaterial({color:0x7cc3d6,roughness:.05,transparent:true,opacity:.7}),-1.85,-1.07,-1.55));
+const jm=new T.MeshStandardMaterial({color:0xaadcea,roughness:.05,transparent:true,opacity:.85}),fallS=ns(box(.12,1,1.3,jm,2.8,0,-1.5)),jet=ns(cyl(1,1,jm,0,0,0));
+const wheel=(m,r,w)=>{const g=new T.Group();add(new T.TorusGeometry(r,w,12,32),m,0,0,0,{p:g});for(let i=0;i<8;i++){const a=i*Math.PI/4;add(new T.SphereGeometry(w*1.45,10,8),m,r*Math.cos(a),r*Math.sin(a),0,{p:g});}box(2*r,w*1.3,w,m,0,0,0,{p:g});box(w*1.3,2*r,w,m,0,0,0,{p:g});cyl(w*2,w*2.4,steel,0,0,0,{ax:'z',p:g});return g;};
+const frame3=(x0,x1,h,m)=>{[x0,x1].forEach(x=>{box(.3,h,.24,m,x,h/2+.4,-.25);box(.32,.3,2.9,m,x,.45,.95);[-.3,2.2].forEach(z=>{cyl(.2,.12,rub,x,.06,z);cyl(.07,.25,steel,x,.2,z);});});box(x1-x0+.3,.4,.24,m,(x0+x1)/2,h+.4,-.25);box(x1-x0,.26,.2,m,(x0+x1)/2,2.2,-.25);};
+const loop3=(x,y,z)=>hose([[x,y,z],[x-.7,y+.02,z],[-6.5,y-.15,z+.15],[-7.25,-.9,z],[-7.4,-3,.1],[-7.2,-3.6,-.6],[-7.05,-2,-1.2],[-6.9,.3,-1.5],[-6.2,.75,-1.6],[-5.75,.2,-1.6],[-5.7,-.7,-1.6]],.16,hoseM);
+const benchTick=(t,k,on,q)=>{psw.material.emissiveIntensity=S.pump?1.4:0;lever.position.y+=((S.dump?.5:0)-lever.position.y)*k;const yw=-4.15+S.vol*.085;tw.visible=S.vol>.05;tw.position.y=yw+.01*Math.sin(t*5);const l=Math.max(.02,S.vol*SL);sg.scale.y=l;sg.position.y=SY+l/2;
+  chn.visible=fallS.visible=jet.visible=on;if(on){chn.position.y=-1.08+.008*Math.sin(t*9);const h=-1.08-yw;fallS.visible=h>.05;fallS.scale.set(.6+q,h,.5+.5*q);fallS.position.y=yw+h/2;const r=.05+.09*Math.sqrt(q)+.004*Math.sin(t*37),H=JP[1]+1.05;jet.scale.set(r,H,r);jet.position.set(JP[0],-1.05+H/2,JP[2]);}};
+// ---------- Bernoulli unit: clear test section on a small base, manometer board behind ----------
+board(-3.2,g=>{g.beginPath();g.moveTo(60,130);g.lineTo(230,215);g.lineTo(300,215);g.lineTo(400,160);g.moveTo(60,390);g.lineTo(230,315);g.lineTo(300,315);g.lineTo(400,370);g.moveTo(60,100);g.lineTo(60,420);g.moveTo(265,170);g.lineTo(265,360);g.stroke();g.font='italic 34px "Segoe Print","Comic Sans MS",cursive';g.fillText('Piezometric head',880,90);g.fillText('( p/w + z )',930,150);g.strokeRect(905,105,260,66);g.fillText('p/w + v²/2g + z = const',800,560);g.beginPath();g.moveTo(1010,220);g.lineTo(1010,400);g.quadraticCurveTo(1010,440,1060,440);g.moveTo(1040,220);g.lineTo(1040,400);g.lineTo(1070,412);g.stroke();g.beginPath();g.arc(1100,426,32,0,7);g.stroke();});
+win(-15);win(7.8);
+// the section is drawn 2.5 times larger: 1 unit = 40 mm. s = distance along the flow
+const PY=1.65,PZ=1,DX0=-3.35,sx=s=>DX0+s/40,RD=80,lathe=(p,m,g)=>{const h=new T.Mesh(new T.LatheGeometry(p.map(([x,r])=>new T.Vector2(r,-x)),44),m);h.rotation.z=Math.PI/2;h.position.set(0,PY,PZ);g.add(h);return h;};
+const MZ=3.3,BZ=-.1,BX=-1.8,tX=i=>-2.85+i*.33+(i===6?.12:0),alu=M(0xb7bdc0,.35,.7);
+const acry=new T.MeshStandardMaterial({color:0xe6f2f6,roughness:.04,transparent:true,opacity:.2,depthWrite:false}),hs=M(0xcbd3cc,.35,0,{transparent:true,opacity:.8});
+const secs=[0,1].map(p=>{const g=new T.Group();sc.add(g);const pr=[];for(let s=-12;s<=154;s+=2)pr.push([sx(s),window.diaAt(s,p)/RD]);lathe(pr,wet,g);lathe(pr.map(([x,r])=>[x,r+.01]),pipeM,g);
+  for(let i=0;i<6;i++){const s=window.tapS(i,p),x=sx(s),r=window.diaAt(s,p)/RD,X=tX(i);ns(cyl(.02,.48-r,blue,x,PY+(.48+r)/2,PZ,{p:g}));cyl(.035,.16,brass,x,PY+.54,PZ,{p:g});const q=(i%2?.09:-.04);
+    ns(hose([[x,PY+.6,PZ],[x+(X-x)*.1,PY+.85+q,PZ-.08],[X+(x-X)*.4,MZ-1.0+q,.45],[X,MZ-.85,.1],[X,MZ-.6,BZ+.08]],.03,hs,{p:g}));}
+  ns(cyl(.5,.06,red,p?sx(150):sx(-8),PY,PZ,{ax:'x',p:g}));return g;});
+{const b=ns(cyl(.47,4.15,acry,(sx(-12)+sx(154))/2,PY,PZ,{ax:'x'}));b.renderOrder=2;}
+// unions, valve with orange bonnet, base plate on levelling feet
+[sx(-15),sx(157)].forEach(x=>{const n=add(new T.CylinderGeometry(.62,.62,.42,10),pvcD,x,PY,PZ,{act:'rev'});n.rotation.z=Math.PI/2;});
+cyl(.36,.7,pvc,sx(-15)-.5,PY,PZ,{ax:'x'});cyl(.27,.5,pvcD,sx(-15)-1,PY,PZ,{ax:'x'});const CX=sx(157)+.75;cyl(.5,1.1,pvcD,CX,PY,PZ,{ax:'x'});cyl(.36,.8,pvc,CX+.85,PY,PZ,{ax:'x'});cyl(.15,.25,brass,CX+1.35,PY,PZ,{ax:'x'});
+box(1.0,.22,.9,M(0xd4622c,.45),CX,PY+.62,PZ);add(new T.CylinderGeometry(.28,.44,.55,28),M(0xd4622c,.45),CX,PY+1,PZ);cyl(.09,.3,blk,CX,PY+1.38,PZ);const vw=new T.Group();vw.position.set(CX,PY+1.55,PZ);sc.add(vw);{const w=wheel(blk,.42,.09);w.rotation.x=Math.PI/2;vw.add(w);}
+box(6.7,.14,1.7,alu,-1.4,.75,PZ);[[-4.1,.5],[-4.1,1.6],[1.4,.5],[1.4,1.6]].forEach(([x,z])=>{cyl(.09,.6,steel,x,.4,z);cyl(.2,.14,rub,x,.08,z);});[sx(-15)-.45,CX].forEach(x=>box(.35,PY-.8,.5,rub,x,(PY+.8)/2-.1,PZ));
+loop3(sx(-15)-1.2,PY,PZ);hose([[CX,PY,PZ-.4],[CX,PY-.05,.1],[CX-.05,PY-.5,-.8],[CX-.1,.3,-1.5],[CX-.1,-.35,-1.65]],.17,hoseM);const JP=[CX-.1,-.3,-1.65];
 // total head probe: tip faces the flow, slides through the gland
-const pb=new T.Group();sc.add(pb);cyl(.035,7.1,M(0x59646b,.3,.8),3.55,PY,PZ,{ax:'x',p:pb});cyl(.05,.05,red,.02,PY,PZ,{ax:'x',p:pb});cyl(.13,.5,dark,7.3,PY,PZ,{ax:'x',p:pb});const ph=ns(new T.Mesh(new T.BufferGeometry(),clear));sc.add(ph);let pk=-9;
-// manometer board: 0 at MZ, 300 mm = 5 units
-box(7.4,6.5,.14,panel,-2.1,MZ+2.45,BZ-.12);[-5.6,1.4].forEach(x=>box(.18,9.4,.18,steel,x,4.7,BZ-.2));box(7.2,.3,1.2,dark,-2.1,.15,BZ-.2);
-add(new T.PlaneGeometry(6.9,5.4),M(0xffffff,.55,0,{map:tex(1380,1080,g=>{g.fillStyle='#fbfbf7';g.fillRect(0,0,1380,1080);g.textAlign='center';for(let k=0;k<=60;k++){const y=1040-k*1000/60;g.fillStyle=k%10===0?'#334155':k%2===0?'#94a3b8':'#d5dadd';g.fillRect(70,y,1290,k%10===0?3:1.5);if(k%10===0){g.fillStyle='#111';g.font='600 26px Arial';g.fillText(k*5,36,y+9);}}g.font='700 34px Arial';for(let i=0;i<7;i++){const x=(tX(i)+2.1+3.45)*200-(i===6?56:46);g.fillStyle='#fbfbf7';g.fillRect(x-(i===6?28:16),60,i===6?56:32,38);g.fillStyle='#111';g.fillText(i===6?'P':i+1,x,92);}})}),-2.1,MZ+2.5,BZ-.04);
-const mw=[],pw=M(0x3f9a68,.2);for(let i=0;i<7;i++){ns(cyl(.09,5.5,clear,tX(i),MZ+2.55,BZ+.08));mw.push(ns(cyl(.068,1,i===6?pw:blue,tX(i),MZ,BZ+.08)));}
-cyl(.11,6.4,steel,-2.1,MZ+5.38,BZ+.08,{ax:'x'});hose([[1.1,MZ+5.38,BZ+.08],[1.7,MZ+5.2,BZ],[1.95,MZ+4.4,BZ-.1],[2,MZ+3.9,BZ-.1]],.05,dark);cyl(.17,1.5,brass,2,MZ+3.1,BZ-.1);const hp=new T.Group();sc.add(hp);cyl(.04,1,steel,2,MZ+4.1,BZ-.1,{p:hp});box(.7,.1,.14,dark,2,MZ+4.6,BZ-.1,{p:hp});box(.6,.1,.3,steel,1.7,MZ+3.1,BZ-.18);
-// collecting tank: 0.1 m2 in plan, 400 mm deep for 40 L
-const TB=-5.6,TX=7.3,TZ=.7;box(4.2,.2,2.7,pale,TX,TB-.1,TZ);[[0,1.28,4.2,.08],[0,-1.28,4.2,.08]].forEach(p=>ns(box(p[2],4.5,p[3],glass,TX,TB+2.25,TZ+p[1])));[-2.06,2.06].forEach(d=>ns(box(.08,4.5,2.5,glass,TX+d,TB+2.25,TZ)));[-2.06,2.06].forEach(x=>[-1.28,1.28].forEach(z=>box(.14,7.4,.14,steel,TX+x,TB+.85,TZ+z)));[-1.28,1.28].forEach(z=>box(4.2,.12,.14,steel,TX,TB+4.5,TZ+z));
-box(.62,4.15,.03,M(0xffffff,.5,0,{map:tex(124,830,g=>{g.fillStyle='#fff';g.fillRect(0,0,124,830);g.fillStyle='#111';g.font='600 26px Arial';for(let i=0;i<=40;i++){const y=815-i*20;g.fillRect(0,y,i%5===0?46:26,i%5===0?3:2);if(i%5===0)g.fillText(i,54,y+(i===40?18:9));}})}),TX+1.45,TB+2.05,TZ+1.35);
-const tw=ns(box(4,1,2.45,body,TX,TB,TZ));const lever=new T.Group();lever.position.set(TX-1.7,TB+4.55,TZ+1.2);sc.add(lever);box(.12,1,.12,steel,0,.5,0,{p:lever,act:'dump'});add(new T.SphereGeometry(.17,20,16),red,0,1.05,0,{p:lever,act:'dump'});
-const jet=ns(cyl(1,1,new T.MeshStandardMaterial({color:0x9fd6e8,roughness:.05,transparent:true,opacity:.85}),6.6,0,PZ));
-const spk=(()=>{const n=190,g=new T.BufferGeometry(),p=new Float32Array(n*3);g.setAttribute('position',new T.BufferAttribute(p,3));const m=new T.Points(g,new T.PointsMaterial({color:0xffffff,size:.06,transparent:true,opacity:.95,depthWrite:false}));m.frustumCulled=false;m.renderOrder=3;sc.add(m);return{m,g,p,d:Array.from({length:n},()=>({s:Math.random()*166-12,r:Math.sqrt(Math.random()),a:Math.random()*6.283}))};})();
-const bubs=Array.from({length:14},()=>add(new T.SphereGeometry(.06,10,8),M(0xffffff,.1),0,0,0));
+const pb=new T.Group();sc.add(pb);cyl(.024,5.6,M(0x59646b,.3,.8),2.8,PY,PZ,{ax:'x',p:pb});cyl(.034,.04,red,.02,PY,PZ,{ax:'x',p:pb});cyl(.1,.35,blk,5.7,PY,PZ,{ax:'x',p:pb});const ph=ns(new T.Mesh(new T.BufferGeometry(),hs));sc.add(ph);let pk=-9;
+// manometer board: 300 mm = 4.8 units
+const MU=62.5;box(2.9,7.2,.1,M(0xf3f4f2,.55),BX,MZ+1.8,BZ-.08);[-1.2,1.2].forEach(d=>box(.12,2,.12,steel,BX+d,1.6,BZ-.12));
+add(new T.PlaneGeometry(2.8,5.3),M(0xffffff,.55,0,{map:tex(840,1590,g=>{g.fillStyle='#f8f9f6';g.fillRect(0,0,840,1590);for(let k=0;k<=60;k++){const y=1545-k*24,b=k%10===0;g.fillStyle=b?'#334155':k%2===0?'#94a3b8':'#d8dde0';g.fillRect(56,y-1,730,b?3:1.5);if(k%2===0){g.fillStyle='#111';g.font='600 '+(b?26:17)+'px Arial';g.textAlign='right';g.fillText(k*5,52,y+7);g.textAlign='left';g.fillText(k*5,790,y+7);}}g.textAlign='center';g.font='700 34px Arial';for(let i=0;i<7;i++){const x=(tX(i)-BX+1.4)*300;g.fillStyle='#f8f9f6';g.fillRect(x-18,16,36,42);g.fillStyle='#111';g.fillText(i===6?'P':i+1,x,52);}})}),BX,MZ+2.5,BZ);
+box(3.05,.46,.32,pvcD,BX,MZ+5.35,BZ+.06);box(2.85,.34,.3,pvcD,BX,MZ-.38,BZ+.06);cyl(.12,.16,steel,BX+1.6,MZ+5.35,BZ+.06,{ax:'x'});
+const mw=[],pw=M(0x3f9a68,.2);for(let i=0;i<7;i++){ns(cyl(.08,5.4,clear,tX(i),MZ+2.45,BZ+.1));mw.push(ns(cyl(.06,1,i===6?pw:blue,tX(i),MZ,BZ+.1)));}
+hose([[BX+1.55,MZ+5.35,BZ+.06],[.4,8.1,0],[.6,6.6,0]],.04,rub);box(.1,.1,.1,steel,.6,5.4,0);cyl(.14,1.3,M(0x3d444a,.4),.6,5.95,0);const hp=new T.Group();sc.add(hp);cyl(.035,.6,steel,.6,5.1,0,{p:hp});cyl(.12,.22,blk,.6,4.78,0,{p:hp,ax:'z'});box(1.1,.1,.08,steel,.1,6.1,-.12);
+const spk=(()=>{const n=190,g=new T.BufferGeometry(),p=new Float32Array(n*3);g.setAttribute('position',new T.BufferAttribute(p,3));const m=new T.Points(g,new T.PointsMaterial({color:0xffffff,size:.045,transparent:true,opacity:.95,depthWrite:false}));m.frustumCulled=false;m.renderOrder=3;sc.add(m);return{m,g,p,d:Array.from({length:n},()=>({s:Math.random()*166-12,r:Math.sqrt(Math.random()),a:Math.random()*6.283}))};})();
+const bubs=Array.from({length:14},()=>add(new T.SphereGeometry(.045,10,8),M(0xffffff,.1),0,0,0));
+const V={all:[[-.8,.6,0],22.5,.2,1.34],duct:[[-1.5,1.75,PZ],6,.08,1.28],man:[[-1.7,5.7,0],8.6,.03,1.5],prb:[[.6,1.8,PZ],7,.35,1.25],tank:[[-4.4,-3.7,3.4],7,.1,1.45]};
+const TG=[['Test section',-1.6,.4,2],['Union',-4.6,2.7,1],['Total head probe',4.3,2.3,1],['Flow valve',1.6,3.9,1],['Manometer board',-1.8,5.8,0],['Air pump',1.3,5.6,0]];
+let ls=0,hy=0;const tick=(t,dt,k)=>{const on=S.Q>1e-6;benchTick(t,k,on,Math.min(1,S.Q/.17e-3)*.6);vw.rotation.y+=(S.valve*.1-vw.rotation.y)*k;secs.forEach((g,i)=>g.visible=i===S.pos);
+  S.lv.forEach((v,i)=>{const l=Math.max(.02,Math.min(310,v)/MU+.15);mw[i].scale.y=l;mw[i].position.y=MZ-.15+l/2;});
+  pb.position.x+=(sx(S.px)-pb.position.x)*Math.min(1,k*1.6);if(Math.abs(pb.position.x-pk)>.02){pk=pb.position.x;const hx=pk+5.85;ph.geometry.dispose();ph.geometry=new T.TubeGeometry(new T.CatmullRomCurve3([[hx,PY,PZ],[hx+.35,PY+.15,PZ-.2],[hx*.6+.8,PY+1.2,0],[.9,3.1,-.1],[tX(6)+.4,MZ-.95,.05],[tX(6),MZ-.6,BZ+.08]].map(p=>new T.Vector3(...p))),70,.032,8);}
+  if(S.shift!==ls){hy=.35;ls=S.shift;}hy*=1-Math.min(1,dt*3);hp.position.y=-hy*(.5+.5*Math.sin(t*14));bubs.forEach((b,i)=>{b.visible=S.pump&&S.air>.02;if(b.visible){b.position.set(tX(i%7),MZ-.1+((t*(S.bleed>0?1.6:.35)+i*.61)%1)*3,BZ+.12);b.scale.setScalar(.5+S.air*.7);}});
+  spk.m.visible=on;if(on){spk.d.forEach((d,i)=>{const D=window.diaAt(d.s),v=S.Q/(Math.PI/4*D*D*1e-6);d.s+=v*35*dt;if(d.s>153){d.s=-12;d.r=Math.sqrt(Math.random());d.a=Math.random()*6.283;}const r=window.diaAt(d.s)/RD*.88*d.r;spk.p[i*3]=sx(d.s);spk.p[i*3+1]=PY+Math.cos(d.a)*r;spk.p[i*3+2]=PZ+Math.sin(d.a)*r;});spk.g.attributes.position.needsUpdate=true;}};
 
-const V={all:[[1.1,2.4,0],24,.2,1.32],duct:[[-1.6,1.75,PZ],8.6,.08,1.28],man:[[-2,6.1,-1],10,.06,1.46],prb:[[2.6,1.7,PZ],9.5,.3,1.25],tank:[[7,-2.6,.8],11,.35,1.25]};
-const now={t:new T.Vector3(...V.all[0]),r:17,a:.9,p:1.15},goal={t:new T.Vector3(...V.all[0]),r:V.all[1],a:V.all[2],p:V.all[3]};
+const now={t:new T.Vector3(...V.all[0]),r:17,a:.6,p:1.15},goal={t:new T.Vector3(...V.all[0]),r:V.all[1],a:V.all[2],p:V.all[3]};
 const bar=document.getElementById('views');
 const view=window.labView=k=>{const v=V[k];goal.t.set(...v[0]);goal.r=v[1];goal.a=v[2];goal.p=v[3];bar.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===k));};
 bar.onclick=e=>{const b=e.target;if(b.dataset.v)view(b.dataset.v);};
-const zoom=f=>goal.r=Math.max(2,Math.min(24,goal.r*f));document.getElementById('zin').onclick=()=>zoom(.8);document.getElementById('zout').onclick=()=>zoom(1.25);
+const zoom=f=>goal.r=Math.max(2,Math.min(28,goal.r*f));document.getElementById('zin').onclick=()=>zoom(.8);document.getElementById('zout').onclick=()=>zoom(1.25);
 cv.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();zoom(e.deltaY>0?1.1:.9);}},{passive:false});
 const ray=new T.Raycaster(),mp=new T.Vector2();
 const pick=e=>{const b=cv.getBoundingClientRect();mp.set((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2);ray.setFromCamera(mp,cam);const h=ray.intersectObjects(hot)[0];return h&&h.object.userData.act;};
@@ -398,21 +429,14 @@ let dr=null;
 cv.onpointerdown=e=>{dr={x:e.clientX,y:e.clientY,m:0};cv.setPointerCapture(e.pointerId);};
 cv.onpointermove=e=>{if(dr){const dx=e.clientX-dr.x,dy=e.clientY-dr.y;dr.m+=Math.abs(dx)+Math.abs(dy);dr.x=e.clientX;dr.y=e.clientY;goal.a-=dx*.006;goal.p=Math.max(.35,Math.min(1.55,goal.p-dy*.005));}else cv.classList.toggle('hot',!!pick(e));};
 cv.onpointerup=e=>{if(dr&&dr.m<5){const a=pick(e);if(a)window.labAct[a]();}dr=null;};cv.onpointercancel=()=>dr=null;
-const tags=[['Test section',-3,.4,1.8],['Coupling',-5.4,3,1],['Total head probe',4.6,2.4,1],['Flow valve',4.3,-.35,1.4],['Manometer tubes',-2,9.5,-1],['Air pump',2.6,8.5,-1],['Collecting tank',7.6,-6.1,2],['Pump switch',-4.6,-1.5,3]].map(d=>{const e=document.createElement('div');e.className='tag';e.textContent=d[0];stage.appendChild(e);return{e,p:new T.Vector3(d[1],d[2],d[3])};});
-let ls=0,hy=0;
-let sz='';const tv=new T.Vector3();
+const tags=TG.concat([['Bench switch',-3.4,-1.2,3.8],['Tank scale',-5.6,-6.3,3.6],['Tank drain knob',4.2,1.1,1.9]]).map(d=>{const e=document.createElement('div');e.className='tag';e.textContent=d[0];stage.appendChild(e);return{e,near:d[4],p:new T.Vector3(d[1],d[2],d[3])};});
+let sz='';const tv=new T.Vector3();if(window.onFit)window.onFit(S.f);
 window.render3D=(t,dt)=>{
   const w=stage.clientWidth,h=stage.clientHeight;if(!w)return;if(sz!==w+'x'+h){sz=w+'x'+h;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1.2?50:38;cam.updateProjectionMatrix();}
   const k=1-Math.exp(-dt*5);now.t.lerp(goal.t,k);now.r+=(goal.r-now.r)*k;now.a+=(goal.a-now.a)*k;now.p+=(goal.p-now.p)*k;
-  cam.position.set(now.t.x+now.r*Math.sin(now.p)*Math.sin(now.a),now.t.y+now.r*Math.cos(now.p),now.t.z+now.r*Math.sin(now.p)*Math.cos(now.a));cam.lookAt(now.t);
-  psw.material.emissiveIntensity=S.pump?1:0;vw.rotation.y+=(S.valve*.1-vw.rotation.y)*k;lever.rotation.z+=((S.dump?-.7:.35)-lever.rotation.z)*k;secs.forEach((g,i)=>g.visible=i===S.pos);
-  S.lv.forEach((v,i)=>{const y=Math.max(.02,Math.min(304,v)/60+.2);mw[i].scale.y=y;mw[i].position.y=MZ-.2+y/2;});
-  pb.position.x+=(sx(S.px)-pb.position.x)*Math.min(1,k*1.6);if(Math.abs(pb.position.x-pk)>.02){pk=pb.position.x;const hx=pk+7.5;ph.geometry.dispose();ph.geometry=new T.TubeGeometry(new T.CatmullRomCurve3([[hx,PY,PZ],[hx+.5,PY+.25,PZ-.2],[hx*.7+.6,PY+1.1,-.1],[2.2,MZ-1,BZ+.7],[tX(6)+.3,MZ-.6,BZ+.3],[tX(6),MZ-.18,BZ+.08]].map(p=>new T.Vector3(...p))),70,.045,8);}
-  if(S.shift!==ls){hy=.5;ls=S.shift;}hy*=1-Math.min(1,dt*3);hp.position.y=-hy*(.5+.5*Math.sin(t*14));
-  bubs.forEach((b,i)=>{b.visible=S.pump&&S.air>.02;if(b.visible){const j=i%7;b.position.set(tX(j),MZ-.1+((t*(S.bleed>0?1.6:.35)+i*.61)%1)*3,BZ+.1);b.scale.setScalar(.5+S.air*.7);}});
-  const on=S.Q>1e-6;spk.m.visible=on;if(on){spk.d.forEach((d,i)=>{const D=window.diaAt(d.s),v=S.Q/(Math.PI/4*D*D*1e-6);d.s+=v*35*dt;if(d.s>153){d.s=-12;d.r=Math.sqrt(Math.random());d.a=Math.random()*6.283;}const r=window.diaAt(d.s)/50*.88*d.r;spk.p[i*3]=sx(d.s);spk.p[i*3+1]=PY+Math.cos(d.a)*r;spk.p[i*3+2]=PZ+Math.sin(d.a)*r;});spk.g.attributes.position.needsUpdate=true;}
-  const th=S.vol/10;tw.visible=th>.005;tw.scale.y=Math.max(.01,th);tw.position.y=TB+th/2;jet.visible=on;if(on){const r=.05+.07*Math.sqrt(S.Q/.17e-3)+.004*Math.sin(t*37),h2=-.1-TB-th;jet.scale.set(r,h2,r);jet.position.y=TB+th+h2/2;}
-  const show=now.r>15;tags.forEach(g=>{tv.copy(g.p).project(cam);g.e.style.display=show&&tv.z<1&&Math.abs(tv.x)<.94&&tv.y<.8&&tv.y>-.82?'':'none';g.e.style.left=(tv.x+1)/2*w+'px';g.e.style.top=(1-tv.y)/2*h+'px';});
+  cam.position.set(now.t.x+now.r*Math.sin(now.p)*Math.sin(now.a),now.t.y+now.r*Math.cos(now.p),Math.max(WZ+.6,now.t.z+now.r*Math.sin(now.p)*Math.cos(now.a)));cam.lookAt(now.t);
+  tick(t,dt,k);
+  tags.forEach(g=>{tv.copy(g.p).project(cam);const show=g.near?now.r>8&&now.r<15:now.r>15;g.e.style.display=show&&tv.z<1&&Math.abs(tv.x)<.93&&tv.y<.78&&tv.y>-.82?'':'none';g.e.style.left=(tv.x+1)/2*w+'px';g.e.style.top=(1-tv.y)/2*h+'px';});
   R.render(sc,cam);
 };
 }

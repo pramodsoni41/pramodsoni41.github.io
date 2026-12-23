@@ -91,7 +91,7 @@
     <p>A Pelton wheel takes its energy from the impulse of a water jet. The nozzle turns the pressure head into velocity. The jet strikes the buckets, is turned back by them, and the change in momentum drives the wheel.</p>
     <p class="eqn">T = (F₁ − F₂)·r &nbsp;•&nbsp; P<sub>b</sub> = 2πnT/60 &nbsp;•&nbsp; P<sub>h</sub> = ρgQH<sub>i</sub> &nbsp;•&nbsp; η = P<sub>b</sub>/P<sub>h</sub></p>
     <p class="eqn">Ideal wheel: η = 4φ(1 − φ), where φ = u/√(2gH<sub>i</sub>) and u is the bucket speed. The best speed is φ = 0.5.</p>
-    <p><strong>Apparatus:</strong> Pelton turbine unit with spear valve, band brake and two spring balances; brake drum radius r = 30 mm; bucket circle radius 50 mm; inlet pressure gauge; digital tachometer; hydraulics bench with collecting tank; stopwatch.</p>
+    <p><strong>Apparatus:</strong> Pelton turbine unit with spear valve, band brake and two spring balances; brake drum radius r = 30 mm; bucket circle radius 50 mm; wheel with 24 buckets; inlet pressure gauge, 0 to 10 m (1 bar); hand-held digital tachometer; hydraulics bench with built-in collecting tank and sight scale; stopwatch.</p>
   </section>
 
   <section class="card noprint">
@@ -102,7 +102,7 @@
           <canvas id="gl" aria-label="3D view of the Pelton wheel turbine"></canvas>
           <div class="nogl" id="nogl">The 3D view could not load. The instruments and controls below still work, so you can complete the experiment.</div>
           <div class="views" id="views">
-            <button data-v="all" class="on">Whole apparatus</button><button data-v="wheel">Wheel</button><button data-v="noz">Nozzle</button><button data-v="brake">Band brake</button><button data-v="tank">Tank</button>
+            <button data-v="all" class="on">Whole apparatus</button><button data-v="wheel">Wheel</button><button data-v="noz">Nozzle</button><button data-v="brake">Brake and balances</button><button data-v="tank">Tank scale</button>
             <button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button>
           </div>
           <div class="stagebar"><span id="flowTxt"></span><span id="clockTxt"></span></div>
@@ -153,8 +153,8 @@
     <div class="panel" style="margin-top:12px"><h3>Jet and bucket, seen from above</h3><canvas id="cJet" width="1100" height="210"></canvas><p class="hint" id="jetHint"></p></div>
     <div class="strip">
       <div class="panel"><h3>Spring balances (N)</h3><canvas id="cBal" width="300" height="300"></canvas><p class="hint">Each small mark is 0.2 N. Estimate to 0.1 N.</p></div>
-      <div class="panel"><h3>Inlet pressure gauge (m of water)</h3><canvas id="cGau" width="300" height="300"></canvas><p class="hint">Each small mark is 0.5 m.</p></div>
-      <div class="panel"><h3>Collecting tank scale (L)</h3><canvas id="cGlass" width="300" height="300"></canvas><p class="hint">V₁ and V₂ are frozen when you start and stop the watch. Each small mark is 0.1 L.</p></div>
+      <div class="panel"><h3>Inlet pressure gauge (m of water)</h3><canvas id="cGau" width="300" height="300"></canvas><p class="hint">Each small mark is 0.2 m.</p></div>
+      <div class="panel"><h3>Bench tank scale (L)</h3><canvas id="cGlass" width="300" height="300"></canvas><p class="hint">V₁ and V₂ are frozen when you start and stop the watch. Each small mark is 0.1 L.</p></div>
     </div>
   </section>
 
@@ -176,7 +176,7 @@
     <details class="qa"><summary>What happens when the spear valve is partly closed?</summary><p>The discharge falls, so torque and power fall. The jet velocity depends on the head and changes little, so the best speed stays nearly the same. This is how a Pelton turbine controls its power at constant speed.</p></details>
     <details class="qa"><summary>Why is the measured efficiency below the ideal curve?</summary><p>The nozzle loses some head, the buckets turn the jet through less than 180° with some friction, and the bearings and air resist the wheel.</p></details>
     <p><strong>Precautions:</strong> start with the brake slack; tighten it in small steps; let the speed settle before reading; do not hold the wheel at stall for long; measure the discharge and head again after moving the spear valve.</p>
-    <p class="hint">Simulation basis: nozzle velocity coefficient 0.95, bucket factor 0.85, small bearing and air losses, and a representative pump curve. A real unit may give a lower efficiency.</p>
+    <p class="hint">Simulation basis: nozzle velocity coefficient 0.95, bucket factor 0.85, bearing and air losses, and an inlet head of 5 to 7 m, so that the brake power is close to the 10 W given by the maker. A real unit may give a lower efficiency.</p>
   </section>
 </main>
 <footer class="site-footer"><p>&copy; 2026 Dr. Pramod Soni &nbsp;&bull;&nbsp; Assistant Professor, Civil Engineering, IIT (BHU) Varanasi &nbsp;&bull;&nbsp; <a href="mailto:pramod.civ@iitbhu.ac.in">pramod.civ@iitbhu.ac.in</a></p></footer>
@@ -185,15 +185,15 @@
 const $=id=>document.getElementById(id);
 $('navToggle').onclick=()=>$('navLinks').classList.toggle('open');
 /* ---------- turbine model (SI; Q in L/s) ---------- */
-const G=9.81,RB=.05,RD=.03,CV=.95,BK=1.85,FMAX=16,INERT=.002,VMAX=40;
+const G=9.81,RB=.05,RD=.03,CV=.95,BK=1.85,FMAX=12,INERT=.002,VMAX=40;
 const S=window.LAB={pump:false,spear:0,brake:0,Q:0,H:0,w:0,acc:0,F1:.3,F2:.3,nT:0,dump:true,vol:0,speed:1,sw:{on:false,t:0,v1:null,v2:null},set:{},run:{},obs:[]};
-const target=()=>{if(!S.pump)return{Q:0,H:0};const c=.0802*S.spear/100,H=17.6/(1+40*c*c);return{Q:c*Math.sqrt(H),H};};
+const target=()=>{if(!S.pump)return{Q:0,H:0};const c=.155*S.spear/100,H=7/(1+16*c*c);return{Q:c*Math.sqrt(H),H};};
 const Vj=()=>S.Q>1e-3?CV*Math.sqrt(2*G*S.H):0;
 function advance(dt,t){
   const g=target();S.Q+=(g.Q-S.Q)*Math.min(1,dt/.6);S.H+=(g.H-S.H)*Math.min(1,dt/.4);
   const V=Vj(),u=S.w*RB,Td=Math.max(0,S.Q*(V-u)*BK*RB),cap=FMAX*S.brake/100*RD;let Tb;
-  if(S.w<.6&&Td<=cap+.015){S.w=0;S.acc=0;Tb=Math.max(0,Td-.015);}
-  else{Tb=S.w>.01||Td>cap?cap:0;S.acc=(Td-(.015+6e-5*S.w)-Tb)/INERT;S.w=Math.max(0,S.w+S.acc*dt);}
+  if(S.w<.6&&Td<=cap+.02){S.w=0;S.acc=0;Tb=Math.max(0,Td-.02);}
+  else{Tb=S.w>.01||Td>cap?cap:0;S.acc=(Td-(.02+1.2e-4*S.w)-Tb)/INERT;S.w=Math.max(0,S.w+S.acc*dt);}
   const j=S.w>1?1:0,k=Math.min(1,dt/.25),f2=.3+2.4*S.brake/100;S.F2+=(f2+j*.02*Math.sin(t*11)-S.F2)*k;S.F1+=(f2+Tb/RD+j*.05*Math.sin(t*13+1)-S.F1)*k;
   S.nT-=dt;if(S.nT<=0){S.nT=.45;S.n=S.w<.5?0:Math.round(S.w*60/2/Math.PI*(1+(Math.random()-.5)*.006));}
   S.vol=S.dump?Math.max(0,S.vol-5*dt):Math.min(VMAX,S.vol+S.Q*dt);
@@ -224,15 +224,15 @@ $('swBtn').onclick=()=>{const w=S.sw;
 const num=id=>parseFloat($(id).value.replace(',','.')),bad=t=>(say(t,'bad'),false),ok=(ids,t)=>{ids.forEach(i=>$(i).className='ok');say(t,'good');};
 const flow=()=>S.Q<.02?bad('There is no jet. Start the pump and open the spear valve.'):!flowOK()?bad('The flow is not steady yet. Wait a moment.'):true;
 const ready=()=>!flow()?false:!steady()?bad('The speed is still changing. Wait until it is steady.'):true;
-$('nH').onclick=()=>{const x=num('iH');if(!flow())return;if(!isFinite(x))return bad('Type the gauge reading first.');if(Math.abs(x-S.H)>.35)return bad('That does not match the pressure gauge. Read it again.');S.set.H=x;ok(['iH'],'Head noted. Ideal jet velocity √(2gH) = '+Math.sqrt(2*G*x).toFixed(1)+' m/s.');};
+$('nH').onclick=()=>{const x=num('iH');if(!flow())return;if(!isFinite(x))return bad('Type the gauge reading first.');if(Math.abs(x-S.H)>.15)return bad('That does not match the pressure gauge. Read it again.');S.set.H=x;ok(['iH'],'Head noted. Ideal jet velocity √(2gH) = '+Math.sqrt(2*G*x).toFixed(1)+' m/s.');};
 $('nV').onclick=()=>{const w=S.sw,a=num('iv1'),b=num('iv2');if(!flow())return;if(w.v1===null||w.v2===null)return bad('Time a collection first.');if(!isFinite(a)||!isFinite(b))return bad('Enter both V₁ and V₂.');if(Math.abs(a-w.v1)>.08)return bad('V₁ does not match the first frozen scale.');if(Math.abs(b-w.v2)>.08)return bad('V₂ does not match the second frozen scale.');if(b-a<2)return bad('Too little water for an accurate result. Collect at least 4 L.');
   S.set.Q=(b-a)/w.t;ok(['iv1','iv2'],'Q = '+(b-a).toFixed(2)+' / '+w.t.toFixed(1)+' = '+S.set.Q.toFixed(3)+' L/s. It stays the same until you move the spear valve.');};
 $('nn').onclick=()=>{const x=num('in'),n=S.w*30/Math.PI;if(!ready())return;if(!isFinite(x))return bad('Type the tachometer reading first.');if(Math.abs(x-n)>Math.max(6,n*.008))return bad('That does not match the tachometer. Read it again.');S.run.n=x;ok(['in'],x<1?'The wheel is stalled, so n = 0. This gives the maximum torque.':'Speed noted: '+x+' rpm.');};
 $('nF').onclick=()=>{const a=num('if1'),b=num('if2');if(!ready())return;if(!isFinite(a)||!isFinite(b))return bad('Enter both spring balance readings.');if(Math.abs(a-S.F1)>.22)return bad('F₁ does not match the tight-side balance. Read it again.');if(Math.abs(b-S.F2)>.18)return bad('F₂ does not match the slack-side balance. Read it again.');if(a<b)return bad('F₁ cannot be less than F₂.');S.run.F=[a,b];ok(['if1','if2'],'Torque = ('+a+' − '+b+') × 0.03 = '+((a-b)*RD).toFixed(3)+' N·m.');};
 const complete=()=>S.set.H&&S.set.Q&&S.run.n!==undefined&&S.run.F;
 $('recBtn').onclick=()=>{if(!complete())return;const st=stall();S.obs.push({s:S.spear,H:S.set.H,Q:S.set.Q,n:S.run.n,F1:S.run.F[0],F2:S.run.F[1]});voidRun();save();results();say('Reading '+S.obs.length+' recorded. '+(st?'The wheel is at stall, so this set is finished. Slacken the brake and change the spear valve.':'Tighten the brake a little for the next one.'),'good');};
-const save=()=>{try{localStorage.setItem('pelton-obs',JSON.stringify(S.obs));}catch(e){}};
-try{S.obs=JSON.parse(localStorage.getItem('pelton-obs'))||[];}catch(e){}
+const save=()=>{try{localStorage.setItem('pelton2-obs',JSON.stringify(S.obs));}catch(e){}};
+try{S.obs=JSON.parse(localStorage.getItem('pelton2-obs'))||[];}catch(e){}
 
 /* ---------- results ---------- */
 let gm='e';const PAL=['#0369a1','#c2700c','#15803d','#6d28d9','#be123c'];
@@ -244,7 +244,7 @@ function results(){
   chart();}
 $('rows').onclick=e=>{const b=e.target.closest('[data-i]');if(b){S.obs.splice(+b.dataset.i,1);save();results();}};
 function chart(){
-  const c=$('chart').getContext('2d'),W=720,HH=440,L=70,R=18,T=18,B=54,g={e:{x:1,sx:.1,y:100,sy:20,xl:'Speed ratio φ = u/√(2gH)',yl:'Efficiency (%)',fx:o=>o.f,fy:o=>o.e},t:{x:3000,sx:500,y:.6,sy:.1,xl:'Speed n (rpm)',yl:'Torque (N·m)',fx:o=>o.n,fy:o=>o.T},p:{x:3000,sx:500,y:45,sy:5,xl:'Speed n (rpm)',yl:'Brake power (W)',fx:o=>o.n,fy:o=>o.Pb}}[gm];
+  const c=$('chart').getContext('2d'),W=720,HH=440,L=70,R=18,T=18,B=54,g={e:{x:1,sx:.1,y:100,sy:20,xl:'Speed ratio φ = u/√(2gH)',yl:'Efficiency (%)',fx:o=>o.f,fy:o=>o.e},t:{x:2000,sx:250,y:.4,sy:.05,xl:'Speed n (rpm)',yl:'Torque (N·m)',fx:o=>o.n,fy:o=>o.T},p:{x:2000,sx:250,y:20,sy:2.5,xl:'Speed n (rpm)',yl:'Brake power (W)',fx:o=>o.n,fy:o=>o.Pb}}[gm];
   const X=v=>L+v/g.x*(W-L-R),Y=v=>HH-B-v/g.y*(HH-T-B);c.clearRect(0,0,W,HH);c.fillStyle='#fff';c.fillRect(0,0,W,HH);c.font='13px Inter,sans-serif';c.strokeStyle='#e2e8f0';c.fillStyle='#475569';c.textAlign='center';
   for(let v=0;v<=g.x*1.0001;v+=g.sx){c.beginPath();c.moveTo(X(v),T);c.lineTo(X(v),HH-B);c.stroke();c.fillText(+v.toFixed(2),X(v),HH-B+18);}
   c.textAlign='right';for(let v=0;v<=g.y*1.0001;v+=g.sy){c.beginPath();c.moveTo(L,Y(v));c.lineTo(W-R,Y(v));c.stroke();c.fillText(+v.toFixed(2),L-8,Y(v)+4);}
@@ -272,8 +272,8 @@ function drawGlass(){const c=g3;c.fillStyle='#e6ebee';c.fillRect(0,0,300,300);
     if(AS()){c.fillStyle='#b91c1c';c.font='700 13px ui-monospace,monospace';c.fillText(v.toFixed(2),x+48,288);}c.restore();});}
 
 function drawBal(){const c=g1;c.fillStyle='#e6ebee';c.fillRect(0,0,300,300);[['F₁ tight',S.F1],['F₂ slack',S.F2]].forEach(([n,v],i)=>{const x=6+i*148;c.save();c.beginPath();c.rect(x,24,140,272);c.clip();c.fillStyle='#fdfdfb';c.fillRect(x,24,140,272);const m=c.createLinearGradient(x,0,x+40,0);m.addColorStop(0,'#9aa5ab');m.addColorStop(.5,'#eef1f2');m.addColorStop(1,'#8b969c');c.fillStyle=m;c.fillRect(x+4,24,36,272);scale(c,x+46,v,42,.2,1,1,20);c.fillStyle='#c81e1e';c.beginPath();c.moveTo(x+46,150);c.lineTo(x+30,143);c.lineTo(x+30,157);c.fill();c.fillRect(x+6,148,26,4);if(AS()){c.fillStyle='#b91c1c';c.font='700 14px ui-monospace,monospace';c.fillText(v.toFixed(2),x+92,288);}c.restore();c.fillStyle='#334155';c.font='600 13px Inter,sans-serif';c.textAlign='center';c.fillText(n,x+70,17);});}
-function drawGau(){const c=g2,cx=150,cy=155,r=130,an=p=>Math.PI*.75+p/25*Math.PI*1.5;c.fillStyle='#f6f7f5';c.fillRect(0,0,300,300);c.fillStyle='#39434a';c.beginPath();c.arc(cx,cy,r+12,0,7);c.fill();c.fillStyle='#fdfdfb';c.beginPath();c.arc(cx,cy,r,0,7);c.fill();c.strokeStyle=c.fillStyle='#111';c.textAlign='center';c.font='600 15px Inter,sans-serif';
-  for(let i=0;i<=50;i++){const a=an(i/2),l=i%10===0?20:i%2===0?14:8;c.lineWidth=i%10===0?2.2:1.1;c.beginPath();c.moveTo(cx+Math.cos(a)*(r-4),cy+Math.sin(a)*(r-4));c.lineTo(cx+Math.cos(a)*(r-4-l),cy+Math.sin(a)*(r-4-l));c.stroke();if(i%10===0)c.fillText(i/2,cx+Math.cos(a)*(r-38),cy+Math.sin(a)*(r-38)+5);}
+function drawGau(){const c=g2,cx=150,cy=155,r=130,an=p=>Math.PI*.75+p/10*Math.PI*1.5;c.fillStyle='#f6f7f5';c.fillRect(0,0,300,300);c.fillStyle='#39434a';c.beginPath();c.arc(cx,cy,r+12,0,7);c.fill();c.fillStyle='#fdfdfb';c.beginPath();c.arc(cx,cy,r,0,7);c.fill();c.strokeStyle=c.fillStyle='#111';c.textAlign='center';c.font='600 15px Inter,sans-serif';
+  for(let i=0;i<=50;i++){const a=an(i/5),l=i%10===0?20:i%2===0?14:8;c.lineWidth=i%10===0?2.2:1.1;c.beginPath();c.moveTo(cx+Math.cos(a)*(r-4),cy+Math.sin(a)*(r-4));c.lineTo(cx+Math.cos(a)*(r-4-l),cy+Math.sin(a)*(r-4-l));c.stroke();if(i%10===0)c.fillText(i/5,cx+Math.cos(a)*(r-38),cy+Math.sin(a)*(r-38)+5);}
   c.font='13px Inter,sans-serif';c.fillText('m of water',cx,cy+56);const a=an(Math.max(0,S.H));c.strokeStyle='#b91c1c';c.lineWidth=2.4;c.beginPath();c.moveTo(cx-Math.cos(a)*22,cy-Math.sin(a)*22);c.lineTo(cx+Math.cos(a)*(r-8),cy+Math.sin(a)*(r-8));c.stroke();c.fillStyle='#222';c.beginPath();c.arc(cx,cy,8,0,7);c.fill();if(AS()){c.fillStyle='#b91c1c';c.font='700 14px ui-monospace,monospace';c.fillText(S.H.toFixed(1),cx,cy+82);}}
 function drawJet(t){const c=g4,V=Vj(),u=S.w*RB,bx=560,cy=105;c.fillStyle='#eef4f7';c.fillRect(0,0,1100,210);const jw=5+13*Math.sqrt(S.spear/100),on=S.Q>.02;
   c.fillStyle='#59656d';c.beginPath();c.moveTo(0,cy-46);c.lineTo(90,cy-46);c.lineTo(170,cy-jw-5);c.lineTo(170,cy+jw+5);c.lineTo(90,cy+46);c.lineTo(0,cy+46);c.fill();c.fillStyle='#fff';c.font='600 14px Inter,sans-serif';c.textAlign='center';c.fillText('nozzle',62,cy+5);
@@ -321,64 +321,95 @@ const steel=M(0xc3c9cd,.28,.95),brass=M(0xc09a4c,.32,.9),grp=M(0x2f6f86,.45),pal
 const glass=new T.MeshStandardMaterial({color:0xdcebef,roughness:.05,transparent:true,opacity:.17,depthWrite:false,side:T.DoubleSide});
 const water=new T.MeshStandardMaterial({color:0x3b9cbd,roughness:.06,metalness:.05,transparent:true,opacity:.62,side:T.DoubleSide});
 const body=new T.MeshStandardMaterial({color:0x4aa6c4,roughness:.1,transparent:true,opacity:.42,depthWrite:false});
-const hot=[];
-const add=(g,m,x,y,z,o={})=>{const h=new T.Mesh(g,m);h.position.set(x,y,z);h.castShadow=m!==glass&&m!==water&&m!==body;h.receiveShadow=true;(o.p||sc).add(h);if(o.act){h.userData.act=o.act;hot.push(h);}return h;};
+const hot=[];let root=sc;
+const add=(g,m,x,y,z,o={})=>{const h=new T.Mesh(g,m);h.position.set(x,y,z);h.castShadow=m!==glass&&m!==water&&m!==body;h.receiveShadow=true;(o.p||root).add(h);if(o.act){h.userData.act=o.act;hot.push(h);}return h;};
 const box=(w,h,d,m,x,y,z,o)=>add(new T.BoxGeometry(w,h,d),m,x,y,z,o);
 const cyl=(r,h,m,x,y,z,o={})=>{const c=add(new T.CylinderGeometry(o.r2??r,r,h,28),m,x,y,z,o);if(o.ax==='x')c.rotation.z=Math.PI/2;if(o.ax==='z')c.rotation.x=Math.PI/2;return c;};
 const tex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t;};
 sc.fog.near=40;sc.fog.far=90;sun.position.set(-6,16,12);Object.assign(sun.shadow.camera,{left:-13,right:13,top:14,bottom:-14});
 const panel=M(0x3d6275,.55),clear=new T.MeshStandardMaterial({color:0xe3f0f4,roughness:.08,transparent:true,opacity:.3,side:T.DoubleSide}),blue=M(0x3aa3c6,.15),dye=M(0x2f7fa3,.3);
 const hose=(pts,r,m,o)=>add(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p))),60,r,10),m,0,0,0,o);
-// room
-const tiles=tex(256,256,g=>{g.fillStyle='#a9aca8';g.fillRect(0,0,256,256);g.strokeStyle='#878a87';g.lineWidth=3;g.strokeRect(0,0,256,256);});tiles.wrapS=tiles.wrapT=T.RepeatWrapping;tiles.repeat.set(16,16);
-add(new T.PlaneGeometry(100,100),M(0xffffff,.55,0,{map:tiles}),0,-8.5,0).rotation.x=-Math.PI/2;add(new T.PlaneGeometry(100,40),M(0xd5d8d3,.95),0,11,-9);box(100,5,.1,M(0x8fa7a8,.8),0,-6,-8.95);
-// bench
-box(11.4,.45,5.4,pale,-.6,-.23,.4);box(10.8,7.4,4.9,grp,-.6,-4.2,.4);box(10.4,.4,4.6,dark,-.6,-8.2,.4);
-box(1.2,1.2,.14,pale,-4.6,-2.4,2.92);const psw=box(.4,.6,.16,M(0x15803d,.4,0,{emissive:0x22c55e,emissiveIntensity:0}),-4.6,-2.4,3.05,{act:'pump'});
-add(new T.PlaneGeometry(4.4,.8),M(0xffffff,.6,0,{map:tex(880,160,g=>{g.fillStyle='#eef1ef';g.fillRect(0,0,880,160);g.fillStyle='#1f3f4c';g.font='700 54px Arial';g.fillText('HYDRAULICS BENCH',40,72);g.font='38px Arial';g.fillText('Pelton wheel turbine',40,126);})}),-.6,-1.6,2.87);
-// turbine: wheel centre (0, WY, 0), axis along z. 1 unit is about 40 mm here.
-const WY=2.95,RP=1.25,JY=WY-RP,PZ=.9,gold=M(0xc79a45,.3,.75),bk=new T.MeshStandardMaterial({color:0xd2a450,roughness:.28,metalness:.7,side:T.DoubleSide});const ns=h=>{h.castShadow=false;return h;};
-box(5.2,.3,3.4,dark,.1,.15,.5);box(4.7,.75,1.9,grp,.1,.65,0);
-cyl(2.05,.12,grp,0,WY,-.85,{ax:'z'});{const sh=ns(add(new T.CylinderGeometry(2.05,2.05,1.7,56,1,true),clear,0,WY,0));sh.rotation.x=Math.PI/2;const fr=ns(add(new T.CircleGeometry(2.05,56),glass,0,WY,.85));[-.85,.85].forEach(z=>add(new T.TorusGeometry(2.05,.06,12,64),steel,0,WY,z));for(let i=0;i<10;i++){const a=i*Math.PI/5;cyl(.06,.06,dark,2.05*Math.cos(a),WY+2.05*Math.sin(a),.91,{ax:'z'});}}
-const wh=new T.Group();wh.position.set(0,WY,0);sc.add(wh);cyl(.92,.16,steel,0,0,0,{ax:'z',p:wh});cyl(.3,.4,dark,0,0,0,{ax:'z',p:wh});for(let i=0;i<5;i++){const a=i*Math.PI*.4;cyl(.12,.17,dark,.6*Math.cos(a),.6*Math.sin(a),0,{ax:'z',p:wh});}
-for(let i=0;i<16;i++){const g=new T.Group();g.rotation.z=i*Math.PI/8;wh.add(g);box(.35,.09,.12,gold,1,.02,0,{p:g});for(const s of[-1,1]){const b=add(new T.SphereGeometry(1,16,8,0,Math.PI*2,0,Math.PI/2),bk,RP,0,s*.2,{p:g});b.scale.set(.27,.2,.21);}}
-const blur=ns(add(new T.RingGeometry(.95,1.55,64),new T.MeshBasicMaterial({color:0xd9b870,transparent:true,opacity:0,side:T.DoubleSide,depthWrite:false}),0,WY,.25));
-cyl(.11,3.6,steel,0,WY,.75,{ax:'z'});
-// drum, band, balances
-const DR=.75,DZ=1.75,drum=new T.Group();drum.position.set(0,WY,DZ);sc.add(drum);cyl(DR,.5,M(0x9aa4aa,.25,.85),0,0,0,{ax:'z',p:drum});[-.28,.28].forEach(z=>cyl(DR+.08,.06,steel,0,0,z,{ax:'z',p:drum}));box(.1,DR*.7,.02,M(0xffffff,.4),0,DR*.5,.32,{p:drum});for(let i=0;i<4;i++)cyl(.12,.03,dark,.42*Math.cos(i*1.571+.78),.42*Math.sin(i*1.571+.78),.31,{ax:'z',p:drum});
-const band=M(0x8a4b24,.8);{const s=new T.Shape();s.absarc(0,0,DR+.05,Math.PI,2*Math.PI,false);s.absarc(0,0,DR+.005,2*Math.PI,Math.PI,true);add(new T.ExtrudeGeometry(s,{depth:.34,bevelEnabled:false,curveSegments:40}),band,0,WY,DZ-.17);}
-[-1,1].forEach(s=>box(.05,2.35,.34,band,s*(DR+.03),WY+1.17,DZ));
-const BY=5.35;[-1.75,1.75].forEach(x=>box(.2,8.1,.2,steel,x,4.05,DZ));box(3.9,.24,.3,steel,0,8.1,DZ);
+const pipeM=new T.MeshStandardMaterial({color:0xdfeff5,roughness:.05,transparent:true,opacity:.34,side:T.DoubleSide,depthWrite:false}),wet=new T.MeshStandardMaterial({color:0x3f9fc0,roughness:.1,transparent:true,opacity:.5,depthWrite:false});
+const ns=h=>{h.castShadow=false;return h;};
+// ---------- the laboratory: cream wall, green window panes, stone floor, blackboard ----------
+const noise=(w,h,base,spots,n)=>tex(w,h,g=>{g.fillStyle=base;g.fillRect(0,0,w,h);for(let i=0;i<n;i++){g.fillStyle=spots[i%spots.length];const r=3+Math.random()*Math.random()*w*.1;g.beginPath();g.ellipse(Math.random()*w,Math.random()*h,r,r*(.3+Math.random()*.7),Math.random()*3,0,Math.PI*2);g.fill();}});
+const WZ=-7,FY=-8.6;sc.background=new T.Color(0xd9d6cc);sc.fog.color.set(0xd9d6cc);
+{const f=noise(1024,1024,'#77776f',['rgba(40,40,36,.07)','rgba(190,186,172,.06)','rgba(95,82,62,.06)'],600);f.wrapS=f.wrapT=T.RepeatWrapping;f.repeat.set(6,4);add(new T.PlaneGeometry(130,80),M(0xc4c4be,.6,0,{map:f}),0,FY,20).rotation.x=-Math.PI/2;for(let i=0;i<6;i++)box(.07,.02,80,M(0x3c3c37,.9),-42+i*15,FY+.01,20);[2,14].forEach(z=>box(130,.02,.07,M(0x3c3c37,.9),0,FY+.01,z));}
+add(new T.PlaneGeometry(130,44),M(0xe6e2d6,.95),0,FY+22,WZ);{const s=add(new T.PlaneGeometry(130,7),M(0xb09a80,1,0,{transparent:true,opacity:.28}),0,FY+3.5,WZ+.02);s.castShadow=false;box(130,.9,.12,M(0x5d5d57,.9),0,FY+.45,WZ+.06);}
+const wood=M(0x5a3820,.6),pane=[0,1].map(i=>{const m=tex(256,160,g=>{g.fillStyle=i?'#12823f':'#1c9a1c';g.fillRect(0,0,256,160);for(let k=0;k<240;k++){g.fillStyle=k%2?'rgba(120,235,70,.16)':'rgba(5,80,12,.16)';g.fillRect(Math.random()*256,Math.random()*160,3+Math.random()*10,10+Math.random()*50);}});return M(0xffffff,.4,0,{map:m,emissive:0xffffff,emissiveMap:m,emissiveIntensity:.5});});
+const win=x=>{box(6.6,13.4,.5,wood,x,6.3,WZ+.1);[-1.55,1.55].forEach((d,s)=>{box(3,12.6,.3,wood,x+d,6.3,WZ+.35);for(let i=0;i<5;i++)box(2.3,1.9,.1,pane[i===1&&!s?1:0],x+d,1.4+i*2.45,WZ+.5);});box(7.6,.4,1.4,M(0xcfcabb,.9),x,-.65,WZ+.7);};
+const board=(x,f)=>{box(13,7,.2,M(0xaeb4b6,.4,.5),x,4.8,WZ+.15);add(new T.PlaneGeometry(12.6,6.6),M(0xffffff,.85,0,{map:tex(1260,660,g=>{g.fillStyle='#21443a';g.fillRect(0,0,1260,660);for(let i=0;i<60;i++){g.fillStyle='rgba(255,255,255,.018)';g.beginPath();g.ellipse(Math.random()*1260,Math.random()*660,120,40,Math.random()*3,0,Math.PI*2);g.fill();}g.strokeStyle=g.fillStyle='rgba(240,244,238,.82)';g.lineWidth=4;g.font='italic 40px "Segoe Print","Comic Sans MS",cursive';f(g);})}),x,4.8,WZ+.27);box(5,.15,.5,M(0xaeb4b6,.4,.5),x,1.3,WZ+.4);};
+// ---------- hydraulics bench: white moulded body, orange top, open tank on the right ----------
+const org=M(0xe2541a,.32),orgD=M(0xc9481a,.4),wht=M(0xebe8df,.55),blk=M(0x1b1e21,.45,.15),rub=M(0x24272a,.7),pvc=M(0x545b62,.45,.05),pvcD=M(0x3d444a,.5,.05),hoseM=M(0x7b6a52,.45),SY=-5.5,SL=.09;
+const bench=main=>{const A=a=>main?{act:a}:{};
+  box(12.1,3.9,.45,wht,-.6,-2.6,3.18);box(12.1,3.9,.45,wht,-.6,-2.6,-2.58);box(.45,3.9,6.2,wht,-6.42,-2.6,.3);box(.45,3.9,6.2,wht,5.22,-2.6,.3);
+  [[11.8,-4.98,5.95],[11.5,-6.25,5.7],[11.1,-7.45,5.4]].forEach(p=>box(p[0],1.24,p[2],wht,-.6,p[1],.3));box(1.1,.7,.1,M(0x3b3a36,.9),1.2,-7.75,3.02);[-5.4,4.2].forEach(x=>[-1.6,2.3].forEach(z=>cyl(.36,.24,rub,x,FY+.36,z,{ax:'z'})));
+  box(12.5,.75,.42,org,-.6,-.27,3.36);box(12.5,.75,.42,org,-.6,-.27,-2.76);box(.42,.75,6.5,org,-6.64,-.27,.3);box(.42,.75,6.5,org,5.44,-.27,.3);
+  box(9.2,.3,3.9,org,-1.9,-.15,1.3);box(9.2,1.2,.15,orgD,-1.9,-.6,-.63);box(9.2,.15,2,orgD,-1.9,-1.2,-1.6);box(9.2,1.2,.1,orgD,-1.9,-.6,-2.38);box(.1,1.2,2,orgD,-6.4,-.6,-1.6);box(.15,1.1,.7,blk,1.9,-.62,-1.0);
+  box(.15,4.1,3.9,orgD,2.68,-2.05,1.3);box(.15,3.2,2,orgD,2.68,-2.85,-1.6);box(2.5,3.9,.1,orgD,3.9,-2,-2.36);box(2.5,3.9,.1,orgD,3.9,-2,2.96);box(.1,3.9,5.4,orgD,5.0,-2,.3);box(2.4,.15,5.4,orgD,3.9,-4.3,.3);
+  box(2.5,4.7,.05,M(0xcac5b6,.7),-4.3,-3.85,3.41);[-5.56,-3.04].forEach(x=>box(.07,4.8,.1,M(0xf5f3ec,.5),x,-3.85,3.43));
+  ns(cyl(.09,3.95,clear,-5.28,-3.72,3.52));box(.52,3.95,.05,M(0xffffff,.5,0,{map:tex(140,1066,g=>{g.fillStyle='#fbfbf8';g.fillRect(0,0,140,1066);g.fillStyle='#111';g.font='600 30px Arial';const u=1066/3.95;for(let i=0;i<=40;i++){const y=1066-(SY+i*SL+5.695)*u;g.fillRect(0,y-1,i%5===0?50:28,i%5===0?4:2);if(i%5===0)g.fillText(i,62,y+10);}})}),-4.9,-3.72,3.47);cyl(.14,.3,blk,-5.28,-5.85,3.5);
+  box(1.05,1.35,.3,M(0xc9c7bc,.5),-3.85,-2.45,3.52,A('pump'));box(.85,.72,.06,M(0x30363b,.2),-3.85,-2.52,3.69,A('pump'));add(new T.PlaneGeometry(.3,.24),new T.MeshBasicMaterial({map:tex(100,80,g=>{g.fillStyle='#f4cf1c';g.fillRect(0,0,100,80);g.fillStyle='#111';g.beginPath();g.moveTo(50,10);g.lineTo(88,70);g.lineTo(12,70);g.fill();g.fillStyle='#f4cf1c';g.fillRect(46,30,8,22);g.fillRect(46,57,8,7);})}),-3.62,-1.95,3.68);
+  cyl(.13,.3,steel,-3.8,-4.05,3.55,{ax:'z'});cyl(.3,.2,blk,-3.8,-4.05,3.78,{ax:'z'});for(let i=0;i<3;i++)cyl(.13,.22,blk,-3.8+.24*Math.cos(i*2.09+.5),-4.05+.24*Math.sin(i*2.09+.5),3.78,{ax:'z'});cyl(.13,.05,M(0x3f8fc0,.4),-3.75,-5.55,3.45,{ax:'z'});
+  hose([[-4.2,-3.1,3.6],[-4.45,-4,3.7],[-4.5,-6,3.75],[-4.8,-8,3.8],[-5.6,FY+.08,3.7],[-8,FY+.07,1],[-9.5,FY+.07,-3],[-9.8,-6,WZ+.2],[-9.8,-3,WZ+.2]],.05,rub);
+  add(new T.PlaneGeometry(1.9,.7),M(0xffffff,.45,.1,{map:tex(380,140,g=>{g.fillStyle='#b9bfc4';g.fillRect(0,0,380,140);g.fillStyle='#e2541a';g.fillRect(16,14,110,30);g.fillStyle='#27408f';g.fillRect(140,14,110,30);g.fillStyle='#1b2430';g.font='700 34px Arial';g.fillText('HYDRAULICS',18,86);g.fillText('BENCH',18,122);})}),4.1,-1.35,3.42);
+  cyl(.2,.5,blk,-5.7,-.9,-1.6);};
+bench(true);root=new T.Group();root.position.set(19,0,-2.4);sc.add(root);bench(false);root=sc;box(.9,1.2,.12,M(0xdcd8cc,.7),-9.8,-2.6,WZ+.06);
+const psw=box(.2,.14,.06,M(0x15803d,.4,0,{emissive:0x22c55e,emissiveIntensity:0}),-4.12,-1.95,3.69,{act:'pump'}),sg=ns(cyl(.065,1,M(0x2f93bd,.2),-5.28,SY,3.52));
+const lever=new T.Group();sc.add(lever);cyl(.06,4.4,steel,3.3,-2,1.9,{p:lever,act:'dump'});cyl(.2,.5,blk,3.3,.3,1.9,{p:lever,act:'dump',r2:.14});cyl(.45,.2,blk,3.3,-4.1,1.9,{p:lever});
+const twM=new T.MeshStandardMaterial({color:0x3f8ea6,roughness:.05,transparent:true,opacity:.86}),tw=ns(box(2.25,.06,5.2,twM,3.88,-4,.3)),chn=ns(box(9,.08,1.6,new T.MeshStandardMaterial({color:0x7cc3d6,roughness:.05,transparent:true,opacity:.7}),-1.85,-1.07,-1.55));
+const jm=new T.MeshStandardMaterial({color:0xaadcea,roughness:.05,transparent:true,opacity:.85}),fallS=ns(box(.12,1,1.3,jm,2.8,0,-1.5)),jet=ns(cyl(1,1,jm,0,0,0));
+const wheel=(m,r,w)=>{const g=new T.Group();add(new T.TorusGeometry(r,w,12,32),m,0,0,0,{p:g});for(let i=0;i<8;i++){const a=i*Math.PI/4;add(new T.SphereGeometry(w*1.45,10,8),m,r*Math.cos(a),r*Math.sin(a),0,{p:g});}box(2*r,w*1.3,w,m,0,0,0,{p:g});box(w*1.3,2*r,w,m,0,0,0,{p:g});cyl(w*2,w*2.4,steel,0,0,0,{ax:'z',p:g});return g;};
+const frame3=(x0,x1,h,m)=>{[x0,x1].forEach(x=>{box(.3,h,.24,m,x,h/2+.4,-.25);box(.32,.3,2.9,m,x,.45,.95);[-.3,2.2].forEach(z=>{cyl(.2,.12,rub,x,.06,z);cyl(.07,.25,steel,x,.2,z);});});box(x1-x0+.3,.4,.24,m,(x0+x1)/2,h+.4,-.25);box(x1-x0,.26,.2,m,(x0+x1)/2,2.2,-.25);};
+const loop3=(x,y,z)=>hose([[x,y,z],[x-.7,y+.02,z],[-6.5,y-.15,z+.15],[-7.25,-.9,z],[-7.4,-3,.1],[-7.2,-3.6,-.6],[-7.05,-2,-1.2],[-6.9,.3,-1.5],[-6.2,.75,-1.6],[-5.75,.2,-1.6],[-5.7,-.7,-1.6]],.16,hoseM);
+const benchTick=(t,k,on,q)=>{psw.material.emissiveIntensity=S.pump?1.4:0;lever.position.y+=((S.dump?.5:0)-lever.position.y)*k;const yw=-4.15+S.vol*.085;tw.visible=S.vol>.05;tw.position.y=yw+.01*Math.sin(t*5);const l=Math.max(.02,S.vol*SL);sg.scale.y=l;sg.position.y=SY+l/2;
+  chn.visible=fallS.visible=jet.visible=on;if(on){chn.position.y=-1.08+.008*Math.sin(t*9);const h=-1.08-yw;fallS.visible=h>.05;fallS.scale.set(.6+q,h,.5+.5*q);fallS.position.y=yw+h/2;const r=.05+.09*Math.sqrt(q)+.004*Math.sin(t*37),H=JP[1]+1.05;jet.scale.set(r,H,r);jet.position.set(JP[0],-1.05+H/2,JP[2]);}};
+// ---------- Pelton turbine: grey housing with a round window over the bench channel, blue brake frame behind ----------
+win(1.2);win(-16);board(13.5,g=>{g.beginPath();g.moveTo(330,90);g.quadraticCurveTo(480,260,640,90);g.moveTo(330,340);g.quadraticCurveTo(480,180,640,340);g.moveTo(270,215);g.lineTo(720,215);g.stroke();g.fillText('2πNT = braking power',90,440);g.fillText('ρgQH = water power',90,505);g.fillText('η = Pb / Ph',90,580);});
+const TX=-2.3,TZ=-1.35,KS=.62;root=new T.Group();root.scale.setScalar(KS);root.position.set(TX,-.02,TZ);sc.add(root);const JP=[TX,.05,TZ];
+const WY=3,RP=1.25,JY=WY-RP,RH=2,cast=M(0x73808a,.5,.25),navy=M(0x1d2b57,.45,.1),gold=M(0x9a4a34,.45,.2),bk=new T.MeshStandardMaterial({color:0xa8523a,roughness:.4,metalness:.2,side:T.DoubleSide});
+{const s=new T.Shape();s.moveTo(-2.45,.3);s.lineTo(2.45,.3);s.lineTo(2.45,WY);s.absarc(0,WY,2.45,0,Math.PI,false);s.lineTo(-2.45,.3);const h=new T.Path();h.absarc(0,WY,RH,0,Math.PI*2,true);s.holes.push(h);add(new T.ExtrudeGeometry(s,{depth:1.7,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,curveSegments:48}),cast,0,0,-.85);}
+box(6,.3,2.7,cast,0,.15,0);cyl(2.05,.1,M(0x4a545c,.7),0,WY,-.82,{ax:'z'});ns(add(new T.CircleGeometry(2.12,56),glass,0,WY,.95));add(new T.TorusGeometry(2.1,.09,12,64),M(0x8a969f,.4,.4),0,WY,.93);for(let i=0;i<12;i++){const a=i*Math.PI/6;cyl(.07,.08,steel,2.12*Math.cos(a),WY+2.12*Math.sin(a),1.03,{ax:'z'});}
+const wh=new T.Group();wh.position.set(0,WY,.1);root.add(wh);cyl(.95,.16,gold,0,0,0,{ax:'z',p:wh});cyl(.32,.4,steel,0,0,0,{ax:'z',p:wh});for(let i=0;i<5;i++){const a=i*Math.PI*.4;cyl(.12,.17,blk,.6*Math.cos(a),.6*Math.sin(a),0,{ax:'z',p:wh});}
+for(let i=0;i<24;i++){const g=new T.Group();g.rotation.z=i*Math.PI/12;wh.add(g);box(.3,.07,.12,gold,1.02,.02,0,{p:g});for(const s of[-1,1]){const b=add(new T.SphereGeometry(1,14,8,0,Math.PI*2,0,Math.PI/2),bk,RP,0,s*.19,{p:g});b.scale.set(.25,.15,.2);}}
+const blur=ns(add(new T.RingGeometry(.95,1.52,64),new T.MeshBasicMaterial({color:0xb5674f,transparent:true,opacity:0,side:T.DoubleSide,depthWrite:false}),0,WY,.4));
+cyl(.1,2.3,steel,0,WY,-1.2,{ax:'z'});
+// brake drum, band and two spring balances hang in the frame behind the housing
+const DR=.75,DZ=-1.95,drum=new T.Group();drum.position.set(0,WY,DZ);root.add(drum);cyl(DR,.5,M(0x9aa4aa,.25,.85),0,0,0,{ax:'z',p:drum});[-.28,.28].forEach(z=>cyl(DR+.08,.06,steel,0,0,z,{ax:'z',p:drum}));box(.1,DR*.7,.02,M(0xffffff,.4),0,DR*.5,-.32,{p:drum});
+const band=M(0x6d4a2e,.8);{const s=new T.Shape();s.absarc(0,0,DR+.05,Math.PI,2*Math.PI,false);s.absarc(0,0,DR+.005,2*Math.PI,Math.PI,true);add(new T.ExtrudeGeometry(s,{depth:.34,bevelEnabled:false,curveSegments:40}),band,0,WY,DZ-.17);}
+[-1,1].forEach(s=>box(.05,2.75,.3,band,s*(DR+.03),WY+1.37,DZ));const BY=5.75;[-2.1,2.1].forEach(x=>box(.32,9.6,.3,navy,x,4.8,DZ));box(4.6,.2,.4,navy,0,9.6,DZ);
+const lift=new T.Group();root.add(lift);cyl(.05,5,steel,0,11,DZ,{p:lift});cyl(.22,.55,blk,0,10,DZ);box(1.95,.42,.3,M(0xe2742e,.45),0,8.55,DZ,{p:lift});
 const st3=tex(120,420,g=>{g.fillStyle='#fdfdfb';g.fillRect(0,0,120,420);g.fillStyle='#111';g.font='600 24px Arial';for(let i=0;i<=20;i++){const y=400-i*19;g.fillRect(0,y,i%5===0?44:26,i%5===0?3.5:2);if(i%5===0)g.fillText(i,54,y+9);}});
-const ptr=[-1,1].map(s=>{const x=s*(DR+.03);cyl(.06,.4,steel,x,BY,DZ);box(.62,1.9,.3,blueM(),x,BY+1.1,DZ);add(new T.PlaneGeometry(.46,1.6),M(0xffffff,.5,0,{map:st3}),x,BY+1.1,DZ+.16);cyl(.05,.9,steel,x,BY+2.45,DZ);const k=cyl(.24,.16,red,x,BY+3.05,DZ);return{p:box(.5,.045,.03,red,x,BY,DZ+.19),k};});function blueM(){return M(0x2a5f8a,.4);}
-// nozzle with spear, handwheel, gauge
-{const h=ns(add(new T.LatheGeometry([[.34,-3.7],[.34,-2.6],[.13,-1.95],[.1,-1.8]].map(p=>new T.Vector2(p[0],-p[1])),36),clear,0,JY,0));h.rotation.z=Math.PI/2;const w=ns(add(new T.LatheGeometry([[.3,-3.7],[.3,-2.6],[.1,-1.95],[.07,-1.8]].map(p=>new T.Vector2(p[0],-p[1])),36),body,0,JY,0));w.rotation.z=Math.PI/2;}
-[-3.7,-2.65].forEach(x=>cyl(.46,.14,steel,x,JY,0,{ax:'x'}));cyl(.4,1.2,brass,-4.3,JY,0,{ax:'x'});box(.5,JY-.3,.5,dark,-3.2,(JY-.3)/2,0);
-const spr=new T.Group();spr.position.set(0,JY,0);sc.add(spr);cyl(.07,3,brass,-3.75,0,0,{ax:'x',p:spr});{const c=add(new T.ConeGeometry(.13,.5,28),brass,-2.05,0,0,{p:spr});c.rotation.z=-Math.PI/2;const d=add(new T.ConeGeometry(.13,.35,28),brass,-2.47,0,0,{p:spr});d.rotation.z=Math.PI/2;}
-const hwz=new T.Group();spr.add(hwz);hwz.position.x=-5.2;add(new T.TorusGeometry(.5,.07,12,34),red,0,0,0,{p:hwz}).rotation.y=Math.PI/2;box(.07,.95,.08,red,0,0,0,{p:hwz});box(.07,.08,.95,red,0,0,0,{p:hwz});
-hose([[-4.3,JY-.3,0],[-4.35,.9,.1],[-4.6,.2,.7],[-4.7,-.1,1.4]],.2,M(0x4b7f5a,.5));cyl(.3,.12,brass,-4.7,.05,1.4);
-cyl(.05,1.2,brass,-3.2,JY+.9,0);cyl(.72,.24,dark,-3.2,JY+2.1,.05,{ax:'z'});add(new T.CircleGeometry(.65,48),M(0xffffff,.4,0,{map:tex(512,512,g=>{g.fillStyle='#fdfdfb';g.fillRect(0,0,512,512);g.translate(256,256);g.fillStyle=g.strokeStyle='#111';g.textAlign='center';g.font='600 42px Arial';for(let i=0;i<=25;i++){const a=Math.PI*.75+i/25*Math.PI*1.5,l=i%5===0?38:20;g.lineWidth=i%5===0?7:4;g.beginPath();g.moveTo(Math.cos(a)*236,Math.sin(a)*236);g.lineTo(Math.cos(a)*(236-l),Math.sin(a)*(236-l));g.stroke();if(i%5===0)g.fillText(i,Math.cos(a)*162,Math.sin(a)*162+14);}g.font='34px Arial';g.fillText('m',0,120);})}),-3.2,JY+2.1,.18);
-const nd=new T.Group();nd.position.set(-3.2,JY+2.1,.2);sc.add(nd);box(.62,.035,.02,red,.22,0,0,{p:nd});cyl(.06,.05,dark,-3.2,JY+2.1,.21,{ax:'z'});
-// jet and spray
-const jt=ns(cyl(1,1.72,new T.MeshStandardMaterial({color:0xaee0ef,roughness:.05,transparent:true,opacity:.9}),-.94,JY,0,{ax:'x'}));
-const spray=(()=>{const n=420,g=new T.BufferGeometry(),p=new Float32Array(n*3);g.setAttribute('position',new T.BufferAttribute(p,3));const m=new T.Points(g,new T.PointsMaterial({color:0xe9f8ff,size:.07,transparent:true,opacity:.85,depthWrite:false}));m.frustumCulled=false;sc.add(m);return{n,g,p,m,d:Array.from({length:n},()=>({t:Math.random(),x:0,y:-50,z:0,vx:0,vy:0,vz:0}))};})();
-// tachometer on a stand
-cyl(.45,.1,dark,3.7,.05,DZ);cyl(.07,2.5,steel,3.7,1.3,DZ);const tg=new T.Group();tg.position.set(3.7,WY,DZ);sc.add(tg);box(1.1,1.7,.5,M(0xd97706,.5),0,0,0,{p:tg});box(1.02,1.62,.52,dark,0,0,0,{p:tg});box(.3,.3,.3,dark,-.65,.3,0,{p:tg});
-const tc=document.createElement('canvas');tc.width=256;tc.height=128;const tx=tc.getContext('2d'),tt=new T.CanvasTexture(tc);tt.colorSpace=T.SRGBColorSpace;add(new T.PlaneGeometry(.86,.43),new T.MeshBasicMaterial({map:tt}),0,.4,.27,{p:tg});for(let i=0;i<3;i++)cyl(.1,.04,i?steel:red,-.28+i*.28,-.35,.27,{ax:'z',p:tg});
-const beam=ns(add(new T.CylinderGeometry(.012,.012,2.05,8),new T.MeshBasicMaterial({color:0xff3b30,transparent:true,opacity:.75}),1.86,WY+.3,DZ));beam.rotation.z=Math.PI/2;
-// drain to the tank
-hose([[2.4,.65,0],[3.2,.62,0],[4.6,.5,.3],[5.9,.42,PZ],[6.45,.3,PZ],[6.6,-.1,PZ]],.24,M(0xdce6e9,.35));
-// collecting tank: 0.1 m2 in plan, 400 mm deep for 40 L
-const TB=-5.6,TX=7.3,TZ=.7;box(4.2,.2,2.7,pale,TX,TB-.1,TZ);[[0,1.28,4.2,.08],[0,-1.28,4.2,.08]].forEach(p=>ns(box(p[2],4.5,p[3],glass,TX,TB+2.25,TZ+p[1])));[-2.06,2.06].forEach(d=>ns(box(.08,4.5,2.5,glass,TX+d,TB+2.25,TZ)));[-2.06,2.06].forEach(x=>[-1.28,1.28].forEach(z=>box(.14,7.4,.14,steel,TX+x,TB+.85,TZ+z)));[-1.28,1.28].forEach(z=>box(4.2,.12,.14,steel,TX,TB+4.5,TZ+z));
-box(.62,4.15,.03,M(0xffffff,.5,0,{map:tex(124,830,g=>{g.fillStyle='#fff';g.fillRect(0,0,124,830);g.fillStyle='#111';g.font='600 26px Arial';for(let i=0;i<=40;i++){const y=815-i*20;g.fillRect(0,y,i%5===0?46:26,i%5===0?3:2);if(i%5===0)g.fillText(i,54,y+(i===40?18:9));}})}),TX+1.45,TB+2.05,TZ+1.35);
-const tw=ns(box(4,1,2.45,body,TX,TB,TZ));const lever=new T.Group();lever.position.set(TX-1.7,TB+4.55,TZ+1.2);sc.add(lever);box(.12,1,.12,steel,0,.5,0,{p:lever,act:'dump'});add(new T.SphereGeometry(.17,20,16),red,0,1.05,0,{p:lever,act:'dump'});
-const jet=ns(cyl(1,1,new T.MeshStandardMaterial({color:0x9fd6e8,roughness:.05,transparent:true,opacity:.85}),6.6,0,PZ));
-const V={all:[[1.1,1.9,0],23,.24,1.3],wheel:[[0,2.9,0],7,-.55,1.35],noz:[[-2.3,2,0],6.5,.05,1.33],brake:[[0,4.9,1.7],9,.22,1.42],tank:[[7,-2.6,.8],11,.35,1.25]};
-const now={t:new T.Vector3(...V.all[0]),r:17,a:.9,p:1.15},goal={t:new T.Vector3(...V.all[0]),r:V.all[1],a:V.all[2],p:V.all[3]};
+const ptr=[-1,1].map(s=>{const x=s*(DR+.03);cyl(.06,.35,steel,x,BY+.05,DZ);cyl(.3,2.1,blk,x,BY+1.25,DZ);cyl(.2,.55,blk,x,BY+2.5,DZ,{p:lift});add(new T.PlaneGeometry(.4,1.75),M(0xffffff,.5,0,{map:st3}),x,BY+1.25,DZ+.31);return box(.4,.045,.03,red,x,BY,DZ+.33);});
+// inlet cylinder with nozzle and spear valve
+{const h=add(new T.LatheGeometry([[.3,-2.4],[.28,-1.9],[.13,-1.45],[.1,-1.3]].map(p=>new T.Vector2(p[0],-p[1])),36),steel,0,JY,.1);h.rotation.z=Math.PI/2;h.material.side=T.DoubleSide;}
+cyl(.55,.3,steel,-2.6,JY,.1,{ax:'x'});cyl(.45,2.7,blk,-4,JY,.1,{ax:'x'});[-3.1,-3.9,-4.7].forEach(x=>cyl(.48,.08,rub,x,JY,.1,{ax:'x'}));const spr=new T.Group();spr.position.set(0,JY,.1);root.add(spr);cyl(.055,3,brass,-3.2,0,0,{ax:'x',p:spr});{const c=add(new T.ConeGeometry(.09,.4,28),brass,-1.55,0,0,{p:spr});c.rotation.z=-Math.PI/2;}
+const hwz=new T.Group();hwz.position.x=-5.75;spr.add(hwz);cyl(.1,.6,steel,.2,0,0,{ax:'x',p:hwz});cyl(.36,.3,blk,0,0,0,{ax:'x',p:hwz});for(let i=0;i<8;i++){const a=i*Math.PI/4;cyl(.07,.32,rub,0,.36*Math.cos(a),.36*Math.sin(a),{ax:'x',p:hwz});}box(.02,.3,.07,M(0xffffff,.4),-.16,.15,0,{p:hwz});
+// pressure gauge on a blue plate
+const GX=-3,GY=5.2,GZ=DZ+.3;{const s=new T.Shape();[[-.55,.85],[.55,.85],[.85,.55],[.85,-.55],[.55,-.85],[-.55,-.85],[-.85,-.55],[-.85,.55]].forEach((p,i)=>i?s.lineTo(...p):s.moveTo(...p));add(new T.ExtrudeGeometry(s,{depth:.12,bevelEnabled:false}),navy,GX,GY,GZ-.15);}
+cyl(.62,.16,steel,GX,GY,GZ+.04,{ax:'z'});add(new T.CircleGeometry(.55,48),M(0xffffff,.4,0,{map:tex(512,512,g=>{g.fillStyle='#fdfdfb';g.fillRect(0,0,512,512);g.translate(256,256);g.fillStyle=g.strokeStyle='#111';g.textAlign='center';g.font='600 42px Arial';for(let i=0;i<=20;i++){const a=Math.PI*.75+i/20*Math.PI*1.5,l=i%4===0?38:20;g.lineWidth=i%4===0?7:4;g.beginPath();g.moveTo(Math.cos(a)*236,Math.sin(a)*236);g.lineTo(Math.cos(a)*(236-l),Math.sin(a)*(236-l));g.stroke();if(i%4===0)g.fillText(i/2,Math.cos(a)*162,Math.sin(a)*162+14);}g.font='34px Arial';g.fillText('m',0,120);})}),GX,GY,GZ+.13);
+const nd=new T.Group();nd.position.set(GX,GY,GZ+.15);root.add(nd);box(.5,.035,.02,red,.18,0,0,{p:nd});cyl(.05,.05,blk,GX,GY,GZ+.16,{ax:'z'});ns(hose([[GX,GY-.8,GZ],[GX-.1,GY-1.7,GZ+.1],[-3.3,3,-.6],[-3.2,2.1,0],[-3.2,JY+.4,.1]],.05,M(0xd8d9cf,.4)));
+// jet and spray inside the housing
+const jt=ns(cyl(1,1.25,new T.MeshStandardMaterial({color:0xaee0ef,roughness:.05,transparent:true,opacity:.9}),-.68,JY,.1,{ax:'x'}));
+const spray=(()=>{const n=420,g=new T.BufferGeometry(),p=new Float32Array(n*3);g.setAttribute('position',new T.BufferAttribute(p,3));const m=new T.Points(g,new T.PointsMaterial({color:0xe9f8ff,size:.045,transparent:true,opacity:.85,depthWrite:false}));m.frustumCulled=false;root.add(m);return{n,g,p,m,d:Array.from({length:n},()=>({t:Math.random(),x:0,y:-50,z:0,vx:0,vy:0,vz:0}))};})();
+root=sc;hose([[TX-5*KS,JY*KS,TZ+.05],[TX-3.7,JY*KS+.05,TZ],[-6.2,1,-1.2],[-7.1,.3,-.9],[-7.4,-2,-.4],[-7.3,-3.2,-.3],[-7.05,-2,-.8],[-6.9,.35,-1.2],[-6.3,.75,-1.75],[-5.8,.3,-1.8],[-5.7,-.7,-1.6]],.16,hoseM);
+// hand-held tachometer on the bench
+const tg=new T.Group();tg.position.set(-3.9,.62,1.5);tg.rotation.set(-.75,.12,0);sc.add(tg);box(1.05,1.6,.42,rub,0,0,0,{p:tg});box(.8,.35,.36,blk,0,.95,0,{p:tg});box(.9,.62,.02,M(0x4a5157,.5),0,.35,.215,{p:tg});for(let i=0;i<3;i++)cyl(.09,.04,i?steel:red,-.26+i*.26,-.3,.22,{ax:'z',p:tg});
+const tc=document.createElement('canvas');tc.width=256;tc.height=128;const tx=tc.getContext('2d'),tt=new T.CanvasTexture(tc);tt.colorSpace=T.SRGBColorSpace;add(new T.PlaneGeometry(.8,.4),new T.MeshBasicMaterial({map:tt}),0,.35,.23,{p:tg});
+const V={all:[[-.9,.6,0],22,.2,1.3],wheel:[[TX,1.85,TZ],5.2,.35,1.38],noz:[[TX-1.8,1.25,TZ],5,-.1,1.25],brake:[[TX,3.6,TZ-1],7.6,-.5,1.35],tank:[[-4.4,-3.7,3.4],7,.1,1.45]};
+const TG=[['Pelton wheel',TX+.2,.75,.2],['Spear valve',-5.9,1.9,-1.3],['Pressure gauge',-5.4,4.1,-2],['Spring balances',-.5,4.6,-2],['Brake adjusting knob',TX,7,-2.5],['Tachometer',-2.8,.6,2.2]];
+let ln=-1,an=0;const tick=(t,dt,k)=>{const on=S.Q>.02,f=S.spear/100;benchTick(t,k,on,Math.min(1,S.Q/.35));spr.position.x+=(-.3*f-spr.position.x)*k;hwz.rotation.x+=(S.spear*.12-hwz.rotation.x)*k;lift.position.y+=(S.brake*.0025-lift.position.y)*k;
+  const vw=S.w<.5?0:S.w/(1+S.w/9);an+=vw*dt;wh.rotation.z=drum.rotation.z=an;blur.material.opacity=Math.min(.3,S.w/600);[S.F1,S.F2].forEach((F,i)=>{ptr[i].position.y=BY+.375+20*1.75/420+Math.min(20,F)*1.75*19/420;});nd.rotation.z=-(Math.PI*.75+Math.min(10,Math.max(0,S.H))/10*Math.PI*1.5);
+  jt.visible=spray.m.visible=on;if(on){const r=.085*Math.sqrt(S.Q/.3)+.002*Math.sin(t*50);jt.scale.set(r,1,r);const Vv=.95*Math.sqrt(19.62*S.H),u=S.w*.05,lx=(u-.85*(Vv-u))*.45,ly=Math.max(.5,(Vv-u)*.18);
+    spray.d.forEach((d,i)=>{d.t-=dt*1.6;if(d.t<=0||d.y<.5){d.t=.4+Math.random()*.8;const s=i%2?1:-1;d.x=-.15+Math.random()*.4;d.y=JY+(Math.random()-.5)*.35;d.z=.1+s*.33;d.vx=lx*(.7+Math.random()*.6);d.vy=(Math.random()-.4)*2.2;d.vz=s*ly*(.4+Math.random()*.6);}
+      d.vy-=9*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.z+=d.vz*dt;const rr=Math.hypot(d.x,d.y-WY);if(rr>1.92){d.x*=1.92/rr;d.y=WY+(d.y-WY)*1.92/rr;d.vx*=.2;}if(Math.abs(d.z)>.75){d.z=Math.sign(d.z)*.75;d.vz=0;d.vx*=.6;}spray.p[i*3]=d.x;spray.p[i*3+1]=i<spray.n*Math.min(1,.35+S.Q*1.8)?d.y:-50;spray.p[i*3+2]=d.z;});spray.g.attributes.position.needsUpdate=true;}
+  if(S.n!==ln){ln=S.n;tx.fillStyle='#b9c7a6';tx.fillRect(0,0,256,128);tx.fillStyle='#1c2417';tx.font='700 84px ui-monospace,monospace';tx.textAlign='right';tx.fillText(ln,244,86);tx.font='24px Arial';tx.fillText('rpm',244,118);tt.needsUpdate=true;}};
+
+const now={t:new T.Vector3(...V.all[0]),r:17,a:.6,p:1.15},goal={t:new T.Vector3(...V.all[0]),r:V.all[1],a:V.all[2],p:V.all[3]};
 const bar=document.getElementById('views');
 const view=window.labView=k=>{const v=V[k];goal.t.set(...v[0]);goal.r=v[1];goal.a=v[2];goal.p=v[3];bar.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===k));};
 bar.onclick=e=>{const b=e.target;if(b.dataset.v)view(b.dataset.v);};
-const zoom=f=>goal.r=Math.max(2,Math.min(24,goal.r*f));document.getElementById('zin').onclick=()=>zoom(.8);document.getElementById('zout').onclick=()=>zoom(1.25);
+const zoom=f=>goal.r=Math.max(2,Math.min(28,goal.r*f));document.getElementById('zin').onclick=()=>zoom(.8);document.getElementById('zout').onclick=()=>zoom(1.25);
 cv.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();zoom(e.deltaY>0?1.1:.9);}},{passive:false});
 const ray=new T.Raycaster(),mp=new T.Vector2();
 const pick=e=>{const b=cv.getBoundingClientRect();mp.set((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2);ray.setFromCamera(mp,cam);const h=ray.intersectObjects(hot)[0];return h&&h.object.userData.act;};
@@ -386,22 +417,14 @@ let dr=null;
 cv.onpointerdown=e=>{dr={x:e.clientX,y:e.clientY,m:0};cv.setPointerCapture(e.pointerId);};
 cv.onpointermove=e=>{if(dr){const dx=e.clientX-dr.x,dy=e.clientY-dr.y;dr.m+=Math.abs(dx)+Math.abs(dy);dr.x=e.clientX;dr.y=e.clientY;goal.a-=dx*.006;goal.p=Math.max(.35,Math.min(1.55,goal.p-dy*.005));}else cv.classList.toggle('hot',!!pick(e));};
 cv.onpointerup=e=>{if(dr&&dr.m<5){const a=pick(e);if(a)window.labAct[a]();}dr=null;};cv.onpointercancel=()=>dr=null;
-const tags=[['Pelton wheel',.9,1.0,1.9],['Spear valve',-5,.7,.5],['Pressure gauge',-3.6,5.1,.1],['Spring balances',0,8.7,1.7],['Band brake',-1.7,3.6,2.1],['Tachometer',4.2,4.3,1.8],['Collecting tank',7.6,.2,2],['Pump switch',-4.6,-1.5,3]].map(d=>{const e=document.createElement('div');e.className='tag';e.textContent=d[0];stage.appendChild(e);return{e,p:new T.Vector3(d[1],d[2],d[3])};});
-let ln=-1,an=0;
-let sz='';const tv=new T.Vector3();
+const tags=TG.concat([['Bench switch',-3.4,-1.2,3.8],['Tank scale',-5.6,-6.3,3.6],['Tank drain knob',4.2,1.1,1.9]]).map(d=>{const e=document.createElement('div');e.className='tag';e.textContent=d[0];stage.appendChild(e);return{e,near:d[4],p:new T.Vector3(d[1],d[2],d[3])};});
+let sz='';const tv=new T.Vector3();if(window.onFit)window.onFit(S.f);
 window.render3D=(t,dt)=>{
   const w=stage.clientWidth,h=stage.clientHeight;if(!w)return;if(sz!==w+'x'+h){sz=w+'x'+h;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1.2?50:38;cam.updateProjectionMatrix();}
   const k=1-Math.exp(-dt*5);now.t.lerp(goal.t,k);now.r+=(goal.r-now.r)*k;now.a+=(goal.a-now.a)*k;now.p+=(goal.p-now.p)*k;
-  cam.position.set(now.t.x+now.r*Math.sin(now.p)*Math.sin(now.a),now.t.y+now.r*Math.cos(now.p),now.t.z+now.r*Math.sin(now.p)*Math.cos(now.a));cam.lookAt(now.t);
-  psw.material.emissiveIntensity=S.pump?1:0;lever.rotation.z+=((S.dump?-.7:.35)-lever.rotation.z)*k;const f=S.spear/100;spr.position.x+=(-.42*f-spr.position.x)*k;hwz.rotation.x+=(S.spear*.12-hwz.rotation.x)*k;
-  const vw=S.w<.5?0:S.w/(1+S.w/9);an+=vw*dt;wh.rotation.z=drum.rotation.z=an;blur.material.opacity=Math.min(.28,S.w/900);
-  [S.F1,S.F2].forEach((F,i)=>{ptr[i].p.position.y=BY+.38+Math.min(20,F)*1.6*19/420;ptr[i].k.rotation.y+=(S.brake*.12-ptr[i].k.rotation.y)*k;});nd.rotation.z=-(Math.PI*.75+Math.max(0,S.H)/25*Math.PI*1.5);
-  const on=S.Q>.02;jt.visible=spray.m.visible=on;if(on){const r=.085*Math.sqrt(S.Q/.3)+.002*Math.sin(t*50);jt.scale.set(r,1,r);
-    const Vv=.95*Math.sqrt(19.62*S.H),u=S.w*.05,lx=(u-.85*(Vv-u))*.32,ly=Math.max(.5,(Vv-u)*.13);spray.d.forEach((d,i)=>{d.t-=dt*1.6;if(d.t<=0||d.y<1.05){d.t=.4+Math.random()*.8;const s=i%2?1:-1;d.x=-.15+Math.random()*.4;d.y=JY+(Math.random()-.5)*.35;d.z=s*.35;d.vx=lx*(.7+Math.random()*.6);d.vy=(Math.random()-.4)*2.2;d.vz=s*ly*(.4+Math.random()*.6);}
-      d.vy-=9*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.z+=d.vz*dt;const rr=Math.hypot(d.x,d.y-WY);if(rr>1.95){d.x*=1.95/rr;d.y=WY+(d.y-WY)*1.95/rr;d.vx*=.2;}if(Math.abs(d.z)>.78){d.z=Math.sign(d.z)*.78;d.vz=0;d.vx*=.6;}spray.p[i*3]=d.x;spray.p[i*3+1]=i<spray.n*Math.min(1,.35+S.Q*2.2)?d.y:-50;spray.p[i*3+2]=d.z;});spray.g.attributes.position.needsUpdate=true;}
-  if(S.n!==ln){ln=S.n;tx.fillStyle='#b9c7a6';tx.fillRect(0,0,256,128);tx.fillStyle='#1c2417';tx.font='700 84px ui-monospace,monospace';tx.textAlign='right';tx.fillText(ln,244,86);tx.font='24px Arial';tx.fillText('rpm',244,118);tt.needsUpdate=true;}
-  const th=S.vol/10;tw.visible=th>.005;tw.scale.y=Math.max(.01,th);tw.position.y=TB+th/2;jet.visible=on;if(on){const r=.06+.09*Math.sqrt(S.Q/.3)+.004*Math.sin(t*37),h=-.1-TB-th;jet.scale.set(r,h,r);jet.position.y=TB+th+h/2;}
-  const show=now.r>15;tags.forEach(g=>{tv.copy(g.p).project(cam);g.e.style.display=show&&tv.z<1&&Math.abs(tv.x)<.94&&tv.y<.8&&tv.y>-.82?'':'none';g.e.style.left=(tv.x+1)/2*w+'px';g.e.style.top=(1-tv.y)/2*h+'px';});
+  cam.position.set(now.t.x+now.r*Math.sin(now.p)*Math.sin(now.a),now.t.y+now.r*Math.cos(now.p),Math.max(WZ+.6,now.t.z+now.r*Math.sin(now.p)*Math.cos(now.a)));cam.lookAt(now.t);
+  tick(t,dt,k);
+  tags.forEach(g=>{tv.copy(g.p).project(cam);const show=g.near?now.r>8&&now.r<15:now.r>15;g.e.style.display=show&&tv.z<1&&Math.abs(tv.x)<.93&&tv.y<.78&&tv.y>-.82?'':'none';g.e.style.left=(tv.x+1)/2*w+'px';g.e.style.top=(1-tv.y)/2*h+'px';});
   R.render(sc,cam);
 };
 }
