@@ -55,9 +55,9 @@
       .then(r => r.json())
       .then(d => {
         const age = (Date.now() - new Date(d.now + '+05:30')) / 60000;
-        if (!(age < 180) || !d.totals) return;
+        if (!(age <= 30) || !d.totals) return;
         document.getElementById('rainNow').textContent =
-          d.current_intensity > 0 ? `Raining, ${d.current_intensity} mm/h` : 'No rain right now';
+          d.status === 'raining' || d.status === 'warmup' ? `Raining now, ${d.summary?.current_intensity ?? 0} mm/h` : 'No rain right now';
         document.getElementById('rainSum').textContent =
           `Today ${d.totals.today} mm, this month ${d.totals.month} mm, this year ${d.totals.year} mm`;
         rain.hidden = false;
@@ -97,9 +97,9 @@
       for (const c of [cv, lines]) { c.width = W * dpr; c.height = H * dpr; c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0); }
       const l = lines.getContext('2d');
       const fade = l.createLinearGradient(0, 0, W, 0);
-      fade.addColorStop(0, 'rgba(191,227,223,.04)');
-      fade.addColorStop(Math.min(.98, Math.max(.02, (cx - a) / W)), 'rgba(191,227,223,.34)');
-      fade.addColorStop(1, 'rgba(191,227,223,.34)');
+      fade.addColorStop(0, 'rgba(91,67,53,.04)');
+      fade.addColorStop(Math.min(.98, Math.max(.02, (cx - a) / W)), 'rgba(91,67,53,.34)');
+      fade.addColorStop(1, 'rgba(91,67,53,.34)');
       l.strokeStyle = fade; l.lineWidth = 1;
       for (let c = 7; c < H + a; c += 17) for (const s of [1, -1]) {
         l.beginPath();
@@ -119,7 +119,7 @@
         const [u, v] = vel(p.x - cx, p.y - cy);
         p.x += u * dt * 46; p.y += v * dt * 46;
         if (p.x > W + 20 || Math.hypot(p.x - cx, p.y - cy) < a) { p.x = -10; p.y = Math.random() * H; continue; }
-        g.strokeStyle = `rgba(226,246,243,${p.x < cx - a ? .06 + .5 * Math.max(0, p.x / (cx - a) - .45) : .6})`;
+        g.strokeStyle = `rgba(138,74,43,${p.x < cx - a ? .06 + .5 * Math.max(0, p.x / (cx - a) - .45) : .6})`;
         g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - u * 13, p.y - v * 13); g.stroke();
       }
     };

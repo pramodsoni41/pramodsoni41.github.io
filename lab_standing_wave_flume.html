@@ -4,61 +4,40 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Virtual Lab · Experiment 11: Standing Wave Flume | Dr. Pramod Soni</title>
-  <meta name="description" content="Calibrate a standing wave flume in a 3D lab: read the head with a pointer gauge, time the discharge, find the coefficient of discharge and draw the calibration curve."/>
+  <meta name="description" content="Interactive virtual lab for CE-311: calibrate a standing-wave (venturi) flume — critical flow at the throat gives a unique head-discharge relation; determine its coefficient and calibration curve."/>
   <link rel="stylesheet" href="style.css?v=5"/>
   <style>
-    main.wrap{max-width:1240px}
-    .lab-hero{background:linear-gradient(135deg,#075985 0%,#0ea5e9 100%);border-radius:18px;padding:22px 28px;margin-top:12px;color:#fff}
-    .lab-hero h1{margin:0 0 6px;font-size:1.6rem;color:#fff}
-    .lab-hero p{color:rgba(255,255,255,.92);margin:4px 0 0;max-width:820px}
-    .lab-hero .badge{display:inline-block;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:3px 14px;font-size:.82rem;margin-bottom:10px}
-    .bench{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
-    .stage{position:relative;border-radius:14px;overflow:hidden;background:#cfd8df;border:1px solid var(--line);aspect-ratio:16/10}
-    .stage canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
-    .stage canvas.hot{cursor:pointer}
-    .views{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 20px)}
-    .views button{border:0;border-radius:8px;background:rgba(15,23,42,.72);color:#fff;font:600 .76rem Inter,sans-serif;padding:7px 11px;cursor:pointer}
-    .views button.on{background:#0284c7}
-    .tag{position:absolute;transform:translate(-50%,-100%);background:rgba(15,23,42,.78);color:#fff;font-size:.68rem;font-weight:600;padding:2px 7px;border-radius:6px;pointer-events:none;white-space:nowrap}
-    .stagebar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:10px;padding:8px 12px;background:rgba(15,23,42,.72);color:#fff;font-size:.8rem;font-weight:600}
-    .nogl{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:30px;color:#334155}
-    .strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
-    .panel{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);min-width:0}
-    .panel h3{margin:0 0 8px;font-size:.88rem}
-    .panel canvas{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line)}
-    .hint{font-size:.76rem;color:var(--muted);margin:6px 0 0;line-height:1.45}
-    .row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
-    .b{padding:8px 11px;border:1px solid #0284c7;border-radius:9px;background:#0284c7;color:#fff;font:600 .82rem Inter,sans-serif;cursor:pointer}
-    .b:hover{background:#0369a1}.b:disabled{opacity:.4;cursor:not-allowed}
-    .b.g{background:transparent;color:#0284c7;border-color:var(--line)}
-    .b.on{background:#15803d;border-color:#15803d;color:#fff}
-    .b.r{background:#b91c1c;border-color:#b91c1c}
-    .b:focus-visible,.views button:focus-visible{outline:3px solid #f59e0b;outline-offset:1px}
-    input[type=range]{width:100%;accent-color:#0284c7;margin:6px 0}
-    .lcd{font:700 1.5rem ui-monospace,monospace;background:#1c2b22;color:#a7f3c0;border-radius:8px;padding:6px 10px;text-align:center;margin-bottom:8px}
-    ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
-    ol.steps li{counter-increment:s;position:relative;padding:5px 0 5px 30px;font-size:.82rem;color:var(--muted);line-height:1.4}
-    ol.steps li:before{content:counter(s);position:absolute;left:0;top:5px;width:20px;height:20px;border-radius:50%;background:#e2e8f0;color:#334155;font-weight:700;font-size:.7rem;display:grid;place-items:center}
-    ol.steps li.now{color:var(--text);font-weight:600}ol.steps li.now:before{background:#0284c7;color:#fff}
-    ol.steps li.done:before{content:"✓";background:#15803d;color:#fff}
-    .note label{display:grid;grid-template-columns:1fr 84px 62px;gap:6px;align-items:center;font-size:.8rem;font-weight:600;margin-bottom:7px}
-    .note input{width:100%;box-sizing:border-box;padding:7px;border:1px solid var(--line);border-radius:8px;font:600 .88rem ui-monospace,monospace}
-    .note input.ok{border-color:#15803d;background:#f0fdf4}
-    .note .b{padding:7px 4px}
-    #msg{font-size:.8rem;border-radius:9px;padding:8px 10px;margin:8px 0;background:#eff6ff;color:#1e3a8a;line-height:1.4}
-    #msg.bad{background:#fef2f2;color:#991b1b}#msg.good{background:#f0fdf4;color:#166534}
-    table.obs{width:100%;border-collapse:collapse;font-size:.82rem}
-    table.obs th,table.obs td{border:1px solid var(--line);padding:6px;text-align:center;font-variant-numeric:tabular-nums}
-    table.obs th{background:#f1f5f9;color:#475569;font-size:.74rem}
+    .lab-hero{background:linear-gradient(135deg,#075985 0%,#0ea5e9 100%);border-radius:18px;padding:26px 28px;margin-top:16px;color:#fff}
+    .lab-hero h1{margin:0 0 6px;font-size:1.7rem;color:#fff}
+    .lab-hero .badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 14px;font-size:.82rem;margin-bottom:10px}
+    .lab-hero p{color:rgba(255,255,255,.92);margin:4px 0 0;max-width:760px}
+    .sim{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
+    @media(max-width:880px){.sim{grid-template-columns:1fr}}
+    canvas#rig,canvas#chart{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:#fff}
+    canvas#rig{background:linear-gradient(#f0f9ff,#f8fafc)}
+    .ctrl{margin-bottom:14px}
+    .ctrl label{display:flex;justify-content:space-between;font-weight:600;font-size:.88rem;margin-bottom:5px}
+    .ctrl label .val{color:#0284c7;font-variant-numeric:tabular-nums}
+    input[type=range]{width:100%;accent-color:#0284c7}
+    .readout{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
+    .readout .row{display:flex;justify-content:space-between;padding:4px 0;font-size:.88rem;border-bottom:1px dashed var(--line)}
+    .readout .row:last-child{border-bottom:none}
+    .readout .row b{font-variant-numeric:tabular-nums;color:#0369a1}
+    .btn{padding:9px 14px;border:none;border-radius:10px;background:#0284c7;color:#fff;font:inherit;font-weight:700;cursor:pointer;font-size:.88rem}
+    .btn:hover{background:#0369a1}
+    .btn:disabled{opacity:.45;cursor:not-allowed}
+    .btn.ghost{background:#fff;color:#0284c7;border:1px solid var(--line)}
+    .status{padding:8px 12px;border-radius:10px;font-weight:700;font-size:.84rem;text-align:center;margin-top:8px;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+    .status.warn{background:#fffbeb;color:#92400e;border-color:#fde68a}
+    table.obs{width:100%;border-collapse:collapse;margin-top:10px;font-size:.81rem}
+    table.obs th,table.obs td{border:1px solid var(--line);padding:5px 6px;text-align:center;font-variant-numeric:tabular-nums}
+    table.obs th{background:#f1f5f9;color:var(--muted);font-weight:600;font-size:.72rem}
+    table.obs tr:nth-child(even) td{background:#f8fafc}
     .eqn{font-family:ui-monospace,monospace;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:.9rem}
-    .res{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
-    #chart{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:8px}
-    details.qa summary{cursor:pointer;font-weight:600;color:#0369a1;padding:6px 0}
-    @media(max-width:960px){.bench,.res{grid-template-columns:1fr}}
-    @media(max-width:680px){.strip{grid-template-columns:1fr}.stage{aspect-ratio:1/1}.tag{display:none}}
-    @media print{.navbar,.site-footer,.noprint,.lab-hero p{display:none!important}.card{box-shadow:none;break-inside:avoid}}
-    .sl{font-size:.8rem;font-weight:600;display:block;margin-top:8px}
-    .tubes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}.note .tubes label{grid-template-columns:14px 1fr;margin:0}
+    details.qa{margin-top:8px}details.qa summary{cursor:pointer;font-weight:600;color:#0369a1;padding:6px 0}
+    .pill{display:inline-block;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;border-radius:999px;padding:2px 12px;font-weight:700;font-size:.8rem;margin:2px 2px 2px 0}
+    .fitbox{background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;padding:10px 14px;margin-top:10px;font-size:.92rem}
+    .fitbox b{color:#0369a1;font-variant-numeric:tabular-nums}
   </style>
 </head>
 <body>
@@ -69,7 +48,7 @@
       <a href="index.html">Home</a>
       <a href="publications.html">Publications</a>
       <a href="projects.html">Projects</a>
-      <a href="teaching.html" class="active">Teaching</a>
+      <a href="teaching.html">Teaching</a>
       <a href="students.html">Students</a>
       <a href="administration.html">Administration</a>
       <a href="Other_Activities.html">Activities</a>
@@ -78,325 +57,306 @@
 </div></nav>
 
 <main class="wrap">
-  <p class="noprint" style="margin-bottom:0;font-size:.9rem"><a href="teaching.html">&#8592; Back to Teaching</a></p>
+  <p style="margin-bottom:0;font-size:.9rem;"><a href="teaching.html">&#8592; Back to Teaching</a></p>
   <div class="lab-hero">
     <span class="badge">CE-311 Open Channel Flow Laboratory · Experiment 11</span>
-    <h1>Calibration of a standing wave flume</h1>
-    <p>Pass water through a narrow throat, keep the standing wave clear of it, measure the head with a pointer gauge and the discharge with a collecting tank. Then draw the calibration curve of the flume.</p>
+    <h1>&#127940; Calibration of a Standing Wave Flume</h1>
+    <p>A venturi flume in the 5 m tilting channel: the throat contraction forces the flow through <strong>critical
+       depth</strong>, so one upstream head reading fixes the discharge — no downstream gauge needed. A hydraulic jump
+       (the <em>standing wave</em>) rides just downstream of the throat. Measure head and discharge over a range of
+       flows, determine the flume coefficient C<sub>f</sub>, and draw its calibration curve.</p>
   </div>
 
   <section class="card">
-    <h2>Aim and theory</h2>
-    <ul><li>To determine the coefficient of discharge C<sub>f</sub> of a standing wave flume by calculation and graphically.</li><li>To calibrate the flume by preparing its calibration curve.</li></ul>
-    <p>A venturi flume is an artificial construction built in a channel to measure discharge. The narrow throat and the raised bed (hump) make the water speed up until it reaches critical depth. The discharge then depends only on the upstream head H, so one depth reading gives the discharge. Below the throat the fast stream returns to slow flow through a hydraulic jump, the standing wave.</p>
-    <p class="eqn">Q = C<sub>f</sub> × 1.705 × B × H<sup>3/2</sup> &nbsp;•&nbsp; H = R<sub>w</sub> − R<sub>0</sub> &nbsp;•&nbsp; Q = A<sub>t</sub> (h₂ − h₁) / t &nbsp;•&nbsp; calibration curve: Q = K H<sup>n</sup></p>
-    <p>R<sub>0</sub> is the pointer gauge reading on the hump crest, R<sub>w</sub> the reading on the upstream water surface, and 1.705 = (2/3)<sup>3/2</sup>√g in SI units.</p>
-    <p><strong>Apparatus:</strong> glass-walled flume, 5 m long, 10.3 cm wide and 60 cm deep, with a level bed; flume insert with throat width B = 6.0 cm and hump height 2.0 cm; pointer gauge on a carriage; tailgate; collecting tank of area A<sub>t</sub> = 0.25 m²; stopwatch.</p>
+    <h2>Aim</h2>
+    <p>To determine the coefficient of discharge for a standing-wave flume both by calculation and graphically, and to
+       calibrate the flume by preparing its calibration curve.</p>
+    <h2 style="margin-top:14px">Theory</h2>
+    <p class="eqn">critical flow at throat: Q = C<sub>f</sub>·1.705·B·H<sup>3/2</sup> &nbsp;•&nbsp;
+       H = upstream head above the hump crest &nbsp;•&nbsp; 1.705 = (2/3)<sup>3/2</sup>·√g</p>
+    <p>The side contraction and bed hump reduce the specific energy margin until the flow passes through critical
+       conditions in the throat. Because critical depth and discharge are uniquely related, the flume acts as a
+       flow-measuring structure — a "venturi" for open channels. Downstream, the supercritical stream jumps back to the
+       subcritical tailwater through a standing wave. Modular (free-flow) operation requires the jump to stay downstream
+       of the throat; drowning it spoils the unique H–Q relation.</p>
+    <h2 style="margin-top:14px">Experimental set-up</h2>
+    <p>Glass-walled (Perspex) rectangular tilting-bed flume, 5 m long × 10.3 cm wide × 60 cm deep, fed by a pump;
+       standing-wave flume insert with side contraction and hump; pointer gauge; measuring tank with stopwatch.</p>
+    <p>
+      <span class="pill">Flume width T = 10.3 cm</span>
+      <span class="pill">Throat width B = 6.0 cm</span>
+      <span class="pill">Hump height z = 2.0 cm</span>
+      <span class="pill">Bed slope S₀ = 0</span>
+    </p>
   </section>
 
-  <section class="card noprint">
-    <h2>Perform the experiment</h2>
-    <div class="bench">
+  <section class="card">
+    <h2>Procedure — perform it here</h2>
+    <div class="sim">
       <div>
-        <div class="stage" id="stage">
-          <canvas id="gl" aria-label="3D view of the standing wave flume"></canvas>
-          <div class="nogl" id="nogl">The 3D view could not load. The instruments and controls below still work, so you can complete the experiment.</div>
-          <div class="views" id="views">
-            <button data-v="all">Whole apparatus</button><button data-v="flu" class="on">Flume</button><button data-v="wav">Standing wave</button><button data-v="top">Above</button><button data-v="gau">Gauge</button><button data-v="tank">Tank</button>
-            <button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button>
-          </div>
-          <div class="stagebar"><span id="flowTxt"></span><span id="clockTxt"></span></div>
-        </div>
-        <div class="strip">
-          <div class="panel"><h3>Flow and tailgate</h3>
-            <div class="row"><button class="b g" id="pumpBtn">Pump: OFF</button></div>
-            <label class="sl" for="valve">Inlet valve: <span id="vv"></span>% open</label><input type="range" id="valve" min="0" max="100" value="0">
-            <label class="sl" for="tail">Tailgate height: <span id="vt"></span> cm</label><input type="range" id="tail" min="0" max="9" step="0.1" value="3">
-            <p class="hint" id="lockHint"></p>
-          </div>
-          <div class="panel"><h3>Pointer gauge</h3>
-            <div class="row" id="sta" style="gap:4px"><button class="b" data-s="0">Hump crest</button><button class="b g" data-s="1">Upstream</button></div>
-            <label class="sl" for="pg">Raise or lower the pointer</label><input type="range" id="pg" min="0" max="16" step="0.01" value="14">
-            <div class="row" id="fine" style="gap:4px"><button class="b g" style="padding:6px 7px" data-d="1" aria-label="Raise 1 cm">▲ 1</button><button class="b g" style="padding:6px 7px" data-d="0.1" aria-label="Raise 0.1 cm">▲ .1</button><button class="b g" style="padding:6px 7px" data-d="0.02" aria-label="Raise 0.02 cm">▲ .02</button><button class="b g" style="padding:6px 7px" data-d="-1" aria-label="Lower 1 cm">▼ 1</button><button class="b g" style="padding:6px 7px" data-d="-0.1" aria-label="Lower 0.1 cm">▼ .1</button><button class="b g" style="padding:6px 7px" data-d="-0.02" aria-label="Lower 0.02 cm">▼ .02</button></div>
-          </div>
-          <div class="panel"><h3>Collecting tank and stopwatch</h3>
-            <div class="lcd" id="lcd">00:00.0</div>
-            <div class="row"><button class="b g" id="dumpBtn">Tank drain: OPEN</button><button class="b" id="swBtn">Start watch</button><button class="b g" id="spdBtn">Time ×1</button></div>
-            <p class="hint">Let the level rise at least 10 cm. At high flow, collect for 20 s or more.</p>
-            <label style="font-size:.8rem;display:flex;gap:6px;margin-top:8px"><input type="checkbox" id="assist"> Demonstration mode (show true readings)</label>
-          </div>
-        </div>
+        <canvas id="rig" width="640" height="330"></canvas>
+        <div class="status" id="modChip">—</div>
       </div>
       <div>
-        <div class="panel"><h3>Procedure</h3><ol class="steps" id="steps">
-          <li>With the pump off, lower the pointer to touch the hump crest. Read the gauge and enter R<sub>0</sub>.</li>
-          <li>Start the pump and open the inlet valve. If the standing wave drowns the throat, lower the tailgate.</li>
-          <li>Move the gauge upstream. Lower the pointer until it just touches the water, and enter R<sub>w</sub>.</li>
-          <li>Close the tank drain, time a rise of at least 10 cm, and enter h₁ and h₂.</li>
-          <li>Record. Change the valve and repeat, with at least 7 discharges.</li>
-        </ol></div>
-        <div class="panel note" style="margin-top:12px"><h3>Lab notebook</h3>
-          <label><span>Crest reading R<sub>0</sub> (cm)</span><input id="i0" inputmode="decimal" autocomplete="off"><button class="b" id="n0">Enter</button></label>
-          <label><span>Surface reading R<sub>w</sub> (cm)</span><input id="iw" inputmode="decimal" autocomplete="off"><button class="b" id="nw">Enter</button></label>
-          <label>Tank level h₁ (cm)<input id="iv1" inputmode="decimal" autocomplete="off"><span></span></label>
-          <label>Tank level h₂ (cm)<input id="iv2" inputmode="decimal" autocomplete="off"><button class="b" id="nV">Enter</button></label>
-          <div id="msg" role="status" aria-live="polite">Start with step 1.</div>
-          <button class="b" id="recBtn" style="width:100%" disabled>Record this reading</button>
+        <div class="ctrl">
+          <label>Supply valve <span class="val"><span id="vValve">50</span>%</span></label>
+          <input type="range" id="valve" min="8" max="100" step="1" value="50">
+          <div style="font-size:.76rem;color:var(--muted);margin-top:3px">Take ~7 observations across the range.</div>
+        </div>
+
+        <div class="readout">
+          <div class="row"><span>Pointer gauge: head H over hump</span><b id="oH">—</b></div>
+          <div class="row"><span>H<sup>3/2</sup></span><b id="oH32">—</b></div>
+          <div class="row"><span>Measuring tank (Δlevel over t)</span><b id="oCollect">not started</b></div>
+          <div class="row"><span>Q<sub>tank</sub></span><b id="oQ">—</b></div>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+          <button class="btn" id="collectBtn">&#9201; Tank reading (60 s)</button>
+          <button class="btn" id="recBtn" disabled>Record</button>
+          <button class="btn ghost" id="clrBtn">Clear</button>
         </div>
       </div>
-    </div>
-    <div class="panel" style="margin-top:12px"><h3>Section along the flume, and plan</h3><div style="overflow-x:auto"><canvas id="cSec" width="1100" height="330" style="min-width:760px"></canvas></div><p class="hint">Heights are drawn about three times larger than lengths. The dashed line is critical depth in the throat.</p></div>
-    <div class="strip">
-      <div class="panel"><h3>Pointer tip, magnified</h3><canvas id="cTip" width="300" height="300"></canvas><p class="hint" id="tipHint"></p></div>
-      <div class="panel"><h3>Pointer gauge scale (cm)</h3><canvas id="cGau" width="300" height="300"></canvas><p class="hint">Read at the red line. Each small mark is 0.02 cm.</p></div>
-      <div class="panel"><h3>Collecting tank scale (cm)</h3><canvas id="cGlass" width="300" height="300"></canvas><p class="hint">h₁ and h₂ are frozen when you start and stop the watch. Each small mark is 0.1 cm.</p></div>
     </div>
   </section>
 
   <section class="card">
-    <h2>Observations and results</h2>
-    <p class="row"><input id="stu" placeholder="Name and roll number (for the printed report)" aria-label="Name and roll number" style="flex:1;min-width:220px;padding:8px;border:1px solid var(--line);border-radius:8px;font:inherit"></p>
-    <div style="overflow-x:auto"><table class="obs"><thead><tr><th>No.</th><th>R<sub>0</sub> (cm)</th><th>R<sub>w</sub> (cm)</th><th>H (cm)</th><th>H<sup>3/2</sup> (m<sup>3/2</sup>)</th><th>h₂ − h₁ (cm)</th><th>Time (s)</th><th>Q (L/s)</th><th>1.705 B H<sup>3/2</sup> (L/s)</th><th>C<sub>f</sub></th><th class="noprint"></th></tr></thead><tbody id="rows"></tbody></table></div>
-    <div class="row noprint" style="margin-top:10px"><button class="b g" id="csvBtn">Download CSV</button><button class="b g" id="printBtn">Print report</button><button class="b g" id="clrBtn">Clear all</button></div>
-    <div class="res" style="margin-top:16px">
-      <div><div class="row noprint" id="tabs"><button class="b" data-c="h">Calibration curve, Q against H</button><button class="b g" data-c="p">Q against H<sup>3/2</sup></button></div><canvas id="chart" width="720" height="440"></canvas></div>
-      <div class="panel" id="resBox"></div>
+    <h2>Observations &amp; Computations</h2>
+    <p style="font-size:.86rem;color:var(--muted)">Tank area A<sub>t</sub> = 0.25 m². Q = A<sub>t</sub>·Δlevel/t.
+       C<sub>f</sub> = Q / (1.705·B·H<sup>3/2</sup>).</p>
+    <div style="overflow-x:auto">
+    <table class="obs">
+      <thead><tr>
+        <th>No.</th><th>H (cm)</th><th>H<sup>3/2</sup> (m<sup>3/2</sup>)</th><th>Δlevel (cm)</th><th>t (s)</th>
+        <th>Q (L/s)</th><th>C<sub>f</sub></th>
+      </tr></thead>
+      <tbody id="obsRows"><tr><td colspan="7" style="color:var(--muted)">No observations yet — set a flow, take a tank reading, then Record.</td></tr></tbody>
+    </table>
     </div>
+
+    <h2 style="margin-top:16px">Calibration curve — Q vs H<sup>3/2</sup></h2>
+    <canvas id="chart" width="620" height="330"></canvas>
+    <div class="fitbox" id="fitBox">Record at least two observations to fit the flume coefficient.</div>
   </section>
 
   <section class="card">
-    <h2>Discussion and precautions</h2>
-    <details class="qa"><summary>Why can one depth reading give the discharge?</summary><p>At critical depth the discharge and the depth are tied together by q² = g y<sub>c</sub>³. The throat forces critical flow, so the upstream head alone fixes the discharge. Conditions downstream have no effect as long as the flow is free.</p></details>
-    <details class="qa"><summary>Why must the standing wave stay clear of the throat?</summary><p>If the tailwater is too high, the wave moves up into the throat and drowns it. The flow is then no longer critical, the upstream water rises, and the relation between Q and H is lost. Raise the tailgate during a flow to see this happen.</p></details>
-    <details class="qa"><summary>Why is C<sub>f</sub> less than 1?</summary><p>Friction and the uneven velocity in the throat reduce the discharge. The effect is a little larger at small heads, so C<sub>f</sub> rises slightly with H.</p></details>
-    <details class="qa"><summary>Why read the crest first?</summary><p>H is measured from the hump crest, not from the bed. The zero of the gauge scale is not at the crest, so its reading there must be subtracted. An error of 0.1 cm at H = 5 cm changes Q by 3%.</p></details>
-    <p><strong>Precautions:</strong> keep the bed level; read the surface upstream where it is calm, before it starts to fall towards the throat; let the pointer only just touch the water; wait until the flow is steady; check that the standing wave is clear of the throat for every reading.</p>
-    <p class="hint">Simulation basis: C<sub>f</sub> rises from 0.95 to 0.97 with discharge and includes the small effect of approach velocity. The throat is taken as drowned when the tailwater above the crest is more than 80% of H.</p>
+    <h2>Discussion &amp; Precautions</h2>
+    <details class="qa"><summary>Why does critical flow make the flume a flow meter?</summary>
+      <p>At the critical condition the specific energy is a minimum for the given discharge, and depth and discharge are
+         uniquely linked (q² = g·y<sub>c</sub>³). Once the throat forces the flow through critical, the upstream energy
+         head alone fixes Q — no second gauge, no rating shifts from downstream conditions, as long as the flume runs
+         free (modular).</p></details>
+    <details class="qa"><summary>What is the standing wave, and why must it stay downstream?</summary>
+      <p>It is the hydraulic jump by which the supercritical jet leaving the throat rejoins the subcritical tailwater. If
+         the tailwater rises enough to push the jump into the throat, the flow there is no longer critical — the flume is
+         "drowned" and the one-to-one H–Q relation is lost.</p></details>
+    <details class="qa"><summary>Why is C<sub>f</sub> slightly less than 1?</summary>
+      <p>Friction in the approach and contraction, non-uniform velocity distribution, and streamline curvature over the
+         hump all slightly reduce the effective energy head, so real flumes deliver a few percent less than the ideal
+         critical-flow formula — typically C<sub>f</sub> ≈ 0.95–0.98.</p></details>
+    <p style="margin-top:10px"><strong>Precautions:</strong> set the flume bed to zero slope and record the bed (datum)
+       pointer reading first; confirm the standing wave is visible downstream of the throat at every flow; read the
+       upstream gauge where the surface is calm, clear of the drawdown; time the tank rise over at least 60 s.</p>
   </section>
 </main>
+
 <footer class="site-footer"><p>&copy; 2026 Dr. Pramod Soni &nbsp;&bull;&nbsp; Assistant Professor, Civil Engineering, IIT (BHU) Varanasi &nbsp;&bull;&nbsp; <a href="mailto:pramod.civ@iitbhu.ac.in">pramod.civ@iitbhu.ac.in</a></p></footer>
 
 <script>
-const $=id=>document.getElementById(id);
-$('navToggle').onclick=()=>$('navLinks').classList.toggle('open');
-/* ---------- hydraulics (SI unless marked). X in cm from the flume entry: converging 0-20, throat 20-35, diverging 35-80 ---------- */
-const G=9.81,W=.103,BT=.06,ZH=.02,AT=.25,KT=1.705*BT,VMAX=55,OFF=3.4,XG=[27.5,-30];
-const S=window.LAB={pump:false,valve:0,p:.03,Q:0,H:.01,yt:.03,xj:120,st:0,g:14,dump:true,vol:0,speed:1,sw:{on:false,t:0,v1:null,v2:null},R0:null,run:{},obs:[]};
-const gQ=()=>S.pump?3.2e-3*S.valve/100:0,cf=q=>.95+.02*Math.min(1,q/3.2e-3);
-const freeH=q=>Math.pow(q/(cf(q)*KT),2/3),tailY=q=>S.p+Math.pow(q/W/1.84,2/3);
-const headOf=(q,yt)=>{const h0=freeH(q),ht=yt-ZH;return ht>.8*h0?ht+.2*h0*Math.pow(.8*h0/Math.max(ht,1e-6),2):h0;};
-const drownedAt=(q,yt)=>q>1e-4&&yt-ZH>.8*freeH(q);
-const sup=(q,H)=>{const E=.95*(H+ZH),u=q/W;let y=.3*E;for(let i=0;i<25;i++)y=u/Math.sqrt(2*G*Math.max(1e-5,E-y));return Math.max(.001,y);};
-const jumpX=(q,yt)=>{if(q<1e-4)return 200;const h0=freeH(q),y=sup(q,h0),F=q/W/y/Math.sqrt(G*y),y2=y/2*(Math.sqrt(1+8*F*F)-1);if(yt<=y2)return Math.min(170,80+(y2-yt)*4000);const lim=ZH+.8*h0;return lim<=y2?35:Math.max(20,80-45*(yt-y2)/(lim-y2));};
-const drowned=()=>drownedAt(S.Q,S.yt);
-function advance(dt){
-  S.Q+=(gQ()-S.Q)*Math.min(1,dt/1.1);if(S.Q<2e-6)S.Q=0;S.yt+=(tailY(S.Q)-S.yt)*Math.min(1,dt/1.3);S.H+=(headOf(S.Q,S.yt)-S.H)*Math.min(1,dt/1.1);S.xj+=(jumpX(S.Q,S.yt)-S.xj)*Math.min(1,dt/1);
-  S.vol=S.dump?Math.max(0,S.vol-14*dt):Math.min(VMAX,S.vol+S.Q/AT*100*dt);
-  if(S.sw.on){S.sw.t+=dt;if(S.vol>=VMAX){S.sw={on:false,t:S.sw.t,v1:null,v2:null};S.speed=1;say('The tank filled before you stopped the watch. Open the drain and repeat.','bad');}}
+document.getElementById('navToggle').addEventListener('click',function(){document.getElementById('navLinks').classList.toggle('open');});
+(function(){var l=document.querySelectorAll('.nav-links a'),c=location.pathname.split('/').pop()||'index.html';l.forEach(function(a){if(a.getAttribute('href')===c)a.classList.add('active');});})();
+
+// ================= model =================
+const G=9.81, B=0.06, CF=0.96, AT=0.25;      // throat width, true coeff, tank area m²
+let obs=[], collectRes=null, collecting=false, collectStart=0, noiseSeed=0;
+
+function noiseFor(k,amp){ const s=Math.sin((k+noiseSeed)*127.1)*43758.5453; return ((s-Math.floor(s))*2-1)*amp; }
+function Qtrue(){ return (0.3+(+document.getElementById('valve').value/100)*2.6)/1000; }  // 0.5–2.9 L/s
+function Htrue(){ return Math.pow(Qtrue()/(CF*1.705*B),2/3); }                              // m
+function Hmeas(){ return Htrue()+noiseFor(+document.getElementById('valve').value*7.3,0.0006); }
+
+function refresh(){
+  document.getElementById('vValve').textContent=document.getElementById('valve').value;
+  const H=Hmeas();
+  document.getElementById('oH').textContent=(H*100).toFixed(2)+' cm';
+  document.getElementById('oH32').textContent=Math.pow(H,1.5).toExponential(3);
+  document.getElementById('oCollect').textContent= collectRes? collectRes.dz.toFixed(1)+' cm in '+collectRes.t.toFixed(0)+' s':'not started';
+  document.getElementById('oQ').textContent= collectRes? (collectRes.Qb*1000).toFixed(3)+' L/s':'—';
+  const chip=document.getElementById('modChip');
+  chip.className='status'; chip.textContent='Modular flow — standing wave clear of the throat ✓';
+  document.getElementById('recBtn').disabled=!collectRes;
 }
-function step(real){let left=Math.min(real,.1)*S.speed;while(left>1e-6){const d=Math.min(.05,left);advance(d);left-=d;}}
-window.stepLab=step;
-const steady=()=>S.Q>1e-4&&Math.abs(S.Q-gQ())<.002*gQ()&&Math.abs(S.yt-tailY(gQ()))<1e-4&&Math.abs(S.H-headOf(gQ(),tailY(gQ())))<1e-4;
-const sm=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
-const zb=window.bedAt=X=>ZH*(sm(0,20,X)-sm(35,80,X)),wd=window.widAt=X=>W-(W-BT)*(sm(0,20,X)-sm(35,80,X));
-const Lj=()=>Math.max(12,S.yt*600);window.jumpL=Lj;
-/* water surface above the bed (m) at X (cm) */
-let pk='',P={};
-const prof=window.profAt=X=>{const k=S.Q+'|'+S.H;if(k!==pk){pk=k;P.yc=Math.pow((S.Q/BT)**2/G,1/3);P.ys=S.Q>1e-4?sup(S.Q,Math.max(freeH(S.Q),1e-4)):.001;}
-  const y1=ZH+S.H;if(S.Q<1e-4)return Math.max(zb(X),X<27?y1:Math.max(S.yt,zb(X)));
-  let y;if(X<6)y=y1;else if(X<28)y=y1+(ZH+P.yc-y1)*Math.pow(sm(6,34,X),1)/sm(6,34,28);else if(X<35)y=ZH+P.yc*(1-.28*(X-28)/7);else if(X<80)y=ZH+P.yc*.72+(P.ys-ZH-P.yc*.72)*Math.pow((X-35)/45,.75);else y=P.ys*(1+.0022*(X-80));
-  y=Math.max(y,zb(X)+.0015);if(S.yt>y){const j=sm(S.xj,S.xj+Lj(),X);y+=(S.yt-y)*j;}
-  if(drowned()&&X>10){const r=Math.min(1,((S.yt-ZH)/freeH(S.Q)-.8)/.2),f=y1+(S.yt-y1)*sm(10,60,X)-P.yc*.12*Math.exp(-(((X-30)/12)**2));y=y*(1-r)+f*r;}return y;};
-const crestY=()=>ZH*100,surfY=()=>prof(XG[1])*100;
+document.getElementById('valve').addEventListener('input',()=>{ collectRes=null; refresh(); });
 
-/* ---------- controls ---------- */
-function say(t,c){$('msg').textContent=t;$('msg').className=c||'';}
-const clr=a=>a.forEach(i=>{$(i).value='';$(i).className='';});
-function voidRun(q){if(!q&&(S.run.Rw||S.run.V))say('The flow changed, so the readings for this run must be taken again.');S.run={};S.sw={on:false,t:0,v1:null,v2:null};clr(['iw','iv1','iv2']);}
-const act=window.labAct={pump(){if(S.sw.on)return say('Stop the watch first.','bad');S.pump=!S.pump;voidRun();},dump(){S.dump=!S.dump;if(S.dump&&S.sw.on){S.sw={on:false,t:0,v1:null,v2:null};say('You opened the drain during timing. Repeat the collection.','bad');}}};
-$('pumpBtn').onclick=act.pump;$('dumpBtn').onclick=act.dump;
-$('valve').oninput=e=>{S.valve=+e.target.value;voidRun();};$('tail').oninput=e=>{S.p=e.target.value/100;voidRun();};
-const setG=g=>{S.g=Math.round(Math.max(S.st?0:2,Math.min(16,g))*100)/100;$('pg').value=S.g;};
-$('pg').oninput=e=>setG(+e.target.value);$('fine').onclick=e=>{const b=e.target.closest('[data-d]');if(b)setG(S.g+ +b.dataset.d);};
-$('sta').onclick=e=>{const b=e.target.closest('[data-s]');if(!b||+b.dataset.s===S.st)return;S.st=+b.dataset.s;setG(Math.max(S.g,14));say(S.st?'The pointer was raised and moved upstream.':'The pointer was raised and moved over the hump crest.');};
-$('spdBtn').onclick=()=>{S.speed={1:3,3:10,10:1}[S.speed];};
-$('swBtn').onclick=()=>{const w=S.sw;
-  if(!w.on){if(!flow())return;if(S.dump)return say('Close the tank drain first so that water collects.','bad');if(S.vol>VMAX-15)return say('The tank is nearly full. Open the drain to empty it.','bad');delete S.run.V;clr(['iv1','iv2']);S.sw={on:true,t:0,v1:S.vol,v2:null};}
-  else{w.on=false;w.v2=S.vol;S.speed=1;say('Read h₁ and h₂ from the frozen scales and enter them.');}};
+document.getElementById('collectBtn').addEventListener('click',()=>{
+  if(collecting) return;
+  collecting=true; collectStart=performance.now();
+  setTimeout(()=>{
+    collecting=false;
+    const t=60*(1+noiseFor(+document.getElementById('valve').value*3.7,0.006));
+    const dz=Qtrue()*60/AT*100*(1+noiseFor(+document.getElementById('valve').value*9.1,0.012));  // cm rise
+    collectRes={dz,t,Qb:dz/100*AT/t};
+    refresh();
+  },1650);
+});
+document.getElementById('recBtn').addEventListener('click',()=>{
+  const H=Hmeas(), H32=Math.pow(H,1.5);
+  const cf=collectRes.Qb/(1.705*B*H32);
+  obs.push({H:H*100,H32,dz:collectRes.dz,t:collectRes.t,Q:collectRes.Qb,cf});
+  collectRes=null; noiseSeed+=0.37;
+  renderAll();
+});
+document.getElementById('clrBtn').addEventListener('click',()=>{ obs=[]; renderAll(); });
 
-/* ---------- notebook ---------- */
-const num=id=>parseFloat($(id).value.replace(',','.')),bad=t=>(say(t,'bad'),false),ok=(ids,t)=>{ids.forEach(i=>$(i).className='ok');say(t,'good');};
-const flow=()=>S.Q<1e-4?bad('There is no flow. Start the pump and open the inlet valve.'):!steady()?bad('The flow is still settling. Wait a moment.'):drowned()?bad('The standing wave has drowned the throat, so the flow is not critical. Lower the tailgate.'):true;
-$('n0').onclick=()=>{const x=num('i0');if(S.st)return bad('Move the gauge to the hump crest first.');if(S.pump||S.Q>1e-4)return bad('Stop the pump and let the flow stop before you read the crest.');if(S.g>crestY()+.03)return bad('The pointer does not touch the crest yet. Lower it.');if(!isFinite(x))return bad('Type the gauge reading first.');if(Math.abs(x-S.g-OFF)>.035)return bad('That does not match the gauge scale. Read it again.');S.R0=x;save();ok(['i0'],'Crest reading noted. It stays the same for all discharges.');};
-$('nw').onclick=()=>{const x=num('iw'),e=S.g-surfY();if(!S.st)return bad('Move the gauge upstream first.');if(S.R0===null)return bad('Enter the crest reading R₀ first.');if(!flow())return;if(e>.035)return bad('The pointer does not touch the water yet. Lower it a little.');if(e<-.035)return bad('The pointer is too deep in the water. Raise it until it only just touches.');if(!isFinite(x))return bad('Type the gauge reading first.');if(Math.abs(x-S.g-OFF)>.035)return bad('That does not match the gauge scale. Read it again.');S.run.Rw=x;ok(['iw'],'H = '+x.toFixed(2)+' − '+S.R0.toFixed(2)+' = '+(x-S.R0).toFixed(2)+' cm.');};
-$('nV').onclick=()=>{const w=S.sw,a=num('iv1'),b=num('iv2');if(w.v1===null||w.v2===null)return bad('Time a collection first.');if(!isFinite(a)||!isFinite(b))return bad('Enter both h₁ and h₂.');if(Math.abs(a-w.v1)>.08)return bad('h₁ does not match the first frozen scale.');if(Math.abs(b-w.v2)>.08)return bad('h₂ does not match the second frozen scale.');if(b-a<7)return bad('The rise is too small for an accurate result. Let the level rise at least 10 cm.');
-  S.run.V=b-a;S.run.t=w.t;ok(['iv1','iv2'],'Q = 0.25 × '+((b-a)/100).toFixed(4)+' / '+w.t.toFixed(1)+' = '+(AT*(b-a)*10/w.t).toFixed(3)+' L/s.');};
-const complete=()=>S.R0!==null&&S.run.Rw&&S.run.V;
-$('recBtn').onclick=()=>{if(!complete())return;const o={R0:S.R0,Rw:S.run.Rw,V:S.run.V,t:S.run.t},H=o.Rw-o.R0;S.obs.push(o);const near=S.obs.slice(0,-1).some(q=>Math.abs(q.Rw-q.R0-H)<.4);voidRun(true);S.dump=true;save();results();const n=S.obs.length;say('Reading '+n+' recorded. '+(near?'It is close to an earlier one. Change the valve more next time.':n<7?'Change the valve for the next one.':'You have '+n+' readings. The calibration is complete.'),'good');};
-const save=()=>{try{localStorage.setItem('swf-obs',JSON.stringify({obs:S.obs,R0:S.R0}));}catch(e){}};
-try{const o=JSON.parse(localStorage.getItem('swf-obs'));if(o){S.obs=o.obs||[];S.R0=o.R0??null;if(S.R0!==null){$('i0').value=S.R0;$('i0').className='ok';}}}catch(e){}
-
-/* ---------- results ---------- */
-let gm='h';const calc=o=>{const H=o.Rw-o.R0,x=Math.pow(H/100,1.5),Q=AT*o.V*10/o.t,Qi=KT*x*1000;return{H,x,Q,Qi,cf:Q/Qi};};
-function fit(){const a=S.obs.map(calc);if(a.length<3)return null;let xy=0,xx=0;a.forEach(c=>{xy+=c.x*c.Q;xx+=c.x*c.x;});const n=a.length,X=a.map(c=>Math.log(c.H)),Y=a.map(c=>Math.log(c.Q)),mx=X.reduce((s,v)=>s+v)/n,my=Y.reduce((s,v)=>s+v)/n;let u=0,v=0;X.forEach((x,i)=>{u+=(x-mx)*(Y[i]-my);v+=(x-mx)**2;});if(v<.01)return null;const e=u/v;return{s:xy/xx,n:e,K:Math.exp(my-e*mx)};}
-function results(){
-  $('rows').innerHTML=S.obs.length?S.obs.map((o,i)=>{const c=calc(o);return'<tr>'+[i+1,o.R0.toFixed(2),o.Rw.toFixed(2),c.H.toFixed(2),c.x.toFixed(5),o.V.toFixed(2),o.t.toFixed(1),c.Q.toFixed(3),c.Qi.toFixed(3),c.cf.toFixed(3)].map(v=>'<td>'+v+'</td>').join('')+`<td class="noprint"><button class="b g" style="padding:2px 8px" data-i="${i}" aria-label="Delete reading ${i+1}">✕</button></td></tr>`;}).join(''):'<tr><td colspan="11" style="color:var(--muted)">No readings yet. Record your first one from the lab notebook.</td></tr>';
-  const n=S.obs.length,f=fit();let h='<h3>Result</h3>';if(!n)h+='<p class="hint">Results appear after the first recorded reading.</p>';else{h+=`<p>C<sub>f</sub> by calculation (average of ${n}): <b>${(S.obs.reduce((s,o)=>s+calc(o).cf,0)/n).toFixed(3)}</b></p>`;
-    h+=f?`<p>Slope of Q against H<sup>3/2</sup>: <b>${f.s.toFixed(1)}</b> L/s per m<sup>3/2</sup><br>C<sub>f</sub> from the graph = slope / (1000 × 1.705 × 0.06): <b>${(f.s/KT/1000).toFixed(3)}</b></p><p>Calibration equation:<br><b>Q = ${f.K.toFixed(4)} H<sup>${f.n.toFixed(3)}</sup></b><br><span class="hint">Q in L/s and H in cm. Theory gives a power of 1.5.</span></p>`:'<p class="hint">The graph needs at least 3 different heads.</p>';
-    if(n<7)h+=`<p class="hint">Record ${7-n} more reading${n<6?'s':''}, spread over the full range of the valve.</p>`;}
-  $('resBox').innerHTML=h;chart();}
-$('rows').onclick=e=>{const b=e.target.closest('[data-i]');if(b){S.obs.splice(+b.dataset.i,1);save();results();}};
-function chart(){const c=$('chart').getContext('2d'),W=720,H=440,L=64,R=18,T=18,B=54,q=gm==='h',x1=q?12:.036,y1=3.5,dx=q?2:.006,X=v=>L+v/x1*(W-L-R),Y=v=>H-B-v/y1*(H-T-B),f=fit();c.clearRect(0,0,W,H);c.fillStyle='#fff';c.fillRect(0,0,W,H);c.font='13px Inter,sans-serif';c.strokeStyle='#e2e8f0';c.fillStyle='#475569';c.textAlign='center';
-  for(let i=0;i<=6;i++){const v=i*dx;c.beginPath();c.moveTo(X(v),T);c.lineTo(X(v),H-B);c.stroke();c.fillText(q?v:v.toFixed(3),X(v),H-B+18);}c.textAlign='right';for(let v=0;v<=y1+.01;v+=.5){c.beginPath();c.moveTo(L,Y(v));c.lineTo(W-R,Y(v));c.stroke();c.fillText(v.toFixed(1),L-8,Y(v)+4);}
-  c.textAlign='center';c.fillText(q?'Head H (cm)':'H³ᐟ² (m³ᐟ²)',(L+W-R)/2,H-10);c.save();c.translate(18,(T+H-B)/2);c.rotate(-Math.PI/2);c.fillText('Discharge Q (L/s)',0,0);c.restore();
-  const ln=(g,col,ds,w)=>{c.save();c.beginPath();c.rect(L,T,W-L-R,H-T-B);c.clip();c.strokeStyle=col;c.lineWidth=w;c.setLineDash(ds);c.beginPath();for(let i=0;i<=80;i++){const v=x1*i/80;i?c.lineTo(X(v),Y(g(v))):c.moveTo(X(v),Y(g(v)));}c.stroke();c.restore();};
-  ln(q?v=>KT*Math.pow(v/100,1.5)*1000:v=>KT*v*1000,'#64748b',[7,6],1.4);if(f)ln(q?v=>f.K*Math.pow(v,f.n):v=>f.s*v,'#0369a1',[],2.2);
-  S.obs.forEach(o=>{const d=calc(o);c.fillStyle='#c2410c';c.beginPath();c.arc(X(q?d.H:d.x),Y(d.Q),5.5,0,7);c.fill();});c.textAlign='left';[['#c2410c','your readings'],['#0369a1',q?'calibration curve':'best line through zero'],['#64748b','ideal, Cf = 1 (dashed)']].forEach(([k,t],i)=>{const y=T+18+i*19;c.fillStyle=k;if(i)c.fillRect(L+12,y-6,18,3);else{c.beginPath();c.arc(L+21,y-5,5,0,7);c.fill();}c.fillStyle='#334155';c.fillText(t,L+38,y);});}
-$('tabs').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;gm=b.dataset.c;$('tabs').querySelectorAll('button').forEach(x=>x.className=x===b?'b':'b g');chart();};
-$('clrBtn').onclick=()=>{if(S.obs.length&&confirm('Delete all recorded readings?')){S.obs=[];save();results();}};
-$('printBtn').onclick=()=>print();
-$('csvBtn').onclick=()=>{const t='No,R0 (cm),Rw (cm),H (cm),H^1.5 (m^1.5),Rise (cm),Time (s),Q (L/s),Ideal Q (L/s),Cf\n'+S.obs.map((o,i)=>{const c=calc(o);return[i+1,o.R0,o.Rw,c.H.toFixed(2),c.x.toFixed(6),o.V.toFixed(2),o.t.toFixed(1),c.Q.toFixed(4),c.Qi.toFixed(4),c.cf.toFixed(4)].join();}).join('\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='standing_wave_flume.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
-
-/* ---------- close-up instruments ---------- */
-const g1=$('cTip').getContext('2d'),g2=$('cGau').getContext('2d'),g3=$('cGlass').getContext('2d'),g4=$('cSec').getContext('2d'),AS=()=>$('assist').checked;
-function scale(c,x,v,s,m,lab,mid,max,min=0){c.strokeStyle='#1e293b';c.fillStyle='#1e293b';c.lineWidth=1.2;c.textAlign='left';c.font='600 14px Inter,sans-serif';const n=150/s;for(let k=Math.max(Math.round(min/m),Math.ceil((v-n)/m));k*m<=Math.min(max,v+n);k++){const u=k*m,y=150+(v-u)*s,big=k%Math.round(lab/m)===0;c.beginPath();c.moveTo(x,y);c.lineTo(x+(big?22:k%Math.round(mid/m)===0?16:9),y);c.stroke();if(big)c.fillText(+u.toFixed(1),x+26,y+5);}}
-function drawGlass(){const c=g3;c.fillStyle='#e6ebee';c.fillRect(0,0,300,300);
-  [['h₁ start',S.sw.v1],['h₂ stop',S.sw.v2],['now',S.vol]].forEach(([n,v],i)=>{const x=8+i*98,y0=160,s=62;c.fillStyle='#fff';c.fillRect(x,26,88,268);c.fillStyle='#334155';c.font='600 13px Inter,sans-serif';c.textAlign='center';c.fillText(n,x+44,18);if(v===null){c.fillStyle='#94a3b8';c.fillText('–',x+44,160);return;}
-    c.save();c.beginPath();c.rect(x,26,88,268);c.clip();c.fillStyle='#5db4d3';c.fillRect(x+6,y0,24,Math.max(0,Math.min(300,y0+v*s)-y0));c.strokeStyle='#64748b';c.lineWidth=1.5;c.strokeRect(x+6,20,24,290);c.strokeStyle='#0c4a6e';c.lineWidth=2.5;c.beginPath();c.moveTo(x+6,y0);c.lineTo(x+30,y0);c.stroke();c.strokeStyle='#334155';c.fillStyle='#1e293b';c.lineWidth=1;c.textAlign='left';
-    for(let k=Math.max(0,Math.ceil((v-2.3)*10));k<=(v+2.3)*10&&k<=VMAX*10;k++){const y=y0+(v-k/10)*s;c.beginPath();c.moveTo(x+31,y);c.lineTo(x+(k%5===0?46:39),y);c.stroke();if(k%5===0)c.fillText((k/10).toFixed(1),x+49,y+5);}
-    if(AS()){c.fillStyle='#b91c1c';c.font='700 13px ui-monospace,monospace';c.fillText(v.toFixed(2),x+48,288);}c.restore();});}
-
-function drawTip(t){const c=g1,m=130,cx=150,cy=130;c.fillStyle='#eef3f5';c.fillRect(0,0,300,300);const on=S.st===1,lv=on?surfY():S.Q>1e-4?prof(27.5)*100:Math.max(crestY(),S.yt*100),ys=cy+(S.g-lv)*m,wet=on||lv>crestY()+.01,touch=S.g<=lv+.02,a=S.Q>1e-4?.8:0;
-  if(wet&&ys<300){c.fillStyle='#8ccbe0';c.beginPath();c.moveTo(0,300);for(let x=0;x<=300;x+=6)c.lineTo(x,ys+Math.sin(x*.05+t*4)*a-(touch&&S.g>lv-.06?5*Math.exp(-(((x-cx)/16)**2)):0));c.lineTo(300,300);c.fill();c.strokeStyle='#0c4a6e';c.lineWidth=2;c.beginPath();for(let x=0;x<=300;x+=6)c.lineTo(x,ys+Math.sin(x*.05+t*4)*a-(touch&&S.g>lv-.06?5*Math.exp(-(((x-cx)/16)**2)):0));c.stroke();}
-  if(!on){const yc=cy+(S.g-crestY())*m;if(yc<300){c.fillStyle='#7d8a93';c.fillRect(0,yc,300,300);c.fillStyle='#4b5a64';c.fillRect(0,yc,300,4);c.fillStyle='#fff';c.font='600 13px Inter,sans-serif';c.textAlign='left';c.fillText('hump crest',12,Math.min(292,yc+24));}}
-  const pt=(d,al)=>{c.globalAlpha=al;c.fillStyle='#4a545b';c.beginPath();c.moveTo(cx,cy+(d>0?0:2*(ys-cy)));const y0=d>0?cy:2*ys-cy;c.moveTo(cx,y0);c.lineTo(cx-13,y0-d*52);c.lineTo(cx-13,d>0?-5:305);c.lineTo(cx+13,d>0?-5:305);c.lineTo(cx+13,y0-d*52);c.fill();c.globalAlpha=1;};if(wet&&!touch&&ys<300){c.save();c.beginPath();c.rect(0,ys,300,300-ys);c.clip();pt(-1,.22);c.restore();}pt(1,1);
-  if(wet&&S.g<lv-.02){c.save();c.beginPath();c.rect(0,Math.max(0,ys),300,300);c.clip();c.fillStyle='rgba(140,203,224,.45)';c.fillRect(0,0,300,300);c.restore();}
-  if((on?ys:cy+(S.g-crestY())*m)>=300){c.fillStyle='#334155';c.font='600 14px Inter,sans-serif';c.textAlign='center';c.fillText(on?'▼ water surface is below':'▼ crest is below',cx,284);}if(AS()){c.fillStyle='#b91c1c';c.font='700 13px ui-monospace,monospace';c.textAlign='left';c.fillText((on?'surface at ':'crest at ')+((on?surfY():crestY())+OFF).toFixed(2),8,18);}}
-function drawGau(){const c=g2,v=S.g+OFF;c.fillStyle='#dfe4e6';c.fillRect(0,0,300,300);c.fillStyle='#fdfdfb';c.fillRect(100,0,110,300);scale(c,100,v,260,.02,.1,.1,30);c.strokeStyle='#c81e1e';c.lineWidth=2;c.beginPath();c.moveTo(60,150);c.lineTo(124,150);c.stroke();c.fillStyle='#c81e1e';c.beginPath();c.moveTo(74,150);c.lineTo(54,140);c.lineTo(54,160);c.fill();if(AS()){c.font='700 14px ui-monospace,monospace';c.textAlign='left';c.fillText(v.toFixed(2),222,155);}}
-function drawSec(t){const c=g4,X=x=>40+(x+45)*4.25,YB=222,m=1350,Y=y=>YB-y*m,x1=205,on=S.Q>1e-4;c.fillStyle='#f3f6f7';c.fillRect(0,0,1100,330);c.fillStyle='#8ccbe0';c.beginPath();c.moveTo(X(-45),YB);for(let x=-45;x<=x1;x+=1.5){const f=on&&!drowned()?Math.max(0,Math.sin(Math.PI*Math.max(0,Math.min(1,(x-S.xj)/Lj()/1.2)))):0;c.lineTo(X(x),Y(prof(x))+f*3*Math.sin(x*.9+t*9)+(on?.5*Math.sin(x*.3+t*4):0));}c.lineTo(X(x1),YB);c.fill();
-  if(on&&!drowned()&&S.xj<190){c.fillStyle='rgba(255,255,255,.85)';for(let i=0;i<70;i++){const u=(i*.618+t*.35*(1+i%3))%1,x=S.xj+u*Lj()*.8,y=prof(x);if(x<x1)c.fillRect(X(x),Y(y)+2+((i*i*13+i*37)%100)/100*y*m*.45,3,3);}}
-  c.fillStyle='#7d8a93';c.beginPath();c.moveTo(X(-45),YB+10);c.lineTo(X(-45),YB);for(let x=-45;x<=x1;x+=2)c.lineTo(X(x),Y(zb(x)));c.lineTo(X(x1),YB+10);c.fill();
-  c.font='600 13px Inter,sans-serif';c.textAlign='center';c.fillStyle='#334155';if(on){c.strokeStyle='#be123c';c.setLineDash([5,4]);c.lineWidth=1.5;const yc=ZH+Math.pow((S.Q/BT)**2/G,1/3);c.beginPath();c.moveTo(X(14),Y(yc));c.lineTo(X(44),Y(yc));c.stroke();c.setLineDash([]);if(!drowned()){c.fillText('standing wave',Math.min(1030,X(S.xj+Lj()/2)),Y(S.yt)-14);}else{c.fillStyle='#b91c1c';c.fillText('throat is drowned',X(45),Y(S.yt)-16);}}
-  const px=X(XG[S.st]),py=Y(S.g/100);c.fillStyle='#475569';c.fillRect(px-2,0,4,Math.max(0,py-8));c.beginPath();c.moveTo(px,py);c.lineTo(px-4,py-9);c.lineTo(px+4,py-9);c.fill();
-  // plan
-  const pc=286,ps=4.25*100/2;c.fillStyle='#7d8a93';c.fillRect(X(-45),pc-W*ps-5,X(x1)-X(-45),2*W*ps+10);c.fillStyle='#8ccbe0';c.beginPath();for(let x=-45;x<=x1;x+=2)c.lineTo(X(x),pc-wd(x)*ps);for(let x=x1;x>=-45;x-=2)c.lineTo(X(x),pc+wd(x)*ps);c.fill();if(on&&!drowned()&&S.xj<200){c.fillStyle='rgba(255,255,255,.6)';for(let i=0;i<60;i++){const x=S.xj+((i*.618+t*.3)%1)*Lj();if(x<x1)c.fillRect(X(x),pc+(((i*i*17+i*53)%100)/50-1)*wd(x)*ps*.9,4,3);}}
-  c.fillStyle='#0f172a';c.textAlign='left';c.fillText('Plan  → flow',X(-43),pc+5);c.textAlign='center';c.fillText('throat',X(27.5),pc+5);c.fillText('Section',X(-38),18);}
-
-/* ---------- interface refresh ---------- */
-const fmt=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+(t%60<10?'0':'')+(Math.floor(t%60*10)/10).toFixed(1);
-function ui(t){const st=steady(),dr=drowned(),r=S.run;
-  $('pumpBtn').textContent='Pump: '+(S.pump?'ON':'OFF');$('pumpBtn').className='b '+(S.pump?'on':'g');$('dumpBtn').textContent='Tank drain: '+(S.dump?'OPEN':'CLOSED');$('dumpBtn').className='b '+(S.dump?'g':'on');$('swBtn').textContent=S.sw.on?'Stop watch':'Start watch';$('swBtn').className='b '+(S.sw.on?'r':'');$('spdBtn').textContent='Time ×'+S.speed;
-  $('vv').textContent=S.valve;$('vt').textContent=(S.p*100).toFixed(1);$('lcd').textContent=fmt(S.sw.t);$('valve').disabled=$('tail').disabled=S.sw.on;$('lockHint').textContent=S.sw.on?'Locked while the watch runs.':'Lower the tailgate to move the standing wave downstream.';$('sta').querySelectorAll('button').forEach((b,i)=>b.className=i===S.st?'b':'b g');
-  $('tipHint').textContent=S.st?'Lower the pointer until its tip just meets the water surface.':'Lower the pointer until its tip meets the hump crest.';
-  $('flowTxt').textContent=S.Q<1e-4?(S.pump?(S.valve?'Flow is starting…':'Inlet valve is closed'):'Pump is off'):!st?'Flow is settling…':dr?'Throat is drowned: lower the tailgate':'Free flow: standing wave is clear of the throat';$('clockTxt').textContent=S.speed>1?'time ×'+S.speed:'gauge '+(S.st?'upstream':'at the crest');
-  $('recBtn').disabled=!complete();const k=S.R0===null?0:!st||dr?1:!r.Rw?2:!r.V?3:4;[...$('steps').children].forEach((li,i)=>li.className=i<k?'done':i===k?'now':'');
-  drawSec(t);drawTip(t);drawGau();drawGlass();}
-let last=performance.now();
-function loop(n){requestAnimationFrame(loop);const dt=Math.max(0,(n-last)/1000);last=n;step(dt);ui(n/1000);if(window.render3D)window.render3D(n/1000,Math.min(dt,.1));}
-results();requestAnimationFrame(loop);
-</script>
-
-<script type="module">
-let T;
-try{T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');}catch(e){}
-const S=window.LAB,stage=document.getElementById('stage'),cv=document.getElementById('gl');
-let R;
-try{R=new T.WebGLRenderer({canvas:cv,antialias:true});}catch(e){document.getElementById('nogl').style.display='grid';}
-if(R){
-/* 1 unit = 100 mm. x = 0 at the sluice gate, bed at y = 0, glass towards +z. */
-R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
-const sc=new T.Scene();sc.background=new T.Color(0xc9d2d8);sc.fog=new T.Fog(0xc9d2d8,110,260);
-const cam=new T.PerspectiveCamera(38,1.6,.2,400);
-{const e=new T.Scene();e.add(new T.Mesh(new T.BoxGeometry(20,12,20),new T.MeshBasicMaterial({color:0x8c989f,side:T.BackSide})));
-  [[0,5.8,0,9,.1,3],[0,5.8,6,9,.1,2],[-9.8,1,0,.1,5,9]].forEach(p=>{const m=new T.Mesh(new T.BoxGeometry(p[3],p[4],p[5]),new T.MeshBasicMaterial({color:new T.Color(6,6,6)}));m.position.set(p[0],p[1],p[2]);e.add(m);});
-  sc.environment=new T.PMREMGenerator(R).fromScene(e,.03).texture;}
-const sun=new T.DirectionalLight(0xfff4e2,2);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.far=200;sun.shadow.bias=-.0008;sc.add(sun,sun.target,new T.HemisphereLight(0xffffff,0x7a746a,.6));
-const M=(c,r=.5,m=0,o={})=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m,...o});
-const steel=M(0xc3c9cd,.3,.85),blue=M(0x2a5f8a,.45),pale=M(0xe3e6e4,.5),dark=M(0x2b3136,.6),red=M(0xb3261e,.4),brass=M(0xc09a4c,.32,.8),pipe=M(0x4b7f5a,.45);
-const glass=new T.MeshStandardMaterial({color:0xdcebef,roughness:.05,transparent:true,opacity:.13,depthWrite:false,side:T.DoubleSide});
-const body=new T.MeshStandardMaterial({color:0x4aa6c4,roughness:.1,transparent:true,opacity:.5,depthWrite:false});
-const wmat=new T.MeshStandardMaterial({vertexColors:true,roughness:.1,metalness:.03,transparent:true,opacity:.8,side:T.DoubleSide});
-const hot=[],soft=[glass,body,wmat];
-const add=(g,m,x,y,z,o={})=>{const h=new T.Mesh(g,m);h.position.set(x,y,z);h.castShadow=!soft.includes(m);h.receiveShadow=true;(o.p||sc).add(h);if(o.act){h.userData.act=o.act;hot.push(h);}return h;};
-const box=(w,h,d,m,x,y,z,o)=>add(new T.BoxGeometry(w,h,d),m,x,y,z,o);
-const cyl=(r,h,m,x,y,z,o={})=>{const c=add(new T.CylinderGeometry(r,r,h,28),m,x,y,z,o);if(o.ax==='x')c.rotation.z=Math.PI/2;if(o.ax==='z')c.rotation.x=Math.PI/2;return c;};
-const tex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t;};
-const wheelAt=(x,y,z,r,o={})=>{const w=new T.Group();w.position.set(x,y,z);sc.add(w);add(new T.TorusGeometry(r,r*.13,12,36),red,0,0,0,{p:w});for(let i=0;i<3;i++)box(r*1.9,r*.13,r*.12,red,0,0,0,{p:w}).rotation.z=i*Math.PI/3;if(o.flat)w.rotation.x=Math.PI/2;return w;};
-// 1 unit = 50 mm. Bed at y = 0, glass towards +z. Flume entry at x = E, 4 units = 20 cm
-const FY=-18,E=24,HW=1.03,ux=X=>E+X/5,tiles=tex(256,256,g=>{g.fillStyle='#a9aca8';g.fillRect(0,0,256,256);for(let i=0;i<1500;i++){g.fillStyle=`rgba(${Math.random()<.5?'70,70,70':'235,235,230'},.13)`;g.fillRect(Math.random()*256,Math.random()*256,2,2);}g.strokeStyle='#878a87';g.lineWidth=3;g.strokeRect(0,0,256,256);});
-tiles.wrapS=tiles.wrapT=T.RepeatWrapping;tiles.repeat.set(60,40);add(new T.PlaneGeometry(420,300),M(0xffffff,.55,0,{map:tiles}),30,FY,0).rotation.x=-Math.PI/2;
-add(new T.PlaneGeometry(420,90),M(0xd9dcd7,.95),30,FY+45,-28);box(420,14,.2,M(0x8fa7a8,.8),30,FY+7,-27.8);
-for(let i=0;i<6;i++){box(14,12,.3,M(0xf4f7f8,.4,0,{emissive:0xdfeaf0,emissiveIntensity:.35}),-28+i*24,18,-27.8);box(14.8,.4,.5,pale,-28+i*24,11.8,-27.6);}
-// flume: level bed, 60 cm glass walls, frame
-box(101,.3,2.5,steel,29.5,-.15,0);[1.1,-1.1].forEach(z=>box(101,1.2,.4,blue,29.5,-.9,z));[1.09,-1.09].forEach(z=>box(101,12,.08,glass,29.5,6,z));
-for(let x=-20;x<=80;x+=12.5){[1.24,-1.24].forEach(z=>box(.28,12.2,.2,blue,x,6.1,z));if(x<79){[1.3,-1.3].forEach(z=>box(.7,16.4,.6,blue,x+1.5,FY+8.2,z));box(.5,.5,2.6,blue,x+1.5,FY+4,0);box(1.8,.2,4.2,dark,x+1.5,FY+.1,0);}}
-[1.15,-1.15].forEach(z=>box(101,.25,.3,steel,29.5,12.1,z));
-// flume insert: side walls and hump
-const pts=[];for(let X=0;X<=80;X+=2)pts.push([ux(X),window.widAt(X)*10]);
-const clear=new T.MeshStandardMaterial({color:0xd08a2e,roughness:.15,transparent:true,opacity:.3,depthWrite:false,side:T.DoubleSide});soft.push(clear);
-[[1,clear],[-1,M(0xd9a45a,.5)]].forEach(([k,m])=>{const s=new T.Shape();s.moveTo(E,k*HW);pts.forEach(p=>s.lineTo(p[0],k*p[1]));s.lineTo(ux(80),k*HW);const h=add(new T.ExtrudeGeometry(s,{depth:3.6,bevelEnabled:false}),m,0,3.6,0);h.rotation.x=Math.PI/2;});
-{const s=new T.Shape();s.moveTo(E,0);for(let X=0;X<=80;X+=2)s.lineTo(ux(X),window.bedAt(X)*20+.005);s.lineTo(ux(80),0);add(new T.ExtrudeGeometry(s,{depth:2.04,bevelEnabled:false}),M(0xc98f45,.5),0,0,-1.02);}
-box(16,.4,.03,M(0xf3f4f1,.5),E+8,-.35,1.27);[['0',0],['20',20],['35',35],['80',80]].forEach(([n,X])=>box(.08,.4,.05,dark,ux(X),-.35,1.28));
-// head tank, supply pipe with valve and pump
-box(9,.4,7,pale,-25,-1.6,0);[[-29.4,4.4,0,.3,12,7],[-25,4.4,3.4,9,12,.3],[-25,4.4,-3.4,9,12,.3],[-20.6,4.4,2.35,.3,12,2.3],[-20.6,4.4,-2.35,.3,12,2.3]].forEach(p=>box(p[3],p[4],p[5],blue,p[0],p[1],p[2]));
-[[-28.5,2.8],[-21.5,2.8],[-28.5,-2.8],[-21.5,-2.8]].forEach(p=>box(.8,16.2,.8,blue,p[0],FY+8.1,p[1]));const hw=box(8.6,1,6.6,body,-25,0,0);
-const PY=FY+2;cyl(.6,16,pipe,-31.5,PY+8,1.5);cyl(.6,3,pipe,-30.6,2,1.5,{ax:'x'});add(new T.SphereGeometry(.6,20,16),pipe,-31.5,2,1.5);cyl(.6,5,pipe,-31.5,PY,3.9,{ax:'z'});cyl(.6,24,pipe,-19.5,PY,6.2,{ax:'x'});add(new T.SphereGeometry(.6,20,16),pipe,-31.5,PY,6.2);
-cyl(.95,1.6,dark,-15,PY,6.2,{ax:'x'});cyl(.16,2.4,steel,-15,PY+1.5,6.2);const vw=wheelAt(-15,PY+2.8,6.2,1.2,{flat:true});
-box(6,.6,4,dark,-5,FY+.4,6.2);cyl(1.4,3.6,blue,-4,PY,6.2,{ax:'x'});cyl(1.1,1.4,dark,-6.6,PY,6.2,{ax:'x'});
-box(.4,6,.4,steel,-10,FY+3,9);box(2.6,2.2,.6,pale,-10,FY+6.4,9);const psw=box(1,1.2,.4,M(0x15803d,.4,0,{emissive:0x22c55e,emissiveIntensity:0}),-10,FY+6.4,9.35,{act:'pump'});
-for(let i=0;i<7;i++)box(.06,11,.05,steel,-17.5,5.5,-.9+i*.3);
-// tailgate and collecting tank: plan 12.5 x 8 units = 0.25 m2, scale 0 to 55 cm
-const tg=box(.16,3.4,2.02,brass,80.1,-1.7,0),TB=FY+.5,TX=88;box(13,.3,8.5,pale,TX,TB-.15,0);box(12.7,12,.14,glass,TX,TB+6,4.05);box(12.7,12,.25,blue,TX,TB+6,-4.1);box(.25,12,8.1,blue,TX+6.35,TB+6,0);box(.14,12,8.1,glass,TX-6.3,TB+6,0);
-[-6.3,6.3].forEach(d=>box(.4,12.3,.4,blue,TX+d,TB+6.1,4.1));box(13,.35,.4,blue,TX,TB+12.1,4.1);
-box(1.2,11.2,.04,M(0xffffff,.5,0,{map:tex(110,1120,g=>{g.fillStyle='#fff';g.fillRect(0,0,110,1120);g.fillStyle='#111';g.font='600 32px Arial';for(let i=0;i<=55;i++){const y=1118-i*20;g.fillRect(0,y,i%10===0?46:i%5===0?34:22,i%5===0?4:2);if(i%5===0)g.fillText(i,52,y+(i===0?-2:i===55?26:11));}})}),TX+3.6,TB+5.6,4.16);
-const tw=box(12.3,1,7.8,body,TX,TB,0);cyl(.5,2.4,steel,TX-4,TB+.8,5,{ax:'z'});const lever=new T.Group();lever.position.set(TX-4,TB+1.4,5.6);sc.add(lever);box(.2,1.8,.2,steel,0,.9,0,{p:lever,act:'dump'});add(new T.SphereGeometry(.4,20,16),red,0,1.9,0,{p:lever,act:'dump'});
-const FN=24,fg=new T.PlaneGeometry(1,2,FN,6),fall=add(fg,new T.MeshStandardMaterial({color:0xa5d8e8,roughness:.08,transparent:true,opacity:.75,side:T.DoubleSide}),0,0,0);fall.frustumCulled=false;fall.castShadow=false;
-// water in the flume: top sheet and two sides follow the computed surface
-const xs=[];for(let i=0;i<50;i++)xs.push(-20+i*.84);for(let i=0;i<260;i++)xs.push(22+i*.16);for(let i=0;i<=40;i++)xs.push(63.6+i*.41);
-const NX=xs.length,NZ=6,wg=new T.BufferGeometry(),wp=new Float32Array(NX*(NZ+1+4)*3),wc=new Float32Array(NX*(NZ+1+4)*3),ix=[];const id=(i,j)=>i*(NZ+5)+j;
-for(let i=0;i<NX-1;i++){for(let j=0;j<NZ;j++)ix.push(id(i,j),id(i,j+1),id(i+1,j),id(i+1,j),id(i,j+1),id(i+1,j+1));for(const j of[NZ+1,NZ+3])ix.push(id(i,j),id(i,j+1),id(i+1,j),id(i+1,j),id(i,j+1),id(i+1,j+1));}
-wg.setAttribute('position',new T.BufferAttribute(wp,3));wg.setAttribute('color',new T.BufferAttribute(wc,3));wg.setIndex(ix);wmat.opacity=.86;const water=add(wg,wmat,0,0,0);water.frustumCulled=false;water.castShadow=false;
-const cloud=(n,size,op)=>{const g=new T.BufferGeometry(),p=new Float32Array(n*3);g.setAttribute('position',new T.BufferAttribute(p,3));const m=new T.Points(g,new T.PointsMaterial({color:0xffffff,size,transparent:true,opacity:op,depthWrite:false}));m.frustumCulled=false;sc.add(m);return{g,p,m};};
-const foam=cloud(700,.13,.85),fd=Array.from({length:700},()=>[Math.random(),Math.random(),Math.random()*2-1,Math.random()]),trc=cloud(360,.06,.7),td=Array.from({length:360},()=>[Math.random()*100-20,Math.random(),Math.random()*2-1]);
-// pointer gauge on its carriage
-const car=new T.Group();sc.add(car);car.position.x=ux(27.5);[-1,1].forEach(s=>box(2.6,.3,.5,steel,0,12.4,s*1.15,{p:car}));[-.95,.95].forEach(d=>box(.22,.22,2.9,steel,d,12.6,0,{p:car}));box(2.2,.24,.7,brass,0,12.8,0,{p:car});box(.5,4.6,.16,dark,.5,15.1,0,{p:car});box(.6,.35,.5,dark,0,13.2,0,{p:car});
-const rod=new T.Group();car.add(rod);const rm=M(0x4a545b,.3,.7);cyl(.07,16,rm,0,8.35,0,{p:rod});{const k=add(new T.ConeGeometry(.07,.36,20),rm,0,.18,0,{p:rod});k.rotation.x=Math.PI;}
-box(.42,4.4,.03,M(0xffffff,.5,0,{map:tex(84,880,g=>{g.fillStyle='#fbfbf7';g.fillRect(0,0,84,880);g.fillStyle='#111';g.font='600 24px Arial';for(let k=0;k<=21;k++){const y=870-k*40;g.fillRect(0,y,k%5===0?40:24,k%5===0?4:2);if(k%5===0)g.fillText(k,46,y+9);}})}),.5,15.1,.1,{p:car});box(.7,.05,.06,red,.35,13.2+3.4/5,.14,{p:rod});cyl(.22,.5,brass,0,13.7,.3,{p:car,ax:'z'});
-
-const V={all:()=>[34,-3,0,134,.2,1.25],flu:()=>[37.5,1.6,0,36,.22,1.2],wav:()=>[ux(Math.min(150,S.xj)+15),1.4,0,15,.45,1.12],top:()=>[35,0,0,34,0,.4],gau:()=>[ux(S.st?-30:27.5),S.g/5+.4,0,8,.35,1.32],tank:()=>[86,-9,1,34,.35,1.25]};
-let cur='flu';const now={t:new T.Vector3(33,-1,0),r:96,a:.42,p:1.25},off={r:1,a:0,p:0};
-const bar=document.getElementById('views');const view=window.labView=k=>{cur=k;off.r=1;off.a=off.p=0;bar.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===k));};
-bar.onclick=e=>{if(e.target.dataset.v)view(e.target.dataset.v);};
-const zoom=f=>off.r=Math.max(.35,Math.min(2.2,off.r*f));document.getElementById('zin').onclick=()=>zoom(.8);document.getElementById('zout').onclick=()=>zoom(1.25);
-cv.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();zoom(e.deltaY>0?1.1:.9);}},{passive:false});
-const ray=new T.Raycaster(),mp=new T.Vector2(),pick=e=>{const b=cv.getBoundingClientRect();mp.set((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2);ray.setFromCamera(mp,cam);const h=ray.intersectObjects(hot)[0];return h&&h.object.userData.act;};
-let dr=null;cv.onpointerdown=e=>{dr={x:e.clientX,y:e.clientY,m:0};cv.setPointerCapture(e.pointerId);};
-cv.onpointermove=e=>{if(dr){const dx=e.clientX-dr.x,dy=e.clientY-dr.y;dr.m+=Math.abs(dx)+Math.abs(dy);dr.x=e.clientX;dr.y=e.clientY;off.a-=dx*.006;off.p-=dy*.005;}else cv.classList.toggle('hot',!!pick(e));};
-cv.addEventListener('pointerup',e=>{if(dr&&dr.m<5){const a=pick(e);if(a)window.labAct[a]();}dr=null;});cv.onpointercancel=()=>dr=null;
-const tags=[['Head tank',-25,11,0],['Inlet valve',-15,PY+4.6,6.2],['Pump',-4,PY+2.2,6.2],['Standing wave flume',32,7.6,0],['Pointer gauge',18,17.5,0],['Tailgate',79,13,0],['Collecting tank',89,-4.8,4]].map(d=>{const e=document.createElement('div');e.className='tag';e.textContent=d[0];stage.appendChild(e);return{e,p:new T.Vector3(d[1],d[2],d[3])};});
-let sz='';const tv=new T.Vector3(),dA=window.depthAt,rA=window.rollerAt,wA=window.wobble;
-window.render3D=(t,dt)=>{
-  const w=stage.clientWidth,h=stage.clientHeight;if(!w)return;if(sz!==w+'x'+h){sz=w+'x'+h;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1.2?52:38;cam.updateProjectionMatrix();}
-  const v=V[cur](),k=1-Math.exp(-dt*4);off.p=Math.max(.35-v[5],Math.min(1.54-v[5],off.p));
-  now.t.lerp(tv.set(v[0],v[1],v[2]),k);now.r+=(v[3]*off.r-now.r)*k;now.a+=(v[4]+off.a-now.a)*k;now.p+=(v[5]+off.p-now.p)*k;
-  cam.position.set(now.t.x+now.r*Math.sin(now.p)*Math.sin(now.a),Math.max(FY+1,now.t.y+now.r*Math.cos(now.p)),now.t.z+now.r*Math.sin(now.p)*Math.cos(now.a));cam.lookAt(now.t);
-  const sh=Math.max(12,Math.min(66,now.r*.8)),q=sun.shadow.camera;sun.target.position.copy(now.t);sun.position.set(now.t.x-28,now.t.y+62,now.t.z+42);if(Math.abs(q.right-sh)>.5){q.left=q.bottom=-sh;q.right=q.top=sh;q.updateProjectionMatrix();}
-  psw.material.emissiveIntensity=S.pump?1:0;vw.rotation.z+=(S.valve*.12-vw.rotation.z)*k;tg.position.y=S.p*20-1.7;lever.rotation.z+=((S.dump?-1:0)-lever.rotation.z)*k;
-  const on=S.Q>1e-4,prof=window.profAt,L=window.jumpL(),free=S.xj>21,fo=X=>{const u=(X-S.xj)/L;return on&&u>-.05&&u<1.3?Math.max(0,Math.sin(Math.PI*Math.min(1,(u+.05)/1.35)))*(free?1:.3):0;};
-  for(let i=0;i<NX;i++){const x=xs[i],X=(x-E)*5,y0=prof(X)*20,zw=window.widAt(X)*10-.015,b=window.bedAt(X)*20,f=fo(X);let yf=0,yb=0;for(let j=0;j<=NZ;j++){const z=(j/NZ*2-1)*zw,y=on?y0+.012*Math.sin(x*2.2-t*5+z)+f*.16*(Math.sin(x*4.7+j*2.1+t*11)*.6+Math.sin(x*8.3-j*3.7-t*14)*.4):y0,n=id(i,j)*3;wp[n]=x;wp[n+1]=y;wp[n+2]=z;const w=Math.min(1,f*.75);wc[n]=.02+.8*w;wc[n+1]=.24+.6*w;wc[n+2]=.38+.5*w;if(!j)yb=y;yf=y;}
-    [[NZ+1,yb,-zw],[NZ+2,b,-zw],[NZ+3,b,zw],[NZ+4,yf,zw]].forEach(([j,y,z],q)=>{const n=id(i,j)*3,w=q===0||q===3?f*.7:f*.25;wp[n]=x;wp[n+1]=y;wp[n+2]=z;wc[n]=.015+.75*w;wc[n+1]=.19+.6*w;wc[n+2]=.31+.52*w;});}
-  wg.attributes.position.needsUpdate=wg.attributes.color.needsUpdate=true;wg.computeVertexNormals();
-  const hh=prof(-200)*20+1.4;hw.scale.y=hh;hw.position.y=hh/2-1.4;
-  foam.m.visible=on&&S.xj<175;if(foam.m.visible){fd.forEach((q,i)=>{q[0]+=dt*(.25+q[3]*.4);if(q[0]>1){q[0]=0;q[1]=Math.random();}const X=S.xj+q[0]*L*1.1,y=prof(X)*20,b=window.bedAt(X)*20;foam.p[i*3]=ux(X);foam.p[i*3+1]=y-(y-b)*q[1]*q[1]*.7+.05+(q[3]>.85?.18*Math.abs(Math.sin(t*8+i)):0);foam.p[i*3+2]=q[2]*window.widAt(X)*9.6;});foam.g.attributes.position.needsUpdate=true;}
-  trc.m.visible=on;if(on){td.forEach((q,i)=>{const X=(q[0]-E)*5,y=prof(X),b=window.bedAt(X),w=window.widAt(X);q[0]+=Math.min(1.6,S.Q/(w*Math.max(.003,y-b)))*20*dt;if(q[0]>80){q[0]=-20;q[1]=Math.random();}trc.p[i*3]=q[0];trc.p[i*3+1]=(b+(y-b)*(.05+.9*q[1]))*20;trc.p[i*3+2]=q[2]*w*9.3;});trc.g.attributes.position.needsUpdate=true;}
-  car.position.x+=(ux(S.st?-30:27.5)-car.position.x)*Math.min(1,k*1.3);rod.position.y+=(S.g/5-rod.position.y)*Math.min(1,k*2);
-  const th=S.vol/5;tw.visible=th>.01;tw.scale.y=Math.max(.01,th);tw.position.y=TB+th/2;
-  fall.visible=on;if(on){const yt=S.yt*20,y0=S.p*20+(yt-S.p*20)*.72,v0=S.Q/.103/S.yt*20*1.3,fp=fg.attributes.position,yE=TB+th;for(let i=0;i<=FN;i++){const s=i/FN,y=y0-(y0-yE)*s*s,x=80.1+v0*Math.sqrt(2*(y0-y)/196);for(let j=0;j<=6;j++)fp.setXYZ(j*(FN+1)+i,x+.06*s*Math.sin(j*2+t*17+s*12),y,(j/6-.5)*2*(1-.15*s));}fp.needsUpdate=true;fg.computeVertexNormals();}
-  const show=cur==='all';tags.forEach(g=>{tv.copy(g.p).project(cam);g.e.style.display=show&&Math.abs(tv.x)<.93&&Math.abs(tv.y)<.8?'':'none';g.e.style.left=(tv.x+1)/2*w+'px';g.e.style.top=(1-tv.y)/2*h+'px';});
-  R.render(sc,cam);
-};
+function renderAll(){
+  const tb=document.getElementById('obsRows');
+  if(!obs.length){ tb.innerHTML='<tr><td colspan="7" style="color:var(--muted)">No observations yet — set a flow, take a tank reading, then Record.</td></tr>'; }
+  else tb.innerHTML=obs.map((o,i)=>'<tr><td>'+(i+1)+'</td><td>'+o.H.toFixed(2)+'</td><td>'+o.H32.toExponential(3)+
+    '</td><td>'+o.dz.toFixed(1)+'</td><td>'+o.t.toFixed(0)+'</td><td>'+(o.Q*1000).toFixed(3)+'</td><td>'+o.cf.toFixed(3)+'</td></tr>').join('');
+  drawChart(); refresh();
 }
+
+// ================= rig: side view with critical transition + jump =================
+const rig=document.getElementById('rig'),rc=rig.getContext('2d');
+const RW=rig.width,RH=rig.height;
+let phase=0;
+function drawRig(){
+  requestAnimationFrame(drawRig);
+  phase+=1+Qtrue()*2500;
+  rc.clearRect(0,0,RW,RH);
+  const bedY=RH-70, SC=9;                     // px per cm of depth
+  const humpX1=250, humpX2=390, z=2*SC;       // hump 2 cm
+  const H=Htrue()*100;                         // cm over hump
+  const yc=Math.pow(Math.pow(Qtrue()/B,2)/G,1/3)*100;  // critical depth over hump (cm)
+  const yUp=(2+H), yDown=2+yc*0.75+H*0.35;             // upstream depth over bed; tailwater approx
+
+  // side walls / bed
+  rc.fillStyle='#e2e8f0'; rc.fillRect(0,bedY,RW,20);
+  rc.strokeStyle='#94a3b8'; rc.strokeRect(0,bedY,RW,20);
+  // hump
+  rc.fillStyle='#cbd5e1';
+  rc.beginPath(); rc.moveTo(humpX1,bedY);
+  rc.quadraticCurveTo((humpX1+humpX2)/2,bedY-z*1.6,humpX2,bedY);
+  rc.closePath(); rc.fill(); rc.strokeStyle='#64748b'; rc.stroke();
+
+  // water surface: subcritical upstream → drawdown over hump through critical → supercritical → jump → tailwater
+  const midX=(humpX1+humpX2)/2;
+  const jumpX=humpX2+55;
+  rc.fillStyle='#7dd3fc';
+  rc.beginPath();
+  rc.moveTo(0,bedY-yUp*SC);
+  rc.lineTo(humpX1-40,bedY-yUp*SC);
+  // drawdown to critical over hump crest
+  rc.quadraticCurveTo(midX-30,bedY-yUp*SC,midX,bedY-z-(yc*SC));
+  // supercritical run-down
+  rc.quadraticCurveTo(humpX2+8,bedY-z*0.3-yc*SC*0.6,jumpX,bedY-yc*SC*0.55);
+  // standing wave (jump) up to tailwater
+  rc.quadraticCurveTo(jumpX+18,bedY-yDown*SC*1.06,jumpX+40,bedY-yDown*SC);
+  rc.lineTo(RW,bedY-yDown*SC);
+  rc.lineTo(RW,bedY); rc.lineTo(0,bedY); rc.closePath(); rc.fill();
+
+  // roller foam at jump
+  rc.fillStyle='rgba(255,255,255,.9)';
+  for(let i=0;i<14;i++){ const bx=jumpX+Math.random()*38, by=bedY-yDown*SC+Math.random()*14; rc.beginPath(); rc.arc(bx,by,1.6+Math.random()*2.2,0,7); rc.fill(); }
+  rc.fillStyle='#b45309'; rc.font='bold 10px Inter'; rc.fillText('standing wave',jumpX-4,bedY-yDown*SC-10);
+
+  // flow particles
+  rc.fillStyle='rgba(255,255,255,.75)';
+  for(let i=0;i<20;i++){
+    const x=((i*37+phase)%(RW-20))+10;
+    let top;
+    if(x<humpX1-40) top=bedY-yUp*SC;
+    else if(x<midX) top=bedY-yUp*SC+(x-(humpX1-40))/(midX-(humpX1-40))*((yUp-2-yc)*SC-z*0);
+    else if(x<jumpX) top=bedY-z*0.5-yc*SC*0.8;
+    else top=bedY-yDown*SC;
+    rc.fillRect(x,top+8+(i%3)*8,6,2.4);
+  }
+
+  // pointer gauge upstream
+  const gx=150;
+  rc.fillStyle='#475569'; rc.fillRect(gx-20,20,40,10);
+  rc.strokeStyle='#334155'; rc.lineWidth=2;
+  rc.beginPath(); rc.moveTo(gx,30); rc.lineTo(gx,bedY-yUp*SC-2); rc.stroke();
+  rc.beginPath(); rc.moveTo(gx,bedY-yUp*SC-2); rc.lineTo(gx-4,bedY-yUp*SC-9); rc.lineTo(gx+4,bedY-yUp*SC-9); rc.closePath();
+  rc.fillStyle='#dc2626'; rc.fill();
+  rc.fillStyle='#334155'; rc.font='10px Inter'; rc.fillText('pointer gauge',gx-32,16);
+  // H dimension over hump crest level
+  rc.strokeStyle='#0369a1'; rc.setLineDash([4,3]); rc.lineWidth=1;
+  rc.beginPath(); rc.moveTo(gx+16,bedY-z); rc.lineTo(humpX1+30,bedY-z); rc.stroke(); rc.setLineDash([]);
+  rc.beginPath(); rc.moveTo(gx+24,bedY-z); rc.lineTo(gx+24,bedY-yUp*SC); rc.stroke();
+  rc.fillStyle='#0369a1'; rc.font='bold 10px Inter';
+  rc.fillText('H = '+(Htrue()*100).toFixed(1)+' cm',gx+30,bedY-z-(H*SC)/2);
+  // critical marker at throat
+  rc.fillStyle='#059669'; rc.font='10px Inter'; rc.textAlign='center';
+  rc.fillText('critical depth y_c',midX,bedY-z-yc*SC-10); rc.textAlign='left';
+
+  // plan-view inset: throat contraction
+  const ix=430,iy=18,iw=190,ih=64;
+  rc.fillStyle='#fff'; rc.fillRect(ix,iy,iw,ih); rc.strokeStyle='#94a3b8'; rc.strokeRect(ix,iy,iw,ih);
+  rc.fillStyle='#7dd3fc';
+  rc.beginPath();
+  rc.moveTo(ix+6,iy+10); rc.lineTo(ix+60,iy+10); rc.lineTo(ix+92,iy+20); rc.lineTo(ix+124,iy+20);
+  rc.lineTo(ix+156,iy+10); rc.lineTo(ix+iw-6,iy+10);
+  rc.lineTo(ix+iw-6,iy+ih-10); rc.lineTo(ix+156,iy+ih-10); rc.lineTo(ix+124,iy+ih-20); rc.lineTo(ix+92,iy+ih-20);
+  rc.lineTo(ix+60,iy+ih-10); rc.lineTo(ix+6,iy+ih-10); rc.closePath(); rc.fill();
+  rc.strokeStyle='#334155'; rc.stroke();
+  rc.fillStyle='#334155'; rc.font='9px Inter';
+  rc.fillText('plan: T = 10.3 cm → throat B = 6 cm',ix+8,iy+ih+12);
+
+  // measuring tank
+  const vx=560,vw=64,vb=RH-8,vh=54;
+  rc.strokeStyle='#334155'; rc.lineWidth=2; rc.strokeRect(vx,vb-vh,vw,vh);
+  let fillFrac=0.15;
+  if(collecting){
+    const ct=(performance.now()-collectStart)/1000;
+    fillFrac=0.15+Math.min(1,ct/1.6)*0.75;
+    document.getElementById('oCollect').textContent='collecting… '+Math.min(ct/1.6*60,60).toFixed(0)+' s';
+  } else if(collectRes) fillFrac=0.9;
+  rc.fillStyle='#7dd3fc'; rc.fillRect(vx+2,vb-2-(vh-4)*fillFrac,vw-4,(vh-4)*fillFrac);
+  rc.fillStyle='#334155'; rc.font='9px Inter'; rc.fillText('measuring tank',vx-8,vb-vh-5);
+}
+requestAnimationFrame(drawRig);
+
+// ================= chart =================
+const ch=document.getElementById('chart'),cc=ch.getContext('2d');
+const CW=ch.width,CH=ch.height, M={l:58,r:14,t:16,b:42};
+function drawChart(){
+  cc.clearRect(0,0,CW,CH);
+  const XMAX=0.032, YMAX=3.2;   // H^1.5 (m^1.5), Q L/s
+  const X=v=>M.l+v/XMAX*(CW-M.l-M.r), Y=q=>CH-M.b-q/YMAX*(CH-M.t-M.b);
+  cc.strokeStyle='#e2e8f0'; cc.fillStyle='#64748b'; cc.font='10px Inter'; cc.textAlign='center';
+  for(let v=0;v<=XMAX+1e-9;v+=0.008){ cc.beginPath(); cc.moveTo(X(v),M.t); cc.lineTo(X(v),CH-M.b); cc.stroke(); cc.fillText(v.toFixed(3),X(v),CH-M.b+14); }
+  cc.textAlign='right';
+  for(let q=0;q<=YMAX;q+=0.8){ cc.beginPath(); cc.moveTo(M.l,Y(q)); cc.lineTo(CW-M.r,Y(q)); cc.stroke(); cc.fillText(q.toFixed(1),M.l-5,Y(q)+3); }
+  cc.textAlign='center'; cc.fillStyle='#334155'; cc.font='11px Inter';
+  cc.fillText('H^1.5 (m^1.5)',CW/2,CH-8);
+  cc.save(); cc.translate(14,CH/2); cc.rotate(-Math.PI/2); cc.fillText('Q (L/s)',0,0); cc.restore();
+  cc.strokeStyle='#94a3b8'; cc.strokeRect(M.l,M.t,CW-M.l-M.r,CH-M.t-M.b);
+  // ideal Cf=1 line
+  const Sid=1.705*B*1000;
+  cc.strokeStyle='#94a3b8'; cc.setLineDash([6,5]); cc.lineWidth=1.5;
+  cc.beginPath(); cc.moveTo(X(0),Y(0)); cc.lineTo(X(XMAX),Y(Math.min(YMAX,Sid*XMAX))); cc.stroke(); cc.setLineDash([]);
+  cc.fillStyle='#64748b'; cc.textAlign='left'; cc.font='10px Inter';
+  cc.fillText('ideal Cf = 1 (dashed)',M.l+10,M.t+14);
+  if(obs.length>=2){
+    let sxy=0,sxx=0;
+    obs.forEach(o=>{ sxy+=o.H32*(o.Q*1000); sxx+=o.H32*o.H32; });
+    const S=sxy/sxx, cfFit=S/(1.705*B*1000);
+    cc.strokeStyle='#0284c7'; cc.lineWidth=2;
+    cc.beginPath(); cc.moveTo(X(0),Y(0)); cc.lineTo(X(XMAX),Y(Math.min(YMAX,S*XMAX))); cc.stroke();
+    const cfAvg=obs.reduce((s,o)=>s+o.cf,0)/obs.length;
+    document.getElementById('fitBox').innerHTML='Graphical (slope): <b>C<sub>f</sub> = '+cfFit.toFixed(3)+
+      '</b> &nbsp;·&nbsp; by calculation (mean of column): <b>C<sub>f</sub> = '+cfAvg.toFixed(3)+'</b>';
+  } else document.getElementById('fitBox').innerHTML='Record at least two observations to fit the flume coefficient.';
+  obs.forEach(o=>{
+    cc.fillStyle='#0284c7';
+    cc.beginPath(); cc.arc(X(o.H32),Y(o.Q*1000),4.5,0,7); cc.fill();
+    cc.strokeStyle='#fff'; cc.lineWidth=1.2; cc.stroke();
+  });
+  cc.textAlign='left';
+}
+drawChart();
+refresh();
 </script>
 </body>
 </html>
