@@ -6,7 +6,7 @@
 <meta name="description" content="Prototype dashboard linking a SWAT+ agricultural river basin model to maps, streamflow, crop yields, water stress and irrigation scenarios.">
 <title>KrishiJal-AI pilot basin dashboard</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <header>
@@ -26,46 +26,42 @@
 </div>
 <main>
   <p id="note"></p>
+  <div class="split wide">
+    <div class="card"><div class="head"><h2 id="mapT"></h2><div class="ctl">
+      <label>Show <select id="var"></select></label><label>Period <select id="month"></select></label></div></div>
+      <div class="ctl"><button id="loc" class="main" type="button" hidden>My location</button><label id="fade" hidden>Model layer strength <input type="range" id="op" min="0" max="100" value="75"></label><span id="locMsg" role="status"></span></div>
+      <div id="mapbox" class="map base"></div><div id="mapL" class="ramp"></div><p class="hint" id="mapH"></p></div>
+    <div class="card" id="place"></div>
+  </div>
   <section data-v="map">
-    <div class="kpis" id="kpis"></div>
-    <div class="split wide">
-      <div class="card"><div class="head"><h2 id="mapT"></h2><div class="ctl">
-        <label>Show <select id="var"></select></label><label>Period <select id="month"></select></label></div></div>
-        <div class="ctl"><button id="loc" class="main" type="button" hidden>My location</button><label id="fade" hidden>Model layer strength <input type="range" id="op" min="0" max="100" value="55"></label><span id="locMsg" role="status"></span></div>
-        <div id="mapbox" class="map base"></div><div id="mapL" class="ramp"></div></div>
-      <div><div class="card" id="place"></div>
-      <div class="card"><h2 id="wbT"></h2><div id="wbL" class="legend"></div><div id="wb"></div>
-        <p class="hint" id="wbH"></p><button id="clear" class="plain" hidden>Show whole basin</button></div></div>
-    </div>
+    <div class="card"><h2 id="wbT"></h2><div id="wbL" class="legend"></div><div id="wb"></div></div>
+    <h2>Whole basin</h2><div class="kpis" id="kpis"></div>
   </section>
   <section data-v="flow">
-    <div class="card"><h2>Monthly flow at the basin outlet (m³/s)</h2><div id="qL" class="legend"></div><div id="q"></div><p class="hint" id="pub" hidden>Only simulated flow is shown here. The observed record was used for the scores below but is not published.</p></div>
+    <div class="card"><h2 id="qT"></h2><div id="qL" class="legend"></div><div id="q"></div><p class="hint" id="pub"></p></div>
     <div class="split">
-      <div class="card"><h2>Average flow by month (m³/s)</h2><div id="qcL" class="legend"></div><div id="qc"></div></div>
-      <div class="card"><h2>Match with observed flow, all months</h2><div class="scroll" id="ver"></div>
+      <div class="card"><h2 id="qcT"></h2><div id="qcL" class="legend"></div><div id="qc"></div></div>
+      <div class="card"><h2>Match with observed flow at the basin outlet, all months</h2><div class="scroll" id="ver"></div>
       <p class="hint">Project target: NSE of at least 0.70 (Objective 1) and R² of at least 0.80. The timing is good, but the model gives too much flow. That is the next calibration task.</p></div>
     </div>
   </section>
   <section data-v="crops">
+    <p id="cropN"></p>
     <div class="split">
-      <div class="card"><h2>Rice yield (t/ha)</h2><div id="yr"></div></div>
-      <div class="card"><h2>Wheat yield (t/ha)</h2><div id="yw"></div></div>
+      <div class="card"><h2 id="yrT"></h2><div id="yr"></div></div>
+      <div class="card"><h2 id="ywT"></h2><div id="yw"></div></div>
     </div>
-    <div class="split">
-      <div class="card"><h2 id="ymT"></h2><div class="ctl"><label>Crop <select id="crop"><option value="wheat">Wheat</option><option value="rice">Rice</option></select></label></div>
-        <div id="ymap" class="map"></div><div id="ymL" class="ramp"></div></div>
-      <div class="card"><h2>Irrigation, average over the basin (mm/year)</h2><div id="ir"></div>
-      <p class="hint">Crop settings are provisional and need checking by the agronomy team. Spring wheat with shortened maturity replaces the original winter wheat, which produced almost no grain.</p></div>
-    </div>
+    <div class="card"><h2 id="irT"></h2><div id="ir"></div>
+    <p class="hint">Crop settings are provisional and need checking by the agronomy team. Spring wheat with shortened maturity replaces the original winter wheat, which produced almost no grain.</p></div>
   </section>
   <section data-v="stress">
-    <div class="card"><h2>Cropland water stress by month</h2><div id="stL" class="legend"></div><div id="st" class="scroll"></div>
-    <p class="hint">Each month's ET/PET ratio on cropland is ranked against the same calendar month in the baseline (2001–2023). Lower rank means drier than usual for that month. Only rainfall is observed; temperature is generated from climate averages.</p></div>
+    <div class="card"><h2 id="stT"></h2><div id="stL" class="legend"></div><div id="st" class="scroll"></div>
+    <p class="hint">Select a month in this grid to see it on the map. Each month's ET/PET ratio is ranked against the same calendar month in the baseline (2001–2023). Lower rank means drier than usual for that month. Only rainfall is observed; temperature is generated from climate averages.</p></div>
   </section>
   <section data-v="scen">
     <div class="split">
-      <div class="card"><h2>Wheat yield (t/ha)</h2><div id="s1"></div></div>
-      <div class="card"><h2>Rice yield (t/ha)</h2><div id="s2"></div></div>
+      <div class="card"><h2 id="s1T"></h2><div id="s1"></div></div>
+      <div class="card"><h2 id="s2T"></h2><div id="s2"></div></div>
     </div>
     <div class="card"><h2 id="sT"></h2><div id="s3" class="scroll"></div>
     <p class="hint">All scenarios use the same uncalibrated model, so compare directions rather than exact amounts.</p></div>
@@ -75,8 +71,8 @@
 </main>
 <div id="tip" role="status" hidden></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="data.js?v=4"></script>
-<script src="basemap.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="data.js?v=6"></script>
+<script src="basemap.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
