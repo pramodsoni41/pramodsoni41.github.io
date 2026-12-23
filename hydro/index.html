@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hydro Tools</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Field tools for hydrology and hydraulics. Delineate a watershed from any river point.">
+<meta name="theme-color" content="#0b4a56">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hydro Tools">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="home">
+  <header class="hero">
+    <svg id="heroMap" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+    <div class="heroText"><h1>Hydro Tools</h1><p id="heroNote"></p></div>
+  </header>
+  <section class="pad">
+    <h2>Tools</h2>
+    <div id="tools"></div>
+    <h2 id="savedHead" hidden>Saved basins</h2>
+    <ul id="savedList"></ul>
+    <p class="fine" id="installHint" hidden></p>
+  </section>
+</main>
+<div id="stage" hidden></div>
+<script src="vendor/leaflet.js"></script>
+<script src="tools/watershed/ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

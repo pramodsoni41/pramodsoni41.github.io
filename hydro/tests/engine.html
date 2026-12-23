@@ -1,0 +1,43 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Engine tests</title><pre id="out"></pre>
+<script src="../tools/watershed/engine.js"></script>
+<script>
+{
+  const log = [], ok = (name, pass, got) => log.push((pass ? 'PASS ' : 'FAIL ') + name + ' (' + got + ')');
+  // Valley draining south between two ridges at x=20 and x=80, headwater divide at y=10
+  const make = (f) => { const w = 101, h = 101, z = new Float32Array(w * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) z[y * w + x] = f(x, y); return { w, h, z }; };
+  const valley = (x, y) => (x < 20 ? 60 - (20 - x) * 2 : x > 80 ? 60 - (x - 80) * 2 : Math.abs(x - 50) * 2) + (y < 10 ? 200 - (10 - y) * 5 : 200 - (y - 10));
+  const run = (f, ox, oy, sr = 0) => {
+    const { w, h, z } = make(f), cell = new Float64Array(h).fill(1000), r = Hydro.route(z, w, h), acc = Hydro.accumulate(r, w, cell);
+    const o = Hydro.snap(acc, w, h, ox, oy, sr), b = Hydro.basin(r, w, h, cell, o);
+    return { w, h, z, r, acc, o, b, cell };
+  };
+  const a = run(valley, 50, 90);
+  ok('basin area equals accumulation at outlet', Math.abs(a.acc[a.o] - a.b.cells) < 0.5, a.acc[a.o] + ' vs ' + a.b.cells);
+  ok('basin stays between the ridges', a.b.box[0] >= 19 && a.b.box[2] <= 81 && a.b.box[1] >= 9, a.b.box);
+  ok('basin does not touch the grid edge', !Object.values(a.b.edge).some(Boolean), JSON.stringify(a.b.edge));
+  const s = run(valley, 53, 88, 5);
+  ok('snap finds the channel', s.o % s.w === 50, 'x=' + s.o % s.w);
+  const p = run((x, y) => valley(x, y) - (Math.hypot(x - 50, y - 50) < 6 ? 40 : 0), 50, 90);
+  ok('a pit does not cut the basin', Math.abs(p.b.cells - a.b.cells) / a.b.cells < 0.01, p.b.cells + ' vs ' + a.b.cells);
+  const d = run((x, y) => valley(x, y) + (y === 60 && x > 25 && x < 75 ? 15 : 0), 50, 90);
+  ok('an embankment does not cut the basin', Math.abs(d.b.cells - a.b.cells) / a.b.cells < 0.02, d.b.cells + ' vs ' + a.b.cells);
+  let bad = 0; const pos = new Int32Array(a.z.length); a.r.order.forEach((i, k) => pos[i] = k);
+  a.r.down.forEach((t, i) => { if (t >= 0 && pos[t] >= pos[i]) bad++; });
+  ok('no flow loops', bad === 0 && new Set(a.r.order).size === a.z.length, bad);
+  const ring = Hydro.outline(a.b.mask, a.w, a.h); let A = 0;
+  for (let i = 1; i < ring.length; i++) A += ring[i - 1][0] * ring[i][1] - ring[i][0] * ring[i - 1][1];
+  ok('outline encloses the basin area', Math.abs(Math.abs(A / 2) - a.b.cells) < 1, Math.abs(A / 2) + ' vs ' + a.b.cells);
+  const m = new Uint8Array(16); m[0] = m[5] = 1;
+  ok('outline follows diagonal cells', Hydro.outline(m, 4, 4).length === 9, Hydro.outline(m, 4, 4).length);
+  // Hand-built Y network: two order-1 heads join into order 2
+  const w = 5, down = new Int32Array(25).fill(-1); down[0] = 6; down[4] = 8; down[6] = 12; down[8] = 12; down[12] = 17; down[17] = 22;
+  const order = Int32Array.from([22, 17, 12, 6, 8, 0, 4, ...[...Array(25).keys()].filter(i => ![22, 17, 12, 6, 8, 0, 4].includes(i))]);
+  const mask = new Uint8Array(25); [22, 17, 12, 6, 8, 0, 4].forEach(i => mask[i] = 1);
+  const q = Hydro.streams({ down, order }, w, new Float32Array(25).fill(1), mask, 22, 0.5);
+  ok('Strahler order at a confluence', q.length === 3 && q.map(t => t.order).sort().join() === '1,1,2', q.map(t => t.order));
+  const k = make(valley), clean = k.z.slice(); k.z[50 * 101 + 50] = -900; k.z[40 * 101 + 45] = 2800;
+  const nfix = Hydro.despike(k.z, 101, 101); let worst = 0; k.z.forEach((v, i) => worst = Math.max(worst, Math.abs(v - clean[i])));
+  ok('spikes are repaired and real terrain kept', nfix === 2 && worst < 10, nfix + ' fixed, max change ' + worst);
+  document.getElementById('out').textContent = log.join('\n');
+}
+</script>
