@@ -337,16 +337,17 @@ const flT=mottled(1024,1024,'#8f8f86',['rgba(55,55,48,.05)','rgba(205,203,190,.0
 // room: white wall with green window panes, wooden door, cabinet, notice board
 const wallZ=-8.2,wood=M(0x6b3f22,.6);add(new T.PlaneGeometry(260,90),M(0xe9e8e4,.95),-10,45+FY,wallZ);{const s=add(new T.PlaneGeometry(260,7),new T.MeshStandardMaterial({color:0xb79c86,transparent:true,opacity:.35,roughness:1}),-10,FY+5,wallZ+.03);s.castShadow=false;}
 [-28,14].forEach(x=>{box(19,26,.8,wood,x,31,wallZ+.2);box(21,1,2,cemB,x,17.6,wallZ+.8);[-4.4,4.4].forEach(d=>[-8,0,8].forEach(e=>box(6.6,6.4,.3,M(0x17701f,.35,0,{emissive:0x18a828,emissiveIntensity:.22}),x+d,31+e,wallZ+.6)));box(.5,25,.4,dark,x,31,wallZ+.7);});
-box(9,13,.4,M(0xa9865f,.8),-6,34,wallZ+.3);
+box(15.6,7.6,.4,M(0x6b3f22,.6),-6.5,27,wallZ+.3);add(new T.PlaneGeometry(14.8,6.8),M(0xffffff,.5,0,{map:tex(1184,544,g=>{g.fillStyle='#f7f8f8';g.fillRect(0,0,1184,544);g.fillStyle='#1c3f94';g.textAlign='center';g.font='700 128px Georgia,serif';g.fillText('STANDING',592,230);g.fillText('WAVE FLUME',592,400);})}),-6.5,27,wallZ+.53);
 box(13,30,11,M(0x7fb5a8,.45),50,FY+15.5,-1);box(.2,30,.2,dark,46.5,FY+15.5,4.6);box(.5,5,.5,steel,45,FY+19,4.8);
 box(17,41,1,wood,-73,FY+20.5,wallZ+.4);[-77,-69].forEach(x=>[10,30].forEach(y=>box(6,14,.4,M(0x5b341b,.6),x,FY+y,wallZ+1)));
 box(13,7,11,M(0x5a2c35,.6),34,FY+3.5,30);box(9,9,9,M(0x5a2c35,.6),45,FY+4.5,22);
+const mar=M(0x5c1a25,.7);
 // cement walls: inside follows the channel, outside runs parallel to it
 const inn=X=>window.widAt(X)*10,out=X=>{let m=0;for(let d=-9.9;d<=9.91;d+=.1)m=Math.max(m,inn(X+d)+Math.sqrt(Math.max(0,4-(d/5)**2)));return m;};
 const Xs=[];for(let X=-155;X<=-5;X+=10)Xs.push(X);for(let i=60;i>=0;i--)Xs.push(15-15*Math.sin(i/60*Math.PI/2));for(let X=5;X<=13;X+=.2)Xs.push(X);Xs.push(20);for(let X=25;X<=110;X+=5)Xs.push(X);for(let i=0;i<=60;i++)Xs.push(115+15*Math.sin(i/60*Math.PI/2));for(let X=117;X<=125;X+=.2)Xs.push(X);for(let X=140;X<=260;X+=10)Xs.push(X);Xs.sort((a,b)=>a-b);for(let i=Xs.length-1;i>0;i--)if(Xs[i]-Xs[i-1]<.004)Xs.splice(i,1);
-const wall=(sg,top,outer)=>{const s=new T.Shape();s.moveTo(ux(-155),sg*inn(-155));Xs.forEach(X=>s.lineTo(ux(X),sg*inn(X)));[...Xs].reverse().forEach(X=>s.lineTo(ux(X),sg*outer(X)));const h=add(new T.ExtrudeGeometry(s,{depth:top-FY,bevelEnabled:false}),cem,0,top,0);h.rotation.x=Math.PI/2;return h;};
-wall(1,WT,out);wall(-1,WT,out);wall(-1,WT-2,()=>-wallZ);box(83.4,WT-FY,.8,cem,ux(52.5),(WT+FY)/2,-7.7);
-box(2,WT-FY,13,cem,ux(-160),(WT+FY)/2,0);[-1,1].forEach(s=>{const p=box(1.5,WT-FY-.4,3,cem,ux(-101),(WT+FY)/2-.2,s*3.1);cyl(.75,WT-FY-.4,cem,ux(-101),(WT+FY)/2-.2,s*1.6);});
+const wall=(sg,top,outer,cap=mar)=>{const s=new T.Shape();s.moveTo(ux(-155),sg*inn(-155));Xs.forEach(X=>s.lineTo(ux(X),sg*inn(X)));[...Xs].reverse().forEach(X=>s.lineTo(ux(X),sg*outer(X)));const h=add(new T.ExtrudeGeometry(s,{depth:top-FY,bevelEnabled:false}),[cap,cem],0,top,0);h.rotation.x=Math.PI/2;return h;};
+wall(1,WT,out);wall(-1,WT,out);wall(-1,WT-2,()=>-wallZ,cem);{const p=[],q=[];Xs.forEach((X,i)=>{const z=out(X)+.03;p.push(ux(X),FY,z,ux(X),WT,z);if(i)q.push(2*i-2,2*i,2*i-1,2*i,2*i+1,2*i-1);});const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(p),3));g.setIndex(q);g.computeVertexNormals();const m=mar.clone();m.side=T.DoubleSide;add(g,m,0,0,0);}box(83.4,WT-FY,.8,cem,ux(52.5),(WT+FY)/2,-7.7);
+box(2,WT-FY,13,cem,ux(-160),(WT+FY)/2,0);box(2.1,.12,13.1,mar,ux(-160),WT+.03,0);box(2.1,WT-FY,.12,mar,ux(-160),(WT+FY)/2,6.5);[1,-1].forEach(s=>box(2.1,.12,3.7,mar,ux(264),WT+.03,s*4.7));box(2.1,WT-FY,.12,mar,ux(264),(WT+FY)/2,6.52);[-1,1].forEach(s=>{const p=box(1.5,WT-FY-.4,3,cem,ux(-101),(WT+FY)/2-.2,s*3.1);cyl(.75,WT-FY-.4,cem,ux(-101),(WT+FY)/2-.2,s*1.6);});
 [-1,1].forEach(s=>box(2,WT-FY,3.6,cem,ux(264),(WT+FY)/2,s*4.7));
 {const p=[],q=[];Xs.concat(262).forEach((X,i)=>{const w=inn(Math.min(X,260))+.15,y=window.bedAt(X)*20;p.push(ux(X),y,-w,ux(X),y,w);if(i)q.push(2*i-2,2*i,2*i-1,2*i,2*i+1,2*i-1);});const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(p),3));g.setIndex(q);g.computeVertexNormals();bedM.side=T.DoubleSide;add(g,bedM,0,0,0);}
 // end gate: yellow plate in a steel angle frame, and the floor drain
@@ -354,7 +355,7 @@ const yel=M(0xd39c14,.5),gate=new T.Group();sc.add(gate);box(.3,5.4,5.9,yel,ux(2
 [-1,1].forEach(s=>box(.5,5,.5,dark,ux(264),WT+2.4,s*4));[.55,-.55].forEach(d=>box(.25,.8,9.4,dark,ux(263)+d,WT+4.6,0));
 box(5,.06,12,M(0x1b1d1b,.9),ux(282),FY+.04,1);for(let i=0;i<3;i++){box(5.4,.25,11,cemB,ux(282),FY+.05,13+i*11.3);cyl(.9,.05,dark,ux(282),FY+.2,13+i*11.3);}
 // side well with vernier pointer gauge
-const WX=ux(-42),WZ=9;[[0,2.1,6,1.2],[0,-1.9,6,1.0]].forEach(p=>box(p[2],WT-FY,p[3],cem,WX,(WT+FY)/2,WZ+p[1]+.1));[-1,1].forEach(s=>box(2,WT-FY,3,cem,WX+s*2,(WT+FY)/2,WZ+.1));box(2.1,.3,3.1,bedM,WX,.1,WZ+.1);
+const WX=ux(-42),WZ=9;[[0,2.1,6,1.2],[0,-1.9,6,1.0]].forEach(p=>box(p[2],WT-FY,p[3],mar,WX,(WT+FY)/2,WZ+p[1]+.1));[-1,1].forEach(s=>box(2,WT-FY,3,mar,WX+s*2,(WT+FY)/2,WZ+.1));box(2.1,.3,3.1,bedM,WX,.1,WZ+.1);
 const ww=box(2,1,3,M(0x3d7f8f,.12,0,{transparent:true,opacity:.85}),WX,1,WZ+.1);ww.castShadow=false;
 const blk=M(0x23272a,.45,.4);box(.6,7.5,.5,blk,WX-1.5,WT+3.6,WZ+.1);box(2.2,.5,.5,blk,WX-.7,WT+2.2,WZ+.1);box(2.2,.5,.5,blk,WX-.7,WT+6,WZ+.1);
 const rod=new T.Group();rod.position.set(WX,3,WZ+.1);sc.add(rod);const gm3=M(0x343a3e,.35,.7);cyl(.12,15,gm3,0,7.95,0,{p:rod});{const k=add(new T.ConeGeometry(.12,.5,20),gm3,0,.25,0,{p:rod});k.rotation.x=Math.PI;}add(new T.TorusGeometry(.35,.08,10,28),gm3,0,15.7,0,{p:rod});
@@ -362,7 +363,7 @@ box(.8,8,.06,M(0xffffff,.45,0,{map:tex(80,800,g=>{g.fillStyle='#fbfbf7';g.fillRe
 box(1.7,1.9,.12,brass,WX-.75,WT+4.1,WZ+.36);box(.7,1.8,.05,M(0xf1ead2,.5,0,{map:tex(70,180,g=>{g.fillStyle='#f1ead2';g.fillRect(0,0,70,180);g.fillStyle='#111';for(let k=0;k<=10;k++)g.fillRect(70-(k%5?24:38),170-k*16,38,2);})}),WX-.72,WT+4.1,WZ+.45);cyl(.28,.7,brass,WX-1.5,WT+4.1,WZ+.7,{ax:'z'});
 // supply pipe with valve, along the wall and over the inlet tank
 const pvc=M(0x8b949b,.5),SX=ux(-131),PXx=ux(-170);cyl(.75,60,pvc,PXx-30,FY+.9,-6.9,{ax:'x'});cyl(.75,4,pvc,PXx,FY+.9,-5,{ax:'z'});cyl(.75,17,pvc,PXx,FY+8.9,-3);add(new T.SphereGeometry(.85,20,16),pvc,PXx,FY+.9,-3);add(new T.SphereGeometry(.85,20,16),pvc,PXx,FY+.9,-6.9);
-cyl(1,1.4,M(0x9b2d24,.5),PXx,FY+18,-3);cyl(.16,1.8,steel,PXx,FY+19.6,-3);const vw=wheelAt(PXx,FY+20.6,-3,1.1,{flat:true});add(new T.TubeGeometry(new T.CatmullRomCurve3([[PXx,16.6,-3],[PXx-.4,17.4,-2.8],[SX+2.6,17.5,-1.4],[SX+.7,17.3,-.4],[SX,16.2,0],[SX,14.6,0]].map(p=>new T.Vector3(...p))),50,.78,18),pvc,0,0,0);cyl(.92,.8,pvc,SX,14.7,0);
+cyl(1,1.4,M(0x9b2d24,.5),PXx,FY+18,-3);cyl(.16,1.8,steel,PXx,FY+19.6,-3);const vw=new T.Group();vw.position.set(PXx,FY+20.6,-3);vw.rotation.x=Math.PI/2;sc.add(vw);{const y=M(0xe0b31c,.45);const b=cyl(.24,3.4,y,0,0,0,{p:vw,ax:'x'});cyl(.38,.7,y,0,0,0,{p:vw,ax:'z'});}add(new T.TubeGeometry(new T.CatmullRomCurve3([[PXx,16.6,-3],[PXx-.4,17.4,-2.8],[SX+2.6,17.5,-1.4],[SX+.7,17.3,-.4],[SX,16.2,0],[SX,14.6,0]].map(p=>new T.Vector3(...p))),50,.78,18),pvc,0,0,0);cyl(.92,.8,pvc,SX,14.7,0);
 const jet=cyl(1,1,new T.MeshStandardMaterial({color:0xb5dfea,roughness:.05,transparent:true,opacity:.85}),SX,5,0);jet.castShadow=false;
 // galvanised bucket, 18 litres
 const zinc=M(0xaab2b6,.4,.55,{side:T.DoubleSide}),bk=new T.Group();sc.add(bk);const HB=[ux(-90),FY,11.5];bk.position.set(...HB);add(new T.LatheGeometry([[0,.05],[2.3,.05],[3,6.4],[3.12,6.4],[3.12,6.55]].map(p=>new T.Vector2(...p)),44),zinc,0,0,0,{p:bk,act:'bucket'});add(new T.TorusGeometry(3.05,.09,10,44),zinc,0,6.45,0,{p:bk}).rotation.x=Math.PI/2;const hd=add(new T.TorusGeometry(3.05,.06,8,40,Math.PI),dark,0,6.2,0,{p:bk});

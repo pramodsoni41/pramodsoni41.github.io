@@ -91,7 +91,7 @@
     <p>A vertical jet strikes a target and is turned through an angle θ. The force on the target equals the rate of change of momentum of the water in the vertical direction. When the pan is back at its mark, this force balances the added weight.</p>
     <p class="eqn">v = Q/A &nbsp;•&nbsp; F = ρQv(1 − cos θ) = ρAv²(1 − cos θ) &nbsp;•&nbsp; W = mg &nbsp;•&nbsp; slope of W against v²: S = ρA(1 − cos θ)</p>
     <div style="overflow-x:auto"><table class="obs"><thead><tr><th>Target</th><th>Jet turned through θ</th><th>1 − cos θ</th><th>Theoretical slope S (N per m²/s²)</th></tr></thead><tbody><tr><td>Flat plate</td><td>90°</td><td>1.0</td><td>0.0503</td></tr><tr><td>Conical plate</td><td>120°</td><td>1.5</td><td>0.0754</td></tr><tr><td>Hemispherical cup</td><td>180°</td><td>2.0</td><td>0.1005</td></tr></tbody></table></div>
-    <p style="margin-top:8px"><strong>Apparatus:</strong> hydraulics bench with collecting tank; impact of jet unit with clear cylinder, nozzle of 8 mm diameter, three targets, spring-supported weight pan and level gauge; weights; stopwatch.</p>
+    <p style="margin-top:8px"><strong>Apparatus:</strong> hydraulics bench with built-in collecting tank and sight scale; impact of jet unit with clear cylinder on a base plate with adjustable feet, nozzle of 8 mm diameter, three targets, spring-supported weight pan and level gauge; weights; stopwatch.</p>
   </section>
 
   <section class="card noprint">
@@ -102,7 +102,7 @@
           <canvas id="gl" aria-label="3D view of the impact of jet apparatus"></canvas>
           <div class="nogl" id="nogl">The 3D view could not load. The instruments and controls below still work, so you can complete the experiment.</div>
           <div class="views" id="views">
-            <button data-v="all" class="on">Whole apparatus</button><button data-v="unit">Jet unit</button><button data-v="jet">Jet and target</button><button data-v="pan">Weight pan</button><button data-v="tank">Tank</button>
+            <button data-v="all" class="on">Whole apparatus</button><button data-v="unit">Jet unit</button><button data-v="jet">Jet and target</button><button data-v="pan">Weight pan</button><button data-v="tank">Tank scale</button>
             <button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button>
           </div>
           <div class="stagebar"><span id="flowTxt"></span><span id="clockTxt"></span></div>
@@ -121,7 +121,7 @@
             <label class="sl" for="valve">Flow valve: <span id="vv"></span>% open</label><input type="range" id="valve" min="0" max="100" step="0.1" value="0">
             <div class="row" id="fine" style="gap:4px;margin-top:4px"><button class="b g" data-d="-1">−1</button><button class="b g" data-d="-0.1">−0.1</button><button class="b g" data-d="0.1">+0.1</button><button class="b g" data-d="1">+1</button></div>
           </div>
-          <div class="panel"><h3>Collecting tank and stopwatch</h3>
+          <div class="panel"><h3>Bench tank and stopwatch</h3>
             <div class="lcd" id="lcd">00:00.0</div>
             <div class="row"><button class="b g" id="dumpBtn">Tank drain: OPEN</button><button class="b" id="swBtn">Start watch</button><button class="b g" id="spdBtn">Time ×1</button></div>
             <p class="hint">Collect at least 10 litres. The tank holds 40 L.</p>
@@ -150,7 +150,7 @@
     <div class="strip">
       <div class="panel"><h3>Pan and level gauge, magnified</h3><canvas id="cPan" width="300" height="300"></canvas><p class="hint">Balanced when the bottom of the pan is level with the red pointer. Each mark is 1 mm.</p></div>
       <div class="panel"><h3>Jet and target, cut open</h3><canvas id="cJet" width="300" height="300"></canvas><p class="hint" id="jetHint"></p></div>
-      <div class="panel"><h3>Collecting tank scale (L)</h3><canvas id="cGlass" width="300" height="300"></canvas><p class="hint">V₁ and V₂ are frozen when you start and stop the watch. Each small mark is 0.1 L.</p></div>
+      <div class="panel"><h3>Bench tank scale (L)</h3><canvas id="cGlass" width="300" height="300"></canvas><p class="hint">V₁ and V₂ are frozen when you start and stop the watch. Each small mark is 0.1 L.</p></div>
     </div>
   </section>
 
@@ -172,7 +172,7 @@
     <details class="qa"><summary>Would the result change if the target were closer to the nozzle?</summary><p>Yes, slightly. The jet would lose less speed before the impact, since v² falls by 2gs over a height s. The measured force would be closer to theory, most clearly at small flows.</p></details>
     <details class="qa"><summary>Why does the cup feel twice the force of the flat plate?</summary><p>The flat plate only stops the upward motion of the water. The cup sends the water back down at almost the same speed, so the change in momentum is doubled. Pelton wheel buckets use the same idea.</p></details>
     <p><strong>Precautions:</strong> level the cylinder so that the jet is vertical; set the mark again after changing the target; let the pan come to rest before timing; stop the pump before you open the cylinder; collect enough water for an accurate discharge.</p>
-    <p class="hint">Simulation basis: target 30 mm above the nozzle, jet slowed by gravity, and friction losses of 2 to 3% of the force on the targets. The 3D unit is drawn 2.5 times larger than the real one.</p>
+    <p class="hint">Simulation basis: target 30 mm above the nozzle, jet slowed by gravity, and friction losses of 2 to 3% of the force on the targets. The unit follows the one on our hydraulics bench. It is drawn 2.5 times larger than the bench, so that the jet is easy to see.</p>
   </section>
 </main>
 <footer class="site-footer"><p>&copy; 2026 Dr. Pramod Soni &nbsp;&bull;&nbsp; Assistant Professor, Civil Engineering, IIT (BHU) Varanasi &nbsp;&bull;&nbsp; <a href="mailto:pramod.civ@iitbhu.ac.in">pramod.civ@iitbhu.ac.in</a></p></footer>
@@ -301,8 +301,8 @@ const steel=M(0xc3c9cd,.28,.95),brass=M(0xc09a4c,.32,.9),grp=M(0x2f6f86,.45),pal
 const glass=new T.MeshStandardMaterial({color:0xdcebef,roughness:.05,transparent:true,opacity:.17,depthWrite:false,side:T.DoubleSide});
 const water=new T.MeshStandardMaterial({color:0x3b9cbd,roughness:.06,metalness:.05,transparent:true,opacity:.62,side:T.DoubleSide});
 const body=new T.MeshStandardMaterial({color:0x4aa6c4,roughness:.1,transparent:true,opacity:.42,depthWrite:false});
-const hot=[];
-const add=(g,m,x,y,z,o={})=>{const h=new T.Mesh(g,m);h.position.set(x,y,z);h.castShadow=m!==glass&&m!==water&&m!==body;h.receiveShadow=true;(o.p||sc).add(h);if(o.act){h.userData.act=o.act;hot.push(h);}return h;};
+const hot=[];let root=sc;
+const add=(g,m,x,y,z,o={})=>{const h=new T.Mesh(g,m);h.position.set(x,y,z);h.castShadow=m!==glass&&m!==water&&m!==body;h.receiveShadow=true;(o.p||root).add(h);if(o.act){h.userData.act=o.act;hot.push(h);}return h;};
 const box=(w,h,d,m,x,y,z,o)=>add(new T.BoxGeometry(w,h,d),m,x,y,z,o);
 const cyl=(r,h,m,x,y,z,o={})=>{const c=add(new T.CylinderGeometry(o.r2??r,r,h,28),m,x,y,z,o);if(o.ax==='x')c.rotation.z=Math.PI/2;if(o.ax==='z')c.rotation.x=Math.PI/2;return c;};
 const tex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t;};
@@ -311,51 +311,76 @@ const panel=M(0x3d6275,.55),clear=new T.MeshStandardMaterial({color:0xe3f0f4,rou
 const hose=(pts,r,m,o)=>add(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p))),60,r,10),m,0,0,0,o);
 const pipeM=new T.MeshStandardMaterial({color:0xdfeff5,roughness:.05,transparent:true,opacity:.34,side:T.DoubleSide,depthWrite:false}),wet=new T.MeshStandardMaterial({color:0x3f9fc0,roughness:.1,transparent:true,opacity:.5,depthWrite:false});
 const ns=h=>{h.castShadow=false;return h;};
-// room
-const tiles=tex(256,256,g=>{g.fillStyle='#a9aca8';g.fillRect(0,0,256,256);g.strokeStyle='#878a87';g.lineWidth=3;g.strokeRect(0,0,256,256);});tiles.wrapS=tiles.wrapT=T.RepeatWrapping;tiles.repeat.set(16,16);
-add(new T.PlaneGeometry(100,100),M(0xffffff,.55,0,{map:tiles}),0,-8.5,0).rotation.x=-Math.PI/2;add(new T.PlaneGeometry(100,40),M(0xd5d8d3,.95),0,11,-9);box(100,5,.1,M(0x8fa7a8,.8),0,-6,-8.95);
-// bench
-box(11.4,.45,5.4,pale,-.6,-.23,.4);box(10.8,7.4,4.9,grp,-.6,-4.2,.4);box(10.4,.4,4.6,dark,-.6,-8.2,.4);
-box(1.2,1.2,.14,pale,-4.6,-2.4,2.92);const psw=box(.4,.6,.16,M(0x15803d,.4,0,{emissive:0x22c55e,emissiveIntensity:0}),-4.6,-2.4,3.05,{act:'pump'});
-add(new T.PlaneGeometry(4.4,.8),M(0xffffff,.6,0,{map:tex(880,160,g=>{g.fillStyle='#eef1ef';g.fillRect(0,0,880,160);g.fillStyle='#1f3f4c';g.font='700 54px Arial';g.fillText('HYDRAULICS BENCH',40,72);g.font='38px Arial';g.fillText('Impact of jet apparatus',40,126);})}),-.6,-1.6,2.87);
-// jet unit, drawn 2.5 times larger: 1 unit = 40 mm. Axis at (AX, y, AZ)
-const PZ=.9,AX=-1.4,AZ=.6,NT=2.05,DY=NT+.75,TOP=5.5,PAN=6.75,spin=(p,m,g=sc,y=0)=>{const h=add(new T.LatheGeometry(p.map(a=>new T.Vector2(a[0],a[1])),56),m,g===sc?AX:0,y,g===sc?AZ:0,{p:g});return h;};
-const two=(c,r,m)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m,side:T.DoubleSide});
-cyl(1.85,.35,dark,AX,.5,AZ);for(let i=0;i<3;i++){const a=i*2.09+.5;cyl(.13,.34,steel,AX+1.6*Math.cos(a),.17,AZ+1.6*Math.sin(a));}
-{const c=ns(add(new T.CylinderGeometry(1.6,1.6,TOP-.65,64,1,true),pipeM,AX,(TOP+.65)/2,AZ));c.renderOrder=4;}[.72,TOP-.05].forEach(y=>{const r=add(new T.TorusGeometry(1.6,.07,12,64),steel,AX,y,AZ);r.rotation.x=Math.PI/2;});
-{const s=new T.Shape();s.absarc(0,0,1.75,0,7);const h=new T.Path();h.absarc(0,0,.14,0,7,true);s.holes.push(h);const p=add(new T.ExtrudeGeometry(s,{depth:.16,bevelEnabled:false,curveSegments:48}),M(0xaeb6bb,.35,.6),AX,TOP,AZ);p.rotation.x=-Math.PI/2;}
-for(let i=0;i<3;i++){const a=i*2.09+1.6;cyl(.05,TOP-.6,steel,AX+1.72*Math.cos(a),(TOP+.6)/2,AZ+1.72*Math.sin(a));add(new T.SphereGeometry(.12,16,12),dark,AX+1.72*Math.cos(a),TOP+.24,AZ+1.72*Math.sin(a));}
-spin([[.3,.67],[.3,1.1],[.13,1.85],[.1,NT],[.13,NT]],brass);cyl(.42,.12,brass,AX,.73,AZ);
+// ---------- the laboratory: cream wall, green window panes, stone floor, blackboard ----------
+const noise=(w,h,base,spots,n)=>tex(w,h,g=>{g.fillStyle=base;g.fillRect(0,0,w,h);for(let i=0;i<n;i++){g.fillStyle=spots[i%spots.length];const r=3+Math.random()*Math.random()*w*.1;g.beginPath();g.ellipse(Math.random()*w,Math.random()*h,r,r*(.3+Math.random()*.7),Math.random()*3,0,Math.PI*2);g.fill();}});
+const WZ=-7,FY=-8.6;sc.background=new T.Color(0xd9d6cc);sc.fog.color.set(0xd9d6cc);
+{const f=noise(1024,1024,'#77776f',['rgba(40,40,36,.07)','rgba(190,186,172,.06)','rgba(95,82,62,.06)'],600);f.wrapS=f.wrapT=T.RepeatWrapping;f.repeat.set(6,4);add(new T.PlaneGeometry(130,80),M(0xc4c4be,.6,0,{map:f}),0,FY,20).rotation.x=-Math.PI/2;for(let i=0;i<6;i++)box(.07,.02,80,M(0x3c3c37,.9),-42+i*15,FY+.01,20);[2,14].forEach(z=>box(130,.02,.07,M(0x3c3c37,.9),0,FY+.01,z));}
+add(new T.PlaneGeometry(130,44),M(0xe6e2d6,.95),0,FY+22,WZ);{const s=add(new T.PlaneGeometry(130,7),M(0xb09a80,1,0,{transparent:true,opacity:.28}),0,FY+3.5,WZ+.02);s.castShadow=false;box(130,.9,.12,M(0x5d5d57,.9),0,FY+.45,WZ+.06);}
+const wood=M(0x5a3820,.6),pane=[0,1].map(i=>{const m=tex(256,160,g=>{g.fillStyle=i?'#12823f':'#1c9a1c';g.fillRect(0,0,256,160);for(let k=0;k<240;k++){g.fillStyle=k%2?'rgba(120,235,70,.16)':'rgba(5,80,12,.16)';g.fillRect(Math.random()*256,Math.random()*160,3+Math.random()*10,10+Math.random()*50);}});return M(0xffffff,.4,0,{map:m,emissive:0xffffff,emissiveMap:m,emissiveIntensity:.5});});
+const win=x=>{box(6.6,13.4,.5,wood,x,6.3,WZ+.1);[-1.55,1.55].forEach((d,s)=>{box(3,12.6,.3,wood,x+d,6.3,WZ+.35);for(let i=0;i<5;i++)box(2.3,1.9,.1,pane[i===1&&!s?1:0],x+d,1.4+i*2.45,WZ+.5);});box(7.6,.4,1.4,M(0xcfcabb,.9),x,-.65,WZ+.7);};
+const board=(x,f)=>{box(13,7,.2,M(0xaeb4b6,.4,.5),x,4.8,WZ+.15);add(new T.PlaneGeometry(12.6,6.6),M(0xffffff,.85,0,{map:tex(1260,660,g=>{g.fillStyle='#21443a';g.fillRect(0,0,1260,660);for(let i=0;i<60;i++){g.fillStyle='rgba(255,255,255,.018)';g.beginPath();g.ellipse(Math.random()*1260,Math.random()*660,120,40,Math.random()*3,0,Math.PI*2);g.fill();}g.strokeStyle=g.fillStyle='rgba(240,244,238,.82)';g.lineWidth=4;g.font='italic 40px "Segoe Print","Comic Sans MS",cursive';f(g);})}),x,4.8,WZ+.27);box(5,.15,.5,M(0xaeb4b6,.4,.5),x,1.3,WZ+.4);};
+// ---------- hydraulics bench: white moulded body, orange top, open tank on the right ----------
+const org=M(0xe2541a,.32),orgD=M(0xc9481a,.4),wht=M(0xebe8df,.55),blk=M(0x1b1e21,.45,.15),rub=M(0x24272a,.7),pvc=M(0x545b62,.45,.05),pvcD=M(0x3d444a,.5,.05),hoseM=M(0x7b6a52,.45),SY=-5.5,SL=.09;
+const bench=main=>{const A=a=>main?{act:a}:{};
+  box(12.1,3.9,.45,wht,-.6,-2.6,3.18);box(12.1,3.9,.45,wht,-.6,-2.6,-2.58);box(.45,3.9,6.2,wht,-6.42,-2.6,.3);box(.45,3.9,6.2,wht,5.22,-2.6,.3);
+  [[11.8,-4.98,5.95],[11.5,-6.25,5.7],[11.1,-7.45,5.4]].forEach(p=>box(p[0],1.24,p[2],wht,-.6,p[1],.3));box(1.1,.7,.1,M(0x3b3a36,.9),1.2,-7.75,3.02);[-5.4,4.2].forEach(x=>[-1.6,2.3].forEach(z=>cyl(.36,.24,rub,x,FY+.36,z,{ax:'z'})));
+  box(12.5,.75,.42,org,-.6,-.27,3.36);box(12.5,.75,.42,org,-.6,-.27,-2.76);box(.42,.75,6.5,org,-6.64,-.27,.3);box(.42,.75,6.5,org,5.44,-.27,.3);
+  box(9.2,.3,3.9,org,-1.9,-.15,1.3);box(9.2,1.2,.15,orgD,-1.9,-.6,-.63);box(9.2,.15,2,orgD,-1.9,-1.2,-1.6);box(9.2,1.2,.1,orgD,-1.9,-.6,-2.38);box(.1,1.2,2,orgD,-6.4,-.6,-1.6);box(.15,1.1,.7,blk,1.9,-.62,-1.0);
+  box(.15,4.1,3.9,orgD,2.68,-2.05,1.3);box(.15,3.2,2,orgD,2.68,-2.85,-1.6);box(2.5,3.9,.1,orgD,3.9,-2,-2.36);box(2.5,3.9,.1,orgD,3.9,-2,2.96);box(.1,3.9,5.4,orgD,5.0,-2,.3);box(2.4,.15,5.4,orgD,3.9,-4.3,.3);
+  box(2.5,4.7,.05,M(0xcac5b6,.7),-4.3,-3.85,3.41);[-5.56,-3.04].forEach(x=>box(.07,4.8,.1,M(0xf5f3ec,.5),x,-3.85,3.43));
+  ns(cyl(.09,3.95,clear,-5.28,-3.72,3.52));box(.52,3.95,.05,M(0xffffff,.5,0,{map:tex(140,1066,g=>{g.fillStyle='#fbfbf8';g.fillRect(0,0,140,1066);g.fillStyle='#111';g.font='600 30px Arial';const u=1066/3.95;for(let i=0;i<=40;i++){const y=1066-(SY+i*SL+5.695)*u;g.fillRect(0,y-1,i%5===0?50:28,i%5===0?4:2);if(i%5===0)g.fillText(i,62,y+10);}})}),-4.9,-3.72,3.47);cyl(.14,.3,blk,-5.28,-5.85,3.5);
+  box(1.05,1.35,.3,M(0xc9c7bc,.5),-3.85,-2.45,3.52,A('pump'));box(.85,.72,.06,M(0x30363b,.2),-3.85,-2.52,3.69,A('pump'));add(new T.PlaneGeometry(.3,.24),new T.MeshBasicMaterial({map:tex(100,80,g=>{g.fillStyle='#f4cf1c';g.fillRect(0,0,100,80);g.fillStyle='#111';g.beginPath();g.moveTo(50,10);g.lineTo(88,70);g.lineTo(12,70);g.fill();g.fillStyle='#f4cf1c';g.fillRect(46,30,8,22);g.fillRect(46,57,8,7);})}),-3.62,-1.95,3.68);
+  cyl(.13,.3,steel,-3.8,-4.05,3.55,{ax:'z'});cyl(.3,.2,blk,-3.8,-4.05,3.78,{ax:'z'});for(let i=0;i<3;i++)cyl(.13,.22,blk,-3.8+.24*Math.cos(i*2.09+.5),-4.05+.24*Math.sin(i*2.09+.5),3.78,{ax:'z'});cyl(.13,.05,M(0x3f8fc0,.4),-3.75,-5.55,3.45,{ax:'z'});
+  hose([[-4.2,-3.1,3.6],[-4.45,-4,3.7],[-4.5,-6,3.75],[-4.8,-8,3.8],[-5.6,FY+.08,3.7],[-8,FY+.07,1],[-9.5,FY+.07,-3],[-9.8,-6,WZ+.2],[-9.8,-3,WZ+.2]],.05,rub);
+  add(new T.PlaneGeometry(1.9,.7),M(0xffffff,.45,.1,{map:tex(380,140,g=>{g.fillStyle='#b9bfc4';g.fillRect(0,0,380,140);g.fillStyle='#e2541a';g.fillRect(16,14,110,30);g.fillStyle='#27408f';g.fillRect(140,14,110,30);g.fillStyle='#1b2430';g.font='700 34px Arial';g.fillText('HYDRAULICS',18,86);g.fillText('BENCH',18,122);})}),4.1,-1.35,3.42);
+  cyl(.2,.5,blk,-5.7,-.9,-1.6);};
+bench(true);root=new T.Group();root.position.set(19,0,-2.4);sc.add(root);bench(false);root=sc;box(.9,1.2,.12,M(0xdcd8cc,.7),-9.8,-2.6,WZ+.06);
+const psw=box(.2,.14,.06,M(0x15803d,.4,0,{emissive:0x22c55e,emissiveIntensity:0}),-4.12,-1.95,3.69,{act:'pump'}),sg=ns(cyl(.065,1,M(0x2f93bd,.2),-5.28,SY,3.52));
+const lever=new T.Group();sc.add(lever);cyl(.06,4.4,steel,3.3,-2,1.9,{p:lever,act:'dump'});cyl(.2,.5,blk,3.3,.3,1.9,{p:lever,act:'dump',r2:.14});cyl(.45,.2,blk,3.3,-4.1,1.9,{p:lever});
+const twM=new T.MeshStandardMaterial({color:0x3f8ea6,roughness:.05,transparent:true,opacity:.86}),tw=ns(box(2.25,.06,5.2,twM,3.88,-4,.3)),chn=ns(box(9,.08,1.6,new T.MeshStandardMaterial({color:0x7cc3d6,roughness:.05,transparent:true,opacity:.7}),-1.85,-1.07,-1.55));
+const jm=new T.MeshStandardMaterial({color:0xaadcea,roughness:.05,transparent:true,opacity:.85}),fallS=ns(box(.12,1,1.3,jm,2.8,0,-1.5)),jet=ns(cyl(1,1,jm,0,0,0));
+const wheel=(m,r,w)=>{const g=new T.Group();add(new T.TorusGeometry(r,w,12,32),m,0,0,0,{p:g});for(let i=0;i<8;i++){const a=i*Math.PI/4;add(new T.SphereGeometry(w*1.45,10,8),m,r*Math.cos(a),r*Math.sin(a),0,{p:g});}box(2*r,w*1.3,w,m,0,0,0,{p:g});box(w*1.3,2*r,w,m,0,0,0,{p:g});cyl(w*2,w*2.4,steel,0,0,0,{ax:'z',p:g});return g;};
+const frame3=(x0,x1,h,m)=>{[x0,x1].forEach(x=>{box(.3,h,.24,m,x,h/2+.4,-.25);box(.32,.3,2.9,m,x,.45,.95);[-.3,2.2].forEach(z=>{cyl(.2,.12,rub,x,.06,z);cyl(.07,.25,steel,x,.2,z);});});box(x1-x0+.3,.4,.24,m,(x0+x1)/2,h+.4,-.25);box(x1-x0,.26,.2,m,(x0+x1)/2,2.2,-.25);};
+const loop3=(x,y,z)=>hose([[x,y,z],[x-.7,y+.02,z],[-6.5,y-.15,z+.15],[-7.25,-.9,z],[-7.4,-3,.1],[-7.2,-3.6,-.6],[-7.05,-2,-1.2],[-6.9,.3,-1.5],[-6.2,.75,-1.6],[-5.75,.2,-1.6],[-5.7,-.7,-1.6]],.16,hoseM);
+const benchTick=(t,k,on,q)=>{psw.material.emissiveIntensity=S.pump?1.4:0;lever.position.y+=((S.dump?.5:0)-lever.position.y)*k;const yw=-4.15+S.vol*.085;tw.visible=S.vol>.05;tw.position.y=yw+.01*Math.sin(t*5);const l=Math.max(.02,S.vol*SL);sg.scale.y=l;sg.position.y=SY+l/2;
+  chn.visible=fallS.visible=jet.visible=on;if(on){chn.position.y=-1.08+.008*Math.sin(t*9);const h=-1.08-yw;fallS.visible=h>.05;fallS.scale.set(.6+q,h,.5+.5*q);fallS.position.y=yw+h/2;const r=.05+.09*Math.sqrt(q)+.004*Math.sin(t*37),H=JP[1]+1.05;jet.scale.set(r,H,r);jet.position.set(JP[0],-1.05+H/2,JP[2]);}};
+win(-11.5);win(9.5);board(1.6,g=>{g.beginPath();g.moveTo(180,560);g.lineTo(180,250);g.moveTo(215,560);g.lineTo(215,250);g.moveTo(90,225);g.lineTo(305,225);g.moveTo(90,205);g.lineTo(305,205);g.moveTo(170,250);g.quadraticCurveTo(160,238,100,240);g.moveTo(225,250);g.quadraticCurveTo(235,238,295,240);g.moveTo(198,205);g.lineTo(198,90);g.stroke();g.fillText('F = ρ Q u (1 + cos β)',400,190);g.fillText('W = m g',400,300);g.fillText('u² = u₀² − 2 g s',400,410);});
+// jet unit on the orange bench, drawn 2.5 times larger: 1 unit = 40 mm. Axis at (AX, y, AZ)
+const AX=-2,AZ=1.35,NT=2.05,DY=NT+.75,TOP=5.5,PAN=6.75,spin=(p,m,g=sc,y=0)=>add(new T.LatheGeometry(p.map(a=>new T.Vector2(a[0],a[1])),56),m,g===sc?AX:0,y,g===sc?AZ:0,{p:g});
+const two=(c,r,m)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m,side:T.DoubleSide}),bp=M(0x46525a,.45,.15),blkP=M(0x23292e,.35,.1),alu=M(0xc9ced1,.35,.6);
+box(5.2,.2,3.7,bp,AX,.6,AZ);[-2.3,2.3].forEach(x=>[-1.55,1.55].forEach(z=>{cyl(.3,.12,blk,AX+x,.06,AZ+z,{r2:.2});cyl(.09,.5,steel,AX+x,.3,AZ+z);cyl(.12,.07,steel,AX+x,.73,AZ+z);}));box(.7,.02,.3,M(0xd9dcdb,.5),AX-1.8,.71,AZ+1.1);box(.6,.02,.3,M(0xb8412c,.5),AX+1.75,.71,AZ-1.1);
+{const r=add(new T.TorusGeometry(1.66,.09,12,64),blk,AX,.72,AZ);r.rotation.x=Math.PI/2;const c=ns(add(new T.CylinderGeometry(1.5,1.5,TOP-.7,64,1,true),pipeM,AX,(TOP+.7)/2,AZ));c.renderOrder=4;}[.78,TOP-.05].forEach(y=>{const r=add(new T.TorusGeometry(1.5,.05,12,64),steel,AX,y,AZ);r.rotation.x=Math.PI/2;});
+{cyl(2.1,.18,bp,AX,TOP+.09,AZ);cyl(1.45,.16,blkP,AX,TOP-.09,AZ);cyl(.26,.9,blkP,AX,TOP-.55,AZ);}
+for(let i=0;i<3;i++){const a=i*2.09+1.05,x=AX+1.86*Math.cos(a),z=AZ+1.86*Math.sin(a);cyl(.09,TOP-.7,alu,x,(TOP+.7)/2,z);cyl(.2,.2,M(0x8d949a,.35,.7),x,TOP+.28,z);}
+spin([[.17,.7],[.17,1.35],[.25,1.4],[.25,1.62],[.12,NT],[.1,NT]],blkP);cyl(.36,.06,blkP,AX,.73,AZ);
 // moving parts: target, stem, pan
-const mv=new T.Group();mv.position.set(AX,0,AZ);sc.add(mv);cyl(.055,PAN-DY,steel,0,(PAN+DY)/2,0,{p:mv});cyl(.85,.1,M(0xaeb6bb,.3,.7),0,PAN+.05,0,{p:mv});cyl(.16,.2,brass,0,PAN-.12,0,{p:mv});
-const dm=two(0xb9c1c6,.3,.75),defs=[[[0,.09],[.52,.09],[.52,0],[0,0]],[[0,.1],[.2,.08],[.62,-.16],[.6,-.2],[.18,.01],[0,.02]],Array.from({length:15},(_,i)=>{const a=i/14*Math.PI/2;return[.46*Math.sin(a),-.4+.46*Math.cos(a)];})].map(p=>spin(p,dm,mv,DY));
-const gold=M(0xc79a45,.3,.75),wm=[[.62,.34],[.5,.26],[.5,.26],[.4,.2],[.4,.2]].map(([r,h],i)=>{const g=new T.Group();mv.add(g);cyl(r,h-.02,gold,0,h/2,0,{p:g,act:'w'+i});add(new T.CircleGeometry(r*.62,32),M(0xffffff,.5,0,{map:tex(128,128,x=>{x.fillStyle='#f3ead2';x.fillRect(0,0,128,128);x.fillStyle='#3b2c0c';x.font='700 44px Arial';x.textAlign='center';x.fillText([200,100,100,50,50][i],64,80);})}),0,h,0,{p:g}).rotation.x=-Math.PI/2;return{g,h};});
-const coil=(()=>{const p=[];for(let i=0;i<=150;i++){const a=i/150*7*Math.PI*2;p.push(new T.Vector3(.24*Math.cos(a),i/150,.24*Math.sin(a)));}return add(new T.TubeGeometry(new T.CatmullRomCurve3(p),260,.028,8),steel,AX,TOP+.16,AZ);})();
-// weights waiting on the bench
-const wb=wm.map(({h},i)=>{const r=[.62,.5,.5,.4,.4][i];return cyl(r,h-.02,gold,[2,3.2,2.5,3.6,4.2][i],h/2,[1.9,2.1,.7,1,1.8][i],{act:'w'+i});});
+const mv=new T.Group();mv.position.set(AX,0,AZ);sc.add(mv);cyl(.05,PAN-DY+1.7,steel,0,(PAN+DY+1.7)/2,0,{p:mv});cyl(.85,.1,blkP,0,PAN+.05,0,{p:mv});cyl(.2,.2,blkP,0,PAN-.1,0,{p:mv});
+const dm=two(0x2c3338,.4,.15),defs=[[[0,.22],[.2,.22],[.52,.09],[.52,0],[0,0]],[[0,.22],[.2,.2],[.62,-.1],[.6,-.2],[.18,.01],[0,.02]],[[0,.2],[.2,.2],...Array.from({length:15},(_,i)=>{const a=i/14*Math.PI/2;return[.56*Math.sin(a),-.4+.56*Math.cos(a)];}),...Array.from({length:15},(_,i)=>{const a=(1-i/14)*Math.PI/2;return[.46*Math.sin(a),-.4+.46*Math.cos(a)];})]].map(p=>spin(p,dm,mv,DY));
+const wr=[.62,.5,.5,.4,.4],gold=M(0xc79a45,.3,.75),wm=[.34,.26,.26,.2,.2].map((h,i)=>{const g=new T.Group(),r=wr[i];mv.add(g);cyl(r,h-.02,gold,0,h/2,0,{p:g,act:'w'+i});add(new T.RingGeometry(.1,r*.8,32),M(0xffffff,.5,0,{map:tex(128,128,x=>{x.fillStyle='#d9b768';x.fillRect(0,0,128,128);x.fillStyle='#3b2c0c';x.font='700 26px Arial';x.textAlign='center';x.fillText([200,100,100,50,50][i],64,112);})}),0,h,0,{p:g}).rotation.x=-Math.PI/2;return{g,h};});
+const coil=(()=>{const p=[];for(let i=0;i<=150;i++){const a=i/150*6*Math.PI*2;p.push(new T.Vector3(.3*Math.cos(a),i/150,.3*Math.sin(a)));}return add(new T.TubeGeometry(new T.CatmullRomCurve3(p),260,.032,8),steel,AX,TOP+.18,AZ);})();
+const wb=wm.map(({h},i)=>cyl(wr[i],h-.02,gold,[1.6,1.35,1.4,2.25,2.25][i],h/2,[2.55,1.35,.2,1.7,.7][i],{act:'w'+i}));
 // level gauge
-cyl(.05,2.1,steel,AX+1.35,TOP+1.2,AZ+.35);const lg=new T.Group();sc.add(lg);cyl(.13,.24,dark,AX+1.35,PAN,AZ+.35,{p:lg});{const b=box(.62,.035,.06,red,AX+1.08,PAN,AZ+.28,{p:lg});b.rotation.y=-.25;}
-// supply with flow valve, and drain to the tank
-hose([[-5.6,-3.6,.6],[-6.2,-2.8,1],[-6.35,-1,1.2],[-6.2,.2,1],[-5.7,.5,.7],[-5.2,.5,AZ]],.2,M(0x4b7f5a,.5));
-cyl(.27,.8,brass,-4.8,.5,AZ,{ax:'x'});cyl(.06,.4,steel,-4.8,.86,AZ);const vw=new T.Group();vw.position.set(-4.8,1.06,AZ);sc.add(vw);add(new T.TorusGeometry(.4,.06,12,32),red,0,0,0,{p:vw}).rotation.x=Math.PI/2;box(.76,.06,.07,red,0,0,0,{p:vw});box(.07,.06,.76,red,0,0,0,{p:vw});cyl(.17,1.4,steel,-3.8,.5,AZ,{ax:'x'});
-hose([[AX+1.75,.5,AZ],[1.6,.48,AZ],[3.6,.42,.2],[5.4,.42,.7],[6.4,.32,.9],[6.6,-.1,.9]],.2,M(0xdce6e9,.35));
-// collecting tank: 0.1 m2 in plan, 400 mm deep for 40 L
-const TB=-5.6,TX=7.3,TZ=.7;box(4.2,.2,2.7,pale,TX,TB-.1,TZ);[[0,1.28,4.2,.08],[0,-1.28,4.2,.08]].forEach(p=>ns(box(p[2],4.5,p[3],glass,TX,TB+2.25,TZ+p[1])));[-2.06,2.06].forEach(d=>ns(box(.08,4.5,2.5,glass,TX+d,TB+2.25,TZ)));[-2.06,2.06].forEach(x=>[-1.28,1.28].forEach(z=>box(.14,7.4,.14,steel,TX+x,TB+.85,TZ+z)));[-1.28,1.28].forEach(z=>box(4.2,.12,.14,steel,TX,TB+4.5,TZ+z));
-box(.62,4.15,.03,M(0xffffff,.5,0,{map:tex(124,830,g=>{g.fillStyle='#fff';g.fillRect(0,0,124,830);g.fillStyle='#111';g.font='600 26px Arial';for(let i=0;i<=40;i++){const y=815-i*20;g.fillRect(0,y,i%5===0?46:26,i%5===0?3:2);if(i%5===0)g.fillText(i,54,y+(i===40?18:9));}})}),TX+1.45,TB+2.05,TZ+1.35);
-const tw=ns(box(4,1,2.45,body,TX,TB,TZ));const lever=new T.Group();lever.position.set(TX-1.7,TB+4.55,TZ+1.2);sc.add(lever);box(.12,1,.12,steel,0,.5,0,{p:lever,act:'dump'});add(new T.SphereGeometry(.17,20,16),red,0,1.05,0,{p:lever,act:'dump'});
-const jet=ns(cyl(1,1,new T.MeshStandardMaterial({color:0x9fd6e8,roughness:.05,transparent:true,opacity:.85}),6.6,0,PZ));
+cyl(.06,2.1,steel,AX+1.05,TOP+1.2,AZ+.45);const lg=new T.Group();sc.add(lg);{const c=cyl(.2,.34,M(0xa9b0b5,.3,.7),AX+1.15,PAN+.02,AZ+.45,{p:lg,ax:'x'});const b=add(new T.ConeGeometry(.06,.3,16),steel,AX+.88,PAN,AZ+.45,{p:lg});b.rotation.z=Math.PI/2;}
+// supply from the bench outlet, and drain below the plate into the bench tank
+cyl(.17,2.5,hoseM,AX-1.6,.36,AZ,{ax:'x'});cyl(.2,.5,blkP,AX,.36,AZ);loop3(AX-2.8,.36,AZ);
+const DX=3.55;hose([[AX+.9,.42,AZ],[AX+1.3,.3,AZ],[.8,.24,AZ+.45],[1.6,.2,AZ-.6],[2.9,.24,AZ-.6],[DX-.1,.2,AZ-.5],[DX,-.15,AZ-.5]],.16,M(0xb9c4c7,.35));
 // water: jet, sheet leaving the target, pool, spray
-const wj=new T.MeshStandardMaterial({color:0xaee0ef,roughness:.05,transparent:true,opacity:.88}),up=ns(cyl(.1,1,wj,AX,NT,AZ)),pool=ns(cyl(1.56,.5,body,AX,.95,AZ));
+const wj=new T.MeshStandardMaterial({color:0xaee0ef,roughness:.05,transparent:true,opacity:.88}),up=ns(cyl(.1,1,wj,AX,NT,AZ)),pool=ns(cyl(1.46,.34,body,AX,.88,AZ)),out=ns(cyl(1,1,wj,DX,0,AZ-.5));
 const shM=new T.MeshStandardMaterial({color:0xa5dbec,roughness:.08,transparent:true,opacity:.42,side:T.DoubleSide,depthWrite:false});
-const sheets=[[.5,0,2.6,0],[.62,-.2,2.3,-1.3],[.4,-.4,.5,-2.2]].map(([r,y,vx,vy])=>{const p=[];if(r===.5)p.push([.08,0]);for(let i=0;i<=26;i++){const t=i/26*.95;p.push([Math.min(1.54,r+vx*t),y+vy*t-2.3*t*t]);}return ns(spin(p.filter(a=>a[1]>-1.65),shM,mv,DY));});
+const sheets=[[.5,0,2.6,0],[.62,-.2,2.3,-1.3],[.44,-.4,.5,-2.2]].map(([r,y,vx,vy])=>{const p=[];if(r===.5)p.push([.08,0]);for(let i=0;i<=26;i++){const t=i/26*.95;p.push([Math.min(1.44,r+vx*t),y+vy*t-2.3*t*t]);}return ns(spin(p.filter(a=>a[1]>-1.75),shM,mv,DY));});
 const spk=(()=>{const n=420,g=new T.BufferGeometry(),p=new Float32Array(n*3);g.setAttribute('position',new T.BufferAttribute(p,3));const m=new T.Points(g,new T.PointsMaterial({color:0xf1fbff,size:.05,transparent:true,opacity:.9,depthWrite:false}));m.frustumCulled=false;m.renderOrder=3;sc.add(m);return{n,m,g,p,d:Array.from({length:n},()=>({x:0,y:-50,z:0,vx:0,vy:0,vz:0,w:Math.random()*1.2}))};})();
-
-const V={all:[[1.1,2,0],24,.2,1.32],unit:[[AX,3.9,AZ],12.5,.25,1.33],jet:[[AX,2.75,AZ],5.2,.2,1.5],pan:[[AX+.1,6.5,AZ],6.2,.25,1.42],tank:[[7,-2.6,.8],11,.35,1.25]};
-const now={t:new T.Vector3(...V.all[0]),r:17,a:.9,p:1.15},goal={t:new T.Vector3(...V.all[0]),r:V.all[1],a:V.all[2],p:V.all[3]};
+const JP=[0,0,0],V={all:[[-.5,1.7,0],25.5,.2,1.33],unit:[[AX+.2,4.2,AZ],13.5,.25,1.33],jet:[[AX,2.75,AZ],5.2,.2,1.5],pan:[[AX+.1,6.7,AZ],6.6,.25,1.38],tank:[[-4.4,-3.7,3.4],7,.1,1.45]},TG=[['Weight pan',AX-1.6,7.3,AZ],['Level gauge',AX+2.2,7,AZ],['Target',AX-1.9,3.1,AZ+1],['Nozzle',AX+1.6,1.8,AZ+1.2],['Weights',2.2,1.1,1.8],['Flow valve',-3.2,-4.7,3.9]];
+const tick=(t,dt,k)=>{const on=S.Q>1e-5;benchTick(t,k,false,0);out.visible=on;if(on){const yw=-4.15+S.vol*.085,r=.06+.08*Math.sqrt(S.Q/.5e-3)+.004*Math.sin(t*37),h=-.15-yw;out.scale.set(r,h,r);out.position.y=yw+h/2;}
+  const yy=S.y/40;mv.position.y=yy;coil.scale.y=PAN-.2+yy-TOP-.18;lg.position.y=S.g/40;defs.forEach((d,i)=>d.visible=i===S.tg);let y=PAN+.1;wm.forEach((q,i)=>{q.g.visible=S.on[i];wb[i].visible=!S.on[i];if(S.on[i]){q.g.position.y=y;y+=q.h;}});
+  const v=S.Q/(Math.PI/4*.000064),rise=Math.min(v*v/19.62*25,DY+yy-NT+.02),hit=on&&v*v/19.62*25>DY+yy-NT;up.visible=on;if(on){up.scale.set(1+.04*Math.sin(t*50),rise,1);up.position.y=NT+rise/2;}
+  sheets.forEach((s,i)=>{s.visible=hit&&i===S.tg;s.rotation.y=t*3;});pool.visible=on;spk.m.visible=on;
+  if(on){const a=[0,-.52,-1.45][S.tg],r0=[.5,.62,.44][S.tg],dy=[0,-.2,-.4][S.tg],U=2+v*.28;spk.d.forEach((d,i)=>{d.w-=dt;if(d.w<=0||d.y<1){d.w=.3+Math.random()*.7;const q=Math.random()*6.283;if(hit){d.x=Math.cos(q)*r0;d.z=Math.sin(q)*r0;d.y=DY+yy+dy;const s=U*(.7+Math.random()*.5);d.vx=Math.cos(q)*Math.cos(a)*s;d.vz=Math.sin(q)*Math.cos(a)*s;d.vy=Math.sin(a)*s+(Math.random()-.4)*.8;}else{d.x=d.z=0;d.y=NT+rise;d.vx=Math.cos(q)*.6;d.vz=Math.sin(q)*.6;d.vy=.2;}}
+      d.vy-=7*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.z+=d.vz*dt;const R1=Math.hypot(d.x,d.z);if(R1>1.42){d.x*=1.42/R1;d.z*=1.42/R1;d.vx=d.vz=0;}spk.p[i*3]=AX+d.x;spk.p[i*3+1]=d.y;spk.p[i*3+2]=AZ+d.z;});spk.g.attributes.position.needsUpdate=true;}};
+const now={t:new T.Vector3(...V.all[0]),r:17,a:.6,p:1.15},goal={t:new T.Vector3(...V.all[0]),r:V.all[1],a:V.all[2],p:V.all[3]};
 const bar=document.getElementById('views');
 const view=window.labView=k=>{const v=V[k];goal.t.set(...v[0]);goal.r=v[1];goal.a=v[2];goal.p=v[3];bar.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===k));};
 bar.onclick=e=>{const b=e.target;if(b.dataset.v)view(b.dataset.v);};
-const zoom=f=>goal.r=Math.max(2,Math.min(24,goal.r*f));document.getElementById('zin').onclick=()=>zoom(.8);document.getElementById('zout').onclick=()=>zoom(1.25);
+const zoom=f=>goal.r=Math.max(2,Math.min(28,goal.r*f));document.getElementById('zin').onclick=()=>zoom(.8);document.getElementById('zout').onclick=()=>zoom(1.25);
 cv.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();zoom(e.deltaY>0?1.1:.9);}},{passive:false});
 const ray=new T.Raycaster(),mp=new T.Vector2();
 const pick=e=>{const b=cv.getBoundingClientRect();mp.set((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2);ray.setFromCamera(mp,cam);const h=ray.intersectObjects(hot)[0];return h&&h.object.userData.act;};
@@ -363,21 +388,14 @@ let dr=null;
 cv.onpointerdown=e=>{dr={x:e.clientX,y:e.clientY,m:0};cv.setPointerCapture(e.pointerId);};
 cv.onpointermove=e=>{if(dr){const dx=e.clientX-dr.x,dy=e.clientY-dr.y;dr.m+=Math.abs(dx)+Math.abs(dy);dr.x=e.clientX;dr.y=e.clientY;goal.a-=dx*.006;goal.p=Math.max(.35,Math.min(1.55,goal.p-dy*.005));}else cv.classList.toggle('hot',!!pick(e));};
 cv.onpointerup=e=>{if(dr&&dr.m<5){const a=pick(e);if(a)window.labAct[a]();}dr=null;};cv.onpointercancel=()=>dr=null;
-const tags=[['Weight pan',-2.9,7.6,.6],['Level gauge',.9,6.9,1],['Target',-3.4,3.2,1.2],['Nozzle',.6,1.8,1.2],['Flow valve',-5,1.9,.7],['Weights',3.2,1,1.8],['Collecting tank',7.6,-6.1,2],['Pump switch',-4.6,-1.5,3]].map(d=>{const e=document.createElement('div');e.className='tag';e.textContent=d[0];stage.appendChild(e);return{e,p:new T.Vector3(d[1],d[2],d[3])};});
-let yy=0;
-let sz='';const tv=new T.Vector3();
+const tags=TG.concat([['Bench switch',-3.4,-1.2,3.8],['Tank scale',-5.6,-6.3,3.6],['Tank drain knob',4.2,1.1,1.9]]).map(d=>{const e=document.createElement('div');e.className='tag';e.textContent=d[0];stage.appendChild(e);return{e,near:d[4],p:new T.Vector3(d[1],d[2],d[3])};});
+let sz='';const tv=new T.Vector3();if(window.onFit)window.onFit(S.f);
 window.render3D=(t,dt)=>{
-  const w=stage.clientWidth,h=stage.clientHeight;if(!w)return;if(sz!==w+'x'+h){sz=w+'x'+h;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1.2?50:38;cam.updateProjectionMatrix();}
+  const w=stage.clientWidth,h=stage.clientHeight;if(!w)return;if(sz!==w+'x'+h){sz=w+'x'+h;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1.2?50:38;if(w/h<1.2)cam.setViewOffset(w,h,0,-h*.17,w,h);else cam.clearViewOffset();cam.updateProjectionMatrix();}
   const k=1-Math.exp(-dt*5);now.t.lerp(goal.t,k);now.r+=(goal.r-now.r)*k;now.a+=(goal.a-now.a)*k;now.p+=(goal.p-now.p)*k;
-  cam.position.set(now.t.x+now.r*Math.sin(now.p)*Math.sin(now.a),now.t.y+now.r*Math.cos(now.p),now.t.z+now.r*Math.sin(now.p)*Math.cos(now.a));cam.lookAt(now.t);
-  psw.material.emissiveIntensity=S.pump?1:0;vw.rotation.y+=(S.valve*.1-vw.rotation.y)*k;lever.rotation.z+=((S.dump?-.7:.35)-lever.rotation.z)*k;
-  yy=S.y/40;mv.position.y=yy;coil.scale.y=PAN-.22+yy-TOP-.16;lg.position.y=S.g/40;defs.forEach((d,i)=>d.visible=i===S.tg);let y=PAN+.1;wm.forEach((q,i)=>{q.g.visible=S.on[i];wb[i].visible=!S.on[i];if(S.on[i]){q.g.position.y=y;y+=q.h;}});
-  const on=S.Q>1e-5,v=S.Q/(Math.PI/4*.000064),rise=Math.min(v*v/19.62*25,DY+yy-NT+.02),hit=on&&v*v/19.62*25>DY+yy-NT;up.visible=on;if(on){up.scale.set(1+.04*Math.sin(t*50),rise,1);up.position.y=NT+rise/2;}
-  sheets.forEach((s,i)=>{s.visible=hit&&i===S.tg;s.rotation.y=t*3;});pool.visible=on;spk.m.visible=on;
-  if(on){const a=[0,-.52,-1.45][S.tg],r0=[.5,.62,.4][S.tg],dy=[0,-.2,-.4][S.tg],U=2+v*.28;spk.d.forEach((d,i)=>{d.w-=dt;if(d.w<=0||d.y<1){d.w=.3+Math.random()*.7;const q=Math.random()*6.283;if(hit){d.x=Math.cos(q)*r0;d.z=Math.sin(q)*r0;d.y=DY+yy+dy;const s=U*(.7+Math.random()*.5);d.vx=Math.cos(q)*Math.cos(a)*s;d.vz=Math.sin(q)*Math.cos(a)*s;d.vy=Math.sin(a)*s+(Math.random()-.4)*.8;}else{d.x=d.z=0;d.y=NT+rise;d.vx=Math.cos(q)*.6;d.vz=Math.sin(q)*.6;d.vy=.2;}}
-      d.vy-=7*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.z+=d.vz*dt;const R1=Math.hypot(d.x,d.z);if(R1>1.52){d.x*=1.52/R1;d.z*=1.52/R1;d.vx=d.vz=0;}spk.p[i*3]=AX+d.x;spk.p[i*3+1]=d.y;spk.p[i*3+2]=AZ+d.z;});spk.g.attributes.position.needsUpdate=true;}
-  const th=S.vol/10;tw.visible=th>.005;tw.scale.y=Math.max(.01,th);tw.position.y=TB+th/2;jet.visible=on;if(on){const r=.06+.09*Math.sqrt(S.Q/.5e-3)+.004*Math.sin(t*37),h2=-.1-TB-th;jet.scale.set(r,h2,r);jet.position.y=TB+th+h2/2;}
-  const show=now.r>15;tags.forEach(g=>{tv.copy(g.p).project(cam);g.e.style.display=show&&tv.z<1&&Math.abs(tv.x)<.94&&tv.y<.8&&tv.y>-.82?'':'none';g.e.style.left=(tv.x+1)/2*w+'px';g.e.style.top=(1-tv.y)/2*h+'px';});
+  cam.position.set(now.t.x+now.r*Math.sin(now.p)*Math.sin(now.a),now.t.y+now.r*Math.cos(now.p),Math.max(WZ+.6,now.t.z+now.r*Math.sin(now.p)*Math.cos(now.a)));cam.lookAt(now.t);
+  tick(t,dt,k);
+  tags.forEach(g=>{tv.copy(g.p).project(cam);const show=g.near?now.r>8&&now.r<15:now.r>15;g.e.style.display=show&&tv.z<1&&Math.abs(tv.x)<.93&&tv.y<.78&&tv.y>-.82?'':'none';g.e.style.left=(tv.x+1)/2*w+'px';g.e.style.top=(1-tv.y)/2*h+'px';});
   R.render(sc,cam);
 };
 }
