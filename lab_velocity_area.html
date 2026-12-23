@@ -364,10 +364,10 @@ const gw=new T.Group();gw.position.set(XG+.75,6.7,3.2);sc.add(gw);add(new T.Toru
 const TB=FY+.5;[[91,FY+3.4,6.2,20,6.8,1.6],[91,FY+3.4,-6.2,20,6.8,1.6],[100.4,FY+3.4,0,1.8,6.8,14],[82.4,FY+2.8,0,1.6,5.6,11]].forEach(p=>box(p[3],p[4],p[5],plaster,p[0],p[1],p[2]));box(17,.3,11,cement,91,FY+.2,0);const tw=box(16,.8,10.8,body,91.4,FY+.8,0);
 // blue head tank with the dark supply pipe arching over it
 box(11,14.6,7,sky,-16,.6,0);box(11.6,.5,7.6,skyD,-16,8,0);for(let x=-20.5;x<=-11.5;x+=3)box(.3,14,.25,skyD,x,.5,3.6);const hw=box(1,1,1,body,-16,0,0);hw.visible=false;
-const pg=M(0x2d3d38,.35,.25),PY=FY+11.5,mf=(x,r=2)=>{cyl(r,.45,maroon,x,PY,0,{ax:'x'});for(let i=0;i<8;i++)cyl(.14,.8,dark,x,PY+(r-.3)*Math.cos(i*Math.PI/4),(r-.3)*Math.sin(i*Math.PI/4),{ax:'x'});};
+const pg=M(0x2d3d38,.35,.25),PY=FY+11.5,pfl=(x,r=2)=>{cyl(r,.45,maroon,x,PY,0,{ax:'x'});for(let i=0;i<8;i++)cyl(.14,.8,dark,x,PY+(r-.3)*Math.cos(i*Math.PI/4),(r-.3)*Math.sin(i*Math.PI/4),{ax:'x'});};
 hose([[-31,PY,0],[-28.4,PY,0],[-26.6,PY+1.2,0],[-26,PY+3.4,0],[-26,13,0],[-25.3,15.2,0],[-23,16.2,0],[-19.5,16.2,0],[-17.2,15.2,0],[-16.5,13,0],[-16.5,8,0]],1.3,pg);
 // supply line: pump, pipe, venturimeter with maroon flanges, gate valve
-cyl(1.3,12,pg,-71,PY,0,{ax:'x'});{const l=add(new T.LatheGeometry([[1.3,-5],[1.3,-4.4],[.72,-1.6],[.72,-.6],[1.3,4.4],[1.3,5]].map(p=>new T.Vector2(p[0],p[1])),40),pg,-59.6,PY,0);l.rotation.z=-Math.PI/2;}[-65,-64.4,-54.8,-54.2].forEach(x=>mf(x));cyl(1.3,14,pg,-47,PY,0,{ax:'x'});
+cyl(1.3,12,pg,-71,PY,0,{ax:'x'});{const l=add(new T.LatheGeometry([[1.3,-5],[1.3,-4.4],[.72,-1.6],[.72,-.6],[1.3,4.4],[1.3,5]].map(p=>new T.Vector2(p[0],p[1])),40),pg,-59.6,PY,0);l.rotation.z=-Math.PI/2;}[-65,-64.4,-54.8,-54.2].forEach(x=>pfl(x));cyl(1.3,14,pg,-47,PY,0,{ax:'x'});
 [-40.4,-32.8].forEach(x=>cyl(2,.6,pg,x,PY,0,{ax:'x'}));box(5.6,3.4,3.2,pg,-36.6,PY,0);cyl(1.3,2,pg,-39,PY,0,{ax:'x'});cyl(1.3,3,pg,-33,PY,0,{ax:'x'});cyl(.9,2.4,pg,-36.6,PY,2.6,{ax:'z'});cyl(.22,3,steel,-36.6,PY,4.4,{ax:'z'});const vw=wheelAt(-36.6,PY,5.6,1.9);vw.children.forEach(c=>c.material=M(0x43565c,.45,.2));
 hose([[-76.5,PY,0],[-79,PY,0],[-80.4,PY-1.4,0],[-80.6,PY-4,0],[-80.6,FY+4.5,0]],1.3,pg);cyl(2.4,3,pg,-80.6,FY+3.4,0,{ax:'z'});box(9,.9,6,maroon,-80.6,FY+.5,-3);cyl(2,6,M(0x48656c,.45),-80.6,FY+3.2,-5,{ax:'z'});
 box(4.4,11,4.4,plaster,-47.6,FY+5.5,1.6);box(4.4,2.4,4,plaster,-47.6,FY+1.2,4.6);[-70,-29.5].forEach(x=>[-1.4,1.4].forEach(z=>box(.5,PY-FY-1.2,.5,M(0x2c6b34,.5),x,(PY+FY)/2-.6,z)));
