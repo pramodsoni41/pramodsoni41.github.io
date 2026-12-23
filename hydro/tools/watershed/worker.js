@@ -1,6 +1,6 @@
 /* Fetches elevation tiles, runs the engine, and widens the area until the basin fits. */
 importScripts('engine.js');
-const EARTH = 40075016.686, TILE = 256, MAX_TILES = 42, START_Z = 12, MIN_Z = 5;
+const EARTH = 40075016.686, TILE = 256, MAX_TILES = 42, START_Z = 12, MIN_Z = 5, HEAD_KM2 = 1;   // the mapped stream is taken to start where 1 km2 drains
 const URLT = (z, x, y) => `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${x}/${y}.png`;
 const mx = (lon) => (lon + 180) / 360;
 const my = (lat) => { const s = Math.sin(lat * Math.PI / 180); return 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI); };
@@ -126,6 +126,16 @@ async function delineate({ lat, lon, snapM, plains }) {
   const hyps = Array.from({ length: 41 }, (_, q) => Math.round(vals[Math.min(k - 1, Math.floor((1 - q / 40) * (k - 1)))] * 10) / 10);
   const ring = Hydro.simplify(Hydro.outline(b.mask, w, h), 1).map(p => corner(g, p));
   const path = []; for (let i = b.far; ; i = r.down[i]) { path.push([i % w + 0.5, ((i / w) | 0) + 0.5]); if (i === outlet) break; }
+  // stream profile for the CWC method, starting where the mapped stream would start
+  const cells = []; for (let i = b.far; ; i = r.down[i]) { if (acc[i] >= HEAD_KM2 || cells.length) cells.push(i); if (i === outlet) break; }
+  if (cells.length < 2) { cells.length = 0; for (let i = b.far; ; i = r.down[i]) { cells.push(i); if (i === outlet) break; } }
+  const line = Hydro.simplify(cells.map(i => [i % w + 0.5, ((i / w) | 0) + 0.5]), 1).map(p => corner(g, p)), sL = Math.max(metres(line), 1), kL = sL / Math.max(b.len[cells[0]], 1);
+  const lo = [], hi = []; let z = 1e9; cells.forEach((c, k) => { lo[k] = z = Math.min(z, el[c]); }); z = -1e9; for (let k = cells.length - 1; k >= 0; k--) hi[k] = z = Math.max(z, el[cells[k]]);
+  // equivalent slope of the reports, m per km: sum of Li (Di-1 + Di) / L squared
+  const eqv = (f) => { let q = 0; const z0 = f(cells.length - 1); for (let k = 1; k < cells.length; k++) q += (b.len[cells[k - 1]] - b.len[cells[k]]) * kL * (f(k - 1) + f(k) - 2 * z0); return Math.max(q / sL ** 2 * 1000, 0.01); };
+  const Seq = eqv(k => (lo[k] + hi[k]) / 2);
+  const cx = sx / as, cy = sy / as; let Lc = 0, near = 1e18;
+  for (const i of cells) { const q = (i % w - cx) ** 2 + (((i / w) | 0) - cy) ** 2; if (q < near) { near = q; Lc = b.len[i] * kL; } }
   const L = b.len[b.far], fall = Math.max(0, el[b.far] - el[outlet]);
   const oc = centre(g, outlet);
   const net = network(Math.max(area / 150, 60 * cell[(outlet / w) | 0] ** 2 / 1e6));
@@ -134,7 +144,7 @@ async function delineate({ lat, lon, snapM, plains }) {
       tap: [r5(lon), r5(lat)], outlet: oc, movedM: metres([[lon, lat], oc]), plains: !!plains,
       ring, path: Hydro.simplify(path, 0.6).map(p => corner(g, p)), centroid: corner(g, [sx / as + 0.5, sy / as + 0.5]),
       areaKm2: area, perimeterKm: metres(ring) / 1000, zmin, zmax, zmean: mean, slope: sl / as,
-      pathKm: L / 1000, fallM: fall, hyps, cellM: cell[(outlet / w) | 0], cells: b.cells, fixed: g.fixed, zoom: g.z, mb: bytes / 1e6, net
+      pathKm: L / 1000, fallM: fall, streamKm: sL / 1000, LcKm: Lc / 1000, Seq, hyps, cellM: cell[(outlet / w) | 0], cells: b.cells, fixed: g.fixed, zoom: g.z, mb: bytes / 1e6, net
     }
   });
 }

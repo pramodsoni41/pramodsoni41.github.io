@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Hydro Tools</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Field tools for hydrology and hydraulics. Delineate a watershed from any river point.">
+<meta name="description" content="Field tools for hydrology and hydraulics. Watersheds, design rainfall, floods, channel flow and river outlook.">
 <meta name="theme-color" content="#0b4a56">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Hydro Tools">
@@ -29,9 +29,14 @@
     <p class="fine" id="installHint" hidden></p>
   </section>
 </main>
+<main id="page" hidden></main>
 <div id="stage" hidden></div>
 <script src="vendor/leaflet.js"></script>
 <script src="tools/watershed/ui.js"></script>
+<script src="tools/calc.js"></script>
+<script src="tools/pages.js"></script>
+<script src="tools/cwc/cwc.js"></script>
+<script src="tools/cwc/ui.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

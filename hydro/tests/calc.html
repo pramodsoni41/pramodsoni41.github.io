@@ -1,0 +1,31 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Formula tests</title><pre id="out"></pre>
+<script src="../tools/calc.js"></script>
+<script>
+{
+  const log = [], near = (name, got, want, tol = 0.005) => log.push((Math.abs(got - want) <= tol * Math.abs(want) + 1e-9 ? 'PASS ' : 'FAIL ') + name + ' (' + (+got).toFixed(4) + ' vs ' + want + ')');
+  // hand-worked values
+  near('Manning rectangular b=5 y=2 n=0.015 S=0.001', Calc.manning(5, 0, 2, 0.015, 0.001), 22.616);
+  const c = Calc.channel({ b: 5, z: 0, n: 0.015, S: 0.001, Q: 22.616 });
+  near('normal depth inverts Manning', c.y, 2);
+  near('critical depth, rectangular (q2/g)^(1/3)', c.yc, Math.cbrt((22.616 / 5) ** 2 / 9.81));
+  const t = Calc.channel({ b: 3, z: 1.5, n: 0.025, S: 0.0016, Q: 20 }), A = (3 + 1.5 * t.yc) * t.yc;
+  near('critical depth, trapezoid gives Fr = 1', 20 / A / Math.sqrt(9.81 * A / (3 + 3 * t.yc)), 1);
+  const k = Calc.channel({ b: 3, z: 1.5, n: 0.025, S: t.Sc, Q: 20 }); near('critical slope gives normal = critical depth', k.y, t.yc);
+  near('SCS runoff P=100 CN=80 (S=63.5)', Calc.runoff(100, 80, 0.2), 87.3 ** 2 / 150.8);
+  near('no runoff below initial abstraction', Calc.runoff(12, 80, 0.2), 0);
+  near('CN 80 wet', Calc.wet(80), 90.37); near('CN 80 dry', Calc.dry(80), 63.69);
+  const g = Calc.gumbel([10, 20, 30, 40, 50]); near('Gumbel 100-year factor K=3.1367', (g.at(100) - 30) / g.sd, 3.1367);
+  near('one-third rule, 1 h share of 24 h', Calc.depthFor(100, 1) / Calc.depthFor(100, 24), 0.3467);
+  near('Kirpich L=2000 m S=0.01', Calc.kirpich(2000, 0.01) * 60, 0.0195 * 348.1 * 5.888, 0.01);
+  for (const p of [{ area: 25, CN: 82, P: 150, D: 24, tc: 3 }, { area: 2, CN: 75, P: 80, D: 6, tc: 0.4 }, { area: 900, CN: 70, P: 200, D: 24, tc: 12 }]) {
+    const f = Calc.flood(p), vol = f.q.reduce((a, b) => a + b, 0) * f.dt * 3600;
+    near('hydrograph volume equals runoff, ' + p.area + ' km2', vol, f.volume, 0.001);
+    near('storm total equals rainfall, ' + p.area + ' km2', f.storm.reduce((a, b) => a + b, 0), p.P, 0.001);
+  }
+  // short burst on impervious ground must return the textbook unit peak 0.208 A Q / Tp
+  const u = Calc.flood({ area: 10, CN: 99.99, P: 10, D: 0.133, tc: 1 });
+  near('SCS unit peak 0.208 A Q / Tp', u.peak, 0.208 * 10 * u.runoff / (u.dt / 2 + 0.6), 0.02);
+  const m = Calc.annualMax(['2001-01-01', '2001-01-02', '2002-01-01'], [5, 9, null], 2); near('annual maxima skip short years', m.length === 1 && m[0].max, 9);
+  document.getElementById('out').textContent = log.join('\n');
+}
+</script>

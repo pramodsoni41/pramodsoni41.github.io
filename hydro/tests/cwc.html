@@ -1,0 +1,37 @@
+<!DOCTYPE html><meta charset="utf-8"><title>CWC flood tests</title><pre id="out">Running</pre>
+<script src="../tools/cwc/cwc.js"></script>
+<script>
+(async () => {
+  const [Z, S, G] = await Promise.all(['zones', 'subzones', 'rain'].map(f => fetch('../tools/cwc/' + f + '.json').then(r => r.json()))), log = []; let bad = 0;
+  const ok = (name, pass, note = '') => { log.push((pass ? 'PASS ' : (bad++, 'FAIL ')) + name + (note ? '  ' + note : '')); };
+  // TD may differ by 1 h where the report rounded a borderline value the other way. 1c: the report shows the 1.1 tp case, the tool takes the worse of two durations.
+  // The 3b 100-year formula is not tested: the report's printed answer does not follow from its printed coefficients.
+  // worked example in each report: zone, A, L, Lc, S, 50-year 24 h rain, printed storm duration, printed 50-year peak, [loss used in the example]
+  const EX = [['1a', 414, 52.8, 28, 3.178, 25, 5, 1950.16], ['1b', 361.05, 38.62, 0, 3.01, 29, 5, 2102.97], ['1c', 154.62, 23.35, 0, 2.62, 29.5, 5, 861.73], ['1d', 340.64, 34.94, 0, 3.70, 23, 6, 1157.06], ['1e', 1126, 81.42, 0, 5.14, 25, 12, 2706.19], ['1f', 299.53, 27.03, 0, .048, 34, 24, 338.77],
+    ['1gh', 389.76, 38.29, 18.5, 9.37, 24, 6, 1770.94], ['1gp', 224.29, 29.3, 0, 1.46, 29.5, 15, 522.52], ['2a', 595.7, 75.62, 47.14, 1.701, 35, 24, 1270.38], ['2b', 470, 56.35, 31.4, 2.02, 22.5, 13, 1094.81], ['3a', 136.36, 33.5, 0, 3.26, 32, 16, 1032.28], ['3b', 285, 34.45, 14.75, 2.48, 21, 3, 1347.39], ['3c', 223.77, 33.6, 19.32, 2.69, 28, 5, 1611.94],
+    ['3d', 194, 39.36, 15.13, 4.36, 32, 8, 1086.50], ['3e', 2227.39, 96.6, 0, 1.54, 18.5, 10, 3035.11], ['3f', 242, 27.7, 11.2, 3.87, 24, 4, 1570.85], ['3g', 325, 31.37, 16.09, 1.09, 32, 6, 2110.51], ['3h', 270.6, 35.4, 13.84, 1.29, 15.5, 5, 951.70], ['3i', 294, 43.47, 22.72, 5.13, 17.5, 7, 836.29], ['4', 785, 52, 24.71, 4.12, 23.5, 7, 2148.99], ['5', 176, 38.48, 20.29, 4.21, 37, 5, 1000.06], ['7', 103.6, 21.32, 11.58, 69.21, 32, 3, 1365.22, .2]];
+  const off = [];
+  for (const [k, A, L, Lc, s, R, D, Q, loss] of EX) {
+    const f = CWC.flood(Z[k], { A, L, Lc, S: s }, R, { loss, TD: k === '1c' ? 5 : 0 }), e = f.peak / Q - 1; off.push(Math.abs(e));
+    ok(k + ' worked example', Math.abs(f.D - D) <= 1 && Math.abs(e) < .05, `peak ${f.peak.toFixed(0)} vs ${Q} (${(e * 100).toFixed(1)}%), TD ${f.D}/${D}, tp ${f.u.tp}, qp ${f.u.qp.toFixed(3)}, W50 ${f.u.W50.toFixed(2)}, TB ${f.u.TB}, ratio ${f.kr.toFixed(3)}, ARF ${f.ka.toFixed(3)}, bend ${f.g.off.toFixed(3)}`);
+    const sum = f.g.q.reduce((a, b) => a + b, 0) * f.dt * .36 / A; if (Math.abs(sum - 1) > .002) ok(k + ' unit hydrograph holds 1 cm', false, sum.toFixed(3));
+  }
+  off.sort((a, b) => a - b); log.push(`     median difference ${(off[11] * 100).toFixed(1)}%, largest ${(off[off.length - 1] * 100).toFixed(1)}%`);
+  // printed answers of the flood formulae
+  const FX = [['1b', { A: 361.05, L: 38.62, S: 3.01 }, 50, 29, 5, 2114.62], ['2b', { A: 470, L: 56.35, Lc: 31.4, S: 2.02 }, 25, 19, 13, 815.18], ['2b', { A: 470, L: 56.35, Lc: 31.4, S: 2.02 }, 100, 26, 13, 1186.82], ['3b', { A: 285, L: 31.39, Lc: 13.68, S: 2.48 }, 50, 21, 3, 1516.85], ['3c', { A: 223.77, L: 33.6, Lc: 19.32, S: 2.69 }, 25, 24, 5, 1313.66], ['3c', { A: 223.77, L: 33.6, Lc: 19.32, S: 2.69 }, 100, 32, 5, 1785.23], ['3h', { A: 270.6, L: 35.4, Lc: 13.84, S: 1.29 }, 25, 15, 5, 937.67], ['3h', { A: 270.6, L: 35.4, Lc: 13.84, S: 1.29 }, 100, 19, 5, 1223.26], ['1gh', { A: 389.76, L: 38.29, S: 9.37 }, 50, 24, 6, 1772.89], ['1c', { A: 154.62, L: 23.35, S: 2.62 }, 25, 15.34 / .59, 5, 747.02], ['4', { A: 785, L: 52, Lc: 24.71, S: 4.12 }, 25, 22, 7, 1929.39]];
+  for (const [k, p, T, R, D, Q] of FX) { const q = CWC.formula(Z[k], p, T, R, D); ok(`${k} flood formula ${T}-year`, Math.abs(q / Q - 1) < .02, `${q.toFixed(0)} vs ${Q}`); }
+  // shape checks over the whole range of basin sizes and slopes
+  let weird = 0, n = 0, why = ''; for (const k in Z) for (const A of [25, 100, 400, 1500, 5000]) for (const s of A > 1000 ? [.3, 2, 10] : [.3, 2, 10, 60]) { const L = 1.6 * A ** .56, p = { A, L, Lc: L * .5, S: s }, a = CWC.flood(Z[k], p, 20), b = CWC.flood(Z[k], p, 26); n++; const sum = a.g.q.reduce((x, y) => x + y, 0) * a.dt * .36 / A; if (!(a.peak > 0 && b.peak > a.peak && a.g.q.every(v => v >= 0 && v <= a.u.Qp * 1.3) && Math.abs(sum - 1) < .003 && a.q.every(Number.isFinite))) { weird++; why += ` ${k}/${A}/${s}:off${a.g.off.toFixed(2)}`; } }
+  ok('steady behaviour for ' + n + ' basin shapes', !weird, why.slice(0, 400));
+  const P = { '1a': [73.456, 25.754], '1b': [77.169, 24.517], '1c': [79.468, 25.292], '1d': [80.865, 24.737], '1e': [76.733, 30.4], '1f': [85.147, 26.275], '1g': [85.042, 23.662], '2a': [90.119, 26.386], '2b': [93.08, 25.79], '3a': [74.37, 22.87], '3b': [76.13, 20.9], '3c': [79.43, 23.143], '3d': [83.35, 20.077], '3e': [76, 19.67], '3f': [79.43, 19.65], '3g': [80.8, 20.417], '4b': [79.458, 13.417], '5b': [75.578, 11.874], '7': [76.47, 32.08] };
+  const miss = Object.entries(P).filter(([k, p]) => CWC.zoneAt(S, ...p) !== k).map(a => a[0]); ok('19 report bridge sites fall in the right subzone', !miss.length, miss.join());
+  ok('no subzone outside India', CWC.zoneAt(S, 0, 51) === null);
+  const st = CWC.rainStats(G, null, 83, 25.3); ok('Varanasi rainfall grid', st[0] > 80 && st[0] < 95, st.map(v => v.toFixed(0)).join('/'));
+  ok('Gumbel factor 100-year', Math.abs((CWC.rain24([0, 10], 100) * 10 / 1.13) / 10 - 3.1367) < .001);
+  ok('map rain passes through entered values', Math.abs(CWC.rainFrom({ 25: 20, 50: 24, 100: 27 }, 50) - 24) < 1e-9 && CWC.rainFrom({ 25: 20, 50: 24 }, 100) > 27);
+  ok('Dickens C=11.5, 100 km2', Math.abs(CWC.dickens(11.5, 100) - 363.66) < .1); ok('Inglis 100 km2', Math.abs(CWC.inglis(100) - 1180.2) < 1);
+  ok('Nawab Jung Bahadur near its original cusec form, 300 km2', Math.abs(CWC.nawazJung(48, 300) / 1781 - 1) < .1);
+  ok('Ryves C=6.8, 1000 km2', Math.abs(CWC.ryves(6.8, 1000) - 680) < .1); ok('Rational C=0.5, 36 mm/h, 1 km2 = 5', CWC.rational(.5, 36, 1) === 5);
+  document.getElementById('out').textContent = (bad ? bad + ' FAILED\n' : 'ALL PASS\n') + log.join('\n');
+})().catch(e => { document.getElementById('out').textContent = 'ERROR ' + e.stack; });
+</script>

@@ -10,7 +10,7 @@ const Watershed = (() => {
   const num = (v, d) => v.toLocaleString('en-IN', { maximumFractionDigits: d, minimumFractionDigits: d });
   const area = (a) => num(a, a < 10 ? 2 : a < 1000 ? 1 : 0) + ' km²';
   const esc = (s) => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-  const api = { area, pending: null };
+  const api = { area, pending: null, current: null };
   let map, base, layers, el, sheet, worker, res = null, name = '', tap = null, slideTimer;
 
   function open(stage) {
@@ -102,7 +102,7 @@ const Watershed = (() => {
   }
   function shape(q) {
     const A = q.areaKm2, Lm = q.pathKm * 1000, S = Lm ? q.fallM / Lm : 0;
-    const out = [['Perimeter', num(q.perimeterKm, 1) + ' km'], ['Longest flow path', num(q.pathKm, 1) + ' km'], ['Fall along flow path', num(q.fallM, 0) + ' m'], ['Flow path slope', num(S * 100, 2) + '%'],
+    const out = [['Perimeter', num(q.perimeterKm, 1) + ' km'], ['Longest flow path', num(q.pathKm, 1) + ' km'], ['Fall along flow path', num(q.fallM, 0) + ' m'], ['Flow path slope', num(S * 100, 2) + '%'], ...(q.Seq ? [['Stream slope (CWC)', num(q.Seq, 2) + ' m/km'], ['Stream length to centroid', num(q.LcKm, 1) + ' km']] : []),
       ['Mean land slope', num(q.slope * 100, 1) + '%'], ['Mean elevation', num(q.zmean, 0) + ' m'], ['Lowest and highest', num(q.zmin, 0) + ' to ' + num(q.zmax, 0) + ' m'],
       ['Hypsometric integral', q.zmax > q.zmin ? num((q.zmean - q.zmin) / (q.zmax - q.zmin), 2) : 'n/a'], ['Form factor', Lm ? num(A / q.pathKm ** 2, 2) : 'n/a'], ['Circularity ratio', num(4 * Math.PI * A / q.perimeterKm ** 2, 2)]];
     if (A <= 200 && S > 0) out.push(['Time of concentration (Kirpich)', num(0.0195 * Lm ** 0.77 * S ** -0.385 / 60, 1) + ' h']);
@@ -115,7 +115,7 @@ const Watershed = (() => {
       <text x="${a - 6}" y="16" text-anchor="end">${num(hi, 0)}</text><text x="${a - 6}" y="${h - b}" text-anchor="end">${num(lo, 0)}</text><text x="${a}" y="${h - 5}">0%</text><text x="${w - 8}" y="${h - 5}" text-anchor="end">100% of area</text></svg>`;
   }
   function show(q, saved) {
-    res = q; tap = [q.tap[1], q.tap[0]]; draw();
+    res = q; api.current = { name, result: q }; tap = [q.tap[1], q.tap[0]]; draw();
     const notes = [];
     if (q.cells < 60) notes.push(['warn', 'This basin is only a few cells wide. The tap probably missed the channel: choose a larger snap distance or tap closer to the river.']);
     const flat = !q.adopted && (q.slope < 0.03 || q.zmean - q.zmin < 40);
@@ -124,7 +124,7 @@ const Watershed = (() => {
     const live = !saved && !q.adopted && worker, lo = Math.log(Math.max(20 * q.cellM ** 2 / 1e6, q.areaKm2 / 3000)), hi = Math.log(q.areaKm2 / 3), at = (Math.log(q.net.minKm2) - lo) / (hi - lo) * 100;
     sheet.innerHTML = `<h2>${name ? esc(name) : 'Basin area'}</h2><div class="big">${area(q.areaKm2).replace(' km²', ' <small>km²</small>')}</div>
       ${notes.map(([c, t]) => `<p class="note ${c}">${t}</p>`).join('')}
-      <div class="row"><button class="btn main" id="wsNew">New outlet</button>${saved ? '' : '<button class="btn" id="wsSave">Save</button>'}</div>
+      <div class="row"><button class="btn main" id="wsNew">New outlet</button>${saved ? '' : '<button class="btn" id="wsSave">Save</button>'}<button class="btn" id="wsFlood">Estimate floods</button></div>
       ${flat && !q.plains && !saved ? '<div class="row"><button class="btn" id="wsPlain">Retry for plains (smoother terrain, 600 m snap)</button></div>' : ''}
       ${q.adopted ? `<p class="note">Boundary from MERIT-Hydro via Global Watersheds (mghydro.com). Stream and elevation figures are not available for it.</p><dl>${rows([['Perimeter', num(q.perimeterKm, 1) + ' km']])}</dl>` : `<dl>${rows(shape(q))}</dl>
       <h3>Streams</h3>${live && hi > lo ? `<label class="f">Show streams draining at least <b id="wsThT"></b><input type="range" id="wsTh" min="0" max="100" value="${at}"></label>` : ''}<dl id="wsNet"></dl>
@@ -134,11 +134,12 @@ const Watershed = (() => {
     if (!q.adopted) netText(); sheet.scrollTop = 0;
     const wide = innerWidth >= 820; setTimeout(() => { map.invalidateSize(); map.fitBounds(flip(q.ring), { paddingTopLeft: [24, 70], paddingBottomRight: [wide ? 440 : 24, 36] }); }, 0);
     const $ = (i) => document.getElementById(i);
+    $('wsFlood').onclick = () => { api.ask = { name, result: res }; location.hash = 'compare'; };
     $('wsNew').onclick = () => { stop(); tap = null; res = null; name = ''; layers.clearLayers(); idle(); };
     if ($('wsSave')) $('wsSave').onclick = () => {
       const n = prompt('Name this basin', `Basin at ${q.outlet[1].toFixed(3)}, ${q.outlet[0].toFixed(3)}`); if (!n) return;
       const ok = Store.put([{ name: n.slice(0, 80), when: Date.now(), result: res }, ...Store.all()]);
-      name = n; $('wsSave').textContent = ok ? 'Saved' : 'Storage full, not saved'; $('wsSave').disabled = ok;
+      name = n; if (ok) api.current = null; $('wsSave').textContent = ok ? 'Saved' : 'Storage full, not saved'; $('wsSave').disabled = ok;
     };
     if ($('wsTh')) $('wsTh').oninput = (e) => {
       const v = Math.exp(lo + e.target.value / 100 * (hi - lo)); $('wsThT').textContent = area(v);
@@ -189,10 +190,10 @@ const Watershed = (() => {
       + pm(`Basin, ${area(q.areaKm2)}`, 'b', `<Polygon><outerBoundaryIs><LinearRing><coordinates>${c(q.ring.slice().reverse())}</coordinates></LinearRing></outerBoundaryIs></Polygon>`) + pm('Outlet', 'b', `<Point><coordinates>${q.outlet.join(',')}</coordinates></Point>`)
       + q.net.reaches.map(r => pm('Stream, order ' + r.order, 's', `<LineString><coordinates>${c(r.line)}</coordinates></LineString>`)).join('') + '</Document></kml>';
   }
-  async function give(ext, type, text) {
-    const file = new File([text], (name || 'watershed').replace(/[^\w-]+/g, '_') + '.' + ext, { type });
+  async function give(ext, type, text, base) {
+    const file = new File([text], (base || name || 'watershed').replace(/[^\w-]+/g, '_') + '.' + ext, { type });
     if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; } }
     const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
   }
-  return Object.assign(api, { open, close });
+  return Object.assign(api, { open, close, give });
 })();

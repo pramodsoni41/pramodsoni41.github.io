@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset="utf-8"><title>CWC bridge sites</title><pre id="out">Running</pre>
+<script>
+/* Delineates CWC example bridge catchments from terrain and compares with the printed area, length and slope. Needs internet. */
+(async () => {
+  const E = [['1a', 25.754, 73.456, 414, 52.8, 28, 3.178], ['1b', 24.517, 77.169, 361.05, 38.62, 0, 3.01], ['1c', 25.292, 79.468, 154.62, 23.35, 0, 2.62], ['1d', 24.737, 80.865, 340.64, 34.94, 0, 3.7], ['1e', 30.4, 76.733, 1126, 81.42, 0, 5.14], ['1gh', 23.6625, 85.0417, 389.76, 38.29, 18.5, 9.37], ['1gp', 23.09, 87.294, 224.29, 29.3, 0, 1.46], ['2a', 26.386, 90.119, 595.7, 75.62, 47.14, 1.701], ['2b', 25.797, 93.08, 470, 56.35, 31.4, 2.02], ['3b', 20.9, 76.133, 285, 34.45, 14.75, 2.48], ['3c', 23.143, 79.43, 223.77, 33.6, 19.32, 2.69], ['3d', 20.077, 83.35, 194, 39.36, 15.13, 4.36], ['3f', 19.65, 79.433, 242, 27.7, 11.2, 3.87], ['3g', 20.417, 80.8, 325, 31.37, 16.09, 1.09], ['4', 13.417, 79.458, 785, 52, 24.71, 4.12], ['5', 11.8736, 75.578, 176, 38.48, 20.29, 4.21], ['7', 32.082, 76.471, 103.6, 21.32, 11.58, 69.21]];
+  const out = document.getElementById('out'), rows = window.rows = [], one = (e, snapM) => new Promise(r => { const w = new Worker('../tools/watershed/worker.js'); w.onmessage = ({ data }) => { if (data.type === 'result' || data.type === 'error') { w.terminate(); r(data.result || { err: data.text }); } }; w.postMessage({ type: 'delineate', lat: e[1], lon: e[2], snapM }); });
+  const list = E.slice(), go = async () => { for (let e; (e = list.shift());) { let best; for (const s of [300, 1000, 2500]) { const q = await one(e, s); if (q.err) continue; if (!best || Math.abs(Math.log(q.areaKm2 / e[3])) < Math.abs(Math.log(best.areaKm2 / e[3]))) best = q; if (Math.abs(best.areaKm2 / e[3] - 1) < .1) break; }
+    rows.push(best ? `${e[0]}  A ${best.areaKm2.toFixed(0)}/${e[3]}  L ${best.streamKm.toFixed(1)} (ridge ${best.pathKm.toFixed(1)})/${e[4]}  Lc ${best.LcKm.toFixed(1)}/${e[5]}  S ${best.Seq.toFixed(2)}/${e[6]}` : e[0] + ' failed'); out.textContent = rows.join('\n'); } };
+  await Promise.all([go(), go(), go()]); out.textContent += '\nDONE';
+})();
+</script>
