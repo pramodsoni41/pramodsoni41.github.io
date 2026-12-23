@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Prototype dashboard linking a SWAT+ agricultural river basin model to maps, streamflow, crop yields, water stress and irrigation scenarios.">
 <title>KrishiJal-AI pilot basin dashboard</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header>
@@ -27,12 +28,14 @@
   <p id="note"></p>
   <section data-v="map">
     <div class="kpis" id="kpis"></div>
-    <div class="split">
+    <div class="split wide">
       <div class="card"><div class="head"><h2 id="mapT"></h2><div class="ctl">
         <label>Show <select id="var"></select></label><label>Period <select id="month"></select></label></div></div>
-        <div id="map" class="map"></div><div id="mapL" class="ramp"></div></div>
+        <div class="ctl"><button id="loc" class="main" type="button" hidden>My location</button><label id="fade" hidden>Model layer strength <input type="range" id="op" min="0" max="100" value="55"></label><span id="locMsg" role="status"></span></div>
+        <div id="mapbox" class="map base"></div><div id="mapL" class="ramp"></div></div>
+      <div><div class="card" id="place"></div>
       <div class="card"><h2 id="wbT"></h2><div id="wbL" class="legend"></div><div id="wb"></div>
-        <p class="hint" id="wbH"></p><button id="clear" class="plain" hidden>Show whole basin</button></div>
+        <p class="hint" id="wbH"></p><button id="clear" class="plain" hidden>Show whole basin</button></div></div>
     </div>
   </section>
   <section data-v="flow">
@@ -71,7 +74,9 @@
   <footer id="foot"></footer>
 </main>
 <div id="tip" role="status" hidden></div>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="data.js?v=4"></script>
+<script src="basemap.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
