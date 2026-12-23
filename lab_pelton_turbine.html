@@ -396,7 +396,7 @@ root=sc;hose([[TX-5*KS,JY*KS,TZ+.05],[TX-3.7,JY*KS+.05,TZ],[-6.2,1,-1.2],[-7.1,.
 // hand-held tachometer on the bench
 const tg=new T.Group();tg.position.set(-3.9,.62,1.5);tg.rotation.set(-.75,.12,0);sc.add(tg);box(1.05,1.6,.42,rub,0,0,0,{p:tg});box(.8,.35,.36,blk,0,.95,0,{p:tg});box(.9,.62,.02,M(0x4a5157,.5),0,.35,.215,{p:tg});for(let i=0;i<3;i++)cyl(.09,.04,i?steel:red,-.26+i*.26,-.3,.22,{ax:'z',p:tg});
 const tc=document.createElement('canvas');tc.width=256;tc.height=128;const tx=tc.getContext('2d'),tt=new T.CanvasTexture(tc);tt.colorSpace=T.SRGBColorSpace;add(new T.PlaneGeometry(.8,.4),new T.MeshBasicMaterial({map:tt}),0,.35,.23,{p:tg});
-const V={all:[[-.9,.6,0],22,.2,1.3],wheel:[[TX,1.85,TZ],5.2,.35,1.38],noz:[[TX-1.8,1.25,TZ],5,-.1,1.25],brake:[[TX,3.6,TZ-1],7.6,-.5,1.35],tank:[[-4.4,-3.7,3.4],7,.1,1.45]};
+const V={all:[[-.9,1.1,0],23,.2,1.32],wheel:[[TX,1.85,TZ],5.2,.35,1.38],noz:[[TX-1.8,1.25,TZ],5,-.1,1.25],brake:[[TX,3.6,TZ-1],7.6,-.5,1.35],tank:[[-4.4,-3.7,3.4],7,.1,1.45]};
 const TG=[['Pelton wheel',TX+.2,.75,.2],['Spear valve',-5.9,1.9,-1.3],['Pressure gauge',-5.4,4.1,-2],['Spring balances',-.5,4.6,-2],['Brake adjusting knob',TX,7,-2.5],['Tachometer',-2.8,.6,2.2]];
 let ln=-1,an=0;const tick=(t,dt,k)=>{const on=S.Q>.02,f=S.spear/100;benchTick(t,k,on,Math.min(1,S.Q/.35));spr.position.x+=(-.3*f-spr.position.x)*k;hwz.rotation.x+=(S.spear*.12-hwz.rotation.x)*k;lift.position.y+=(S.brake*.0025-lift.position.y)*k;
   const vw=S.w<.5?0:S.w/(1+S.w/9);an+=vw*dt;wh.rotation.z=drum.rotation.z=an;blur.material.opacity=Math.min(.3,S.w/600);[S.F1,S.F2].forEach((F,i)=>{ptr[i].position.y=BY+.375+20*1.75/420+Math.min(20,F)*1.75*19/420;});nd.rotation.z=-(Math.PI*.75+Math.min(10,Math.max(0,S.H))/10*Math.PI*1.5);
@@ -420,7 +420,7 @@ cv.onpointerup=e=>{if(dr&&dr.m<5){const a=pick(e);if(a)window.labAct[a]();}dr=nu
 const tags=TG.concat([['Bench switch',-3.4,-1.2,3.8],['Tank scale',-5.6,-6.3,3.6],['Tank drain knob',4.2,1.1,1.9]]).map(d=>{const e=document.createElement('div');e.className='tag';e.textContent=d[0];stage.appendChild(e);return{e,near:d[4],p:new T.Vector3(d[1],d[2],d[3])};});
 let sz='';const tv=new T.Vector3();if(window.onFit)window.onFit(S.f);
 window.render3D=(t,dt)=>{
-  const w=stage.clientWidth,h=stage.clientHeight;if(!w)return;if(sz!==w+'x'+h){sz=w+'x'+h;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1.2?50:38;cam.updateProjectionMatrix();}
+  const w=stage.clientWidth,h=stage.clientHeight;if(!w)return;if(sz!==w+'x'+h){sz=w+'x'+h;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1.2?50:38;if(w/h<1.2)cam.setViewOffset(w,h,0,-h*.17,w,h);else cam.clearViewOffset();cam.updateProjectionMatrix();}
   const k=1-Math.exp(-dt*5);now.t.lerp(goal.t,k);now.r+=(goal.r-now.r)*k;now.a+=(goal.a-now.a)*k;now.p+=(goal.p-now.p)*k;
   cam.position.set(now.t.x+now.r*Math.sin(now.p)*Math.sin(now.a),now.t.y+now.r*Math.cos(now.p),Math.max(WZ+.6,now.t.z+now.r*Math.sin(now.p)*Math.cos(now.a)));cam.lookAt(now.t);
   tick(t,dt,k);

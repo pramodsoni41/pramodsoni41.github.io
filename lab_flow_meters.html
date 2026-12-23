@@ -406,7 +406,7 @@ hose([[BX+1.55,MZ+4.6,BZ+.06],[.05,6.8,.05],[.05,5.8,.05]],.04,rub);cyl(.13,1.2,
 // moving specks in the clear pipes
 const path=[...vp.map(([x,r])=>[x,PY,r]),...B1.map(p=>[...p,rp]),[xr,RY,.19],[xr,RY+RH,.24],...[...B2].reverse().map(p=>[...p,rp]),[XO+.3,yt,rp],[XO,yt,ro],[XO-.35,yt,ro],[XO-.9,yt,rp],[-4.1,yt,rp]],cum=[0];for(let i=1;i<path.length;i++)cum.push(cum[i-1]+Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]));const PL=cum[cum.length-1];
 const spk=(()=>{const n=260,g=new T.BufferGeometry(),p=new Float32Array(n*3);g.setAttribute('position',new T.BufferAttribute(p,3));const m=new T.Points(g,new T.PointsMaterial({color:0xffffff,size:.055,transparent:true,opacity:.95,depthWrite:false}));m.frustumCulled=false;m.renderOrder=3;sc.add(m);return{m,g,p,d:Array.from({length:n},()=>[Math.random()*PL,Math.sqrt(Math.random()),Math.random()*6.283])};})();
-const V={all:[[-.9,1.3,0],23.5,.16,1.36],ven:[[-2.9,1.2,PZ],4.6,.08,1.3],ori:[[XO,yt,PZ],4.4,.35,1.4],rot:[[1.1,4.5,PZ],5.6,-.05,1.48],man:[[-1.9,4.5,0],7.8,.03,1.5],tank:[[-4.4,-3.7,3.4],7,.1,1.45]};
+const V={all:[[-.9,2.3,0],26.5,.16,1.38],ven:[[-2.9,1.2,PZ],4.6,.08,1.3],ori:[[XO,yt,PZ],4.4,.35,1.4],rot:[[1.1,4.5,PZ],5.6,-.05,1.48],man:[[-1.9,4.5,0],7.8,.03,1.5],tank:[[-4.4,-3.7,3.4],7,.1,1.45]};
 const TG=[['Venturi meter',-3,.3,1],['Variable area meter',2.8,4.6,.6],['Orifice plate',XO,8.7,.6],['Manometer board',-1.9,4.4,.4],['Air pump',.35,3.4,.4],['Flow control valve',-5.6,5.1,.8]];
 let ls=0,hy=0;const tick=(t,dt,k)=>{const on=S.Q>1e-5;benchTick(t,k,on,Math.min(1,S.Q/.32e-3));vw.rotation.z+=(S.valve*.1-vw.rotation.z)*k;
   S.lv.forEach((v,i)=>{const l=Math.max(.02,Math.min(412,v)/100+.15);mw[i].scale.y=l;mw[i].position.y=MZ-.15+l/2;});if(S.shift!==ls){hy=.35;ls=S.shift;}hy*=1-Math.min(1,dt*3);hp.position.y=-hy*(.5+.5*Math.sin(t*14));
@@ -428,7 +428,7 @@ cv.onpointerup=e=>{if(dr&&dr.m<5){const a=pick(e);if(a)window.labAct[a]();}dr=nu
 const tags=TG.concat([['Bench switch',-3.4,-1.2,3.8],['Tank scale',-5.6,-6.3,3.6],['Tank drain knob',4.2,1.1,1.9]]).map(d=>{const e=document.createElement('div');e.className='tag';e.textContent=d[0];stage.appendChild(e);return{e,near:d[4],p:new T.Vector3(d[1],d[2],d[3])};});
 let sz='';const tv=new T.Vector3();if(window.onFit)window.onFit(S.f);
 window.render3D=(t,dt)=>{
-  const w=stage.clientWidth,h=stage.clientHeight;if(!w)return;if(sz!==w+'x'+h){sz=w+'x'+h;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1.2?50:38;cam.updateProjectionMatrix();}
+  const w=stage.clientWidth,h=stage.clientHeight;if(!w)return;if(sz!==w+'x'+h){sz=w+'x'+h;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1.2?50:38;if(w/h<1.2)cam.setViewOffset(w,h,0,-h*.17,w,h);else cam.clearViewOffset();cam.updateProjectionMatrix();}
   const k=1-Math.exp(-dt*5);now.t.lerp(goal.t,k);now.r+=(goal.r-now.r)*k;now.a+=(goal.a-now.a)*k;now.p+=(goal.p-now.p)*k;
   cam.position.set(now.t.x+now.r*Math.sin(now.p)*Math.sin(now.a),now.t.y+now.r*Math.cos(now.p),Math.max(WZ+.6,now.t.z+now.r*Math.sin(now.p)*Math.cos(now.a)));cam.lookAt(now.t);
   tick(t,dt,k);
