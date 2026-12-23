@@ -11,6 +11,14 @@
   <meta property="og:image" content="https://pramodsoni.in/assets/profile/Pramod_Photo.jpg"/>
   <meta name="theme-color" content="#e9e5e1"/>
   <link rel="stylesheet" href="style.css?v=5"/>
+  <style>
+    .fun-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 26px 22px; margin-top: 18px; }
+    .fun-card { display: block; color: var(--text); text-decoration: none; }
+    .fun-card img { display: block; width: 100%; height: auto; border-radius: var(--radius); margin-bottom: 10px; }
+    .fun-card strong { display: block; font-weight: 600; }
+    .fun-card span { color: var(--muted); font-size: .94rem; }
+    .fun-card:hover strong { color: var(--accent); text-decoration: underline; }
+  </style>
 </head>
 <body class="site">
 <a class="skip" href="#main">Skip to content</a>
@@ -264,6 +272,34 @@
         <a href="https://epaper.amarujala.com/allahabad-city/2026-09-24/01.html?format=img&ed_code=allahabad-city" target="_blank" rel="noreferrer">IERT Students Get Guidance for GATE and JAM 2027 (&#2310;&#2312;&#2312;&#2310;&#2352;&#2335;&#2368; &#2350;&#2375;&#2306; &#2357;&#2367;&#2342;&#2381;&#2351;&#2366;&#2352;&#2381;&#2341;&#2367;&#2351;&#2379;&#2306; &#2325;&#2379; &#2327;&#2375;&#2335; &#2324;&#2352; &#2332;&#2376;&#2350; 2027 &#2325;&#2375; &#2354;&#2367;&#2319; &#2350;&#2366;&#2352;&#2381;&#2327;&#2342;&#2352;&#2381;&#2358;&#2344;)</a>
         <div class="news-src">Amar Ujala &mdash; Prayagraj City edition, 24 Sep 2026</div>
       </div>
+    </div>
+  </section>
+
+  <!-- Fun -->
+  <section class="card" id="fun">
+    <h2>Fun</h2>
+    <p class="lead">Small puzzle games with new challenges every day. They work on a phone, can be installed, and then play without internet.</p>
+    <div class="fun-grid">
+      <a class="fun-card" href="games/cut-it-fair/">
+        <img src="games/cut-it-fair/share.jpg" width="1200" height="630" loading="lazy" alt="">
+        <strong>Cut it fair</strong>
+        <span>Split the food exactly in half with one swipe, or a sibling cries.</span>
+      </a>
+      <a class="fun-card" href="games/snowballed/">
+        <img src="games/snowballed/share.jpg" width="1200" height="630" loading="lazy" alt="">
+        <strong>Snowballed</strong>
+        <span>Start at 1, pick a route and reach the flag with the biggest number.</span>
+      </a>
+      <a class="fun-card" href="games/crease/">
+        <img src="games/crease/share.jpg" width="1200" height="630" loading="lazy" alt="">
+        <strong>Crease</strong>
+        <span>A picture is scattered over both sides of a sheet. Fold it back together.</span>
+      </a>
+      <a class="fun-card" href="games/cubist/">
+        <img src="games/cubist/share.jpg" width="1200" height="630" loading="lazy" alt="">
+        <strong>Cubist</strong>
+        <span>The same cubes hide different numbers. Turn them until the sum works.</span>
+      </a>
     </div>
   </section>
 

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cubist</title>
+<meta name="claude:search" content="A 3D number puzzle played in the browser. Floating sculptures made of small cubes look random until the player turns them, when they line up into digits, a different one from each side. The player picks which digit each sculpture shows so that an equation comes true. It has five daily equations with a timer, 40 levels, hints and a result card to share. Pink gallery with blue cubes that turn yellow. Similar to anamorphic art or a Godel Escher Bach letter block.">
+<meta name="description" content="The same cubes hide different numbers. Turn them until the sum works.">
+<link rel="canonical" href="https://pramodsoni.in/games/cubist/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="theme-color" content="#ffc4b8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cubist">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cubist">
+<meta property="og:description" content="The same cubes hide different numbers. Turn them until the sum works.">
+<meta property="og:url" content="https://pramodsoni.in/games/cubist/">
+<meta property="og:image" content="https://pramodsoni.in/games/cubist/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:'Outfit';font-weight:500;font-display:swap;src:url(fonts/outfit-500.woff2) format('woff2')}
+@font-face{font-family:'Outfit';font-weight:700;font-display:swap;src:url(fonts/outfit-700.woff2) format('woff2')}
+@font-face{font-family:'Outfit';font-weight:900;font-display:swap;src:url(fonts/outfit-900.woff2) format('woff2')}
+</style>
+<style>
+:root{color-scheme:light;--wall:#ffc4b8;--ink:#1d1b45;--blue:#2b3fd6;--sun:#ffcb2e;--paper:#fffaf3;--red:#f0452f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:var(--wall);color:var(--ink);font:500 17px/1.35 Outfit,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+h1,h2{font-weight:900;line-height:1;margin:0;letter-spacing:-.025em}
+button{font:700 18px/1.1 Outfit,system-ui,sans-serif;color:var(--ink);background:var(--paper);border:0;border-radius:14px;min-height:50px;padding:8px 14px;box-shadow:0 4px 0 #d98877;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #d98877}
+button.go{background:var(--blue);color:#fff;font-weight:900;font-size:21px;box-shadow:0 4px 0 #17238a}
+:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
+canvas:focus-visible{outline:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block;cursor:grab}
+.top{position:fixed;inset:0 0 auto;padding:12px 16px;display:flex;align-items:center;gap:10px;pointer-events:none}
+.top button{pointer-events:auto;min-height:44px;width:44px;padding:0;display:grid;place-items:center;flex:none}
+.top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#hud{flex:1;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+#title{position:fixed;top:clamp(16px,4.6vh,64px);left:16px;right:16px;text-align:center;pointer-events:none}
+#title h1{font-size:clamp(48px,min(17vw,9.500vh),100px)}
+#title p{margin:8px auto 0;max-width:22em;font-weight:700}
+#eq{position:fixed;top:66px;left:8px;right:8px;display:flex;justify-content:center;align-items:center;gap:7px;font:900 clamp(26px,8.200vw,38px)/1 Outfit,system-ui,sans-serif;pointer-events:none}
+#eq button{pointer-events:auto;width:clamp(58px,18vw,76px);height:clamp(58px,18vw,76px);padding:0;font:inherit;font-size:clamp(34px,11vw,48px);position:relative;overflow:hidden;border:4px solid transparent;background:#ffe5de;box-shadow:none}
+#eq button.on{border-color:var(--ink);background:var(--paper)}
+#eq button.lit{background:var(--sun)}
+#eq button canvas{position:absolute;inset:0;width:100%;height:100%}
+#eq .pair{display:flex;gap:3px}
+#foot{position:fixed;inset:auto 0 0;padding:0 16px max(16px,env(safe-area-inset-bottom));display:grid;justify-items:center;gap:11px;pointer-events:none}
+#foot button{pointer-events:auto}
+#say{text-align:center;max-width:430px;font-weight:700;min-height:23px}
+.row{display:flex;gap:10px;width:100%;max-width:420px}.row button{flex:1}
+#chips{justify-content:center}
+#chips button{flex:none;width:52px;height:52px;min-height:0;padding:0;font-weight:900;font-size:26px}
+#chips button.on{background:var(--sun)}
+#chips button:disabled{background:#ffffff66;box-shadow:none;color:#1d1b4577;cursor:default}
+#chips #hint{width:auto;font-size:18px;font-weight:700;padding:0 18px;margin-left:8px}
+</style>
+<canvas id="c" tabindex="0" aria-label="A sculpture of floating cubes. Drag to turn it, or use the arrow keys. From some sides the cubes line up into a digit."></canvas>
+<style>
+#inst{position:fixed;top:12px;left:16px;width:44px;min-height:44px;padding:0;display:grid;place-items:center;border-radius:14px}
+#inst svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#tip{color:var(--ink);position:fixed;left:16px;right:16px;top:66px;max-width:340px;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:12px 16px;font-weight:700}
+</style>
+<button id="inst" hidden aria-label="Install this game" title="Install this game"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10.5l5 5 5-5M4 20h16"/></svg></button>
+<div id="tip" role="status" hidden>To install, tap the Share button in your browser, then Add to Home Screen.</div>
+<div class="top">
+  <button id="home" aria-label="Back to start" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div id="hud"></div>
+  <button id="mute"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500z"/><path id="wave" d=""/></svg></button>
+</div>
+<div id="eq" hidden></div>
+<div id="title"><h1>Cubist</h1><p></p></div>
+<div id="foot">
+  <div id="say" aria-live="polite"></div>
+  <div class="row" id="chips" hidden></div>
+  <div class="row" id="b3" hidden><button id="next" class="go">Next</button></div>
+  <div class="row" id="b1"><button id="play" class="go">Play today's five</button></div>
+  <div class="row" id="b2"><button id="lv">Levels</button><button id="how">How it works</button></div>
+</div>
+
+<style>
+.sheet{position:fixed;inset:0;background:#ffb3a3;overflow-y:auto;padding:14px 16px 24px;display:grid;justify-items:center;align-content:center;gap:12px}
+#card{width:min(100%,430px,56vh);height:auto;aspect-ratio:4/5;border-radius:18px;display:block}
+.sheet p{margin:0;text-align:center;font-weight:700;max-width:420px}
+.sheet h2{font-size:36px;text-align:center}
+.sheet .row{max-width:430px}
+.sheet ul{margin:0;padding:0 0 0 20px;max-width:390px;display:grid;gap:10px}
+#raw{width:100%;max-width:430px;height:120px;font:16px/1.4 Outfit,system-ui;border:0;border-radius:14px;padding:10px;user-select:text;-webkit-user-select:text}
+#grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;width:100%;max-width:420px}
+#grid button{padding:0;min-height:50px}
+#grid button.done{background:var(--sun)}
+</style>
+<section class="sheet" id="res" hidden>
+  <canvas id="card" width="1080" height="1350" role="img"></canvas>
+  <p id="note"></p>
+  <div class="row"><button id="share" class="go">Copy result</button></div>
+  <textarea id="raw" readonly hidden aria-label="Result to copy"></textarea>
+  <div class="row"><button id="save" hidden>Save picture</button><button id="more">Levels</button><button id="back">Home</button></div>
+</section>
+<section class="sheet" id="lvs" hidden><h2>Levels</h2><p id="lvn"></p><div id="grid"></div><div class="row"><button id="lvx">Home</button></div></section>
+<section class="sheet" id="hw" hidden>
+  <h2>Look from every side</h2>
+  <ul>
+    <li>Drag to turn the sculpture. Try the front, the sides, the back and straight down from above.</li>
+    <li>The cubes warm from blue to yellow as you get close to a digit. Let go and it clicks into place.</li>
+    <li>Every digit you find is kept below. Tap one to turn back to it.</li>
+    <li>Pick one digit for each sculpture so the equation is true. Tap a box at the top to switch sculpture.</li>
+    <li>A 2 seen from behind is a 5, and a 6 seen upside down is a 9.</li>
+  </ul>
+  <div class="row"><button id="ok" class="go">Got it</button></div>
+</section>
+
+<script id="core">
+/* Sculptures and equations. Pure functions, so they can be tested on their own. */
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const FONT=['11111 10001 10001 10001 11111','00100 01100 00100 00100 11111','11111 00001 11111 10000 11111','11111 00001 01111 00001 11111','10001 10001 11111 00001 00001','11111 10000 11111 00001 11111','11111 10000 11111 10001 11111','11111 00001 00010 00100 00100','11111 10001 11111 10001 11111','11111 10001 11111 00001 11111'];
+const GLYPH=FONT.map(f=>f.split(' ').join('')),READ=new Map(GLYPH.map((s,i)=>[s,i]));
+/* turn a point: yaw about the upright axis, then pitch. x right, y up, z towards you */
+const turn=(p,cy,sy,cp,sp)=>{const x=p[0]*cy+p[2]*sy,z=p[2]*cy-p[0]*sy;return[x,p[1]*cp-z*sp,p[1]*sp+z*cp]};
+/* the outline you would see from a square-on view: yaw is q quarter turns, pitch is -1, 0 or 1 quarter turns */
+function outline(V,q,p){const a=Array(25).fill('0'),c=[1,0,-1,0][q],s=[0,1,0,-1][q];for(const v of V){const[x,y]=turn(v,c,s,p?0:1,p);a[Math.round(2-y)*5+Math.round(x+2)]='1'}return a.join('')}
+const VIEWS=[];for(const p of[0,1,-1])for(let q=0;q<4;q++)VIEWS.push([q,p]);
+/* Carve cubes so the front shows a, the right side shows b and, if given, the top shows c. Then remove every cube that is not needed. */
+function carve(a,b,c,r){const A=GLYPH[a],B=GLYPH[b],C=c==null?null:GLYPH[c],V=[];
+  for(let x=0;x<5;x++)for(let y=0;y<5;y++)for(let z=0;z<5;z++)if(A[y*5+x]==='1'&&B[y*5+z]==='1'&&(!C||C[z*5+x]==='1'))V.push([x-2,2-y,z-2]);
+  const nA=Array(25).fill(0),nB=Array(25).fill(0),nC=Array(25).fill(0),ks=v=>[(2-v[1])*5+v[0]+2,(2-v[1])*5+v[2]+2,(v[2]+2)*5+v[0]+2];
+  for(const v of V){const[i,j,k]=ks(v);nA[i]++;nB[j]++;nC[k]++}
+  if([...A].some((q,i)=>q==='1'&&!nA[i])||[...B].some((q,i)=>q==='1'&&!nB[i])||C&&[...C].some((q,i)=>q==='1'&&!nC[i]))return null;
+  for(let i=V.length-1;i;i--){const j=Math.floor(r()*(i+1));[V[i],V[j]]=[V[j],V[i]]}
+  return V.filter(v=>{const[i,j,k]=ks(v);if(nA[i]>1&&nB[j]>1&&(!C||nC[k]>1)){nA[i]--;nB[j]--;nC[k]--;return false}return true})}
+function sculpt(r,three){for(;;){const d=()=>Math.floor(r()*10),a=d(),b=d(),c=three?d():null;if(a===b||a===c||b===c)continue;const V=carve(a,b,c,r);if(!V)continue;
+    const reads=[];for(const[q,p]of VIEWS){const n=READ.get(outline(V,q,p));if(n!=null&&!reads.some(z=>z.n===n))reads.push({n,q,p})}
+    return{V,reads}}}
+/* equations: what is shown, and the test. Letters are sculptures, k and m are given numbers */
+const EQ=[
+ [['a = N',d=>d[0]]],
+ [['a + k = N',(d,k)=>d[0]+k],['N − a = k',(d,k)=>d[0]+k],['a × k = N',(d,k)=>d[0]*k]],
+ [['a + b = N',d=>d[0]+d[1]],['a × b = N',d=>d[0]*d[1]],['a − b = N',d=>d[0]-d[1]]],
+ [['ab = k × m',d=>d[0]*10+d[1]],['ab + k = N',(d,k)=>d[0]*10+d[1]+k],['ab ÷ k = N',(d,k)=>(d[0]*10+d[1])/k]],
+ [['a + b × c = N',d=>d[0]+d[1]*d[2]],['a × b − c = N',d=>d[0]*d[1]-d[2]],['ab + c = N',d=>d[0]*10+d[1]+d[2]]],
+ [['a × b × c = N',d=>d[0]*d[1]*d[2]],['ab − c = N',d=>d[0]*10+d[1]-d[2]],['ab × c = N',d=>(d[0]*10+d[1])*d[2]]]];
+const combos=R=>R.reduce((o,s)=>o.flatMap(q=>s.reads.map(z=>[...q,z.n])),[[]]);
+function make(level,seed){const r=rng(seed*7919+level*101+3),I=n=>Math.floor(r()*n);
+  for(;;){const[form,f]=EQ[level][I(EQ[level].length)],n=/c/.test(form)?3:/b/.test(form)?2:1,R=[];
+    for(let i=0;i<n;i++)R.push(sculpt(r,level>=3?r()<.6:level===2&&r()<.3));
+    if(R.some(s=>s.reads.length<2||s.reads.length>5))continue;
+    const d=R.map(s=>s.reads[I(s.reads.length)].n),k=2+I(7);let N=f(d,k),m=null;
+    if(N!==Math.floor(N)||N<(level?2:0)||N>400)continue;if(/ab/.test(form)&&!d[0])continue;if(/×|÷/.test(form)&&d.includes(0)&&!/ab = /.test(form))continue;
+    let kk=k;if(/m/.test(form)){const o=[];for(let i=2;i<10;i++)if(N%i===0&&N/i<10&&N/i>1)o.push(i);if(!o.length)continue;kk=o[I(o.length)];m=N/kk}
+    if(combos(R).filter(q=>f(q,k)===N).length!==1)continue;
+    const toks=form.split(' ').map(t=>/^[abc]+$/.test(t)?[...t].map(c=>'abc'.indexOf(c)):t==='N'?String(N):t==='k'?String(kk):t==='m'?String(m):t);
+    const start=R.map(()=>[I(4)*90+30+I(30),18+I(16)]);
+    return{R,answer:d,toks,ok:q=>f(q,k)===N,start,level}}}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id),TAU=Math.PI*2,{sin,cos,hypot,abs,min,max,floor,round,PI,ceil}=Math,DEG=PI/180;
+const LINK='https://pramodsoni.in/games/cubist/';
+const framed=(()=>{try{return self!==top}catch{return true}})(),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('cub_'+k))??d}catch{return d}},store=(k,v)=>{try{localStorage.setItem('cub_'+k,JSON.stringify(v))}catch{}};
+const clamp=(v,a,b)=>max(a,min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
+const now0=new Date(),TODAY=round((Date.UTC(now0.getFullYear(),now0.getMonth(),now0.getDate())-Date.UTC(2026,11,24))/864e5)+1;
+const clock=s=>`${floor(s/60)}:${String(floor(s%60)).padStart(2,'0')}`;
+const INK='#1d1b45';
+
+/* ---------- sound ---------- */
+let ac,quiet=load('mute',false);
+const wake=()=>{if(quiet)return;try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume?.()}catch{}};
+function tone(f,at,d,type='sine',v=.13,to=f){if(quiet||!ac)return;const t=ac.currentTime+at,o=ac.createOscillator(),q=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+d);q.gain.setValueAtTime(.0001,t);q.gain.exponentialRampToValueAtTime(v,t+.01);q.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(q).connect(ac.destination);o.start(t);o.stop(t+d+.02)}
+const NT=[262,294,330,349,392,440,494,523,587,659];
+const snd={tick:h=>tone(500+h*500,0,.035,'triangle',.05),lock(n,fresh){tone(NT[n],0,.35,'triangle',.16);tone(NT[n]*2,.05,.4,'sine',.1);if(fresh)tone(NT[n]*3,.12,.5,'sine',.07)},no(){tone(230,0,.16,'triangle',.12,170);tone(190,.14,.22,'triangle',.12,120)},win(){[523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,.1+i*.075,.5,'triangle',.12))},swap(){tone(330,0,.07,'triangle',.08,440)}};
+const buzz=p=>{try{navigator.vibrate?.(p)}catch{}};
+
+/* ---------- drawing cubes ---------- */
+const COLD=[[43,63,214],[27,38,146],[96,120,250]],HOT=[[255,203,46],[240,160,20],[255,228,130]],mix=(a,b,t)=>`rgb(${a.map((v,i)=>round(lerp(v,b[i],t)))})`;
+const FACES=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]].map(n=>{const i=n.findIndex(q=>q),u=[0,0,0],v=[0,0,0];u[(i+1)%3]=1;v[(i+2)%3]=1;return{n,c:[[1,1],[-1,1],[-1,-1],[1,-1]].map(([a,b])=>[0,1,2].map(k=>n[k]+a*u[k]+b*v[k]))}});
+/* flat: 0 is full perspective, 1 is square-on with no perspective, which is when digits read cleanly */
+function cubes(x,V,yaw,pitch,X,Y,s,heat,flat,grow=1){const cy=cos(yaw*DEG),sy=sin(yaw*DEG),cp=cos(pitch*DEG),sp=sin(pitch*DEG),dist=lerp(11,400,flat*flat),T=p=>turn(p,cy,sy,cp,sp),h=.47*grow,out=[];
+  const F=FACES.map(f=>({n:T(f.n),c:f.c.map(T)}));for(const v of V){const o=T(v),e=v[3]||0;out.push([o,e])}out.sort((a,b)=>a[0][2]-b[0][2]);x.lineJoin='round';
+  for(const[o]of out)for(const f of F){const w=[o[0]+f.n[0]*h,o[1]+f.n[1]*h,o[2]+f.n[2]*h];if(f.n[0]*-w[0]+f.n[1]*-w[1]+f.n[2]*(dist-w[2])<=1e-3)continue;
+    const l=f.n[1]*.55+f.n[2]*.35-f.n[0]*.35,far=clamp(-o[2]/9,-.25,.3)*(1-flat),a=l>.33?2:l>0?0:1,t=l>.33?clamp((l-.33)*1.600,0,1):l>0?0:clamp(-l*1.500+.35,0,1),C=lerp(0,1,heat),base=q=>COLD[q].map((v,i)=>lerp(v,HOT[q][i],C)),c0=base(0),c1=base(a),face=f.n[2]>.97&&flat>.5?1:0;
+    x.fillStyle=mix(c0.map((v,i)=>lerp(v,c1[i],face?0:t)),[255,196,184],max(0,far));x.beginPath();for(let i=0;i<4;i++){const q=[o[0]+f.c[i][0]*h,o[1]+f.c[i][1]*h,o[2]+f.c[i][2]*h],k=dist/(dist-q[2])*s;i?x.lineTo(X+q[0]*k,Y-q[1]*k):x.moveTo(X+q[0]*k,Y-q[1]*k)}x.closePath();x.fill();x.strokeStyle=x.fillStyle;x.lineWidth=.6;x.stroke()}}
+
+/* ---------- stage ---------- */
+const cv=$('c'),g=cv.getContext('2d'),bg=document.createElement('canvas');
+let W,H,D,cx,cy,SC,fl;
+const S={phase:'home',mode:'demo',P:null,o:[],cur:0,t:0,time:0,hints:0,i:0,bits:[],spin:0,slide:0,shake:0,vy:0,vp:0,drag:false,hud:''};
+const demo=()=>S.mode==='demo';
+function size(){D=min(devicePixelRatio||1,2.5);W=innerWidth;H=innerHeight;for(const c of[cv,bg]){c.width=round(W*D);c.height=round(H*D)}lay()}
+function lay(){const h=demo(),top=h?min(190,H*.25):160,foot=h?146:118;cx=W/2;const room=H-top-foot;SC=min(W*.86,room*.72,470)/7.600;cy=top+room*.46;fl=cy+SC*4.700;room2(bg.getContext('2d'),W,H,D)}
+function plinth(x,X,Y,w,h){x.fillStyle='#1d1b4522';x.beginPath();x.moveTo(X-w/2,Y+h);x.lineTo(X+w/2,Y+h);x.lineTo(X+w*1.250,Y+h+w*.42);x.lineTo(X+w*.3,Y+h+w*.42);x.fill();x.fillStyle='#fffaf3';x.fillRect(X-w/2,Y,w,h);x.fillStyle='#e9d3c9';x.fillRect(X+w*.18,Y,w*.32,h);x.fillStyle='#fff';x.beginPath();x.moveTo(X-w/2,Y);x.lineTo(X-w*.4,Y-w*.1);x.lineTo(X+w*.4,Y-w*.1);x.lineTo(X+w/2,Y);x.fill()}
+function room2(x,w,h,d){x.setTransform(d,0,0,d,0,0);const f=max(fl+18,h*.7);x.fillStyle='#ffc4b8';x.fillRect(0,0,w,h);
+  /* light from a high window, thrown across the wall */
+  x.fillStyle='#ffd6cb';const a=w*.5-min(w*.42,360),q=min(w*.36,300);for(const i of[0,1])for(const j of[0,1]){const X=a+i*(q*1.080)+j*q*.12,Y=h*.16+j*(q*.86);x.beginPath();x.moveTo(X,Y);x.lineTo(X+q,Y+q*.2);x.lineTo(X+q+q*.1,Y+q*.98);x.lineTo(X+q*.1,Y+q*.78);x.fill()}
+  x.fillStyle='#f0927f';x.fillRect(0,f,w,h-f);x.fillStyle='#f7a593';x.fillRect(0,f,w,9);x.strokeStyle='#e68471';x.lineWidth=2;for(let i=-6;i<=6;i++){x.beginPath();x.moveTo(w/2+i*w*.12,f+9);x.lineTo(w/2+i*w*.34,h);x.stroke()}
+  if(w>820)for(const s of[-1,1]){const X=w/2+s*min(w*.37,500),Y=h*.42,u=min(h*.17,130);x.fillStyle='#1d1b4520';x.fillRect(X-u*.8+8,Y-u+10,u*1.600,u*2);x.fillStyle='#1d1b45';x.fillRect(X-u*.8,Y-u,u*1.600,u*2);x.fillStyle='#fffaf3';x.fillRect(X-u*.72,Y-u*.92,u*1.440,u*1.840);
+    const p=(c,...k)=>{x.fillStyle=c;x.beginPath();k.forEach(([i,j],n)=>n?x.lineTo(X+i*u,Y+j*u):x.moveTo(X+i*u,Y+j*u));x.fill()};if(s<0){p('#2b3fd6',[-.72,-.92],[.3,-.92],[-.1,.1],[-.72,.3]);p('#ffcb2e',[.3,-.92],[.72,-.92],[.72,.2],[-.1,.1]);p('#f0452f',[-.72,.3],[-.1,.1],[.2,.92],[-.72,.92]);p('#1d1b45',[-.1,.1],[.3,-.3],[.4,.4]);p('#ff9ab0',[.2,.92],[.72,.2],[.72,.92])}
+    else{p('#f0452f',[-.72,-.92],[.1,-.92],[-.3,-.1],[-.72,-.2]);p('#7cc6fe',[.1,-.92],[.72,-.92],[.72,-.1],[-.3,-.1]);p('#ffcb2e',[-.3,-.1],[.72,-.1],[.2,.5]);p('#2b3fd6',[-.72,-.2],[-.3,-.1],[.2,.5],[-.72,.92]);p('#1d1b45',[.2,.5],[.72,-.1],[.72,.92],[-.72,.92])}}
+  plinth(x,w/2,f-14,min(SC*4.600,w*.46),clamp(h-(demo()?150:126)-f-10,22,120))}
+/* how close this angle is to a square-on view that reads as a digit */
+const near=(s,o)=>{const q=round(o.yaw/90),p=round(o.pitch/90),d=max(abs(o.yaw-q*90),abs(o.pitch-p*90)),Q=((q%4)+4)%4,n=READ.get(outline(s.V,Q,p));return{q,p,d,n:n??null}};
+function start(P){S.P=P;S.cur=0;S.o=P.start.map(([y,p])=>({yaw:y,pitch:p,n:null,to:null,heat:0,found:[]}));S.vy=S.vp=0;S.spin=0;S.slide=0;S.phase='play';eqUI();chips()}
+function settle(o,n){o.n=n.n;o.to=null;o.yaw=n.q*90;o.pitch=n.p*90;const f=!o.found.includes(n.n);if(f)o.found.push(n.n);return f}
+let last=0;
+function frame(ms){requestAnimationFrame(frame);const t=ms/1000,dt=min(.05,t-last);last=t;S.t=t;if(['res','lvs','hw'].some(q=>!$(q).hidden))return;
+  if(S.phase==='play'&&!demo()){S.time+=dt;const h=hudText();if(h!==S.hud)$('hud').textContent=S.hud=h}
+  const o=S.o[S.cur],s=S.P.R[S.cur];
+  if(demo())demoStep(t,dt,o,s);else if(S.phase==='play'&&!S.drag){
+    if(o.to){const k=min(1,dt*9);o.yaw+=(o.to.q*90-o.yaw)*k;o.pitch+=(o.to.p*90-o.pitch)*k;if(max(abs(o.to.q*90-o.yaw),abs(o.to.p*90-o.pitch))<.7){const n=o.to,f=settle(o,n);snd.lock(n.n,f);buzz(f?[10,30,18]:8);if(!calm&&f)spark(12);eqUI();chips();check()}}
+    else if(o.n==null&&(abs(S.vy)>1||abs(S.vp)>1)){o.yaw+=S.vy*dt;o.pitch=clamp(o.pitch+S.vp*dt,-90,90);const k=exp(-dt*4);S.vy*=k;S.vp*=k;if(hypot(S.vy,S.vp)<130)grab(o,s)}}
+  const nr=near(s,o),ht=nr.n==null?0:clamp(1-(nr.d-2)/30,0,1)**1.500;o.heat+=(ht-o.heat)*min(1,dt*14);
+  S.slide*=exp(-dt*9);S.shake*=.87;S.spin=S.phase==='won'?S.spin+dt:0;
+  g.setTransform(D,0,0,D,0,0);g.drawImage(bg,0,0,W,H);
+  const X=cx+S.slide*W+(calm?0:sin(t*60)*S.shake),bob=calm||o.n!=null?0:sin(t*1.600)*SC*.12;
+  g.fillStyle='#1d1b4528';g.beginPath();g.ellipse(X,fl+2,SC*2.300,SC*.34,0,0,TAU);g.fill();
+  const w=S.phase==='won'&&!calm?S.spin:0,tw=w<1.100?360*(1-(1-min(1,w/1.100))**3):360,pop=w?1+.12*sin(min(1,w/1.100)*PI):1,fl8=S.phase==='won'?(tw>345||calm?1:0):clamp(1-nr.d/16,0,1);
+  cubes(g,s.V,o.yaw+(tw===360?0:tw),o.pitch,X,cy+bob,SC*pop,o.heat,fl8,lerp(1,1.064,clamp(o.heat*2-1,0,1)));
+  minis();
+  S.bits=S.bits.filter(b=>(b.l-=dt*.55)>0);for(const b of S.bits){b.vy+=420*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;g.globalAlpha=min(1,b.l*3);cubes(g,[[0,0,0]],b.a+t*b.s,b.b+t*b.s*.7,b.x,b.y,b.r,b.h,0)}g.globalAlpha=1}
+const exp=Math.exp;
+function spark(n,big){for(let i=0;i<n;i++)S.bits.push({x:cx+(Math.random()-.5)*SC*5,y:cy+(Math.random()-.5)*SC*4,vx:(Math.random()-.5)*(big?620:360),vy:-120-Math.random()*(big?460:240),r:(big?7:5)+Math.random()*(big?9:4),l:big?1.500:.8,a:Math.random()*360,b:Math.random()*360,s:(Math.random()-.5)*500,h:Math.random()<.75?1:0})}
+/* the small pictures inside the equation boxes */
+function minis(){if(demo())return;for(const b of $('eq').querySelectorAll('button')){const i=+b.dataset.i,o=S.o[i],c=b.firstChild,k=o.n!=null?'':`${round(o.yaw)},${round(o.pitch)}`;if(c.k===k)continue;c.k=k;const u=b.clientWidth,x=c.getContext('2d');c.width=c.height=u*D;x.scale(D,D);if(o.n==null)cubes(x,S.P.R[i].V,o.yaw,o.pitch,u/2,u/2,u/8.400,0,0)}}
+
+/* ---------- play ---------- */
+const show=(id,v)=>$(id).hidden=!v,say=t=>$('say').textContent=t;
+const hudText=()=>S.mode==='level'?`Level ${S.i+1}, ${clock(S.time)}`:`Equation ${S.i+1} of 5, ${clock(S.time)}`;
+function eqUI(){const e=$('eq'),box=i=>{const o=S.o[i];return`<button data-i="${i}" class="${i===S.cur&&S.phase==='play'?'on ':''}${o.n!=null?'lit':''}" aria-label="Sculpture ${i+1}, ${o.n!=null?'showing '+o.n:'no digit yet'}"><canvas></canvas><span>${o.n??''}</span></button>`};
+  e.innerHTML=S.P.toks.map(t=>Array.isArray(t)?`<span class="pair">${t.map(box).join('')}</span>`:`<span>${t}</span>`).join('')}
+function chips(){const s=S.P.R[S.cur],o=S.o[S.cur];$('chips').innerHTML=s.reads.map((_,i)=>{const n=o.found[i];return n==null?'<button disabled aria-label="A digit not found yet">?</button>':`<button data-n="${n}" class="${o.n===n?'on':''}" aria-label="Turn to ${n}">${n}</button>`}).join('')+'<button id="hint">Hint</button>'}
+function grab(o,s){const n=near(s,o);if(n.n!=null&&n.d<24){o.to=n;S.vy=S.vp=0;return true}}
+function go(o,s,n){const z=s.reads.find(q=>q.n===n);let q=z.q;while(q*90-o.yaw>180)q-=4;while(q*90-o.yaw<-180)q+=4;o.n=null;o.to={q,p:z.p,n};S.vy=S.vp=0}
+function check(){const d=S.o.map(o=>o.n);if(d.includes(null)){const i=d.indexOf(null);if(S.o[S.cur].n!=null&&S.P.R.length>1)say(`Showing ${S.o[S.cur].n}. Tap the next box, or keep turning.`);else if(i<0)say('');return}
+  if(S.P.ok(d))return win();S.shake=6;snd.no();say(S.P.R.length>1?`Not true with ${d.join(' and ')}. Try another digit.`:`A ${d[0]} does not work. Keep turning.`)}
+function win(){S.phase='won';S.spin=0;snd.win();buzz([15,40,15,40,30]);if(!calm)spark(46,true);eqUI();const r={l:S.P.level,s:S.seed,t:round(S.time),h:S.hints};
+  say(['Lovely.','That adds up.','Seen from the right side.','Picture perfect.'][S.seed%4]+` ${clock(r.t)}.`);
+  if(S.mode==='level'){const d=load('lv',[]);if(!d.includes(S.i))d.push(S.i);store('lv',d);$('next').textContent=S.i<39?'Next level':'All levels'}
+  else{S.prog.done.push(r);S.prog.cur=null;if(S.mode==='daily')store('d'+S.day,S.prog);$('next').textContent=S.i<4?'Next equation':'See your card'}
+  show('chips',false);show('b3',true)}
+function serve(level,seed){S.seed=seed;S.time=S.hints=0;S.hud='';start(make(level,seed));for(const q of['title','b1','b2','b3','res','lvs'])show(q,false);for(const q of['home','eq','chips'])show(q,true);lay();S.slide=calm?0:.6}
+const LV=i=>i<1?0:i<4?1:i<12?2:i<20?3:i<30?4:5,DAY=[1,2,2,3,4];
+function level(i){S.mode='level';S.i=i;serve(LV(i),i*37+11);say(['Drag to turn it. Yellow means you are close.','The same cubes hide more than one digit.','Try looking from straight above.','Find the digits first, then do the sum.','Two sculptures. Tap a box to switch.'][i]??'')}
+function daily(){serve(DAY[S.i],S.day*613+S.i*17);const c=S.prog.cur;if(c){S.time=c.t;S.hints=c.h}say(['Drag to turn it. Yellow means you are close.','Two sculptures now. Tap a box to switch.','','Two boxes side by side make one number.','Multiply before you add or subtract.'][S.i])}
+function begin(day){S.day=day;S.mode=day===TODAY?'daily':'rival';S.prog=(day===TODAY&&load('d'+day))||{done:[],cur:null};S.i=S.prog.done.length;S.i>4?finish(true):daily()}
+const keep=()=>{if(S.mode==='daily'&&S.phase==='play'){S.prog.cur={t:S.time,h:S.hints};store('d'+S.day,S.prog)}};
+function pick(i){if(i===S.cur||S.phase!=='play')return;const o=S.o[S.cur];if(o.to){settle(o,o.to)}S.slide=calm?0:i>S.cur?.5:-.5;S.cur=i;S.vy=S.vp=0;snd.swap();eqUI();chips();keep()}
+function hint(){if(S.phase!=='play')return;let i=S.cur;if(S.o[i].n===S.P.answer[i])i=S.o.findIndex((o,j)=>o.n!==S.P.answer[j]);if(i<0)return;S.hints++;pick(i);go(S.o[i],S.P.R[i],S.P.answer[i]);say(`This one needs to be a ${S.P.answer[i]}.`);keep()}
+/* attract mode: one sculpture, turning from digit to digit */
+let DEMO,dm={k:0,at:0};
+function demoStep(t,dt,o,s){const R=s.reads;if(!dm.at)dm.at=t+1.300;if(t>dm.at){dm.k=(dm.k+1)%R.length;const z=R[dm.k];let q=z.q;while(q*90<o.yaw+20)q+=4;o.to={q,p:z.p,n:z.n};dm.at=t+3.100}
+  if(o.to){const k=min(1,dt*2.900);o.yaw+=(o.to.q*90-o.yaw)*k;o.pitch+=(o.to.p*90-o.pitch)*k;if(abs(o.to.q*90-o.yaw)<.5)o.yaw=o.to.q*90,o.pitch=o.to.p*90}}
+function home(){S.mode='demo';if(!DEMO){const r=rng(5);let s;do s=sculpt(r,true);while(s.reads.length<3||![3,7,4,8,2].includes(s.reads[0].n));DEMO={R:[s],toks:[],start:[[40,24]],answer:[0],level:0}}S.P=DEMO;S.cur=0;S.o=[{yaw:-50,pitch:24,n:null,to:null,heat:0,found:[]}];S.phase='play';S.slide=0;dm={k:-1,at:0};
+  for(const q of['res','lvs','hw','home','eq','chips','b3'])show(q,false);for(const q of['title','b1','b2'])show(q,true);say('');$('hud').textContent='';lay();
+  const d=load('d'+TODAY),full=d?.done.length>4,rv=RIVAL&&!(RIVAL.day===TODAY&&full);$('title').lastChild.textContent=RIVAL?`Someone solved set ${RIVAL.day} in ${clock(RIVAL.t)}. See it faster.`:'The same cubes hide different numbers. Turn them until the sum works.';
+  $('play').textContent=rv?'Take the challenge':full?"See today's card":d?'Carry on with today':"Play today's five"}
+function levels(){const d=load('lv',[]);$('lvn').textContent=`${d.length} of 40 solved. A gentle climb.`;$('grid').innerHTML=Array.from({length:40},(_,i)=>`<button data-i="${i}" class="${d.includes(i)?'done':''}" aria-label="Level ${i+1}${d.includes(i)?', done':''}">${i+1}</button>`).join('');show('res',false);show('lvs',true)}
+
+/* ---------- result ---------- */
+const tot=()=>S.prog.done.reduce((s,q)=>s+q.t,0),hs=()=>S.prog.done.reduce((s,q)=>s+q.h,0);
+const rank=()=>hs()>3?'Guided tour':hs()?'Asked the curator':tot()<75?'Sees in four dimensions':tot()<150?'Master of angles':tot()<300?'Sharp eye':'Slow looker, true artist';
+function card(){const c=$('card'),x=c.getContext('2d'),w=1080,h=1350;x.setTransform(1,0,0,1,0,0);x.fillStyle='#ffc4b8';x.fillRect(0,0,w,h);x.fillStyle='#ffd6cb';for(const i of[0,1]){x.beginPath();const a=120+i*440;x.moveTo(a,130);x.lineTo(a+400,210);x.lineTo(a+450,620);x.lineTo(a+50,540);x.fill()}x.fillStyle='#f0927f';x.fillRect(0,960,w,h);x.fillStyle='#f7a593';x.fillRect(0,960,w,16);
+  x.textAlign='center';x.textBaseline='middle';x.fillStyle=INK;x.font='900 72px Outfit,system-ui';x.fillText(`Cubist, set ${S.day}`,w/2,108);x.font='900 270px Outfit,system-ui';x.fillText(clock(tot()),w/2,310);x.fillStyle='#2b3fd6';x.fillRect(120,470,w-240,104);x.fillStyle='#fff';let px=62;do x.font=`900 ${px}px Outfit,system-ui`;while(x.measureText(rank()).width>w-300&&(px-=2));x.fillText(rank(),w/2,525);
+  S.prog.done.forEach((q,i)=>{const P=make(q.l,q.s),X=w/2+(i-2)*204,b=820+(i%2?40:0);plinth(x,X,b,132,300-(i%2?40:0));cubes(x,P.R[0].V,P.start[0][0],P.start[0][1],X,b-108,25,q.h?0:1,0);x.fillStyle=INK;x.font='900 46px Outfit,system-ui';x.fillText(clock(q.t),X,b+84);x.font='700 26px Outfit,system-ui';x.fillText(q.h?`${q.h} ${q.h===1?'hint':'hints'}`:'no hints',X,b+126)});
+  x.fillStyle=INK;x.font='700 42px Outfit,system-ui';x.fillText('Every sculpture hides a number.',w/2,1218);x.font='900 52px Outfit,system-ui';x.fillText('Can you see it faster?',w/2,1280);c.setAttribute('aria-label',`Finished in ${clock(tot())}. ${rank()}.`)}
+const link=()=>(framed||/claude/.test(location.hostname)?LINK:location.href.split('#')[0])+`#beat-${S.day}-${tot()}`;
+const words=()=>`Cubist, set ${S.day}: ${clock(tot())}\n${S.prog.done.map(q=>q.h?'💡':q.t<30?'🟨':'🟦').join('')} ${rank()}\nSee it faster than me: ${link()}`;
+function finish(seen){S.phase='result';let n='';const sc=tot();if(S.mode==='daily'){let k=load('streak',{last:0,n:0});if(!seen&&k.last!==S.day){k={last:S.day,n:k.last===S.day-1?k.n+1:1};store('streak',k)}const m=new Date(),q=ceil((new Date(m.getFullYear(),m.getMonth(),m.getDate()+1)-m)/36e5);n=`${k.n>1?k.n+' days in a row. ':''}New sculptures in ${q} ${q===1?'hour':'hours'}.`;try{MINE=`beat-${S.day}-${sc}`;location.hash=MINE}catch{}}
+  if(RIVAL&&RIVAL.day===S.day)n=(sc<RIVAL.t?`You beat them by ${clock(RIVAL.t-sc)}. Send it back. `:sc===RIVAL.t?'A dead heat. ':`They win by ${clock(sc-RIVAL.t)}. `)+n;
+  $('note').textContent=n;$('share').textContent=canShare?'Share result':'Copy result';show('raw',false);show('res',true);$('res').scrollTop=0;card();document.fonts?.ready.then(()=>S.phase==='result'&&card())}
+const canShare=!framed&&!!navigator.share;let DL=null,MINE='';
+$('share').onclick=async()=>{const t=words(),b=$('share');if(canShare){try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}}try{await navigator.clipboard.writeText(t);b.textContent='Copied. Now paste it'}catch{const r=$('raw');r.value=t;show('raw',true);r.focus();r.select();b.textContent='Copy the text below'}};
+$('save').onclick=async()=>{const b=await new Promise(r=>$('card').toBlob(r,'image/png')),filename=`cubist-${S.day}.png`;if(DL){try{await DL.save({filename,data:b})}catch{$('note').textContent='The picture was not saved. A screenshot works too.'}return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)};
+if(!framed)show('save',true);else window.claude?.use?.('downloads').then(d=>{if(d){DL=d;show('save',true)}}).catch(()=>{});
+
+/* ---------- input ---------- */
+const rq=location.hash.match(/^#beat-(\d{1,5})-(\d{1,5})$/);let RIVAL=null;
+if(rq&&+rq[1]>=1&&+rq[1]<=TODAY+1){const o=load('d'+rq[1]);if(!(o?.done.length>4&&o.done.reduce((s,q)=>s+q.t,0)===+rq[2]))RIVAL={day:+rq[1],t:+rq[2]}}
+let pid=null,pp=null,tk=0;
+cv.onpointerdown=e=>{wake();if(S.phase!=='play'||demo()||pid!==null)return;pid=e.pointerId;try{cv.setPointerCapture(pid)}catch{}pp=[e.clientX,e.clientY,e.timeStamp];S.drag=true;S.moved=0;S.vy=S.vp=0;cv.style.cursor='grabbing'};
+cv.onpointermove=e=>{if(e.pointerId!==pid)return;const o=S.o[S.cur],dx=e.clientX-pp[0],dy=e.clientY-pp[1],k=150/(SC*5.500),dt=max(8,e.timeStamp-pp[2])/1000;S.moved+=hypot(dx,dy);if(S.moved<5&&o.n!=null)return;if(o.n!=null||o.to){o.n=null;o.to=null;eqUI();chips()}
+  const s0=o.pitch<-45?-1:1;o.yaw+=dx*k;o.pitch=clamp(o.pitch+dy*k,-90,90);S.vy=lerp(S.vy,dx*k/dt,.4);S.vp=lerp(S.vp,dy*k/dt,.4);pp=[e.clientX,e.clientY,e.timeStamp];
+  const h=near(S.P.R[S.cur],o),q=h.n==null?0:floor(clamp(1-h.d/30,0,1)*6);if(q>tk)snd.tick(q/6);tk=q};
+cv.onpointerup=cv.onpointercancel=e=>{if(e.pointerId!==pid)return;pid=null;S.drag=false;cv.style.cursor='';const o=S.o[S.cur];if(S.phase!=='play'||o.n!=null)return;if(e.timeStamp-pp[2]>90)S.vy=S.vp=0;if(hypot(S.vy,S.vp)<130)grab(o,S.P.R[S.cur])};
+let kt;addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d||S.phase!=='play'||demo()||!$('hw').hidden)return;e.preventDefault();wake();const o=S.o[S.cur];if(o.n!=null){o.n=null;eqUI();chips()}o.to=null;o.yaw+=d[0]*9;o.pitch=clamp(o.pitch+d[1]*9,-90,90);clearTimeout(kt);kt=setTimeout(()=>S.phase==='play'&&o.n==null&&grab(o,S.P.R[S.cur]),350)});
+$('eq').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)};
+$('chips').onclick=e=>{wake();const b=e.target.closest('button');if(!b)return;if(b.id==='hint')return hint();if(b.dataset.n!=null&&S.phase==='play'){const o=S.o[S.cur];if(o.n!==+b.dataset.n){go(o,S.P.R[S.cur],+b.dataset.n);eqUI()}}};
+$('next').onclick=()=>{wake();if(S.mode==='level')return S.i<39?level(S.i+1):levels();S.i++;S.i>4?finish():daily()};
+$('play').onclick=()=>{wake();const full=load('d'+TODAY)?.done.length>4;begin(RIVAL&&!(RIVAL.day===TODAY&&full)?RIVAL.day:TODAY)};
+$('lv').onclick=$('more').onclick=()=>{wake();levels()};$('grid').onclick=e=>{const i=e.target.dataset.i;if(i)level(+i)};
+$('home').onclick=$('back').onclick=$('lvx').onclick=()=>{keep();if(S.mode==='rival'&&S.prog.done.length>4)RIVAL=null;home()};
+$('how').onclick=()=>show('hw',true);$('ok').onclick=()=>show('hw',false);
+const muteUI=()=>{$('mute').setAttribute('aria-label',quiet?'Turn sound on':'Turn sound off');$('wave').setAttribute('d',quiet?'M16 9.500l5 5M21 9.500l-5 5':'M15.500 9a4 4 0 010 6M18 6.500a8 8 0 010 11')};
+$('mute').onclick=()=>{quiet=!quiet;store('mute',quiet);muteUI();if(!quiet){wake();snd.swap()}};
+addEventListener('hashchange',()=>{if(location.hash!=='#'+MINE&&/^#beat-/.test(location.hash))location.reload()});
+addEventListener('resize',size);document.addEventListener('visibilitychange',()=>document.hidden&&keep());
+size();muteUI();home();requestAnimationFrame(frame);
+}
+</script>
+<script>
+/* Install button and offline play. The button shows on the start screen only. */
+{
+  const b = document.getElementById('inst'), tip = document.getElementById('tip'), back = document.getElementById('home');
+  const app = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let ask = null;
+  const draw = () => { b.hidden = app || !back.hidden || !(ask || ios); if (b.hidden) tip.hidden = true; };
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; draw(); });
+  addEventListener('appinstalled', () => { ask = null; draw(); });
+  b.addEventListener('click', async () => {
+    if (!ask) { tip.hidden = !tip.hidden; return; }
+    const p = ask; ask = null; p.prompt(); await p.userChoice; draw();
+  });
+  new MutationObserver(draw).observe(back, { attributes: true, attributeFilter: ['hidden'] });
+  draw();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
