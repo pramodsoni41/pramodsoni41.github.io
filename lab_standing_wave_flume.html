@@ -91,7 +91,7 @@
     <p>A venturi flume is an artificial construction built in a channel to measure discharge. The narrow throat and the raised bed (hump) make the water speed up until it reaches critical depth. The discharge then depends only on the upstream head H, so one depth reading gives the discharge. Below the throat the fast stream returns to slow flow through a hydraulic jump, the standing wave.</p>
     <p class="eqn">Q = C<sub>f</sub> × 1.705 × B × H<sup>3/2</sup> &nbsp;•&nbsp; H = R<sub>w</sub> − R<sub>0</sub> &nbsp;•&nbsp; Q = bucket volume / time &nbsp;•&nbsp; calibration curve: Q = K H<sup>n</sup></p>
     <p>R<sub>0</sub> is the vernier reading when no water flows and the still water stands level with the crest of the hump. R<sub>w</sub> is the reading during flow, and 1.705 = (2/3)<sup>3/2</sup>√g in SI units.</p>
-    <p><strong>Apparatus:</strong> cement flume 45 cm wide with a rounded entry, a throat of width B = 15 cm and a hump 5 cm high; supply pipe with valve; inlet tank with baffle walls; side well with vernier pointer gauge; adjustable end gate; bucket marked in litres; stopwatch.</p>
+    <p><strong>Apparatus:</strong> cement flume 45 cm wide with a rounded entry, a throat of width B = 15 cm and a hump 5 cm high; supply pipe with valve; inlet tank with baffle walls; side well with vernier pointer gauge; end gate that slides up to let water out under it; bucket marked in litres; stopwatch.</p>
   </section>
 
   <section class="card noprint">
@@ -111,7 +111,7 @@
           <div class="panel"><h3>Supply and end gate</h3>
             <div class="row"><button class="b g" id="pumpBtn">Supply: OFF</button></div>
             <label class="sl" for="valve">Pipe valve: <span id="vv"></span>% open</label><input type="range" id="valve" min="0" max="100" value="0">
-            <label class="sl" for="tail">End gate height: <span id="vt"></span> cm</label><input type="range" id="tail" min="0" max="14" step="0.1" value="8">
+            <label class="sl" for="tail">End gate raised: <span id="vt"></span> cm</label><input type="range" id="tail" min="1.2" max="6" step="0.1" value="1.5">
             <p class="hint" id="lockHint"></p>
           </div>
           <div class="panel"><h3>Vernier gauge</h3>
@@ -129,8 +129,8 @@
       </div>
       <div>
         <div class="panel"><h3>Procedure</h3><ol class="steps" id="steps">
-          <li>With the supply off, lower the end gate below the hump crest (5 cm). Touch the still water with the pointer, read the vernier and enter R<sub>0</sub>.</li>
-          <li>Start the supply and open the pipe valve. If the standing wave drowns the throat, lower the end gate.</li>
+          <li>With the supply off, the water beyond the hump drains out under the end gate. Touch the still water with the pointer, read the vernier and enter R<sub>0</sub>.</li>
+          <li>Start the supply and open the pipe valve. If the standing wave drowns the throat, raise the end gate.</li>
           <li>Raise the pointer, then lower it until it just touches the water. Enter R<sub>w</sub>.</li>
           <li>Put the bucket under the pipe, take it away before it is full, read it and enter the volume. Repeat about 3 times for a good average.</li>
           <li>Record. Change the valve and repeat, with at least 7 discharges.</li>
@@ -167,9 +167,9 @@
   <section class="card">
     <h2>Discussion and precautions</h2>
     <details class="qa"><summary>Why can one depth reading give the discharge?</summary><p>At critical depth the discharge and the depth are tied together by q² = g y<sub>c</sub>³. The throat forces critical flow, so the upstream head alone fixes the discharge. Conditions downstream have no effect as long as the flow is free.</p></details>
-    <details class="qa"><summary>Why must the standing wave stay clear of the throat?</summary><p>If the tailwater is too high, the wave moves up into the throat and drowns it. The flow is then no longer critical, the upstream water rises, and the relation between Q and H is lost. Raise the end gate during a flow to see this happen.</p></details>
+    <details class="qa"><summary>Why must the standing wave stay clear of the throat?</summary><p>If the tailwater is too high, the wave moves up into the throat and drowns it. The flow is then no longer critical, the upstream water rises, and the relation between Q and H is lost. Lower the end gate during a flow to see this happen.</p></details>
     <details class="qa"><summary>Why is C<sub>f</sub> less than 1?</summary><p>Friction and the uneven velocity in the throat reduce the discharge. The effect is a little larger at small heads, so C<sub>f</sub> rises slightly with H.</p></details>
-    <details class="qa"><summary>Why read the gauge with no flow first?</summary><p>When the flow stops, water behind the hump stays level with its crest. This reading is therefore the zero of H. The end gate must be lower than the crest, otherwise it holds the still water too high.</p></details>
+    <details class="qa"><summary>Why read the gauge with no flow first?</summary><p>When the flow stops, water behind the hump stays level with its crest. This reading is therefore the zero of H. The end gate stays a little open, so the water beyond the hump drains away and does not hold the level up.</p></details>
     <details class="qa"><summary>Why fill the bucket several times?</summary><p>At a large discharge the bucket fills in a few seconds, so a small error in time matters. The average of about 3 fillings is more reliable. Water in the flume drops while the bucket takes the supply, so read the gauge first and wait before you read it again.</p></details>
     <p><strong>Precautions:</strong> let the pointer only just touch the water; wait until the flow is steady; check that the standing wave is clear of the throat for every reading.</p>
     <p class="hint">Simulation basis: C<sub>f</sub> rises from 0.95 to 0.97 with discharge. The throat is taken as drowned when the tailwater above the crest is more than 80% of H. The flume settles faster here than in the laboratory.</p>
@@ -182,9 +182,9 @@ const $=id=>document.getElementById(id);
 $('navToggle').onclick=()=>$('navLinks').classList.toggle('open');
 /* ---------- hydraulics (SI unless marked). X in cm along the flow: rounded entry 0-15, throat 15-115, rounded exit 115-130, gate at 260 ---------- */
 const G=9.81,W=.45,BT=.15,ZH=.05,KT=1.705*BT,QM=4e-3,VB=18,AP=1.5,OFF=3.42,XW=-42;
-const S=window.LAB={pump:false,valve:0,p:.08,Q:0,Qp:0,H:.03,yt:.08,xj:200,g:16,bk:{on:false,t:0,v:0,full:false},R0:null,run:{tr:[]},obs:[]};
+const S=window.LAB={pump:false,valve:0,p:.015,Q:0,Qp:0,H:0,yt:0,xj:200,g:16,bk:{on:false,t:0,v:0,full:false},R0:null,run:{tr:[]},obs:[]};
 const gQ=()=>S.pump?QM*S.valve/100:0,cf=q=>.95+.02*Math.min(1,q/QM);
-const freeH=q=>Math.pow(q/(cf(q)*KT),2/3),tailY=q=>S.p+Math.pow(q/W/1.84,2/3);
+const freeH=q=>Math.pow(q/(cf(q)*KT),2/3),BG=.28,/* end gate: orifice under the plate, or critical depth when the plate is clear of the water */tailY=q=>Math.max(Math.pow(q/(.6*BG*S.p),2)/2/G,1.12*Math.pow((q/BG)**2/G,1/3));
 const headOf=(q,yt)=>{const h0=freeH(q),ht=yt-ZH;return ht>.8*h0?ht+.2*h0*Math.pow(.8*h0/Math.max(ht,1e-6),2):h0;};
 const drownedAt=(q,yt)=>q>1e-4&&yt-ZH>.8*freeH(q);
 const sup=(q,H)=>{const E=.95*(H+ZH),u=q/W;let y=.3*E;for(let i=0;i<25;i++)y=u/Math.sqrt(2*G*Math.max(1e-5,E-y));return Math.max(.0008,y);};
@@ -227,9 +227,9 @@ $('pg').oninput=e=>setG(+e.target.value);$('fine').onclick=e=>{const b=e.target.
 
 /* ---------- notebook ---------- */
 const num=id=>parseFloat($(id).value.replace(',','.')),bad=t=>(say(t,'bad'),false),ok=(ids,t)=>{ids.forEach(i=>$(i).className='ok');say(t,'good');};
-const flow=()=>S.bk.on?bad('Take the bucket away first.'):S.Q<1e-4&&gQ()<1e-4?bad('There is no flow. Start the supply and open the pipe valve.'):!steady()?bad('The flow is still settling. Wait a moment.'):drowned()?bad('The standing wave has drowned the throat, so the flow is not critical. Lower the end gate.'):true;
+const flow=()=>S.bk.on?bad('Take the bucket away first.'):S.Q<1e-4&&gQ()<1e-4?bad('There is no flow. Start the supply and open the pipe valve.'):!steady()?bad('The flow is still settling. Wait a moment.'):drowned()?bad('The standing wave has drowned the throat, so the flow is not critical. Raise the end gate.'):true;
 const touch=()=>{const e=S.g-surfY();return e>.025?bad('The pointer does not touch the water yet. Lower it a little.'):e<-.025?bad('The pointer is too deep in the water. Raise it until it only just touches.'):true;},reads=x=>!isFinite(x)?bad('Type the vernier reading first.'):Math.abs(x-S.g-OFF)>.016?bad('That does not match the vernier. Read the main scale below the vernier zero, then add the matching line.'):true;
-$('n0').onclick=()=>{const x=num('i0');if(S.pump)return bad('Turn the supply off first. This reading is taken with no flow.');if(S.p>ZH-.002)return bad('The end gate is higher than the hump crest, so it holds the still water too high. Lower it below 5 cm.');if(!still())return bad('The water is still settling. Wait a moment.');if(!touch()||!reads(x))return;S.R0=x;save();ok(['i0'],'No-flow reading noted. It stays the same for all discharges.');};
+$('n0').onclick=()=>{const x=num('i0');if(S.pump)return bad('Turn the supply off first. This reading is taken with no flow.');if(!still())return bad('The water is still settling. Wait a moment.');if(!touch()||!reads(x))return;S.R0=x;save();ok(['i0'],'No-flow reading noted. It stays the same for all discharges.');};
 $('nw').onclick=()=>{const x=num('iw');if(S.R0===null)return bad('Enter the no-flow reading R₀ first.');if(!flow()||!touch()||!reads(x))return;S.run.Rw=x;ok(['iw'],'H = '+x.toFixed(2)+' − '+S.R0.toFixed(2)+' = '+(x-S.R0).toFixed(2)+' cm.');};
 $('nV').onclick=()=>{const b=S.bk,x=num('iv');if(b.on)return bad('Take the bucket away first.');if(b.full)return bad('The bucket overflowed, so this filling cannot be used.');if(!b.t)return bad('Fill the bucket first.');if(!isFinite(x))return bad('Type the volume first.');if(Math.abs(x-b.v)>.08)return bad('That does not match the bucket scale. Read it again.');if(x<6)return bad('Too little water for an accurate result. Collect at least 8 L.');
   S.run.tr.push({V:x,t:Math.round(b.t*10)/10});S.bk={on:false,t:0,v:0,full:false};clr(['iv']);const n=S.run.tr.length;say('Filling '+n+' noted: Q = '+(x/S.run.tr[n-1].t).toFixed(2)+' L/s. '+(n<3?'Fill the bucket again for a better average.':'You have a good average.'),'good');};
@@ -282,9 +282,9 @@ function drawBuc(t){const c=g3,b=S.bk,v=b.v;c.fillStyle='#eef2f4';c.fillRect(0,0
 function drawSec(t){const c=g4,L0=-105,L1=260,X=x=>1062-(x-L0)*2.82,YB=235,m=1150,Y=y=>YB-y*m,on=S.Q>1e-4,dr=drowned(),wv=on&&!dr;c.fillStyle='#f3f6f7';c.fillRect(0,0,1100,400);
   c.fillStyle='#8ccbe0';c.beginPath();c.moveTo(X(L0),YB);for(let x=L0;x<=L1;x+=2){const f=wv?Math.max(0,Math.sin(Math.PI*Math.max(0,Math.min(1,(x-S.xj)/Lj()/1.2)))):0;c.lineTo(X(x),Y(prof(x))+f*3*Math.sin(x*.7+t*9)+(on?.5*Math.sin(x*.3+t*4):0));}c.lineTo(X(L1),YB);c.fill();
   if(wv){c.fillStyle='rgba(255,255,255,.85)';for(let i=0;i<80;i++){const u=(i*.618+t*.35*(1+i%3))%1,x=S.xj+u*Lj()*.85,y=prof(x);if(x<L1)c.fillRect(X(x),Y(y)+2+((i*i*13+i*37)%100)/100*y*m*.5,3,3);}}
-  c.fillStyle='#8a8c84';c.beginPath();c.moveTo(X(L0),YB+12);c.lineTo(X(L0),YB);for(let x=L0;x<=L1;x+=2)c.lineTo(X(x),Y(zb(x)));c.lineTo(X(L1),YB+12);c.fill();c.fillStyle='#d3a019';c.fillRect(X(L1)-8,Y(S.p),8,YB+12-Y(S.p));if(S.Q>1e-4){c.fillStyle='#8ccbe0';c.fillRect(X(L1)-14,Y(S.yt)+4,6,YB+12-Y(S.yt)-4);}
+  c.fillStyle='#8a8c84';c.beginPath();c.moveTo(X(L0),YB+12);c.lineTo(X(L0),YB);for(let x=L0;x<=L1;x+=2)c.lineTo(X(x),Y(zb(x)));c.lineTo(X(L1),YB+12);c.fill();c.fillStyle='#d3a019';c.fillRect(X(L1)-8,Y(S.p)-128,8,128);if(S.Q>1e-4){const h=Math.min(S.yt,.65*S.p)*m;c.fillStyle='#8ccbe0';c.beginPath();c.moveTo(X(L1)+1,YB-h);c.lineTo(X(L1)-10,YB-h);c.quadraticCurveTo(8,YB-h,3,YB+12);c.lineTo(X(L1)-10,YB+12);c.lineTo(X(L1)+1,YB);c.fill();}
   c.font='600 13px Inter,sans-serif';c.textAlign='center';c.fillStyle='#334155';if(on){c.strokeStyle='#be123c';c.setLineDash([5,4]);c.lineWidth=1.5;const yc=ZH+Math.pow((S.Q/BT)**2/G,1/3);c.beginPath();c.moveTo(X(10),Y(yc));c.lineTo(X(70),Y(yc));c.stroke();c.setLineDash([]);if(!dr)c.fillText('standing wave',Math.max(90,X(S.xj+Lj()/2)),Y(S.yt)-16);else{c.fillStyle='#b91c1c';c.fillText('throat is drowned',X(80),Y(S.yt)-18);}}
-  const px=X(XW),py=Y(S.g/100);c.fillStyle='#3f474d';c.fillRect(px-2,0,4,Math.max(0,py-8));c.beginPath();c.moveTo(px,py);c.lineTo(px-4,py-9);c.lineTo(px+4,py-9);c.fill();c.fillStyle='#334155';c.textAlign='left';c.fillText('gauge in side well',px+9,16);c.textAlign='center';c.fillText('end gate',X(L1)+10,Y(S.p)-(S.Q>1e-4?46:10));c.fillText('hump',X(40),YB-14);
+  const px=X(XW),py=Y(S.g/100);c.fillStyle='#3f474d';c.fillRect(px-2,0,4,Math.max(0,py-8));c.beginPath();c.moveTo(px,py);c.lineTo(px-4,py-9);c.lineTo(px+4,py-9);c.fill();c.fillStyle='#334155';c.textAlign='left';c.fillText('gauge in side well',px+9,16);c.textAlign='center';c.fillText('end gate',X(L1)+10,Y(S.p)-138);c.fillText('hump',X(40),YB-14);
   const pc=316,ps=230;c.fillStyle='#8a8c84';c.fillRect(X(L1)-8,pc-W/2*ps-7,X(L0)-X(L1)+16,W*ps+14);c.fillRect(X(-28),pc+W/2*ps,X(-56)-X(-28),24);c.fillStyle='#8ccbe0';c.beginPath();for(let x=L0;x<=L1;x+=1)c.lineTo(X(x),pc-wd(x)/2*ps);for(let x=L1;x>=L0;x-=1)c.lineTo(X(x),pc+wd(x)/2*ps);c.fill();c.fillRect(X(-37),pc+W/2*ps+6,X(-47)-X(-37),13);c.fillRect(X(-42)-1,pc+W/2*ps-1,3,9);c.fillStyle='#d3a019';c.fillRect(X(L1)-8,pc-34,8,68);
   if(wv){c.fillStyle='rgba(255,255,255,.65)';for(let i=0;i<80;i++){const x=S.xj+((i*.618+t*.3)%1)*Lj();if(x<L1)c.fillRect(X(x),pc+(((i*i*17+i*53)%100)/50-1)*wd(x)/2*ps*.92,4,3);}}
   c.fillStyle='#0f172a';c.fillText('Plan   ← flow',X(-70),pc+5);c.fillText('throat',X(65),pc+5);c.font='600 12px Inter,sans-serif';c.fillText('side well',X(-42)+72,pc+W/2*ps+17);}
@@ -293,9 +293,9 @@ function drawSec(t){const c=g4,L0=-105,L1=260,X=x=>1062-(x-L0)*2.82,YB=235,m=115
 const fmt=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+(t%60<10?'0':'')+(Math.floor(t%60*10+.5)/10).toFixed(1);let lt='';
 function ui(t){const st=steady(),dr=drowned(),r=S.run,b=S.bk;
   $('pumpBtn').textContent='Supply: '+(S.pump?'ON':'OFF');$('pumpBtn').className='b '+(S.pump?'on':'g');$('bkBtn').textContent=b.on?'Take bucket away':'Put bucket under pipe';$('bkBtn').className='b '+(b.on?'r':'');
-  $('vv').textContent=S.valve;$('vt').textContent=(S.p*100).toFixed(1);$('lcd').textContent=fmt(b.t);$('valve').disabled=$('tail').disabled=b.on;$('lockHint').textContent=b.on?'Locked while the bucket fills.':'Lower the gate to move the standing wave downstream.';
+  $('vv').textContent=S.valve;$('vt').textContent=(S.p*100).toFixed(1);$('lcd').textContent=fmt(b.t);$('valve').disabled=$('tail').disabled=b.on;$('lockHint').textContent=b.on?'Locked while the bucket fills.':'Water leaves under the gate. Raise it to move the standing wave downstream.';
   const l=r.tr.length?'Fillings: '+r.tr.map((q,i)=>`<button class="b g" style="padding:1px 6px;margin:0 3px 3px 0;font-size:.74rem" data-i="${i}" title="Delete this filling">${q.V.toFixed(1)} L, ${q.t.toFixed(1)} s ✕</button>`).join(''):'No bucket fillings yet.';if(l!==lt){lt=l;$('trials').innerHTML=l;}
-  $('flowTxt').textContent=b.on?'Bucket is filling, flume level is dropping':S.Q<1e-4?(S.pump?(S.valve?'Flow is starting…':'Pipe valve is closed'):still()?(S.p>ZH-.002?'No flow: end gate holds the water above the crest':'No flow: water is level with the crest'):'Supply is off, water is settling…'):!st?'Flow is settling…':dr?'Throat is drowned: lower the end gate':S.xj<115?'Free flow: standing wave is on the hump slope':'Free flow: standing wave is clear of the throat';$('clockTxt').textContent=S.valve&&S.pump?'valve '+S.valve+'%':'';
+  $('flowTxt').textContent=b.on?'Bucket is filling, flume level is dropping':S.Q<1e-4?(S.pump?(S.valve?'Flow is starting…':'Pipe valve is closed'):still()?'No flow: water is level with the crest':'Supply is off, water is settling…'):!st?'Flow is settling…':dr?'Throat is drowned: raise the end gate':S.xj<115?'Free flow: standing wave is on the hump slope':'Free flow: standing wave is clear of the throat';$('clockTxt').textContent=S.valve&&S.pump?'valve '+S.valve+'%':'';
   $('recBtn').disabled=!complete();const k=S.R0===null?0:(S.Q<1e-4||dr)?1:!r.Rw?2:!r.tr.length?3:4;[...$('steps').children].forEach((li,i)=>li.className=i<k?'done':i===k?'now':'');
   drawSec(t);drawTip(t);drawGau();drawBuc(t);}
 let last=performance.now();
@@ -350,7 +350,7 @@ box(2,WT-FY,13,cem,ux(-160),(WT+FY)/2,0);[-1,1].forEach(s=>{const p=box(1.5,WT-F
 [-1,1].forEach(s=>box(2,WT-FY,3.6,cem,ux(264),(WT+FY)/2,s*4.7));
 {const p=[],q=[];Xs.concat(262).forEach((X,i)=>{const w=inn(Math.min(X,260))+.15,y=window.bedAt(X)*20;p.push(ux(X),y,-w,ux(X),y,w);if(i)q.push(2*i-2,2*i,2*i-1,2*i,2*i+1,2*i-1);});const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(p),3));g.setIndex(q);g.computeVertexNormals();bedM.side=T.DoubleSide;add(g,bedM,0,0,0);}
 // end gate: yellow plate in a steel angle frame, and the floor drain
-const yel=M(0xd39c14,.5),gate=new T.Group();sc.add(gate);box(.3,9,5.9,yel,ux(262),-4.5,0,{p:gate});box(.35,9,1.1,yel,ux(262)-.1,3.4,0,{p:gate});box(.4,5.5,.28,dark,ux(262)-.14,4.6,0,{p:gate});
+const yel=M(0xd39c14,.5),gate=new T.Group();sc.add(gate);box(.3,5.4,5.9,yel,ux(262),2.7,0,{p:gate});box(.35,7.6,1.1,yel,ux(262)-.1,8.4,0,{p:gate});box(.4,5,.28,dark,ux(262)-.14,8.6,0,{p:gate});
 [-1,1].forEach(s=>box(.5,5,.5,dark,ux(264),WT+2.4,s*4));[.55,-.55].forEach(d=>box(.25,.8,9.4,dark,ux(263)+d,WT+4.6,0));
 box(5,.06,12,M(0x1b1d1b,.9),ux(282),FY+.04,1);for(let i=0;i<3;i++){box(5.4,.25,11,cemB,ux(282),FY+.05,13+i*11.3);cyl(.9,.05,dark,ux(282),FY+.2,13+i*11.3);}
 // side well with vernier pointer gauge
@@ -375,7 +375,7 @@ const cloud=(n,size,op)=>{const g=new T.BufferGeometry(),p=new Float32Array(n*3)
 const foam=cloud(900,.2,.85),fd=Array.from({length:900},()=>[Math.random(),Math.random()*2-1,Math.random()]),trc=cloud(260,.13,.75),td=Array.from({length:260},()=>[Math.random()*355-95,Math.random()*2-1]);
 const FN=16,fg=new T.PlaneGeometry(1,5.6,FN,8),fall=add(fg,new T.MeshStandardMaterial({color:0xa5d8e8,roughness:.08,transparent:true,opacity:.75,side:T.DoubleSide}),0,0,0);fall.frustumCulled=false;fall.castShadow=false;
 
-const V={all:()=>[-11,3,2,86,.12,.98],flu:()=>[ux(62),1,0,36,.12,.4],wav:()=>[ux(Math.min(200,S.xj)+16),1,0,25,-.3,.52],gau:()=>[WX,7,WZ,19,.35,1.15],buc:()=>[SX-2,8,2,42,-.25,1.08],gat:()=>[ux(255),3,0,30,-.55,.98]};
+const V={all:()=>[-11,3,2,86,.12,.98],flu:()=>[ux(62),1,0,36,.12,.4],wav:()=>[ux(Math.min(200,S.xj)+16),1,0,25,-.3,.52],gau:()=>[WX,7,WZ,19,.35,1.15],buc:()=>[SX-2,8,2,42,-.25,1.08],gat:()=>[ux(262),2.6,0,24,-.8,1.15]};
 let cur='all';const now={t:new T.Vector3(33,-1,0),r:96,a:.42,p:1.25},off={r:1,a:0,p:0};
 const bar=document.getElementById('views');const view=window.labView=k=>{cur=k;off.r=1;off.a=off.p=0;bar.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===k));};
 bar.onclick=e=>{if(e.target.dataset.v)view(e.target.dataset.v);};
@@ -402,7 +402,7 @@ window.render3D=(t,dt)=>{
   rod.position.y+=(S.g/5-rod.position.y)*Math.min(1,k*2);const wy=prof(-42)*20;ww.scale.y=wy;ww.position.y=wy/2+.1;
   const b=S.bk,tg3=b.on?[SX,7,0]:HB,bp=bk.position,kb=Math.min(1,k*2.2);bp.x+=(tg3[0]-bp.x)*kb;bp.z+=(tg3[2]-bp.z)*kb;const far=Math.hypot(bp.x-tg3[0],bp.z-tg3[2]),hy=far>1.2?9:tg3[1];bp.y+=(hy-bp.y)*Math.min(1,k*3);const bl=b.v/18*6;bw.visible=b.v>.1;bw.position.y=.12+bl;const br=2.28+bl*.11;bw.scale.set(br,1,br);hd.rotation.x=b.on?0:-1.35;
   jet.visible=S.Qp>5e-5;if(jet.visible){const r=.2+.5*Math.sqrt(S.Qp/4e-3)+.02*Math.sin(t*37),e=b.on&&far<2.5?bp.y+.12+bl:prof(-131)*20,h2=14.3-e;jet.scale.set(r,h2,r);jet.position.y=e+h2/2;}
-  fall.visible=on;if(on){const yt=S.yt*20,y0=S.p*20+(yt-S.p*20)*.72,v0=Math.max(4,S.Q/.45/S.yt*20*1.6),fp=fg.attributes.position,yE=FY+.1;for(let i=0;i<=FN;i++){const s=i/FN,y=y0-(y0-yE)*s*s,x=ux(261)-v0*Math.sqrt(2*Math.max(0,y0-y)/196);for(let j=0;j<=8;j++)fp.setXYZ(j*(FN+1)+i,x-.08*s*Math.sin(j*2+t*17+s*12),y,(j/8-.5)*5.6);}fp.needsUpdate=true;fg.computeVertexNormals();}
+  fall.visible=on;if(on){const yt=S.yt*20,y0=Math.min(yt,S.p*13),v0=Math.max(8,Math.min(50,S.Q/.28/Math.max(.002,y0/20)*20)),fp=fg.attributes.position,yE=FY+.1;for(let i=0;i<=FN;i++){const s=i/FN,y=y0-(y0-yE)*s*s,x=ux(261)-v0*Math.sqrt(2*Math.max(0,y0-y)/196);for(let j=0;j<=8;j++)fp.setXYZ(j*(FN+1)+i,x-.08*s*Math.sin(j*2+t*17+s*12),y,(j/8-.5)*5.6);}fp.needsUpdate=true;fg.computeVertexNormals();}
   const show=cur==='all';tags.forEach(g=>{tv.copy(g.p).project(cam);g.e.style.display=show&&Math.abs(tv.x)<.93&&Math.abs(tv.y)<.8?'':'none';g.e.style.left=(tv.x+1)/2*w+'px';g.e.style.top=(1-tv.y)/2*h+'px';});
   R.render(sc,cam);
 };
