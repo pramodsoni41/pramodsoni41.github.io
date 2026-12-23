@@ -351,7 +351,7 @@ const maroon=M(0x6b1824,.5),yel=M(0xd9a51f,.5),fblue=M(0x4b86a3,.45),plaster=M(0
 // tilting flume 9.20 x 0.30 x 0.55 m: riveted blue frame, glass panes, solid blue outlet end with the sign
 const X0=-10,XG=72,XE=82,sky=M(0x5b93b4,.42,.05),skyD=M(0x4a7f9f,.45,.05),conG=M(0x7e8487,.85);carpet(-150,170,17,32);
 box(XE-X0,.3,3.3,skyD,(X0+XE)/2,-.16,0);[1.75,-1.75].forEach(z=>{box(XE-X0,1.7,.4,sky,(X0+XE)/2,-.85,z);box(XE-X0,.22,.9,sky,(X0+XE)/2,-1.75,z);box(XE-X0,.45,.55,sky,(X0+XE)/2,5.75,z);box(XG-X0,5.5,.09,glass,(XG+X0)/2,2.75,z*.89);box(XE-XG,5.5,.12,sky,(XE+XG)/2,2.75,z*.9);box(XG-X0,.4,.2,sky,(XG+X0)/2,.12,z);
-  for(let x=X0,i=0;x<=XE+.1;x+=i%3===2?8:7.0,i++)box(i%3===0?.95:.5,5.6,.35,sky,Math.min(XE-.3,x+.3),2.8,z);});
+  for(let x=X0,i=0;x<=XE+.1;x+=i%3===2?8:7.0,i++)if(x<XG||x>XE-2)box(i%3===0?.95:.5,5.6,.35,sky,Math.min(XE-.3,x+.3),2.8,z);});
 {const g=new T.SphereGeometry(.09,8,6),n=[];for(let x=X0+1;x<XE;x+=1.6){n.push([x,.12,1.88],[x,5.62,2.05]);}const im=new T.InstancedMesh(g,skyD,n.length),m=new T.Matrix4();n.forEach((p,i)=>im.setMatrixAt(i,m.setPosition(...p)));sc.add(im);}
 [1.75,-1.75].forEach(z=>box(XE-X0,.18,.35,steel,(X0+XE)/2,6.08,z));
 plate(6.6,3.1,XE-5,3.2,1.75,[['DISCHARGE BY AREA VELOCITY METHOD',44,75],['TILTING FLUME',56,150],['L = 9.20 m    W = 0.30 m    D = 0.55 m',34,225]]);
