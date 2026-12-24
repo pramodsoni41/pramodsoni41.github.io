@@ -1,6 +1,6 @@
 // Offline play for this game. Fresh copy when online, saved copy when not.
-const NAME = "cut-it-fair-", CACHE = NAME + "v1";
-const SHELL = ["./", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "fonts/lilita-one-400.woff2", "fonts/baloo-2-500.woff2", "fonts/baloo-2-700.woff2"];
+const NAME = "cut-it-fair-", CACHE = NAME + "v2";
+const SHELL = ["./", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "lib/peerjs.min.js", "fonts/lilita-one-400.woff2", "fonts/baloo-2-500.woff2", "fonts/baloo-2-700.woff2"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

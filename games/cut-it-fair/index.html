@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cut it fair</title>
-<meta name="claude:search" content="A one-swipe browser game. The player drags a line across a cartoon pizza, donut or biscuit and tries to split it exactly in half, while two siblings watch and the one with less cries. It has a daily set of five cuts scored out of 1000, a streak, an endless mode, and a result card to share. Bright yellow kitchen with a blue gingham table. Similar to a daily puzzle or a perfect circle challenge.">
-<meta name="description" content="One swipe. Two siblings. Split the food exactly in half or somebody cries.">
+<meta name="description" content="One swipe. Two siblings. Split the food exactly in half or somebody cries. Play alone, or online with up to seven friends using a room code.">
 <link rel="canonical" href="https://pramodsoni.in/games/cut-it-fair/">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -16,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Cut it fair">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cut it fair">
-<meta property="og:description" content="One swipe. Two siblings. Split the food exactly in half or somebody cries.">
+<meta property="og:description" content="One swipe. Two siblings. Split the food exactly in half or somebody cries. Play alone, or online with up to seven friends using a room code.">
 <meta property="og:url" content="https://pramodsoni.in/games/cut-it-fair/">
 <meta property="og:image" content="https://pramodsoni.in/games/cut-it-fair/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -58,6 +57,8 @@ button.go{background:var(--red);color:#fff;font:400 23px/1 "Lilita One",system-u
 #say{background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:8px 18px;text-align:center;max-width:430px;font-weight:700}
 #say b{font:400 24px/1.1 "Lilita One",system-ui,sans-serif;display:block}
 .row{display:flex;gap:10px;width:100%;max-width:400px}.row button{flex:1}
+#b2 button{padding-inline:6px}#friends{background:var(--blue);color:#fff;flex:1.25}
+#link{position:fixed;left:50%;top:66px;transform:translateX(-50%);z-index:5;background:var(--ink);color:#fff;border-radius:14px;padding:8px 18px;font-weight:700;white-space:nowrap}
 </style>
 <canvas id="c" tabindex="0" aria-label="Kitchen table with food on a plate. Drag a line across the food and let go to cut it. With a keyboard, turn the line with left and right, move it with up and down, and press Enter to cut."></canvas>
 <style>
@@ -77,7 +78,7 @@ button.go{background:var(--red);color:#fff;font:400 23px/1 "Lilita One",system-u
   <div id="say" aria-live="polite" hidden></div>
   <button id="next" class="go" hidden>Next</button>
   <div class="row" id="b1"><button id="play" class="go">Play today's five</button></div>
-  <div class="row" id="b2"><button id="endless">Endless</button><button id="names">Name them</button></div>
+  <div class="row" id="b2"><button id="endless">Endless</button><button id="friends">Friends</button><button id="names">Names</button></div>
 </div>
 
 <style>
@@ -91,6 +92,35 @@ button.go{background:var(--red);color:#fff;font:400 23px/1 "Lilita One",system-u
 #nm input{font:700 20px "Baloo 2",system-ui;color:var(--ink);background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:10px 14px;width:100%;user-select:text;-webkit-user-select:text}
 #nm form{display:grid;gap:14px;justify-items:center;width:100%}
 </style>
+<style>
+#on,#tb{align-content:safe center}
+#on h2,#tb h2{color:#fff;font-size:36px;text-align:center}
+#on form{display:grid;gap:12px;justify-items:center;width:100%;max-width:360px}#on form>button,#onr>button{width:100%}
+#on label{color:#fff;font-weight:700;width:100%;display:grid;gap:4px}
+#on input{font:700 20px "Baloo 2",system-ui;color:var(--ink);background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:10px 14px;width:100%;min-height:56px;user-select:text;-webkit-user-select:text}
+#oc{text-transform:uppercase;text-align:center;letter-spacing:.1em;flex:1.4}#oc::placeholder{text-transform:none;letter-spacing:0;color:#6d5c78;font-weight:500}
+#onr{display:grid;gap:14px;width:100%;max-width:360px}
+#onl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#onl li{background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:5px 14px;font-weight:700}#onl li.me{background:var(--wall)}
+#tbl{list-style:none;margin:0;padding:0;display:grid;gap:7px;width:100%;max-width:430px}
+#tbl li{display:grid;grid-template-columns:58px minmax(0,1fr) auto 62px;gap:10px;align-items:center;background:var(--paper);border:3px solid var(--ink);border-radius:16px;padding:4px 14px 4px 6px;min-height:64px}
+#tbl li.me{background:var(--wall)}#tbl li.off{opacity:.6}
+#tbl canvas{width:56px;height:56px;display:block}#tbl.end li{grid-template-columns:44px minmax(0,1fr) auto}#tbl b{font:400 25px/1 "Lilita One",system-ui,sans-serif}#tbl .rk{text-align:center;color:var(--red);font-size:32px}#tbl .add{color:#1d7a45;font-size:20px}#tbl .me .add{color:#0d5a2e}#tbl .sum{text-align:right}
+#tbl .who{display:grid;line-height:1.2}#tbl .nm{font-weight:700;font-size:19px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#tbl small{font-size:15px}
+#on button:disabled,#tb button:disabled{opacity:.6;cursor:default}
+</style>
+<section class="sheet" id="on" hidden>
+  <h2 id="onh"></h2><p id="onp" role="status"></p>
+  <form id="onf"><label for="pn">Your name<input id="pn" maxlength="12" autocomplete="off"></label>
+    <button type="button" id="onhost" class="go">Host a game</button>
+    <div class="row"><input id="oc" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Room code" aria-label="Room code"><button>Join</button></div></form>
+  <div id="onr" hidden><ul id="onl" aria-label="Players"></ul><button id="ons" class="go"></button></div>
+  <button id="onb">Back</button>
+</section>
+<section class="sheet" id="tb" hidden>
+  <h2 id="tbh" aria-live="polite"></h2><ul id="tbl"></ul><p id="tbn"></p>
+  <div class="row"><button id="tba" class="go">Play again</button><button id="tbb">Leave</button></div>
+</section>
+<div id="link" role="status" hidden></div>
 <section class="sheet" id="res" hidden>
   <canvas id="card" width="1080" height="1350" role="img"></canvas>
   <p id="note"></p>
@@ -251,7 +281,7 @@ function knife(a,b,t,s){g.save();g.translate(a,b);g.rotate(t);g.scale(s,s);g.fil
 let last=0;
 function frame(ms){
   requestAnimationFrame(frame);const t=ms/1000,dt=min(.05,t-last);last=t;S.t=t;
-  if(!$('res').hidden||!$('nm').hidden)return;
+  if(['res','nm','on','tb'].some(i=>!$(i).hidden))return;
   for(const k of[0,1])S.mood[k]+=(S.goal[k]-S.mood[k])*min(1,dt*9);
   if(S.phase==='aim'){S.tw+=dt;if(S.twist==='spin')S.rot+=dt*S.food.dir*S.spd;if(S.twist==='dark'&&!S.out&&S.tw>2.2){S.out=true;snd.dark();$('title').classList.add('out');ask('Now cut it from memory.')}}
   S.dark+=((S.out&&S.phase==='aim'?1:0)-S.dark)*min(1,dt*14);
@@ -276,6 +306,7 @@ function frame(ms){
     if(c.d>=4&&age>.8&&!calm&&Math.random()<.5){const k=c.sides[0].pct<50?c.sides[0].k:c.sides[1].k,e=Math.random()<.5?-1:1;S.bits.push({x:kx(k)+e*ks*.5,y:ty-ks,vx:e*(40+Math.random()*120),vy:-160-Math.random()*90,c:'#4db7f5',r:ks*.075,l:1,drop:1})}}
   if(S.dark>.01){g.fillStyle=`rgba(18,10,44,${.985*S.dark})`;g.fillRect(-20,-20,W+40,H+40);g.globalAlpha=S.dark;for(const k of[0,1])kid(g,k,kx(k),ty-ks*1.02,ks,0,look,t,true);g.strokeStyle='#8f7fd0';g.lineWidth=3;g.setLineDash([4,12]);g.beginPath();g.arc(cx,cy,PR,0,TAU);g.stroke();g.setLineDash([]);g.globalAlpha=1}
   if(S.twist==='dark'&&S.phase==='aim'&&!S.out){const u=1-S.tw/2.2;g.strokeStyle=RED;g.lineWidth=9;g.lineCap='round';g.beginPath();g.arc(cx,cy,PR*.985,-PI/2,-PI/2+TAU*max(0,u));g.stroke()}
+  if(S.mode==='online'&&S.phase==='aim'){const u=LIMIT-(performance.now()-N.t0)/1000,n=Math.ceil(u);if(u<=0)late();else{if(n<6&&n!==N.n)tone(880,0,.07,'square',.05);N.n=n;if(S.twist!=='dark'||S.out){const c=u<5.5?RED:'#35b36b';g.lineCap='round';for(const[w,q]of[[13,INK],[7,c]]){g.strokeStyle=q;g.lineWidth=w;g.beginPath();g.arc(cx,cy,PR*.985,-PI/2,-PI/2+TAU*u/LIMIT);g.stroke()}}}}
   const d=S.drag;
   if(d&&hypot(d.b[0]-d.a[0],d.b[1]-d.a[1])>8){const n=Math.atan2(d.b[1]-d.a[1],d.b[0]-d.a[0]),L=W+H;for(const[w,s,q]of[[7,INK,[]],[3.5,'#fff',[13,9]]]){g.strokeStyle=s;g.lineWidth=w;g.setLineDash(q);g.lineCap='butt';g.beginPath();g.moveTo(d.a[0]-cos(n)*L,d.a[1]-sin(n)*L);g.lineTo(d.b[0]+cos(n)*L,d.b[1]+sin(n)*L);g.stroke()}g.setLineDash([]);dot(g,...d.a,7,INK);dot(g,...d.a,4,'#fff');knife(...d.b,n,FR*.95)}
   S.bits=S.bits.filter(b=>(b.l-=dt*(b.drop?1.1:.5))>0);for(const b of S.bits){b.vy+=620*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;g.globalAlpha=min(1,b.l*3);if(b.drop)dot(g,b.x,b.y,b.r,b.c,b.r*1.35);else{g.save();g.translate(b.x,b.y);g.rotate(b.l*b.s);g.fillStyle=b.c;g.fillRect(-b.r,-b.r*.5,b.r*2,b.r);g.restore()}}g.globalAlpha=1}
@@ -296,7 +327,7 @@ function start(){
   else{const q=S.set[S.i];serve(q.k,q.s,q.t);head(S.food.name,TIP[q.t]||`Cut ${S.i+1} of 5`);ask(q.t==='dark'?'Memorise it.':S.food.holes.length?"Holes don't count as food.":'Drag a line across it. Let go to cut.')}
   pips()}
 function home(){
-  S.mode='practice';S.goal=[0,0];serve('pizza',4242,'');S.phase='aim';show('res',false);show('nm',false);show('home',false);show('say',false);show('next',false);show('b1',true);show('b2',true);pips();
+  S.mode='practice';S.goal=[0,0];serve('pizza',4242,'');S.phase='aim';show('res',false);show('nm',false);show('on',false);show('tb',false);show('home',false);show('say',false);show('next',false);show('b1',true);show('b2',true);pips();
   const T=$('title'),done=load('d'+TODAY);T.className='';T.innerHTML='<h1>Cut it fair</h1><p></p>';
   T.lastChild.textContent=RIVAL?`Someone scored ${RIVAL.score} on set ${RIVAL.day}. Cut fairer than them.`:'One swipe. Two siblings. Split it exactly in half or somebody cries.';
   $('play').textContent=RIVAL&&!(RIVAL.day===TODAY&&done?.cuts.length===5)?'Take the challenge':done?.cuts.length===5?"See today's result":done?.cuts.length?'Carry on with today':"Play today's five"}
@@ -323,8 +354,8 @@ function reveal(){
   setTimeout(()=>{if(S.cut!==c)return;let big;
     if(S.mode==='endless'){const ok=c.d<=S.tol;if(ok)S.won++;else S.hearts--;big=ok?`Safe, off by ${c.d.toFixed(1)}`:`Off by ${c.d.toFixed(1)}. A heart gone`;pips()}
     else big=S.mode==='practice'?`Off by ${c.d.toFixed(1)}`:`+${c.p} of 200`;
-    if(S.mode==='practice')$('title').lastChild.textContent=`${big}. ${txt} Tap the plate for another.`;else head(big,txt);S.phase='shown';if(S.mode!=='practice'){pips();$('next').textContent=S.mode==='endless'?(S.hearts?'Next':'See how you did'):S.i<4?'Next':'See the verdict';show('next',true)}},750)}
-function next(){if(S.phase!=='shown')return;wake();show('next',false);
+    if(S.mode==='online'){head(big,txt);S.phase='shown';return waiting()}if(S.mode==='practice')$('title').lastChild.textContent=`${big}. ${txt} Tap the plate for another.`;else head(big,txt);S.phase='shown';if(S.mode!=='practice'){pips();$('next').textContent=S.mode==='endless'?(S.hearts?'Next':'See how you did'):S.i<4?'Next':'See the verdict';show('next',true)}},750)}
+function next(){if(S.phase!=='shown'||S.mode==='online')return;wake();show('next',false);
   if(S.mode==='practice'){show('say',false);serve('pizza',floor(Math.random()*1e6),'');return}
   S.i++;if(S.mode==='endless'?S.hearts<1:S.i>=5)finish();else start()}
 
@@ -372,7 +403,7 @@ const rq=location.hash.match(/^#beat-(\d{1,5})-(\d{1,4})$/);let RIVAL=null;
 if(rq&&+rq[1]>=1&&+rq[1]<=TODAY+1&&+rq[2]<=1000){const own=load('d'+rq[1]),mine=own?.cuts.length===5&&own.cuts.reduce((s,c)=>s+c.p,0)===+rq[2];if(!mine)RIVAL={day:+rq[1],score:+rq[2]}}
 const pos=e=>[e.clientX,e.clientY],ready=()=>S.phase==='aim'&&(S.twist!=='dark'||S.out);
 let pid=null;
-cv.onpointerdown=e=>{wake();if(S.phase==='shown'){if(S.t-S.cut.t0>1.9)next();return}if(!ready()||pid!==null)return;pid=e.pointerId;try{cv.setPointerCapture(pid)}catch{}S.drag={a:pos(e),b:pos(e)}};
+cv.onpointerdown=e=>{wake();if(S.phase==='shown'){if(S.cut&&S.t-S.cut.t0>1.9)next();return}if(!ready()||pid!==null)return;pid=e.pointerId;try{cv.setPointerCapture(pid)}catch{}S.drag={a:pos(e),b:pos(e)}};
 cv.onpointermove=e=>{if(S.drag&&e.pointerId===pid)S.drag.b=pos(e)};
 cv.onpointerup=e=>{if(e.pointerId!==pid)return;pid=null;if(S.drag&&S.phase==='aim')slice(S.drag.a,pos(e))};
 cv.onpointercancel=()=>{pid=null;S.drag=null};
@@ -382,7 +413,7 @@ cv.onkeydown=e=>{const k=e.key;if(k==='Enter'||k===' '){e.preventDefault();wake(
 $('next').onclick=next;
 $('play').onclick=()=>{wake();const d=load('d'+TODAY);begin(RIVAL&&!(RIVAL.day===TODAY&&d?.cuts.length===5)?RIVAL.day:TODAY)};
 $('endless').onclick=$('again').onclick=()=>{wake();show('res',false);S.log=[];endless()};
-$('home').onclick=$('back').onclick=()=>{if(S.mode==='challenge'&&S.cuts.length===5)RIVAL=null;home()};
+$('home').onclick=$('back').onclick=()=>{if(S.mode==='online')return leave();if(S.mode==='challenge'&&S.cuts.length===5)RIVAL=null;home()};
 $('names').onclick=()=>{$('n0').value=NAMES[0];$('n1').value=NAMES[1];show('nm',true)};
 $('nf').onsubmit=e=>{e.preventDefault();NAMES[0]=$('n0').value.trim()||'Dot';NAMES[1]=$('n1').value.trim()||'Pip';store('names',NAMES);home()};
 const muteUI=()=>{$('mute').setAttribute('aria-label',quiet?'Sound off':'Sound on');$('mute').setAttribute('aria-pressed',quiet);$('wave').setAttribute('d',quiet?'M16 9.500l5 5M21 9.500l-5 5':'M15.500 9a4 4 0 010 6M18 6.500a8 8 0 010 11')};
@@ -390,7 +421,124 @@ $('mute').onclick=()=>{quiet=!quiet;store('mute',quiet);muteUI();if(!quiet){wake
 addEventListener('hashchange',()=>{if(location.hash!=='#'+MINE&&/^#beat-/.test(location.hash))location.reload()});
 addEventListener('resize',size);
 /* endless keeps a log so its card can draw the last five cuts */
-const slice0=slice;slice=function(a,b){const n=S.cut;slice0(a,b);if(S.mode==='endless'&&S.cut&&S.cut!==n){const c=S.cut;S.log.push({k:S.food.kind,s:S.food.seed,nx:c.nx,ny:c.ny,c:c.c,r:S.rot,l:c.left,d:c.d})}};
+const slice0=slice;slice=function(a,b){const n=S.cut;slice0(a,b);if(S.mode==='online'&&S.cut&&S.cut!==n){const c=S.cut;N.cuts[S.i]={nx:c.nx,ny:c.ny,c:c.c,r:S.rot};beat()}if(S.mode==='endless'&&S.cut&&S.cut!==n){const c=S.cut;S.log.push({k:S.food.kind,s:S.food.seed,nx:c.nx,ny:c.ny,c:c.c,r:S.rot,l:c.left,d:c.d})}};
+/* ---------- online rooms: direct links between the players' devices, everyone to the host's. The PeerJS service is used only to introduce the devices to each other. */
+const siteRoom = !window.RTCPeerConnection ? null : (() => {
+  const obj = v => v && typeof v === 'object' && !Array.isArray(v), later = (f, ms) => setTimeout(() => { try { f(); } catch (e) {} }, ms); let now = null;
+  const opts = () => { const o = { debug: 0 }; return o; };
+  const load = () => window.Peer ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'lib/peerjs.min.js'; s.onload = ok; s.onerror = () => { s.remove(); no(Error('net')); }; document.head.append(s); });
+  const send = (c, m, must) => { const d = c.dataChannel; if (c.open && (must || !d || d.bufferedAmount < 60000)) c.send(m); };   // a slow link skips frames instead of queueing them
+  async function join(name, role) {
+    await load(); const host = role === 'host', id = 'cut-it-fair-psoni-' + name, list = new Map(), links = new Map(); let me = host ? 'h' : '', cb = null, seq = 0, left = false, count = 0, lock = null;
+    const add = (peer, own) => { const p = { peer, kind: 'viewer', sameTab: !!own, presence: {}, s: 0 }; list.set(peer, p); return p; }, fire = () => { if (cb && !left) cb(); }, drop = p => { if (list.delete(p)) fire(); };
+    const p = host ? new Peer(id, opts()) : new Peer(opts());
+    const ch = {
+      peers: () => [...list.values()], onPeers(f) { cb = f; },
+      presence(v) { if (left || !me) return Promise.resolve(); Object.assign(list.get(me).presence, v); const m = { i: me, s: ++seq, v }; links.forEach(c => send(c, m)); return Promise.resolve(); },
+      leave() { if (!left) { left = true; if (now === ch) now = null; links.forEach(c => send(c, { i: me, x: 1 }, true)); later(() => p.destroy(), 250); if (lock) lock.release().catch(() => {}); } return Promise.resolve(); }
+    };
+    const greet = c => {
+      const who = 'p' + ++count, others = m => links.forEach((q, k) => { if (k !== who) send(q, m, !!m.x); });
+      const gone = () => { if (links.delete(who)) { others({ i: who, x: 1 }); drop(who); } };
+      c.on('open', () => { if (left) return c.close(); if (links.size >= 7) { send(c, { z: 1 }, true); return later(() => c.close(), 500); } links.set(who, c); add(who); send(c, { y: who }, true); fire(); }); c.on('close', gone); c.on('error', gone);
+      c.on('data', m => { const q = list.get(who); if (!q || left || !obj(m)) return; if (m.x) { gone(); return later(() => c.close(), 100); } if (!(m.s > q.s) || !obj(m.v) || !obj(m.v.u)) return; q.s = m.s; q.presence = { u: m.v.u }; fire(); });
+    };
+    await new Promise((ok, no) => {
+      let up = false; const fail = w => { if (!up) { up = true; clearTimeout(t); left = true; p.destroy(); no(Error(w)); } }, done = () => { if (!up) { up = true; clearTimeout(t); ok(); } }, t = setTimeout(() => fail(host ? 'net' : 'slow'), 14000);
+      p.on('error', e => fail(e.type === 'peer-unavailable' ? 'none' : 'net')); p.on('disconnected', () => { if (host && up) later(() => { if (!left && !p.destroyed && p.disconnected) p.reconnect(); }, 1500); });
+      if (host) { add('h', true); p.on('connection', greet); p.on('open', done); return; }
+      p.on('open', () => { if (up || links.size) return; const c = p.connect(id, { reliable: false, serialization: 'json' });
+        c.on('open', () => links.set('h', c)); c.on('close', () => { if (up) drop('h'); else fail('slow'); });
+        c.on('data', m => { if (left || !obj(m)) return; if (m.z) return fail('full'); if (typeof m.y === 'string' && !me) { me = m.y.slice(0, 8); add(me, true); if (!list.has('h')) add('h'); done(); return fire(); }
+          if (typeof m.i !== 'string' || m.i === me || m.i.length > 8) return; if (m.x) { ch.bye = true; return drop(m.i); } if (!(m.s > 0) || !obj(m.v)) return; const q = list.get(m.i) || add(m.i); if (m.s <= q.s) return; q.s = m.s; q.presence = m.i === 'h' ? { h: m.v.h } : { u: m.v.u }; fire(); }); });
+    });
+    now = ch; try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(l => { left ? l.release() : lock = l; }).catch(() => {}); } catch (e) {} return ch;
+  }
+  addEventListener('pagehide', () => { if (now) now.leave(); });
+  const self = [{ peer: 'me', kind: 'viewer', sameTab: true, presence: {} }]; return { peers: () => self, onPeers() {}, presence: () => Promise.resolve(), join };
+})();
+
+/* ---------- playing with friends ----------
+   The host's device runs the game. Everyone cuts the same five foods at the same time. Each player's device sends
+   its cuts as they are made; the host works out the scores itself and sends everybody the same table. */
+const LIMIT=20,MOST=8,LET='BCDFGHJKLMNPRSTVWXZ',uid=Math.random().toString(36).slice(2,12),pnow=()=>performance.now();
+const tidy=s=>(typeof s==='string'?s.replace(/\s+/g,' ').trim().slice(0,12):'')||'Player',whole=(v,a,b)=>clamp(floor(+v)||0,a,b);
+const N={ch:null,role:'',code:'',busy:'',note:'',turn:0,H:null,key:'',gid:0,cuts:[],t0:0,at:0,heard:0,sent:0,q:0,last:'',me:'',list:[],G:null,tick:0};
+const onl=()=>S.mode==='online';
+const judge=(q,c)=>{if(!c||typeof c!=='object')return 0;const nx=+c.nx,ny=+c.ny,k=+c.c,r=+c.r;if(![nx,ny,k,r].every(Number.isFinite)||abs(hypot(nx,ny)-1)>.01)return 0;
+  const f=make(q.k,q.s),a=side(f,nx,ny,k)[2],b=side(f,-nx,-ny,-k)[2],pc=a/(a+b)*100;if(!(min(a,b)/(a+b)>=.02))return 0;const d=abs(pc-50);return{nx,ny,c:k,r,l:nx*cos(r)-ny*sin(r)>0?pc:100-pc,d,p:round(200*exp(-d/6))}};
+const why=(e,c)=>({none:`No room has the code ${c}. Check the letters with the host.`,full:'That room is full. Eight can play.',slow:'Found the room but could not connect. Try the same Wi-Fi as the host, or mobile data.'})[e.message]||'Could not connect. Check the internet and try again. Some school networks block it.';
+async function enter(role,code){
+  if(N.busy||N.ch)return;wake();const nm=tidy($('pn').value);if($('pn').value.trim())store('me',nm);N.name=nm;N.note='';N.role=role;N.busy=role==='host'?'Opening the room':'Looking for the room';N.code=code||Array.from({length:4},()=>LET[floor(Math.random()*LET.length)]).join('');const turn=++N.turn;lobby();let ch;
+  try{ch=await siteRoom.join(N.code.toLowerCase(),role)}catch(e){if(N.turn===turn){const c=N.code;leave(why(e,c))}return}
+  if(N.turn!==turn)return void ch.leave();
+  linked(ch);if(role==='host'){N.list=[{tok:uid,name:nm,cuts:[],on:1}];N.G={g:floor(Math.random()*1e6),st:'room',i:0,seed:1}}
+  clearInterval(N.tick);N.tick=setInterval(beat,250);beat();lobby()}
+function linked(ch){N.ch=ch;N.busy='';N.me=ch.peers().find(p=>p.sameTab).peer;N.heard=pnow();N.sent=0;N.last='';ch.onPeers(hear)}
+function leave(note=''){N.turn++;clearInterval(N.tick);const c=N.ch;Object.assign(N,{ch:null,role:'',code:'',busy:'',note,H:null,key:'',list:[],G:null,cuts:[]});show('link',false);if(c)c.leave();home();if(note){show('on',true);lobby()}}
+function hear(){if(!N.ch)return;if(N.role==='host')return beat();const h=N.ch.peers().find(p=>p.peer==='h');if(!h)return lost();const H=h.presence.h;if(H&&typeof H==='object'&&Array.isArray(H.p)){N.heard=pnow();apply(H)}}
+/* a dropped link is tried again for a while; the host keeps the player's score */
+async function lost(){
+  if(N.busy)return;if(N.ch.bye)return leave('The host closed the room.');const old=N.ch,turn=++N.turn;N.busy='re';old.leave();banner('Connection lost. Joining again…');
+  for(let i=0;i<7;i++){await new Promise(r=>setTimeout(r,i?2200:600));if(N.turn!==turn)return;try{const ch=await siteRoom.join(N.code.toLowerCase(),'guest');if(N.turn!==turn)return void ch.leave();banner('');linked(ch);return beat()}catch(e){}}
+  if(N.turn===turn)leave('The connection was lost.')}
+const banner=t=>{if($('link').textContent!==t)$('link').textContent=t;show('link',!!t)};
+function beat(){
+  if(!N.ch)return;const now=pnow();if(N.role==='host')run(now);
+  else{const q=now-N.heard;if(q>30000)return leave('The host is not answering.');banner(q>6000?'Waiting for the host…':'')}
+  const v=N.role==='host'?{h:N.H}:{u:{id:uid,n:N.name,g:N.gid,c:N.cuts}},s=JSON.stringify(v);if(s===N.last&&now-N.sent<900)return;N.last=s;N.sent=now;if(v.u)v.u.q=++N.q;N.ch.presence(v)}
+function run(now){                                   // the host's side
+  const G=N.G,here=new Set;
+  for(const p of N.ch.peers()){if(p.sameTab)continue;const u=p.presence.u;if(!u||typeof u.id!=='string'||!u.id||u.id.length>20||u.id===uid)continue;
+    let m=N.list.find(q=>q.tok===u.id);if(!m){if(N.list.length>=MOST)continue;m={tok:u.id,cuts:[]};if(G.st==='cut')m.cuts[G.i]=0;N.list.push(m);snd.pop()}
+    m.peer=p.peer;m.name=tidy(u.n);if(u.q!==m.q){m.q=u.q;m.heard=now}here.add(m);
+    if(G.st==='cut'&&u.g===G.g&&Array.isArray(u.c)){const c=u.c[G.i];if(m.cuts[G.i]===undefined&&c!=null)m.cuts[G.i]=judge(G.set[G.i],c)}}
+  for(const m of N.list)m.on=m.tok===uid||here.has(m)&&now-m.heard<8000?1:0;
+  if(G.st==='room')N.list=N.list.filter(m=>m.on);
+  if(G.st==='cut'){const I=N.list[0];if(I.cuts[G.i]===undefined&&N.gid===G.g&&N.cuts[G.i]!==undefined)I.cuts[G.i]=judge(G.set[G.i],N.cuts[G.i]);
+    if(!G.done&&(N.list.every(m=>!m.on||m.cuts[G.i]!==undefined)||now-G.t>(LIMIT+4)*1000))G.done=now;
+    if(G.done&&now-G.done>2700){for(const m of N.list)m.cuts[G.i]??=0;G.st='table';G.t=now}}
+  else if(G.st==='table'&&now-G.t>7500){if(G.i<4){G.i++;G.st='cut';G.t=now;G.done=0}else G.st='end'}
+  const row=m=>{const sum=m.cuts.reduce((s,c)=>s+(c?c.p:0),0),c=m.cuts[G.i],o=[m.tok===uid?'h':m.peer,m.name,G.st==='cut'?0:sum,m.on];
+    if(G.st==='cut')o.push(c===undefined?0:1);if(G.st==='table')o.push(c?{...c,nx:+c.nx.toFixed(5),ny:+c.ny.toFixed(5),c:+c.c.toFixed(5),r:+c.r.toFixed(4),l:+c.l.toFixed(3),d:+c.d.toFixed(3)}:0);if(G.st==='end')o.push(+min(99,...m.cuts.filter(q=>q).map(q=>q.d)).toFixed(1));return o};
+  N.H={g:G.g,st:G.st,i:G.i,seed:G.seed,p:N.list.map(row)};apply(N.H)}
+function deal(){const G=N.G;if(!G||N.list.filter(m=>m.on).length<2)return;wake();N.list=N.list.filter(m=>m.on);N.list.forEach(m=>m.cuts=[]);Object.assign(G,{g:G.g+1,st:'cut',i:0,seed:1e5+floor(Math.random()*9e5),t:pnow(),done:0});G.set=daily(G.seed);beat()}
+const mine=()=>N.H?.p.find(p=>p[0]===N.me);
+function apply(H){                                   // everybody's side, the host's own screen too
+  N.H=H;const i=whole(H.i,0,4),key=H.g+H.st+i,fresh=key!==N.key;N.key=key;
+  if(H.st==='room'){if(fresh){show('tb',false);show('on',true)}return lobby()}
+  if(H.st==='cut'){
+    if(fresh){if(N.gid!==H.g){N.gid=H.g;N.cuts=[]}show('on',false);show('tb',false);
+      if(N.cuts[i]===undefined&&mine()?.[4]===1){S.mode='online';S.phase='wait';N.cuts[i]=0;show('tb',true);$('tbh').textContent='You are in';$('tbn').textContent='They are in the middle of a cut. The next one is yours too.';$('tbl').replaceChildren();show('tba',false)}
+      else if(N.cuts[i]===undefined){S.mode='online';S.set=daily(whole(H.seed,1,1e7));S.i=i;S.cuts=Array(i).fill({p:0,d:9});N.t0=pnow();start()}}
+    return waiting()}
+  if(fresh){N.at=pnow();table(H,i)}}
+function waiting(){if(!onl()||S.phase!=='shown'||N.H?.st!=='cut')return;const n=N.H.p.filter(p=>p[3]&&!p[4]&&p[0]!==N.me).length,t=n?`Waiting for ${n} more`:'Here come everybody’s cuts';if($('say').textContent!==t||$('say').hidden)ask(t)}
+function late(){S.phase='shown';S.drag=null;S.goal=[-.6,-.6];N.cuts[S.i]=0;head('Too slow','No cut, no points.');tone(300,0,.4,'square',.07,120);beat();waiting()}
+const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
+function table(H,i){
+  const end=H.st==='end',P=H.p.slice(0,MOST).filter(Array.isArray).map(p=>({id:p[0],name:tidy(p[1]),sum:whole(p[2],0,1000),on:p[3],x:p[4]})).sort((a,b)=>b.sum-a.sum),q=daily(whole(H.seed,1,1e7))[i];
+  S.phase='wait';show('say',false);show('on',false);show('tb',true);const L=$('tbl');L.replaceChildren();L.className=end?'end':'';
+  let im,best=P[0];if(!end){im=paint(make(q.k,q.s),90);best=P.reduce((a,b)=>(b.x?.p||0)>(a.x?.p||0)?b:a)}
+  const tie=end&&P.length>1&&P[1].sum===P[0].sum;$('tbh').textContent=end?(tie?'A dead heat':best.id===N.me?'You cut fairest!':best.name+' cuts fairest!'):best.x?(best.id===N.me?'You cut it best':best.name+' cut it best'):'Nobody cut it';
+  P.forEach((p,k)=>{const r=el('li',(p.id===N.me?'me':'')+(p.on?'':' off'));
+    if(end){const place=1+P.filter(o=>o.sum>p.sum).length;r.append(el('b','rk',place))}
+    else{const c=el('canvas');c.width=c.height=132;const x=c.getContext('2d');dot(x,66,66,64,'#fff');if(p.x&&typeof p.x==='object'){const o={nx:+p.x.nx,ny:+p.x.ny,c:+p.x.c},R=+p.x.r||0,wx=o.nx*cos(R)-o.ny*sin(R),wy=o.nx*sin(R)+o.ny*cos(R);for(const s of[0,1]){const z=s?5:-5;half(x,im,o,s,66+wx*z,66+wy*z,R,1,48)}}else{x.globalAlpha=.35;x.drawImage(im,18,18,96,96)}r.append(c)}
+    const d=el('div','who');d.append(el('span','nm',p.name));d.append(el('small','',!p.on?'Left the game':end?(+p.x<99?`Best cut off by ${(+p.x).toFixed(1)}`:'No cuts made'):p.x?`${(+p.x.l).toFixed(1)} and ${(100-p.x.l).toFixed(1)}`:'No cut'));r.append(d);
+    if(!end)r.append(el('b','add','+'+(p.x?whole(p.x.p,0,200):0)));r.append(el('b','sum',p.sum));L.append(r)});
+  show('tba',end&&N.role==='host');end?((tie||best.id===N.me)?snd.peace():snd.good()):snd.pop();count()}
+function count(){const H=N.H;if(!H||$('tb').hidden)return;let t;if(H.st==='table'){const s=max(1,Math.ceil((7500-(pnow()-N.at))/1000));t=(H.i<4?'Next cut in ':'Final scores in ')+s}else if(H.st==='end')t=N.role==='host'?(H.p.filter(p=>p[3]).length<2?'Everybody else has left.':'Out of 1000.'):'Out of 1000. The host can start another game.';else return;if($('tbn').textContent!==t)$('tbn').textContent=t;$('tba').disabled=H.p.filter(p=>p[3]).length<2}
+setInterval(count,250);
+function lobby(){
+  const inn=!!N.ch,busy=!!N.busy,P=N.H?.p||[],host=N.role==='host',set=(id,t)=>{if($(id).textContent!==t)$(id).textContent=t};
+  show('onf',!inn&&!busy);show('onr',inn);set('onh',inn?'Room '+N.code:'Cut with friends');
+  set('onp',busy?N.busy+'…':inn?(host?'Friends open pramodsoni.in/games/cut-it-fair, press Friends and type the code.':'You are in. The host starts the game.'):N.note||'Everybody cuts the same five foods. The fairest total wins.');
+  if(!inn)return set('onb',busy?'Cancel':'Back');set('onb','Leave room');show('ons',host);$('ons').disabled=P.length<2;set('ons',P.length<2?'Waiting for friends':`Start with ${P.length} players`);
+  const k=JSON.stringify(P.map(p=>[p[0],p[1]]))+N.me;if($('onl').dataset.k!==k){$('onl').dataset.k=k;$('onl').replaceChildren(...P.map(p=>el('li',p[0]===N.me?'me':'',tidy(p[1])+(p[0]==='h'?' (host)':''))))}}
+$('friends').onclick=()=>{wake();N.note=siteRoom?'':'Online play is not available in this browser.';if(!$('pn').value)$('pn').value=load('me','');show('on',true);lobby()};
+$('onhost').onclick=()=>siteRoom&&enter('host');$('onf').onsubmit=e=>{e.preventDefault();if(!siteRoom)return;const c=$('oc').value.toUpperCase().replace(/[^A-Z]/g,'');if(c.length!==4){N.note='Room codes are four letters.';return lobby()}document.activeElement?.blur();enter('guest',c)};
+$('ons').onclick=$('tba').onclick=deal;$('onb').onclick=$('tbb').onclick=()=>leave();
+
 S.log=[];S.food=make('pizza',4242);size();muteUI();home();requestAnimationFrame(frame);
 }
 </script>
