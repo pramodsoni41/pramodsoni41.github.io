@@ -2,7 +2,7 @@
   "id": "/games/kanche/",
   "name": "Kanche",
   "short_name": "Kanche",
-  "description": "The street marbles game in 3D. Pull back, let go and knock marbles out of the ring or into the pit, against Bunty or a friend on the same screen.",
+  "description": "The street marbles game in 3D, with five ways to play. Pull back, let go and win marbles, against the computer, a friend beside you or a friend online with a room code.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

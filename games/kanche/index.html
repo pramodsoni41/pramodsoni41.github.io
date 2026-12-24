@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Kanche</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="The street marbles game in 3D. Pull back, let go and knock marbles out of the ring or into the pit, against Bunty or a friend on the same screen.">
+<meta name="description" content="The street marbles game in 3D, with five ways to play. Pull back, let go and win marbles, against the computer, a friend beside you or a friend online with a room code.">
 <link rel="canonical" href="https://pramodsoni.in/games/kanche/">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Kanche">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Kanche">
-<meta property="og:description" content="The street marbles game in 3D. Pull back, let go and knock marbles out of the ring or into the pit, against Bunty or a friend on the same screen.">
+<meta property="og:description" content="The street marbles game in 3D, with five ways to play. Pull back, let go and win marbles, against the computer, a friend beside you or a friend online with a room code.">
 <meta property="og:url" content="https://pramodsoni.in/games/kanche/">
 <meta property="og:image" content="https://pramodsoni.in/games/kanche/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -44,10 +44,23 @@ h1{font:400 clamp(64px,11vw,112px)/1 "Rozha One","Noto Serif Devanagari",serif;m
 body.home #bar{bottom:auto;top:12px}
 fieldset{border:0;padding:0;margin:0 0 16px}
 legend{padding:0;margin-bottom:6px;font-weight:700;font-size:15px}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.seg button{background:#fff6e61f;padding:9px 12px;text-align:left}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--deep)}
-.seg small{display:block;font:500 14px/1.3 Mukta,sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips button{background:#fff6e61f;padding:8px 13px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--deep)}
+#about{margin-top:7px;min-height:3em;font-size:16px}
+#lobby{position:fixed;inset:0;display:flex;align-items:center;overflow:auto;padding:24px max(5vw,20px);background:linear-gradient(90deg,#24110af2 0,#24110ad0 40%,#24110a22 75%)}
+#lobby>div{width:min(390px,100%);margin:auto 0}
+#lobby h2{font:400 44px/1.05 "Rozha One",serif;margin:0 0 14px}
+#lobby label{display:block;font-weight:700;font-size:15px;margin-bottom:5px}
+#lobby input{width:100%;height:48px;border:0;border-radius:6px;padding:0 14px;background:var(--ink);color:var(--deep);font:700 18px Mukta,sans-serif}
+#lobby input::placeholder{color:#24110a80}
+#lobby input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#lpick .go{margin:12px 0 18px}#ljoin>div{display:grid;grid-template-columns:1fr auto;gap:8px}
+#code{text-transform:uppercase}#code::placeholder{text-transform:none}#join{background:#fff6e62e;padding:0 24px}
+#lcode{display:block;font:400 84px/1.1 "Rozha One",serif;color:var(--sun)}
+#lcancel,#lback{background:#fff6e61f;padding:0 18px}#lsend{margin:4px 0 10px}#lcode{letter-spacing:.06em}#lnote{min-height:3em;margin:14px 0 8px;font-weight:700}
+button:disabled{opacity:.5;cursor:default}
+#flag{position:fixed;left:0;top:0;width:34px;height:34px;border-radius:50% 50% 50% 0;background:var(--sun);color:var(--deep);font-weight:800;font-size:20px;display:grid;place-items:center;pointer-events:none}
 #picks{display:grid;grid-template-columns:repeat(4,48px);gap:6px 12px}
 #picks button{width:48px;height:48px;border-radius:50%;padding:4px}
 #picks button[aria-pressed=true]{box-shadow:0 0 0 3px var(--sun)}
@@ -81,12 +94,12 @@ legend{padding:0;margin-bottom:6px;font-weight:700;font-size:15px}
 #load.off{opacity:0;pointer-events:none}
 @media(max-width:640px){
  #menu{align-items:flex-end;padding:0 20px 20px;background:linear-gradient(0deg,#24110af2 0,#24110ad9 52%,#24110a00 80%)}
- #menu>div{width:100%}
- #menu p{margin-bottom:10px}fieldset{margin-bottom:11px}h1{font-size:62px}
+ #menu>div{width:100%}#lobby{background:#24110ae0}.chips button{padding:8px 11px}
+ #menu p{display:none}fieldset{margin-bottom:11px}h1{font-size:62px}
  #picks{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}#picks button{width:100%;height:auto;min-height:0;aspect-ratio:1;padding:3px}
  .side b{font-size:32px}.won i{width:14px;height:14px}
 }
-@media(max-height:560px){h1{font-size:46px}#menu p{display:none}fieldset{margin-bottom:8px}.seg small{display:none}.go{min-height:46px}}
+@media(max-height:560px){h1{font-size:46px}#menu p,#about{display:none}fieldset{margin-bottom:8px}.go{min-height:46px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -103,17 +116,31 @@ legend{padding:0;margin-bottom:6px;font-weight:700;font-size:15px}
 <div id="menu" hidden><div>
   <h1 lang="hi">कंचे</h1>
   <p>Pull back, let go, and win every marble you knock.</p>
-  <fieldset><legend>Game</legend><div class="seg" id="mode">
-    <button data-v="ring">Ghera<small>Knock them out of the ring</small></button>
-    <button data-v="pit">Guchhi<small>Knock them into the pit</small></button>
-  </div></fieldset>
-  <fieldset><legend>Play against</legend><div class="seg" id="foe">
-    <button data-v="ai">Bunty<small>The computer</small></button>
-    <button data-v="pal">A friend<small>Take turns here</small></button>
+  <fieldset><legend>Game</legend><div class="chips" id="mode"></div><div id="about"></div></fieldset>
+  <fieldset><legend>Play against</legend><div class="chips" id="foe">
+    <button data-v="ai">Bunty (computer)</button><button data-v="pal">Same screen</button><button data-v="net">Online</button>
   </div></fieldset>
   <fieldset><legend>Your marble</legend><div id="picks"></div></fieldset>
   <button class="go" id="start">Play</button>
 </div></div>
+
+<div id="lobby" hidden><div>
+  <h2>Play online</h2>
+  <div id="lpick">
+    <label for="nick">Your name</label><input id="nick" maxlength="14" autocomplete="off" placeholder="Khiladi">
+    <button class="go" id="host">Host a game</button>
+    <form id="ljoin"><label for="code">Have a code from a friend?</label><div><input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Code"><button id="join">Join</button></div></form>
+  </div>
+  <div id="lhost" hidden>
+    <div>Your code for <span id="lmode"></span></div><output id="lcode"></output>
+    <p>Send your friend the link. Or they can open pramodsoni.in/games/kanche, choose Online and type this code.</p>
+    <button class="go" id="lsend">Send the link</button>
+    <button id="lcancel">Cancel</button>
+  </div>
+  <p id="lnote" role="status"></p>
+  <button id="lback">Back to menu</button>
+</div></div>
+<div id="flag" hidden></div>
 
 <div id="bar" hidden>
   <button type="button" id="inst" hidden aria-label="Install this game" title="Install this game"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10.5l5 5 5-5M4 20h16"/></svg></button>
@@ -162,20 +189,22 @@ void main(){
 
 <!-- ring, pit and line pressed into the ground: r height, g groove, b distance to ring, a pit -->
 <script type="x-shader" id="fsShape">#version 300 es
-precision highp float;in vec2 v;out vec4 o;uniform vec4 uField;
+precision highp float;in vec2 v;out vec4 o;uniform vec4 uField;uniform vec3 uPits[3];uniform float uBar;
 float macro(vec2 p){return .2*sin(p.x*.13+1.)*sin(p.y*.11+.4)+.08*sin(p.x*.29+p.y*.21);}
 float shape(vec2 p){
  float h=macro(p),r=length(p);
  if(uField.x>0.){float a=atan(p.y,p.x),w=r-uField.x+.16*sin(a*3.+1.)+.07*sin(a*11.);
   h+=-.21*exp(-w*w*15.)+.08*exp(-(abs(w)-.5)*(abs(w)-.5)*20.);}
- if(uField.y>0.){float k=smoothstep(uField.y*1.3,uField.y*.35,r);h-=uField.z*k;h+=.22*exp(-(r-uField.y*1.35)*(r-uField.y*1.35)*1.2);}
+ for(int i=0;i<3;i++)if(uPits[i].z>0.){float q=length(p-uPits[i].xy),R=uPits[i].z,k=smoothstep(R*1.3,R*.35,q);h-=uField.z*k;h+=.22*exp(-(q-R*1.35)*(q-R*1.35)*1.2);}
+ if(uBar<90.&&abs(p.x)<15.){float w=p.y-uBar+.1*sin(p.x*1.1);h-=.17*exp(-w*w*15.)*smoothstep(15.,13.5,abs(p.x));}
  if(uField.w>0.&&abs(p.x)<15.){float w=p.y-uField.w-1.9+.12*sin(p.x*.8)+.05*sin(p.x*2.7);w/=1.;float f=smoothstep(15.,12.,abs(p.x));
   h+=f*(-.19*exp(-w*w*15.)+.07*exp(-(abs(w)-.5)*(abs(w)-.5)*20.));}
  return h;}
 void main(){vec2 p=(v-.5)*80.;float r=length(p),cut=0.,ring=1.,pit=0.;
  if(uField.x>0.){float a=atan(p.y,p.x),w=r-uField.x+.16*sin(a*3.+1.)+.07*sin(a*11.);cut=exp(-w*w*11.);ring=min(abs(w),1.);}
  if(uField.w>0.&&abs(p.x)<15.){float w=p.y-uField.w-1.9+.12*sin(p.x*.8)+.05*sin(p.x*2.7);cut=max(cut,exp(-w*w*11.)*smoothstep(15.,12.,abs(p.x)));}
- if(uField.y>0.)pit=smoothstep(uField.y*1.25,uField.y*.4,r);
+ for(int i=0;i<3;i++)if(uPits[i].z>0.)pit=max(pit,smoothstep(uPits[i].z*1.25,uPits[i].z*.4,length(p-uPits[i].xy)));
+ if(uBar<90.)ring=min(1.,max(abs(p.y-uBar+.1*sin(p.x*1.1))*.5,abs(p.x)-13.8));
  o=vec4((shape(p)+3.5)/4.5,cut,ring,pit);}</script>
 
 <script type="x-shader" id="fsScene">#version 300 es
@@ -421,6 +450,7 @@ void main(){vec2 p=gl_PointCoord-.5;float d=length(p)*2.;float z=texture(uT,gl_F
  float n=textureLod(uSoil,p*.12+k.y,3.).r;float a=k.x*smoothstep(1.,.1,d+(n-.5)*1.1)*smoothstep(-.6,.8,z-k.z);
  o=vec4(vec3(.88,.70,.50)*a,a);}</script>
 
+<script src="online.js"></script>
 <script>
 {
 'use strict';
@@ -451,10 +481,10 @@ const css=c=>`rgb(${c.map(x=>Math.round(255*Math.pow(x,1/2.2))).join()})`;
 const gem=k=>{const K=KINDS[k];return `background:radial-gradient(circle at 32% 26%,#fff 0 7%,#fff0 17%),conic-gradient(from 40deg at 50% 52%,${css(K.a)} 0 20%,${css(K.b)} 24% 34%,${css(K.a)} 40% 62%,${css(K.b)} 68% 80%,${css(K.a)} 88%)`};
 
 /* ---------- physics (1 unit = one marble radius) ---------- */
-const G=520;let ROLL=34;const field={ring:8.5,pit:0,depth:2.7,line:24};
-const setField=m=>{reshape=true;field.ring=m==='ring'?10:0;field.pit=m==='pit'?4.7:0;field.line=m==='menu'?0:24;ROLL=m==='ring'?84:34};
+const G=520;let ROLL=34;const field={ring:0,pits:[],pr:0,depth:2.7,line:0,bar:null};
+const setField=m=>{const f=MODES[m]||{};reshape=true;Object.assign(field,{ring:f.ring||0,pits:f.pits||[],pr:f.pr||0,depth:f.depth||2.7,line:m==='menu'?0:24,bar:f.bar??null});ROLL=f.roll||34};
 const H=(x,z)=>{let h=.2*Math.sin(x*.13+1)*Math.sin(z*.11+.4)+.08*Math.sin(x*.29+z*.21);
- if(field.pit){const r=Math.hypot(x,z);if(r<10){h-=field.depth*(1-sstep(field.pit*.35,field.pit*1.3,r));const d=r-field.pit*1.35;h+=.22*Math.exp(-d*d*1.2)}}return h};
+ for(const c of field.pits){const r=Math.hypot(x-c[0],z-c[1]),q=field.pr;if(r<q*2.1){h-=field.depth*(1-sstep(q*.35,q*1.3,r));const d=r-q*1.35;h+=.22*Math.exp(-d*d*1.2)}}return h};
 function step(B,dt,on){
  for(const b of B){if(b.gone||b.asleep)continue;
   const p=b.p,v=b.v,w=b.w,r=b.r;v[1]-=G*dt;p[0]+=v[0]*dt;p[1]+=v[1]*dt;p[2]+=v[2]*dt;
@@ -596,13 +626,13 @@ function draw(time){
  gl.disable(gl.BLEND);
  if(wipe||stamps.length){gl.bindFramebuffer(gl.FRAMEBUFFER,track.f);gl.viewport(0,0,2048,2048);if(wipe){gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);wipe=false}
   if(stamps.length){gl.useProgram(P.trk.p);gl.enable(gl.BLEND);gl.blendEquation(gl.MAX);gl.blendFunc(gl.ONE,gl.ONE);gl.bindVertexArray(trkV.v);gl.bindBuffer(gl.ARRAY_BUFFER,trkV.b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(stamps),gl.DYNAMIC_DRAW);gl.drawArrays(gl.POINTS,0,stamps.length/4);gl.blendEquation(gl.FUNC_ADD);gl.disable(gl.BLEND);stamps=[]}}
- if(reshape){reshape=false;const B=P.shape;gl.useProgram(B.p);to(shapeT);gl.uniform4f(B.u.uField,field.ring,field.pit,field.depth,field.line);tri()}
+ if(reshape){reshape=false;const B=P.shape;gl.useProgram(B.p);to(shapeT);gl.uniform4f(B.u.uField,field.ring,0,field.depth,field.line);gl.uniform3fv(B.u.uPits,new Float32Array([0,1,2].flatMap(i=>field.pits[i]?[...field.pits[i],field.pr]:[0,0,0])));gl.uniform1f(B.u.uBar,field.bar??99);tri()}
  let S=P.scene;gl.useProgram(S.p);to(rt.cur);
  v3(S,'uCam',L.p);v3(S,'uR',L.R);v3(S,'uU',L.U);v3(S,'uF',L.F);v3(S,'uSun',SUN);v2(S,'uTan',L.tan);v2(S,'uShift',L.sh);
  const j=frame%16+1;const jx=(halton(j,2)-.5)*2/rt.cur.w,jy=(halton(j,3)-.5)*2/rt.cur.h;gl.uniform2f(S.u.uJit,jx,jy);gl.uniform1f(S.u.uTime,calm?0:time);gl.uniform1f(S.u.uFr,frame%32);gl.uniform1f(S.u.uPx,1.4*L.tan[1]/rt.cur.h);
  const vis=balls.filter(b=>!b.hide&&b.r>.02).slice(0,12);vis.forEach((b,i)=>{const K=KINDS[b.k];fB.set([b.p[0],b.p[1],b.p[2],b.r],i*4);fQ.set(b.q,i*4);fK.set([K.t,K.n,K.tw,b.seed],i*4);fA.set(K.a,i*3);fC.set(K.b,i*3)});
  gl.uniform1i(S.u.uN,vis.length);gl.uniform4fv(S.u.uB,fB);gl.uniform4fv(S.u.uQ,fQ);gl.uniform4fv(S.u.uK,fK);gl.uniform3fv(S.u.uA,fA);gl.uniform3fv(S.u.uC,fC);
- gl.uniform4f(S.u.uField,field.ring,field.pit,field.depth,field.line);
+ gl.uniform4f(S.u.uField,field.ring||(field.bar!=null?1:0),0,field.depth,field.line);
  gl.uniform1f(S.u.uPow,aimLine?1:0);if(aimLine){gl.uniform4f(S.u.uAim,...aimLine.o,...aimLine.d);gl.uniform2f(S.u.uAimR,aimLine.l,0)}
  bindT(S,'uSoil',soil,0);bindT(S,'uLut',lut,1);bindT(S,'uEnv',envT,2);bindT(S,'uDecal',decal,3);bindT(S,'uTrack',track,4);bindT(S,'uShape',shapeT,5);gl.uniform1f(S.u.uLite,lite?1:0);tri();
  S=P.taa;gl.useProgram(S.p);to(rt.a);const q=prev||L;gl.uniform2f(S.u.uTexel,1/rt.cur.w,1/rt.cur.h);gl.uniform2f(S.u.uJit,jx,jy);gl.uniform1f(S.u.uKeep,prev?keep:0);keep=Math.min(.92,keep+.18);
@@ -636,82 +666,184 @@ function birds(){if(!ac||ac.currentTime<birdAt)return;if(Math.random()<.4){for(l
 const buzz=n=>{if(!mute)try{navigator.vibrate?.(n)}catch{}};
 
 /* ---------- game ---------- */
-const S={screen:'menu',mode:store.get('mode','ring'),foe:store.get('foe','ai'),pick:store.get('pick',1),turn:0,won:[[],[]],phase:'idle'};
-if(!KINDS[S.pick])S.pick=1;
-let me=null,yaw=0,pow=0,pull=null,slow=1,slowT=0,rollT=0,hit=false,think=null,pend=[],run=0,tipSeen=store.get('tip',0);
+const MODES={
+ ring:{n:'Ghera',d:'Knock marbles out of the chalk ring. Most marbles wins.',roll:84,top:100,ring:10,err:[.045,.12]},
+ pit:{n:'Guchhi',d:'Knock marbles into the pit. Most marbles wins.',pits:[[0,0]],pr:4.7,err:[.02,.1]},
+ line:{n:'Katar',d:'Knock marbles off the line. The big one counts as three.',roll:100,top:86,bar:-1,err:[.045,.12]},
+ duel:{n:'Takkar',d:'Hit the other player\u2019s marble. First to five hits wins.',roll:60,top:100,stay:1,goal:5,guide:9,err:[.13,.12]},
+ teen:{n:'Teen guchhi',d:'Sink your own marble in pit 1, 2, 3, then back to 2 and 1.',pits:[[-3,9],[3,-2],[-3,-13]],pr:3.1,depth:2,stay:1,goal:5,guide:12,err:[.05,.05]}};
+const SEQ=[1,2,3,2,1],PLACE=['near','middle','far'];
+const S={screen:'menu',mode:store.get('mode','ring'),foe:store.get('foe','ai'),pick:store.get('pick',1),pk:[1,5],turn:0,won:[[],[]],phase:'idle',g:0,n:0,mark:[0,0]};
+if(!KINDS[S.pick])S.pick=1;if(!MODES[S.mode])S.mode='ring';if(!['ai','pal','net'].includes(S.foe))S.foe='ai';
+let me=null,yaw=0,pow=0,pull=null,slow=1,slowT=0,rollT=0,hit=false,hub=[0,0,0],struck=false,think=null,pend=[],run=0,tipSeen=store.get('tip',0);
 const wait=(t,f)=>{const r=run;pend.push({t,f:()=>r===run&&f()})};
-const name=i=>S.foe==='ai'?['You','Bunty'][i]:['Player 1','Player 2'][i];
-let foeKind=0;const dirOf=y=>[Math.sin(y),0,-Math.cos(y)];
-const targets=()=>balls.filter(b=>!b.mine&&!b.gone);
-const reach=p=>7+p*31;const speed=p=>16+p*(field.ring?100:122);
+const M=()=>MODES[S.mode],name=i=>S.foe==='ai'?['You','Bunty'][i]:S.foe==='net'?(i===net.me?'You':net.nick||'Friend'):['Player 1','Player 2'][i];
+const flip=()=>S.foe==='net'&&net.me===1;
+const dirOf=y=>[Math.sin(y),0,-Math.cos(y)];
+const targets=()=>balls.filter(b=>b.own==null&&!b.gone&&!b.pick);
+const reach=p=>Math.min(7+p*31,M().guide||99),speed=p=>16+p*(M().top||122);
+const pitAt=b=>{const r=field.pr*.95;for(let i=0;i<field.pits.length;i++)if(Math.hypot(b.p[0]-field.pits[i][0],b.p[2]-field.pits[i][1])<r)return i+1;return 0};
+const taken=b=>field.ring?Math.hypot(b.p[0],b.p[2])>field.ring+.2:field.bar!=null?Math.abs(b.p[2]-field.bar)>2||Math.abs(b.p[0])>15:pitAt(b)>0;
 
-function menu(){run++;pend=[];S.screen='menu';S.phase='idle';me=null;aimLine=null;dust=[];wipe=true;setField('menu');
+/* A board is plain rows [id, x, z, kind, owner (-1 none), radius]: the same thing online play sends. */
+const row=b=>[b.id,b.p[0],b.p[2],b.k,b.own??-1,b.r0];
+const clear=(rows,x,z,d=2.3)=>rows.every(r=>Math.hypot(r[1]-x,r[2]-z)>d);
+function setBoard(rows){balls=rows.map(([id,x,z,k,own,r])=>{const o=balls.find(b=>b.id===id&&b.k===k&&!b.gone&&!b.pick);
+ if(o){o.p=[x,H(x,z)+r*1.002,z];o.v=[0,0,0];o.w=[0,0,0];o.asleep=true;o.still=0;o.o=null;o.mk=null;o.r=o.r0=r;return o}
+ return ball(x,z,k,{id,r,...(own<0?{}:{own})})})}
+const lineSpot=rows=>{let x=0;while(!clear(rows,x,24)&&x<14)x=x>0?-x:-x+2.4;return[x,24]};
+const striker=(p,x,z)=>[100+p,x,z,S.pk[p],p,.82];
+// pit game: marbles always lie on the shooter's side, so every one can be knocked in
+function spot(rows,u){for(let i=0;;i++){const a=.35+(u??Math.random())*2.44+rnd(.1,-.1),r=rnd(11,7.6),x=Math.cos(a)*r,z=Math.sin(a)*r;if(i>30||clear(rows,x,z,2.4))return[x,z]}}
+function away(from){for(let i=0;;i++){const a=rnd(6.28),r=rnd(16,2),x=Math.cos(a)*r,z=Math.sin(a)*r,d=Math.hypot(x-from[1],z-from[2]);if((d>12&&d<24)||i>60)return[x,z]}}
+function rim(p,to,rows){const c=field.pits[p-1],t=to&&to!==p?field.pits[to-1]:[c[0],c[1]+9];let a=Math.atan2(t[1]-c[1],t[0]-c[0]);const r=field.pr*1.35+1.3;let x,z;for(let i=0;i<8;i++){x=c[0]+Math.cos(a)*r;z=c[1]+Math.sin(a)*r;if(clear(rows,x,z,1.9))break;a+=.55}return[x,z]}
+function setup(){const rows=[],ks=KINDS.map((_,i)=>i).filter(i=>!S.pk.includes(i));let i=0;const put=(x,z,r=.72)=>rows.push([i,x,z,ks[i++%ks.length],-1,r]);
+ if(S.mode==='ring')for(const[x,z]of[[0,0],[2.7,.4],[-2.6,.3],[.2,-2.8],[-.1,2.7],[4.3,-2.6],[-4.4,-2.3],[3.1,3.4],[-3.2,3.2],[2.2,-5.2],[-2.3,-5.1]])put(x*.85+rnd(.3,-.3),z*.85+rnd(.3,-.3));
+ if(S.mode==='pit')for(let k=0;k<7;k++)put(...spot(rows,(k+.5)/7));
+ if(S.mode==='line')for(let k=-4;k<=4;k++)put(k*2.9+rnd(.25,-.25),field.bar+rnd(.2,-.2),k?.72:1.08);
+ if(S.mode==='duel'){const f=S.turn;rows.push(striker(f,0,24),striker(1-f,rnd(9,-9),rnd(2,-6)))}
+ else if(S.mode==='teen')rows.push(striker(0,-2.4,24),striker(1,2.4,24));
+ else rows.push(striker(S.turn,0,24));
+ return rows}
+
+function menu(){run++;pend=[];net.leave();S.screen='menu';S.phase='idle';me=null;aimLine=null;dust=[];wipe=true;setField('menu');
  balls=[ball(0,0,S.pick,{r:.95,q:[.25,.32,.1,.9]}),ball(-2.5,-1.7,0),ball(2.35,-1.3,3),ball(.4,-3.1,4),ball(-1.2,-5.6,2),ball(3.9,-4.2,5),ball(-4.8,-3.8,7),ball(1.9,-6.7,6)];
  ui()}
-function begin(){run++;pend=[];audio();S.screen='play';S.turn=0;S.extra=false;S.won=[[],[]];dust=[];wipe=true;setField(S.mode);
- foeKind=[5,0,3,1].find(k=>k!==S.pick);const ks=KINDS.map((_,i)=>i).filter(i=>i!==S.pick&&i!==foeKind);let i=0;const pickK=()=>ks[i++%ks.length];balls=[];
- if(S.mode==='ring')for(const[x,z]of[[0,0],[2.7,.4],[-2.6,.3],[.2,-2.8],[-.1,2.7],[4.3,-2.6],[-4.4,-2.3],[3.1,3.4],[-3.2,3.2],[2.2,-5.2],[-2.3,-5.1]])balls.push(ball(x*.85+rnd(.3,-.3),z*.85+rnd(.3,-.3),pickK()));
- else{for(let k=0;k<7;k++){const[x,z]=spot((k+.5)/7);balls.push(ball(x,z,pickK()))}}
- ui();turn(true);say(S.mode==='ring'?'Ghera':'Guchhi',S.mode==='ring'?'Knock marbles out of the ring to win them':'Knock marbles into the pit to win them',2.2)}
-// pit game: marbles always lie on the shooter's side, so every one can be knocked in
-function spot(u){for(let i=0;;i++){const a=.35+(u??Math.random())*2.44+rnd(.1,-.1),r=rnd(11,7.6),x=Math.cos(a)*r,z=Math.sin(a)*r;if(i>30||balls.every(b=>b.gone||Math.hypot(b.p[0]-x,b.p[2]-z)>2.5))return[x,z]}}
-function turn(fresh){balls=balls.filter(b=>!b.gone&&(!b.mine||!fresh));
- if(fresh||!me){let x=0;const free=x=>balls.every(b=>Math.hypot(b.p[0]-x,b.p[2]-field.line)>2.4);while(!free(x)&&x<14)x=x>0?-x:-x+2.4;
-  me=ball(x,field.line,S.turn===0?S.pick:foeKind,{r:.82,mine:true});balls.push(me);clink(6)}
- const T=targets();let near=T.map(b=>[Math.hypot(b.p[0]-me.p[0],b.p[2]-me.p[2]),b]).sort((a,b)=>a[0]-b[0])[0];
- const c=fresh?[0,0,0]:near?near[1].p:[0,0,0];yaw=Math.atan2(c[0]-me.p[0],-(c[2]-me.p[2]));pow=0;pull=null;hit=false;slow=1;slowT=0;
- S.phase=S.foe==='ai'&&S.turn===1?'think':'aim';if(S.phase==='think')plan();ui()}
+const other=k=>[5,0,3,1].find(x=>x!==k);
+/* d: a saved or received game to continue; without it a new one is laid out. */
+function begin(d){run++;pend=[];net.res=null;audio();S.screen='play';S.extra=false;S.won=[[],[]];S.n=0;S.turn=0;dust=[];wipe=true;balls=[];me=null;
+ if(d){S.mode=d.mode;S.pk=d.pk;S.won=d.won.map(w=>w.slice());S.turn=d.turn;S.extra=!!d.extra;S.n=d.n||0;S.g=d.g||0;setField(S.mode);setBoard(d.b);if(d.over)return finish()}
+ else{S.g++;if(S.foe==='net'){S.turn=(S.g+1)%2;S.pk=[S.pick,net.pick===S.pick?other(S.pick):net.pick]}else S.pk=[S.pick,other(S.pick)];setField(S.mode);setBoard(setup());
+  if(S.foe==='net')net.send({st:{...state(),b:balls.map(row)},shot:null,aim:null,again:null})}
+ turn();say(M().n,M().d,2.6)}
+const state=()=>({g:S.g,n:S.n,mode:S.mode,pk:S.pk,won:S.won,turn:S.turn,extra:S.extra});
+function turn(){me=balls.find(b=>b.own===S.turn);me.o=null;const T=targets(),d=b=>Math.hypot(b.p[0]-me.p[0],b.p[2]-me.p[2]);let c=[0,0];
+ if(S.mode==='duel'){const b=balls.find(b=>b.own===1-S.turn);c=[b.p[0],b.p[2]]}
+ else if(S.mode==='teen')c=field.pits[SEQ[S.won[S.turn].length]-1];
+ else if(S.extra&&T.length){const b=T.sort((a,b)=>d(a)-d(b))[0];c=[b.p[0],b.p[2]]}
+ S.mark=c;yaw=Math.atan2(c[0]-me.p[0],-(c[1]-me.p[2]));pow=0;pull=null;hit=struck=false;hub=[c[0],0,c[1]];slow=1;slowT=0;clink(6);
+ S.phase=S.foe==='ai'&&S.turn===1?'think':S.foe==='net'&&S.turn!==net.me?'watch':'aim';if(S.phase==='think')plan();ui()}
 
 /* Bunty tries shots in his head, picks a good one, then his hand shakes a little. */
-function plan(){const c=[];for(const b of targets()){const a=Math.atan2(b.p[0]-me.p[0],-(b.p[2]-me.p[2])),d=Math.hypot(b.p[0]-me.p[0],b.p[2]-me.p[2]);for(const o of field.pit?[-1.3,-.8,-.4,0,.4,.8,1.3]:[-.9,0,.9])for(const p of field.pit?[.16,.28,.45,.7]:[.6,.95])c.push({y:a+o/Math.max(d,3),p})}
- c.sort(()=>Math.random()-.5);think={c:c.slice(0,field.pit?90:44),best:null,t:0}}
-const inPit=b=>field.pit&&Math.hypot(b.p[0],b.p[2])<field.pit*.95;
-const taken=b=>field.ring?Math.hypot(b.p[0],b.p[2])>field.ring+.2:inPit(b);
+function plan(){const c=[],to=(x,z)=>[Math.atan2(x-me.p[0],-(z-me.p[2])),Math.hypot(x-me.p[0],z-me.p[2])];
+ if(S.mode==='teen'){const[a]=to(...S.mark);for(const o of[-.05,0,.05])for(let p=0;p<.62;p+=.035)c.push({y:a+o,p})}
+ else if(S.mode==='duel'){const[a,d]=to(...S.mark);for(const o of[-.5,0,.5])for(const p of[.4,.6,.85])c.push({y:a+o/d,p})}
+ else for(const b of targets()){const[a,d]=to(b.p[0],b.p[2]);for(const o of field.pr?[-1.3,-.8,-.4,0,.4,.8,1.3]:[-.9,0,.9])for(const p of field.pr?[.16,.28,.45,.7]:[.6,.95])c.push({y:a+o/Math.max(d,3),p})}
+ c.sort(()=>Math.random()-.5);think={c:c.slice(0,90),best:null,t:0}}
 function trial(c){const g=ponder(c);let r;while(!(r=g.next()).done);return r.value}
-function*ponder(c){const B=balls.filter(b=>!b.gone).map(b=>({p:b.p.slice(),v:[0,0,0],w:[0,0,0],r:b.r,asleep:true,mine:b.mine}));const m=B.find(b=>b.mine),d=dirOf(c.y);m.asleep=false;m.v=mul(d,speed(c.p));
- for(let i=0;i<620;i++){if(i%40===39)yield;step(B,1/280);if(B.every(b=>b.asleep))break}
- let s=0;for(const b of B)if(!b.mine&&taken(b))s+=1;if(inPit(m))s-=.7;if(field.pit)for(const b of B)if(!b.mine)s+=.12/(1+Math.hypot(b.p[0],b.p[2])*.4);return s+Math.random()*.05}
+function*ponder(c){const B=balls.filter(b=>!b.gone).map(b=>({p:b.p.slice(),v:[0,0,0],w:[0,0,0],r:b.r,r0:b.r0,asleep:true,own:b.own})),m=B.find(b=>b.own===S.turn),d=dirOf(c.y);let touch=0;
+ m.asleep=false;m.v=mul(d,speed(c.p));const on=(t,a,s,o)=>{if(t==='clink'&&a.own!=null&&o.own!=null)touch=1};
+ for(let i=0;i<620;i++){if(i%40===39)yield;step(B,1/280,on);if(B.every(b=>b.asleep))break}
+ let s=Math.random()*.05;if(S.mode==='duel')return s+touch;
+ if(S.mode==='teen')return s+(pitAt(m)===SEQ[S.won[S.turn].length]?3:pitAt(m)?-.5:0)-Math.hypot(m.p[0]-S.mark[0],m.p[2]-S.mark[1])*.05;
+ for(const b of B)if(b.own==null){if(taken(b))s+=b.r0>1?3:1;if(field.pr)s+=.12/(1+Math.hypot(b.p[0],b.p[2])*.4)}
+ return s-(pitAt(m)?.7:0)}
 function thinkStep(dt){const T=think,t0=performance.now();T.t+=dt;
  while(performance.now()-t0<3&&!T.done){if(!T.run){T.now=T.c.pop();if(!T.now||(T.t>1.6&&T.best)){T.done=true;break}T.run=ponder(T.now)}
   const q=T.run.next();if(q.done){T.now.s=q.value;if(!T.best||q.value>T.best.s)T.best=T.now;T.run=null}}
  if(!T.done||T.t<.5)return;
- if(T.go==null){T.go=0;const g=()=>(Math.random()+Math.random()+Math.random()-1.5)/1.5;T.y=T.best.y+g()*(field.pit?.020:.045);T.p=clamp(T.best.p+g()*.12,.25,1)}
+ if(T.go==null){T.go=0;const g=()=>(Math.random()+Math.random()+Math.random()-1.5)/1.5,[ey,ep]=M().err;T.y=T.best.y+g()*ey;T.p=clamp(T.best.p+g()*ep,.01,1)}
  T.go+=dt;let e=T.y-yaw;e=Math.atan2(Math.sin(e),Math.cos(e));yaw+=e*Math.min(1,dt*6);pow=T.p*sstep(.35,1.15,T.go);if(T.go>1.4){yaw=T.y;pow=T.p;shoot()}}
 
-function shoot(){const d=dirOf(yaw);me.p=[me.o?me.o[0]:me.p[0],me.p[1],me.o?me.o[1]:me.p[2]];me.p[1]=H(me.p[0],me.p[2])+me.r;me.o=null;me.asleep=false;me.still=0;me.v=add(mul(d,speed(pow)),[0,1,0],5+12*pow);me.w=[0,0,0];
- S.phase='roll';rollT=0;hit=false;shotPow=pow;puff(me.p,3+pow*8|0,3+pow*5,mul(d,-4));hiss(.05,.7+pow*.6,3200);tone(320,120,.05,.18*pow+.05);buzz(12);pow=0;aimLine=null;
+function shoot(){const d=dirOf(yaw);if(S.foe==='net'&&S.turn===net.me)net.send({shot:{g:S.g,n:S.n,y:yaw,p:pow}});
+ if(me.o){me.p[0]=me.o[0];me.p[2]=me.o[1]}me.p[1]=H(me.p[0],me.p[2])+me.r;me.o=null;me.asleep=false;me.still=0;me.v=add(mul(d,speed(pow)),[0,1,0],5+12*pow);me.w=[0,0,0];
+ S.phase='roll';acc=0;rollT=0;lastC=0;hit=struck=false;puff(me.p,3+pow*8|0,3+pow*5,mul(d,-4));hiss(.05,.7+pow*.6,3200);tone(320,120,.05,.18*pow+.05);buzz(12);pow=0;aimLine=null;
  if(!tipSeen){tipSeen=1;store.set('tip',1)}ui()}
-let shotPow=0,lastC=0;
+let lastC=0;
 function event(t,b,s,o){const pan=dot(sub(b.p,cam.p),lens().R)/22;
- if(t==='clink'){if(rollT-lastC>.004||s>20){clink(s,pan);lastC=rollT}
-  if(!hit&&s>16){hit=true;if(!calm){slow=.5;slowT=.22}buzz(s>60?[18,20,10]:14);puff(mix(b.p,o.p,.5),4+s/14|0,3+s*.05)}else if(s>25)puff(o.p,3,3)}
- else{const k=clamp(s/45,.05,1);if(s>7){thud(k*(inPit(b)?1.6:1));if(s>10)puff(b.p,2+k*4|0,2+k*4)}}}
-function settle(){S.phase='settle';const got=[],T=targets();for(const b of T)if(taken(b))got.push(b);
- const sunk=inPit(me);got.forEach((b,i)=>{wait(.12+i*.22,()=>{b.pick=.001;S.won[S.turn].push(b.k);clink(26,S.turn?.4:-.4);clink(14,S.turn?.4:-.4,.07);ui()})});
- if(field.pit)for(const b of T)if(!taken(b)&&(b.p[2]<2||Math.hypot(b.p[0],b.p[2])>13))wait(.3,()=>{const[x,z]=spot();Object.assign(b,ball(x,z,b.k,{seed:b.seed}));b.mk=null});
- const left=T.length-got.length,D=.45+got.length*.22;
- if(got.length)say(got.length>2?'Kya baat hai!':got.length>1?'Wah, ek saath do!':'Jeet liya!',`${name(S.turn)} won ${got.length} marble${got.length>1?'s':''}`,1.5);
- else if(sunk)say('Gaya guchhi mein!',`${S.turn===0&&S.foe==='ai'?'Your':name(S.turn)+'\u2019s'} own marble fell in the pit`,1.5);
- else say(hit?'Arre, bas thoda sa!':'Chook gaya!',hit?'Hit, but nothing won':'Missed',1.2);
- wait(D+.75,()=>{if(!left)return finish();
-  const again=got.length&&!sunk&&!S.extra;S.extra=again;if(!again)S.turn=1-S.turn;
-  const close=Math.hypot(me.p[0],me.p[2])<27;turn(!(again&&close))})}
-function finish(){S.screen='over';S.phase='idle';aimLine=null;const[a,b]=S.won.map(w=>w.length),w=a>b?0:1,ai=S.foe==='ai';
- if(ai){const j=store.get('jar',0)+a;store.set('jar',j);$('op').textContent=`${a} to ${b}. Your jar at home now holds ${j} marble${j===1?'':'s'}.`}else $('op').textContent=`${a} to ${b}`;
- $('ot').textContent=ai?(w?'Bunty wins':'You win!'):`${name(w)} wins!`;ui();$('again').focus();for(let i=0;i<9;i++)clink(rnd(40,12),rnd(.6,-.6),i*.085+rnd(.03))}
+ if(t==='clink'){if(b.own!=null&&o.own!=null)struck=true;if(rollT-lastC>.004||s>20){clink(s,pan);lastC=rollT}
+  if(!hit&&s>16){hit=true;hub=M().stay?o.p.slice():[S.mark[0],0,S.mark[1]];if(!calm){slow=.5;slowT=.22}buzz(s>60?[18,20,10]:14);puff(mix(b.p,o.p,.5),4+s/14|0,3+s*.05)}else if(s>25)puff(o.p,3,3)}
+ else{const k=clamp(s/45,.05,1);if(s>7){thud(k*(pitAt(b)?1.6:1));if(s>10)puff(b.p,2+k*4|0,2+k*4)}}}
+
+/* The shooter's device decides the result; everyone, online or not, then plays the same result. */
+function judge(){const t=S.turn,o=1-t,add=[],R={g:S.g,n:S.n+1,by:t,mode:S.mode,pk:S.pk,got:[],tag:hit?'near':'miss'},A=row(me),far=(r,d)=>Math.hypot(r[1],r[2])>d,sunk=pitAt(me),had=S.won[t].length;let again=false,rows,done=false;
+ if(S.mode==='duel'){const B=row(balls.find(b=>b.own===o));if(struck){add.push(B[3]);R.tag='touch';again=!S.extra}
+  if(far(A,22))[A[1],A[2]]=away(B);if(struck||far(B,22))[B[1],B[2]]=away(A);rows=[A,B]}
+ else if(S.mode==='teen'){const ob=balls.find(b=>b.own===o),B=row(ob),op=pitAt(ob),want=SEQ[had];if(op)[B[1],B[2]]=rim(op,SEQ[S.won[o].length],[A]);else if(far(B,30))[B[1],B[2]]=[2.4,24];
+  if(sunk===want){add.push(A[3]);again=!S.extra;R.tag='pot';R.pit=want;[A[1],A[2]]=rim(sunk,SEQ[had+1],[B])}else if(sunk){R.tag='wrong';[A[1],A[2]]=rim(sunk,want,[B])}else if(far(A,30))[A[1],A[2]]=[-2.4,24];else R.tag=hit?'near':'short';rows=[A,B]}
+ else{const T=targets(),got=T.filter(taken);R.got=got.map(b=>b.id);for(const b of got)for(let i=0;i<(b.r0>1?3:1);i++)add.push(b.k);
+  rows=[];for(const b of T)if(!got.includes(b)){const r=row(b);if(field.pr&&(r[2]<2||far(r,13)))[r[1],r[2]]=spot(rows);rows.push(r)}
+  done=!rows.length;if(got.length)R.tag='got';else if(sunk)R.tag='own';again=got.length>0&&!sunk&&!S.extra;
+  const n=again?t:o;if(again&&!far(A,27))rows.push(A);else rows.push(striker(n,...lineSpot(rows)))}
+ R.won=S.won.map((w,i)=>i===t?w.concat(add):w.slice());R.count=add.length;R.over=done||(M().goal?R.won[t].length>=M().goal:false);R.extra=again;R.turn=again?t:o;R.b=rows;return R}
+function settle(){if(S.foe==='net'&&S.turn!==net.me){S.phase='wait';ui();return}const R=judge();if(S.foe==='net')net.send({st:R});apply(R)}
+function apply(R){S.phase='settle';const you=name(R.by),c=R.count,own=you==='You'?'Your':you+'\u2019s',side=(R.by===1)!==flip()?.4:-.4;
+ R.got.forEach((id,i)=>wait(.12+i*.2,()=>{const b=balls.find(b=>b.id===id);if(b)b.pick=.001;S.won[R.by]=R.won[R.by].slice(0,R.won[R.by].length-(i===R.got.length-1?0:R.got.length-1-i));clink(26,side);clink(14,side,.07);ui()}));
+ if(!R.got.length&&c)wait(.1,()=>{S.won=R.won.map(w=>w.slice());clink(34,side);clink(18,side,.09);ui()});
+ const T={got:[c>2?'Kya baat hai!':c>1?'Wah, ek saath do!':'Jeet liya!',`${you} won ${c} marble${c>1?'s':''}`],touch:['Takkar!',`${you} hit it: ${R.won[R.by].length} of 5`],
+  pot:['Guchhi!',`${you} sank pit ${R.pit}: ${R.won[R.by].length} of 5`],wrong:['Galat guchhi!',`${own} marble fell in the wrong pit`],own:['Gaya guchhi mein!',`${own} own marble fell in the pit`],
+  near:['Arre, bas thoda sa!',M().stay?'Good hit, no point':'Hit, but nothing won'],short:['Bas thoda sa!','Not in the pit'],miss:['Chook gaya!','Missed']}[R.tag]||['',''];
+ say(T[0],T[1],1.4);
+ wait(1.1+R.got.length*.2,()=>{S.won=R.won.map(w=>w.slice());S.n=R.n;S.turn=R.turn;S.extra=R.extra;if(R.over)return finish();setBoard(R.b);turn()})}
+function finish(){S.screen='over';S.phase='idle';aimLine=null;const[a,b]=S.won.map(w=>w.length),w=a>b?0:1,mine=S.foe==='net'?net.me:0,x=S.won[mine].length,y=S.won[1-mine].length;
+ let t=`${x} to ${y}`;if(S.foe!=='pal'&&!M().stay){const j=store.get('jar',0)+x;store.set('jar',j);t+=`. Your jar at home now holds ${j} marble${j===1?'':'s'}.`}
+ $('op').textContent=t;$('ot').textContent=S.foe==='pal'?`${name(w)} wins!`:w===mine?'You win!':`${name(w)} wins`;$('again').textContent='Play again';$('again').disabled=false;ui();$('again').focus();for(let i=0;i<9;i++)clink(rnd(40,12),rnd(.6,-.6),i*.085+rnd(.03))}
+
+/* ---------- online: one named room per table, everything carried as presence ----------
+   Each player only publishes state (aim, last shot, last result), so a dropped or late message repairs itself. */
+const num=(x,a,b)=>typeof x==='number'&&x>=a&&x<=b,int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b;
+const okKinds=(a,m)=>Array.isArray(a)&&a.length<=m&&a.every(k=>int(k,0,KINDS.length-1));
+const okState=s=>!!s&&typeof s==='object'&&int(s.g,1,1e6)&&int(s.n,0,1e6)&&Object.hasOwn(MODES,s.mode)&&okKinds(s.pk,2)&&s.pk.length===2&&Array.isArray(s.won)&&s.won.length===2&&s.won.every(w=>okKinds(w,40))&&int(s.turn,0,1)
+ &&Array.isArray(s.b)&&s.b.length>0&&s.b.length<=12&&s.b.every(r=>Array.isArray(r)&&r.length===6&&int(r[0],0,200)&&num(r[1],-90,90)&&num(r[2],-90,90)&&int(r[3],0,KINDS.length-1)&&int(r[4],-1,1)&&num(r[5],.5,1.2))
+ &&(s.over||s.b.some(r=>r[4]===s.turn))&&(!MODES[s.mode].stay||[0,1].every(p=>s.b.some(r=>r[4]===p)))
+ &&(s.got===undefined||(Array.isArray(s.got)&&s.got.length<=12&&s.got.every(i=>int(i,0,200))&&int(s.by,0,1)&&int(s.count,0,40)));
+const nickOf=x=>typeof x==='string'?x.replace(/[^\p{L}\p{M}\p{N} ._-]/gu,'').trim().slice(0,14):'';
+const net={room:null,tab:null,me:0,opp:null,nick:'',pick:0,code:'',gone:0,res:null,busy:0,tgt:null,id:Math.random().toString(36).slice(2,12),mine:{},
+ send(o){Object.assign(net.mine,o);net.tab?.presence(o)},
+ leave(){net.busy++;net.tab?.leave();Object.assign(net,{tab:null,opp:null,nick:'',code:'',gone:0,res:null,seen:null,lastAim:'',oppId:'',fix:0,mine:{}});if(location.hash.length>1)try{history.replaceState(null,'',location.pathname+location.search)}catch{}},
+ async open(code,role){net.leave();const my=net.busy;lobbyNote(role?'Looking for the game…':'Setting up your game…');
+  try{const t=await siteRoom.join(code,role?'guest':'host');if(my!==net.busy){t.leave();return}
+   net.tab=t;net.me=role;net.code=code;net.t=0;S.g=0;net.send({id:net.id,role:role?'g':'h',nick:myNick(),pick:S.pick});try{history.replaceState(null,'','#'+code.toLowerCase())}catch{}lobby();if(role)lobbyNote('Joined. Waiting for the host…')}
+  catch(e){if(my===net.busy){net.leave();if(e.message==='taken')return net.open(newCode(),0);lobby();lobbyNote({none:`No game has the code ${code} right now. Check the letters, and ask your friend to keep the page open.`,full:'That game is full.',slow:'Found the game but could not connect. Try the same Wi-Fi as your friend, or mobile data.'}[e.message]||'Could not connect. Check the internet and try again. Some school networks block it.')}}},
+ /* our own link broke: join the same room again and publish everything once more */
+ async mend(){const my=net.busy;net.fix=1;net.tab.leave();for(let i=0;i<9;i++){await new Promise(r=>setTimeout(r,i?2200:500));if(my!==net.busy)return;try{const t=await siteRoom.join(net.code,net.me?'guest':'host');if(my!==net.busy)return void t.leave();net.tab=t;net.fix=0;t.presence(net.mine);return}catch{}}net.fix=0},
+ poll(dt){const t=net.tab;if(!t)return;const P=t.peers(),self=P.find(p=>p.sameTab);net.t+=dt;
+  if(!net.opp){const q=net.me?P.find(p=>!p.sameTab&&p.presence.role==='h'):P.find(p=>!p.sameTab&&p.presence.role==='g');
+   if(net.me&&!q&&net.t>6)lobbyNote('No game with that code yet. Check the code, or wait for your friend to host.');
+   if(!q||!self){if(t.gone&&!net.fix)net.mend();return}if(net.me&&q.presence.opp!==self.peer){if(q.presence.opp)lobbyNote('That game already has two players.');return}
+   net.opp=q.peer;net.oppId=q.presence.id;net.gone=0;net.nick=nickOf(q.presence.nick)||'Friend';net.pick=int(q.presence.pick,0,KINDS.length-1)?q.presence.pick:0;
+   if(!net.me){net.send({opp:q.peer});begin()}else lobbyNote('Joined. Starting…')}
+  if(t.gone&&!net.fix)net.mend();const o=P.findLast(p=>!p.sameTab&&p.presence.id===net.oppId);if(!o||t.gone){if(!net.gone)say('Ruko…','The connection dropped. Joining again',3);net.gone+=dt;if(net.gone>(t.bye===net.oppId?1.5:25))net.lost();return}net.gone=0;if(o.peer!==net.opp){net.opp=o.peer;if(!net.me)net.send({opp:o.peer})}const d=o.presence;
+  if(d.st!==net.seen){net.seen=d.st;net.ok=okState(d.st)?d.st:null}const s=net.ok;
+  if(s){if(s.g>S.g&&net.me===1)return begin(s);
+   if(s.g===S.g&&s.n===S.n+1&&s.got&&s.by===S.turn&&s.by!==net.me){if(S.phase!=='settle')net.res=s}
+   else if(s.g===S.g&&s.n>S.n+1&&S.phase!=='settle'){net.res=null;return begin(s)}}
+  if(S.phase==='watch'){const a=d.aim,h=d.shot;if(h&&h.g===S.g&&h.n===S.n&&num(h.y,-1e3,1e3)&&num(h.p,0,1)){yaw=h.y;pow=h.p;return shoot()}
+   if(a&&a.g===S.g&&a.n===S.n&&num(a.y,-1e3,1e3)&&num(a.p,0,1)){const k=1-Math.exp(-dt*14);yaw+=(a.y-yaw)*k;pow+=(a.p-pow)*k}}
+  if(S.phase==='wait'&&net.res){const R=net.res;net.res=null;if(R.g===S.g&&R.n===S.n+1)apply(R)}
+  if(S.phase==='aim'){const k=yaw.toFixed(4)+pow.toFixed(3)+S.n;if(k!==net.lastAim){net.lastAim=k;net.send({aim:{g:S.g,n:S.n,y:yaw,p:pow}})}}
+  if(S.screen==='over'&&!net.me&&self?.presence.again===S.g&&d.again===S.g)begin()},
+ lost(){const n=net.nick;net.leave();run++;pend=[];S.screen='over';S.phase='idle';aimLine=null;$('ot').textContent=`${n} left`;$('op').textContent='The game has ended.';$('again').textContent='Find a game';$('again').disabled=false;ui()}};
+const h=/^#([a-z]{4})$/i.exec(location.hash),newCode=()=>{const A='BCDFGHJKLMNPRSTVWXZ';return Array.from({length:4},()=>A[Math.random()*A.length|0]).join('')};
+const myNick=()=>nickOf($('nick').value)||'Khiladi';
+const lobbyNote=t=>{if($('lnote').textContent!==t)$('lnote').textContent=t};
+function lobby(){S.screen='lobby';S.phase='idle';const h=!!net.tab&&net.me===0;$('lhost').hidden=!h;$('lpick').hidden=h;$('lcode').textContent=net.code;$('lmode').textContent=M().n;
+ for(const i of['host','join'])$(i).disabled=!net.room;if(h)lobbyNote('Waiting for your friend to join…');else if(net.room&&!net.tab)lobbyNote('');ui()}
+function goOnline(){net.room=!!window.siteRoom;lobby();if(!net.room)lobbyNote('This browser cannot play online. The other games still work.')}
 
 /* ---------- interface ---------- */
 let sayT=0;function say(a,b,t){const e=$('say');e.textContent=a;const s=document.createElement('small');s.textContent=b;e.append(s);e.classList.add('on');sayT=t}
-function ui(){$('menu').hidden=S.screen!=='menu';$('hud').hidden=S.screen==='menu';$('bar').hidden=false;document.body.classList.toggle('home',S.screen==='menu');$('quit').hidden=S.screen==='menu';$('over').hidden=S.screen!=='over';
+function ui(){const play=S.screen==='play'||S.screen==='over',my=S.phase==='aim';$('menu').hidden=S.screen!=='menu';$('lobby').hidden=S.screen!=='lobby';$('hud').hidden=!play;$('bar').hidden=false;document.body.classList.toggle('home',!play);$('quit').hidden=!play;$('over').hidden=S.screen!=='over';
  for(const g of['mode','foe'])for(const b of $(g).children)b.setAttribute('aria-pressed',b.dataset.v===S[g]);
+ $('about').textContent=M().d;$('start').textContent=S.foe==='net'?'Host or join':'Play';
  [...$('picks').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===S.pick));
- [0,1].forEach(i=>{const s=$('s'+i);s.classList.toggle('on',S.turn===i&&S.screen==='play');s.children[0].textContent=S.won[i].length;s.children[1].textContent=name(i);s.children[2].innerHTML=S.won[i].map(k=>`<i class="gem" style="${gem(k)}"></i>`).join('')});
- $('tip').textContent=S.screen!=='play'?'':S.phase==='aim'?(S.foe==='pal'?name(S.turn)+': ':'')+(S.extra?'You won one, so shoot once more':tipSeen?'Pull back and let go':'Drag back to pull, sideways to aim, let go to shoot'):S.phase==='think'?'Bunty is taking aim':'';
+ [0,1].forEach(j=>{const i=flip()?1-j:j,s=$('s'+j);s.classList.toggle('on',S.turn===i&&S.screen==='play');s.children[0].textContent=S.won[i].length;s.children[1].textContent=name(i);s.children[2].innerHTML=S.won[i].map(k=>`<i class="gem" style="${gem(k)}"></i>`).join('')});
+ const how=tipSeen?'Pull back and let go':'Drag back to pull, sideways to aim, let go to shoot';
+ $('tip').textContent=S.screen!=='play'?'':my?(S.foe==='pal'?name(S.turn)+': ':'')+(S.mode==='teen'?`Go for the ${PLACE[SEQ[S.won[S.turn].length]-1]} pit. `+(tipSeen?'':how):S.extra?'You won that, so shoot once more':how):/think|watch/.test(S.phase)?name(S.turn)+' is taking aim':'';
+ if(S.mode==='teen')$('flag').textContent=SEQ[Math.min(S.won[S.turn].length,4)];
  $('wav').style.display=mute?'none':'';$('snd').setAttribute('aria-label',mute?'Turn sound on':'Turn sound off')}
+$('mode').innerHTML=Object.entries(MODES).map(([k,m])=>`<button data-v="${k}">${m.n}</button>`).join('');
 $('picks').innerHTML=KINDS.map((k,i)=>`<button aria-label="${k.name.replace(/"/g,'')}" title="${k.name.replace(/"/g,'')}" data-i="${i}"><span class="gem" style="${gem(i)}"></span></button>`).join('');
 $('picks').onclick=e=>{const b=e.target.closest('button');if(!b)return;audio();S.pick=+b.dataset.i;store.set('pick',S.pick);balls[0].k=S.pick;balls[0].w=[-3,1.2,1.5];balls[0].twirl=1;clink(24);ui()};
 for(const g of['mode','foe'])$(g).onclick=e=>{const b=e.target.closest('button');if(!b)return;audio();S[g]=b.dataset.v;store.set(g,S[g]);clink(8);ui()};
-$('start').onclick=$('again').onclick=()=>{begin();cv.focus({preventScroll:true})};$('quit').onclick=$('tomenu').onclick=menu;
+const go=()=>{if(S.foe==='net'){audio();goOnline()}else{begin();cv.focus({preventScroll:true})}};
+$('start').onclick=go;$('quit').onclick=$('tomenu').onclick=$('lback').onclick=menu;
+$('again').onclick=()=>{if(S.foe==='net'&&net.tab){net.send({again:S.g});$('again').disabled=true;$('again').textContent=`Waiting for ${net.nick}`}else go()};
+$('nick').value=store.get('nick','');$('nick').oninput=()=>store.set('nick',nickOf($('nick').value));
+$('host').onclick=()=>net.open(newCode(),0);
+$('lsend').onclick=async()=>{const url='https://pramodsoni.in/games/kanche/#'+net.code.toLowerCase();try{if(navigator.share)await navigator.share({title:'Kanche',text:'Play kanche with me. Code '+net.code,url});else{await navigator.clipboard.writeText(url);lobbyNote('Link copied. Send it to your friend.')}}catch(e){if(e.name!=='AbortError')lobbyNote('Tell your friend the code '+net.code)}};
+$('ljoin').onsubmit=e=>{e.preventDefault();const c=$('code').value.toUpperCase().replace(/[^A-Z]/g,'');if(c.length!==4)return lobbyNote('The code has four letters.');if(net.room)net.open(c,1)};
+$('lcancel').onclick=()=>{net.leave();lobby()};
 $('snd').onclick=()=>{mute=!mute;store.set('mute',mute);audio();if(out)out.gain.value=mute?0:.9;ui()};
 
 cv.onpointerdown=e=>{audio();if(S.phase!=='aim'||pull)return;pull={id:e.pointerId,x:e.clientX,y:e.clientY,yaw};try{cv.setPointerCapture(e.pointerId)}catch{}cv.classList.add('pull')};
@@ -725,19 +857,19 @@ addEventListener('keyup',e=>{keys[e.code]=0});addEventListener('blur',()=>{for(c
 
 /* ---------- loop ---------- */
 function direct(dt,snap){const a=cv.clientWidth/cv.clientHeight,tall=a<.95;
- if(S.screen==='menu'){const t=calm?0:clock*.09,wide=cv.clientWidth>640;goal.p=[Math.sin(t)*1.5+.3,1.9,tall?10.5:7.6];goal.t=[0,.75,-.6];goal.f=len(sub(goal.p,balls[0].p))-.7;goal.ap=.8;goal.sh=wide?[.40,-.05]:[0,.56]}
- else{goal.sh=[0,0];if(me&&(S.phase==='aim'||S.phase==='think')){const d=dirOf(yaw),o=me.o?[me.o[0],me.p[1],me.o[1]]:me.p,R=len(sub(o,[0,0,0]));goal.p=add(add(o,d,-(tall?13:11)-pow*1.4),[0,1,0],tall?8.2:6.6);goal.t=add(o,d,tall?12:11);goal.t[1]=tall?-1:.3;goal.f=len(sub(goal.p,o))+Math.min(R*.45,9);goal.ap=.38}
+ if(S.screen==='menu'||S.screen==='lobby'){const t=calm?0:clock*.09,wide=cv.clientWidth>640;goal.p=[Math.sin(t)*1.5+.3,1.9,tall?10.5:7.6];goal.t=[0,.75,-.6];goal.f=len(sub(goal.p,balls[0].p))-.7;goal.ap=.8;goal.sh=wide?[.40,-.05]:[0,.56]}
+ else{goal.sh=[0,0];if(me&&/aim|think|watch/.test(S.phase)){const d=dirOf(yaw),o=me.o?[me.o[0],me.p[1],me.o[1]]:me.p,R=Math.hypot(o[0]-S.mark[0],o[2]-S.mark[1]);goal.p=add(add(o,d,-(tall?13:11)-pow*1.4),[0,1,0],tall?8.2:6.6);goal.t=add(o,d,tall?12:11);goal.t[1]=tall?-1:.3;goal.f=len(sub(goal.p,o))+Math.min(R*.45,9);goal.ap=.38}
   else if(me){// ride along behind the shot, then hold low over the action
-   const f=hit?[0,0,0]:me.p,c=hit?mix(me.p,[0,0,0],.6):f,d=dirOf(yaw);const s=add(add(c,d,-(tall?18:14)),[0,1,0],tall?10:6.2);goal.p=s;goal.t=[c[0]+d[0]*2,.4,c[2]+d[2]*2];goal.f=len(sub(s,c));goal.ap=.6}}
+   const c=hit?mix(me.p,hub,.6):me.p,d=dirOf(yaw);const s=add(add(c,d,-(tall?18:14)),[0,1,0],tall?10:6.2);goal.p=s;goal.t=[c[0]+d[0]*2,.4,c[2]+d[2]*2];goal.f=len(sub(s,c));goal.ap=.6}}
  const k=snap?1:1-Math.exp(-dt*(S.phase==='roll'?(hit?2.6:5.5):S.screen==='menu'?3:5));cam.p=mix(cam.p,goal.p,k);cam.t=mix(cam.t,goal.t,k);cam.sh=mix(cam.sh,goal.sh,k);cam.f+=(goal.f-cam.f)*k;cam.ap+=(goal.ap-cam.ap)*k;
  cam.p[1]=Math.max(cam.p[1],1.4)}
 let clock=0,last=0,acc=0,avg=16,tune=0;
 function tick(dt){clock+=dt;const real=dt;
  for(const p of pend)p.t-=dt;const due=pend.filter(p=>p.t<=0);pend=pend.filter(p=>p.t>0);due.forEach(p=>p.f());
  if(sayT>0&&(sayT-=dt)<=0)$('say').classList.remove('on');
- if(S.phase==='think')thinkStep(dt);
+ net.poll(dt);if(S.phase==='think')thinkStep(dt);
  if(S.phase==='aim'){const y=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0),z=(keys.ArrowUp?1:0)-(keys.ArrowDown?1:0);yaw+=y*dt*.5;if(z)pow=clamp(pow+z*dt*.7,0,1)}
- if(me&&(S.phase==='aim'||S.phase==='think')){const d=dirOf(yaw);me.o=me.o||[me.p[0],me.p[2]];const back=pow*1.5,j=pow>.85&&!calm?Math.sin(clock*70)*.018:0;me.p[0]=me.o[0]-d[0]*back+j;me.p[2]=me.o[1]-d[2]*back;me.p[1]=H(me.p[0],me.p[2])+me.r+pow*.25;
+ if(me&&/aim|think|watch/.test(S.phase)){const d=dirOf(yaw);me.o=me.o||[me.p[0],me.p[2]];const back=pow*1.5,j=pow>.85&&!calm?Math.sin(clock*70)*.018:0;me.p[0]=me.o[0]-d[0]*back+j;me.p[2]=me.o[1]-d[2]*back;me.p[1]=H(me.p[0],me.p[2])+me.r+pow*.25;
   aimLine={o:[me.o[0],me.o[1]],d:[d[0],d[2]],l:reach(pow)}}
  if(slowT>0&&(slowT-=real)<=0)slow=1;else if(slowT<=0)slow=1;
  let rollV=0;
@@ -747,7 +879,9 @@ function tick(dt){clock+=dt;const real=dt;
  for(const b of balls){if(b.pick){b.pick+=dt*2.6;const k=b.pick;b.p[1]+=dt*(4+k*26);b.w=[4,2,0];spin(b,dt);b.r=b.r0*Math.max(0,1-sstep(.35,1,k));if(k>=1){b.gone=b.hide=true;b.pick=0}}
   if(b.twirl){spin(b,dt);b.w=mul(b.w,Math.exp(-2*dt));if(len(b.w)<.05)b.twirl=0}}
  if(ac&&roll){roll.v.gain.setTargetAtTime(clamp(rollV/120,0,1)**.8*.5,ac.currentTime,.03);roll.b.frequency.setTargetAtTime(380+Math.min(rollV,150)*7,ac.currentTime,.04);birds()}
- moveDust(dt*slow);direct(dt)}
+ moveDust(dt*slow);direct(dt);
+ const f=$('flag'),on=S.mode==='teen'&&S.screen==='play'&&/aim|think|watch/.test(S.phase);f.hidden=!on;
+ if(on){const L=lens(),q=sub([S.mark[0],.4,S.mark[1]],L.p),z=dot(q,L.F);f.hidden=z<1;f.style.transform=`translate(${((dot(q,L.R)/(z*L.tan[0]))*.5+.5)*cv.clientWidth}px,${(.5-(dot(q,L.U)/(z*L.tan[1]))*.5)*cv.clientHeight}px) translate(-50%,-135%)`}}
 function loop(now){requestAnimationFrame(loop);const ms=now-last;last=now;const dt=Math.min(.05,ms/1000);tick(dt);draw(clock);
  // hold a smooth frame rate by trading resolution, then effects
  if(ms>1200||document.hidden)return;avg+=(Math.min(ms,400)-avg)*.15;tune++;
@@ -756,11 +890,13 @@ function loop(now){requestAnimationFrame(loop);const ms=now-last;last=now;const 
 let low=.4,top=2;
 
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();$('load').textContent='The graphics were reset. Reload the page to keep playing.';$('load').classList.remove('off')});
-const snap=()=>S.screen==='play'?{mode:S.mode,foe:S.foe,pick:S.pick,turn:S.turn,won:S.won,foeKind,at:targets().filter(b=>!b.pick).map(b=>[b.p[0],b.p[2],b.k])}:{};
+const snap=()=>S.screen==='play'&&S.foe!=='net'&&/aim|think/.test(S.phase)?{...state(),foe:S.foe,pick:S.pick,b:balls.map(b=>{const r=row(b);if(b.o)[r[1],r[2]]=b.o;return r})}:{};
 function start(d){try{initGL()}catch(e){console.error(e);return}
  top=Math.min(devicePixelRatio||1,1.5);scale=Math.min(top,Math.sqrt((coarse?380e3:750e3)/(cv.clientWidth*cv.clientHeight||1)));menu();
- if(d&&d.at?.length){Object.assign(S,{mode:d.mode,foe:d.foe,pick:d.pick});begin();S.turn=d.turn;S.won=d.won;foeKind=d.foeKind;balls=d.at.map(a=>ball(...a));turn(true)}
- direct(0,true);requestAnimationFrame(t=>{last=t;loop(t);$('load').classList.add('off')})}
+ if(okState(d)&&(d.foe==='ai'||d.foe==='pal')){S.foe=d.foe;S.pick=d.pick;begin(d)}
+ direct(0,true);requestAnimationFrame(t=>{last=t;loop(t);$('load').classList.add('off')});
+ /* a friend's link brings the code with it */
+ if(h&&window.siteRoom){S.foe='net';goOnline();net.open(h[1].toUpperCase(),1)}}
 window.claude?.hot?.snapshot?.(snap);
 setTimeout(()=>window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{}),30);
 /*TEST*/
