@@ -1,5 +1,5 @@
 // Offline play for this game. Fresh copy when online, saved copy when not.
-const NAME = "chhota-banaras-", CACHE = NAME + "v1";
+const NAME = "chhota-banaras-", CACHE = NAME + "v2";
 const SHELL = ["./", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", e => {
