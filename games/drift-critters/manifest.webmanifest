@@ -2,7 +2,7 @@
   "id": "/games/drift-critters/",
   "name": "Drift Critters",
   "short_name": "Drift Critters",
-  "description": "Animal kart racing. Drift round bends, jump ramps and dodge jam and bees, alone or in two-player split screen.",
+  "description": "Animal kart racing. Drift round bends, jump ramps and dodge jam and bees, alone, in split screen or online with a room code.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

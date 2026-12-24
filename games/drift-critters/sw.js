@@ -1,6 +1,6 @@
 // Offline play for this game. Fresh copy when online, saved copy when not.
-const NAME = "drift-critters-", CACHE = NAME + "v1";
-const SHELL = ["./", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "lib/three.min.js", "fonts/figtree-600.woff2", "fonts/figtree-700.woff2", "fonts/figtree-800.woff2", "fonts/titan-one-400.woff2"];
+const NAME = "drift-critters-", CACHE = NAME + "v2";
+const SHELL = ["./", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "lib/three.min.js", "lib/peerjs.min.js", "fonts/figtree-600.woff2", "fonts/figtree-700.woff2", "fonts/figtree-800.woff2", "fonts/titan-one-400.woff2"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
