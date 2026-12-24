@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Paint Panic</title>
-<meta name="claude:search" content="Paint Panic is a 3D party game played in the browser. Two squishy blobs, pink Dollop and blue Smudge, race to cover a sheet of paper on an artist's desk with their own colour in 60 seconds, lobbing paint to splat each other and grabbing power-ups. One player against the computer, two players on one keyboard, touch screen or gamepads, with three arenas. A turf-war painting game in a bright toy style.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="description" content="Two blobs, one sheet of paper, 60 seconds. Cover more of it than your rival, alone or with a friend.">
+<meta name="description" content="Two blobs, one sheet of paper, 60 seconds. Cover more of it than your rival, alone, side by side or online with a room code.">
 <link rel="canonical" href="https://pramodsoni.in/games/paint-panic/">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -16,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Paint Panic">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Paint Panic">
-<meta property="og:description" content="Two blobs, one sheet of paper, 60 seconds. Cover more of it than your rival, alone or with a friend.">
+<meta property="og:description" content="Two blobs, one sheet of paper, 60 seconds. Cover more of it than your rival, alone, side by side or online with a room code.">
 <meta property="og:url" content="https://pramodsoni.in/games/paint-panic/">
 <meta property="og:image" content="https://pramodsoni.in/games/paint-panic/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -91,7 +90,11 @@ kbd{font:600 13px/1 Fredoka,system-ui,sans-serif;background:#fff;border:2px soli
 .stick i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:var(--ink)}
 
 #lobby{background:#ffe7a6;border-radius:18px;padding:12px 16px;margin-bottom:14px;font-size:15px}
-#lobby b{display:block;font-size:17px;font-weight:700}
+#pick{display:grid;gap:14px;margin-bottom:10px}#pick .alt{background:#fff;flex:1}#pick .alt:hover{background:var(--paper)}
+#code{flex:1.3;width:60px;min-height:52px;border:3px solid var(--ink);border-radius:18px;background:#fff;color:var(--ink);font:700 24px/1 Fredoka,system-ui,sans-serif;letter-spacing:.08em;text-align:center;text-transform:uppercase;user-select:text;-webkit-user-select:text}
+#code::placeholder{color:#75678a;text-transform:none;font-size:17px;font-weight:500;letter-spacing:0}#code:focus-visible{outline:4px solid var(--p2);outline-offset:1px}
+#roomBox{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;font-size:17px}#roomCode{font:700 42px/1 Fredoka,system-ui,sans-serif;letter-spacing:.1em;color:var(--p1d);user-select:text;-webkit-user-select:text}
+#menu #lobbyText{display:block;margin:0;font-size:15px;max-width:none}
 #wait{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--ink);color:#fff;border-radius:20px;padding:14px 22px;font-weight:600;font-size:18px;text-align:center}
 .go:disabled{opacity:.45;cursor:default}
 #gone h2{font-size:46px}#gone .go{margin-top:12px}
@@ -112,7 +115,6 @@ kbd{font:600 13px/1 Fredoka,system-ui,sans-serif;background:#fff;border:2px soli
 #stats{margin:0;font-size:16px}
 .row{display:flex;gap:10px}
 #fail{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-size:19px;background:var(--sun)}
-claude-share{--claude-height:48px;--claude-radius:24px;--claude-background:#fffaf0;--claude-color:#2a1a3e;--claude-font-family:Fredoka,system-ui,sans-serif}
 @media (max-width:760px) and (orientation:portrait){
  .corner.top{bottom:auto;top:calc(12px + var(--st))}
  #menu{top:auto;width:100%;max-height:100%;padding:12px 12px calc(12px + var(--sb))}
@@ -140,8 +142,11 @@ claude-share{--claude-height:48px;--claude-radius:24px;--claude-background:#fffa
  <h1>Paint Panic</h1>
  <p>Cover more paper than your rival in 60 seconds. First to win two rounds takes the match.</p>
  <fieldset><legend>Players</legend><div class="seg" data-pref="mode">
-  <button type="button" data-v="1">1 player</button><button type="button" data-v="2">2 players</button></div></fieldset>
- <div id="lobby" hidden><b id="lobbyHead" role="status"></b><span id="lobbyText"></span></div>
+  <button type="button" data-v="1">1 player</button><button type="button" data-v="2">2 players</button><button type="button" data-v="3">Online</button></div></fieldset>
+ <div id="lobby" hidden>
+  <div id="pick"><button type="button" class="go" id="hostBtn">Host a game</button>
+   <form id="joinForm" class="row"><input id="code" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Room code" aria-label="Room code"><button type="submit" class="go alt" id="joinBtn">Join</button></form></div>
+  <div id="roomBox" hidden><span>Room code</span><b id="roomCode"></b></div><p id="lobbyText" role="status"></p></div>
  <fieldset id="lvl"><legend>Computer rival</legend><div class="seg" data-pref="level">
   <button type="button" data-v="0">Gentle</button><button type="button" data-v="1">Fair</button><button type="button" data-v="2">Fierce</button></div></fieldset>
  <fieldset id="arenas"><legend>Arena</legend><div class="seg maps" data-pref="map" id="maps"></div></fieldset>
@@ -170,8 +175,8 @@ claude-share{--claude-height:48px;--claude-radius:24px;--claude-background:#fffa
  <div class="tally"><div id="t1"></div><div id="t2"></div></div><p id="stats"></p>
  <div class="row"><button type="button" class="go" id="next">Next round</button><button type="button" class="go alt" id="toMenu">Main menu</button></div></div></div>
 
-<div class="over" id="gone" role="dialog" aria-label="Rival left" hidden><div class="sheet"><h2>Your rival left</h2>
- <button type="button" class="go" id="again">Find another rival</button><button type="button" class="go alt" id="goneMenu">Main menu</button></div></div>
+<div class="over" id="gone" role="dialog" aria-label="Rival left" hidden><div class="sheet"><h2>The host left</h2>
+ <button type="button" class="go" id="again">Play online again</button><button type="button" class="go alt" id="goneMenu">Main menu</button></div></div>
 <div id="wait" role="status" hidden>Waiting for your rival's connection</div>
 
 <div id="fail" hidden><p>Paint Panic needs WebGL to draw its 3D arena, and this browser couldn't start it. Try turning on hardware acceleration, or open the page in another browser.</p></div>
@@ -218,8 +223,7 @@ const pref = { mode: 1, level: 1, map: 0, sound: 1 };
 try { Object.assign(pref, JSON.parse(localStorage.getItem('paint-panic') || '{}')); } catch (e) {}
 const save = () => { try { localStorage.setItem('paint-panic', JSON.stringify(pref)); } catch (e) {} };
 if (!MAPS[pref.map]) pref.map = 0;
-if (!LEVELS[pref.level]) pref.level = 1;
-if (pref.mode !== 2) pref.mode = 1;
+if (!LEVELS[pref.level]) pref.level = 1; if (![1, 2, 3].includes(pref.mode)) pref.mode = 1;
 
 /* ============ paint: a canvas to look at, a grid to count ============ */
 const PX = 48, CW = HW * 2 * PX, CH = HH * 2 * PX;
@@ -643,7 +647,7 @@ function think(p, dt) {
 const held = new Set(), edge = [false, false];
 const KEYS = [{ u: 'KeyW', d: 'KeyS', l: 'KeyA', r: 'KeyD', f: ['Space', 'KeyF'] }, { u: 'ArrowUp', d: 'ArrowDown', l: 'ArrowLeft', r: 'ArrowRight', f: ['Enter', 'NumpadEnter', 'Slash'] }];
 addEventListener('keydown', e => {
-  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.metaKey || e.ctrlKey || e.altKey || e.target.tagName === 'INPUT') return;
   const live = S.mode === 'play' || S.mode === 'count';
   if ((e.code === 'Escape' || e.code === 'KeyP') && !e.repeat) { if (S.mode === 'pause' || net.menu) return resume(); if (live) return pause(); }
   if (e.code === 'KeyM' && !e.repeat) return $('mute').click();
@@ -688,76 +692,89 @@ function readInput(padList) {
 }
 
 /* ============ online play ============
-   Everyone with the page open shares a lobby room. Two people who are both looking pair up
-   (one offers, the other accepts) and move to a private room of their own.
+   One player opens a room and gets a four-letter code; the other joins by typing it in.
    The host (pink) runs the real game and sends 25 small frames a second; the guest (blue) sends
    its controls, predicts its own blob so it feels instant, and is nudged to the host's truth.
    The paint grid rides along a strip at a time, so any lost message heals within half a second. */
 const SEND = 40, STRIPS = 12, ROWS = GH / STRIPS, DIGITS = Array.from({ length: 86 }, (_, i) => String.fromCharCode(i + 40 + (i + 40 >= 92))).slice(0, 81);
 const DIGIT = Object.fromEntries(DIGITS.map((c, i) => [c, i])), r2 = v => Math.round(v * 100) / 100;
 const num = (v, a, b) => typeof v === 'number' && isFinite(v) ? clamp(v, a, b) : clamp(0, a, b);
-const ppOf = p => p.presence && typeof p.presence.pp === 'object' && p.presence.pp || {};
-const say = pp => { if (net.room) net.room.presence({ pp }).catch(() => {}); };
-
-async function netInit() {
-  let room = null; try { room = window.claude && window.claude.use ? await window.claude.use('room') : null; } catch (e) {}
-  if (!room) { net.state = 'none'; return ui(); }
-  net.room = room; net.state = 'idle'; net.skip = {};
-  const dead = () => { net.room = null; if (net.role) gone(); net.state = 'none'; ui(); };
-  room.onPeers(matchmake, dead); setInterval(matchmake, 400); ui();
-}
-function lobbyText() {
-  const st = net.state, others = net.room ? net.room.peers().filter(p => !p.sameTab && p.kind === 'viewer') : [], looking = others.filter(p => ppOf(p).s === 'seek').length, n = others.length;
-  const busy = st === 'seek' || st === 'offer' || st === 'accept' || st === 'joining';
-  const head = st === 'none' ? 'Online play isn’t available here' : st === 'load' ? 'Connecting…' : st === 'accept' || st === 'joining' ? 'Rival found, starting…' : busy ? 'Looking for a rival…' : net.note || (looking ? 'Someone is looking for a game now' : n ? (n === 1 ? '1 other person has' : n + ' other people have') + ' the game open' : 'Nobody else is here yet');
-  const text = st === 'none' ? 'You need to be signed in to Claude, and the game has to be shared with you directly or with your organization.' : busy ? 'Keep this page open. Your rival needs to choose Online and press Find a rival too.' : 'Share this page with a friend by inviting them, then both of you press Find a rival. The arena changes every round.';
-  if ($('lobbyHead').textContent !== head) $('lobbyHead').textContent = head; if ($('lobbyText').textContent !== text) $('lobbyText').textContent = text;
-  const b = pref.mode !== 3 ? 'Play' : busy ? 'Cancel' : 'Find a rival'; if ($('play').textContent !== b) $('play').textContent = b; $('play').disabled = pref.mode === 3 && (st === 'none' || st === 'load');
-}
-function seek() { if (!net.room || net.state !== 'idle') return; initAudio(); net.note = ''; net.t = Date.now(); net.since = performance.now(); net.state = 'seek'; say({ s: 'seek', t: net.t }); ui(); matchmake(); }
-function stopSeek() { if (net.role || !net.room || net.state === 'idle') return; net.state = 'idle'; net.code = ''; if (net.chan) { net.chan.leave().catch(() => {}); net.chan = null; } say(null); ui(); }
-function matchmake() {
-  if (!net.room) return; if (pref.mode === 3 && S.mode === 'menu') lobbyText();
-  if (net.state !== 'seek' && net.state !== 'offer') return;
-  const peers = net.room.peers(), me = peers.find(p => p.sameTab), now = performance.now(); if (!me) return;
-  const others = peers.filter(p => !p.sameTab && p.kind === 'viewer');
-  const bid = others.find(p => { const q = ppOf(p); return q.s === 'offer' && q.to === me.peer && /^pp-[a-z0-9]{6,20}$/.test(q.room); });
-  if (bid && (net.state === 'seek' || (bid.peer === net.to && bid.peer < me.peer))) { const code = ppOf(bid).room; say({ s: 'accept', to: bid.peer, room: code }); return enter(code, 'guest', bid.peer); }
-  if (net.state === 'offer') {
-    const t = others.find(p => p.peer === net.to), q = t ? ppOf(t) : {};
-    if (q.s === 'accept' && q.to === me.peer && q.room === net.code) { say({ s: 'busy' }); return enter(net.code, 'host', net.to); }
-    if (now > net.until || !['seek', 'offer'].includes(q.s)) { net.skip[net.to] = now + 8000; net.since = now; net.state = 'seek'; say({ s: 'seek', t: net.t }); }
-    return;
+/* Online rooms for this website. The game was written for Claude's shared rooms; this gives it the same calls
+   (peers, presence, join, leave) over direct links between the players' devices. The guest links straight to
+   the host's device. The PeerJS service is used only to introduce the devices to each other. */
+const siteRoom = !window.RTCPeerConnection ? null : (() => {
+  const obj = v => v && typeof v === 'object' && !Array.isArray(v), later = (f, ms) => setTimeout(() => { try { f(); } catch (e) {} }, ms); let now = null;
+  const opts = () => { const o = { debug: 0 }; return o; };
+  const load = () => window.Peer ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'lib/peerjs.min.js'; s.onload = ok; s.onerror = () => { s.remove(); no(Error('net')); }; document.head.append(s); });
+  const send = (c, m, must) => { const d = c.dataChannel; if (c.open && (must || !d || d.bufferedAmount < 60000)) c.send(m); };   // a slow link skips frames instead of queueing them
+  async function join(name, role) {
+    await load(); const host = role === 'host', id = 'paint-panic-psoni-' + name, list = new Map(), links = new Map(); let me = host ? 'h' : '', cb = null, seq = 0, left = false, count = 0, lock = null;
+    const add = (peer, own) => { const p = { peer, kind: 'viewer', sameTab: !!own, presence: {}, s: 0 }; list.set(peer, p); return p; }, fire = () => { if (cb && !left) cb(); }, drop = p => { if (list.delete(p)) fire(); };
+    const p = host ? new Peer(id, opts()) : new Peer(opts());
+    const ch = {
+      peers: () => [...list.values()], onPeers(f) { cb = f; },
+      presence(v) { if (left || !me) return Promise.resolve(); Object.assign(list.get(me).presence, v); const m = { i: me, s: ++seq, v }; links.forEach(c => send(c, m)); return Promise.resolve(); },
+      kick(who) { const c = links.get(who); if (c) { links.delete(who); list.delete(who); send(c, { i: 'h', x: 1 }, true); later(() => c.close(), 300); } },
+      leave() { if (!left) { left = true; if (now === ch) now = null; links.forEach(c => send(c, { i: me, x: 1 }, true)); later(() => p.destroy(), 250); if (lock) lock.release().catch(() => {}); } return Promise.resolve(); }
+    };
+    const greet = c => {
+      const who = 'p' + ++count, others = m => links.forEach((q, k) => { if (k !== who) send(q, m, !!m.x); });
+      const gone = () => { if (links.delete(who)) { others({ i: who, x: 1 }); drop(who); } };
+      c.on('open', () => { if (left) return c.close(); if (links.size) { send(c, { z: 1 }, true); return later(() => c.close(), 500); } ch.bye = false; links.set(who, c); add(who); send(c, { y: who }, true); fire(); }); c.on('close', gone); c.on('error', gone);
+      c.on('data', m => { const q = list.get(who); if (!q || left || !obj(m)) return; if (m.x) { ch.bye = true; gone(); return later(() => c.close(), 100); } if (!(m.s > q.s) || !obj(m.v) || !obj(m.v.i)) return; q.s = m.s; q.presence = { i: m.v.i }; others({ i: who, s: m.s, v: q.presence }); fire(); });
+    };
+    await new Promise((ok, no) => {
+      let up = false; const fail = w => { if (!up) { up = true; clearTimeout(t); left = true; p.destroy(); no(Error(w)); } }, done = () => { if (!up) { up = true; clearTimeout(t); ok(); } }, t = setTimeout(() => fail(host ? 'net' : 'slow'), 14000);
+      p.on('error', e => fail(e.type === 'peer-unavailable' ? 'none' : 'net')); p.on('disconnected', () => { if (host && up) later(() => { if (!left && !p.destroyed && p.disconnected) p.reconnect(); }, 1500); });
+      if (host) { add('h', true); p.on('connection', greet); p.on('open', done); return; }
+      p.on('open', () => { if (up || links.size) return; const c = p.connect(id, { reliable: false, serialization: 'json' });
+        c.on('open', () => links.set('h', c)); c.on('close', () => { if (up) drop('h'); else fail('slow'); });
+        c.on('data', m => { if (left || !obj(m)) return; if (m.z) return fail('full'); if (typeof m.y === 'string' && !me) { me = m.y.slice(0, 8); add(me, true); if (!list.has('h')) add('h'); done(); return fire(); }
+          if (typeof m.i !== 'string' || m.i === me || m.i.length > 8) return; if (m.x) { ch.bye = true; return drop(m.i); } if (!(m.s > 0) || !obj(m.v)) return; const q = list.get(m.i) || add(m.i); if (m.s <= q.s) return; q.s = m.s; q.presence = { f: m.v.f }; fire(); }); });
+    });
+    now = ch; try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(l => { left ? l.release() : lock = l; }).catch(() => {}); } catch (e) {} return ch;
   }
-  const key = (p, t) => String(num(t, 0, 1e15)).padStart(16, '0') + p, mine = key(me.peer, net.t);
-  const list = others.filter(p => ppOf(p).s === 'seek' && !(net.skip[p.peer] > now)).map(p => ({ p, k: key(p.peer, ppOf(p).t) })).sort((a, b) => a.k < b.k ? -1 : 1);
-  if (list.length && (mine < list[0].k || now - net.since > 4000)) { net.state = 'offer'; net.to = list[0].p.peer; net.until = now + 5000; net.code = 'pp-' + Math.random().toString(36).slice(2, 12).padEnd(8, 'x'); say({ s: 'offer', to: net.to, room: net.code }); }
+  addEventListener('pagehide', () => { if (now) now.leave(); });
+  const self = [{ peer: 'me', kind: 'viewer', sameTab: true, presence: {} }]; return { peers: () => self, onPeers() {}, presence: () => Promise.resolve(), join };
+})();
+const LET = 'BCDFGHJKLMNPRSTVWXZ', fresh = () => ({ in: null, fired: 0, fires: 0, last: 0, sent: 0, seen: 0, tick: 0, hist: [], ready: 0, lost: 0, stall: false, menu: false, heard: performance.now(), tr: [null, null], far: null });
+function netInit() { net.room = siteRoom; net.state = siteRoom ? 'idle' : 'none'; net.note = ''; net.turn = 0; ui(); }
+function lobbyText() {
+  const st = net.state, on = pref.mode === 3, inRoom = st === 'opening' || st === 'host' || st === 'joining', put = (id, s) => { if ($(id).textContent !== s) $(id).textContent = s; };
+  $('pick').hidden = inRoom || st === 'none'; $('roomBox').hidden = st !== 'host'; put('roomCode', net.code || ''); $('play').hidden = on && !inRoom; put('play', !on ? 'Play' : st === 'host' ? 'Close room' : 'Cancel');
+  put('lobbyText', st === 'none' ? 'Online play isn’t available in this browser.' : st === 'opening' ? 'Opening the room…' : st === 'host' ? (net.note ? net.note + ' The room is still open. ' : '') + 'Your friend opens pramodsoni.in/games/paint-panic, picks Online and types this code. The game starts when they join.'
+    : st === 'joining' ? (net.chan ? 'Connected. Waiting for the host to come back to the game…' : 'Looking for room ' + net.code + '…') : net.note || 'One of you hosts. The other joins with the room code. The arena changes every round.');
 }
-async function enter(code, role, peer) {
-  net.state = 'joining'; net.code = code; net.to = peer; net.until = performance.now() + 9000; ui(); let chan;
-  try { chan = await net.room.join(code); } catch (e) { if (net.code === code) { stopSeek(); net.note = 'Couldn’t open a game room. Try again.'; ui(); } return; }
-  if (net.code !== code || net.state !== 'joining') return void chan.leave().catch(() => {});
-  Object.assign(net, { chan, joinAs: role, in: null, fired: 0, fires: 0, last: 0, n: 0, sent: 0, seen: 0, seq: 0, ev: [], tick: 0, hist: [], ready: 0, lost: 0, stall: false, menu: false, heard: performance.now(), tr: [null, null], far: null });
-  chan.onPeers(netHear, () => gone());
+async function enter(role, code) {
+  if (!net.room || net.state !== 'idle') return; initAudio(); net.note = ''; net.state = role === 'host' ? 'opening' : 'joining'; net.code = code || Array.from({ length: 4 }, () => LET[Math.random() * LET.length | 0]).join(''); const want = net.code, turn = ++net.turn; ui(); let chan;
+  try { chan = await net.room.join(want.toLowerCase(), role); } catch (e) { if (net.turn === turn) quit({ none: 'No room has the code ' + want + '. Check the letters with the host.', full: 'Someone is already playing in that room.', slow: 'Found the room but couldn’t connect. Try the same Wi-Fi as the host, or mobile data.' }[e.message] || 'Couldn’t connect. Check the internet and try again. Some school networks block it.'); return; }
+  if (net.turn !== turn) return void chan.leave();
+  Object.assign(net, fresh(), { chan, joinAs: role, to: role === 'host' ? '' : 'h', state: role === 'host' ? 'host' : 'joining', until: performance.now() + 60000, n: 0, seq: 0, ev: [] }); chan.onPeers(netHear); netHear(); ui();
+}
+function quit(note) {                               // stop hosting or joining, back to the two choices
+  if (net.role || net.state === 'none' || net.state === 'idle') return; net.turn++; net.state = 'idle'; net.note = note; net.code = ''; const c = net.chan; net.chan = null; if (c) c.leave(); ui();
 }
 function netHear() {
-  if (!net.chan) return; const now = performance.now(), rival = net.chan.peers().find(p => p.peer === net.to);
+  if (!net.chan) return; const now = performance.now(), rival = net.chan.peers().find(p => net.to ? p.peer === net.to : !p.sameTab);
   if (!rival) { net.lost = net.lost || now; return; } net.lost = 0;
   if (net.joinAs === 'host') { const i = rival.presence.i; if (!i || typeof i !== 'object' || !(i.n > (net.in ? net.in.n : 0))) return;
     const m = Math.max(1, Math.hypot(num(i.x, -1, 1), num(i.z, -1, 1))); net.in = { n: i.n, q: num(i.q, 0, 1e9), x: num(i.x, -1, 1) / m, z: num(i.z, -1, 1) / m, f: num(i.f, 0, 1e9), rd: i.rd, age: 0 }; net.heard = now;
-    if (!net.role && net.state === 'joining') { startOnline('host'); net.map0 = Math.floor(Math.random() * MAPS.length); S.round = 0; round(); } }
+    if (!net.role && net.state === 'host') { net.to = rival.peer; net.note = ''; startOnline('host'); net.map0 = Math.floor(Math.random() * MAPS.length); S.round = 0; round(); } }
   else { const f = rival.presence.f; if (!f || typeof f !== 'object' || !(f.n > net.last) || !Array.isArray(f.p)) return; net.last = f.n; net.heard = now; if (!net.role) { if (net.state !== 'joining') return; startOnline('guest'); S.round = -1; } hearFrame(f); }
 }
 function startOnline(role) { net.role = role; net.state = 'game'; S.vs = 3; S.me = role === 'host' ? 0 : 1; S.wins = [0, 0]; P.forEach(p => { p.ai = null; p.remote = p.id !== S.me; }); }
-function leaveGame() { const c = net.chan; Object.assign(net, { chan: null, role: null, code: '', menu: false, stall: false, in: null, state: net.room ? 'idle' : 'none' }); $('wait').hidden = true; if (c) c.leave().catch(() => {}); say(null); }
-function gone() { if (!net.chan) return; const was = net.role; leaveGame(); if (was) setMode('gone'); else ui(); }
+function leaveGame() { const c = net.chan; net.turn++; Object.assign(net, fresh(), { chan: null, role: null, code: '', note: '', state: net.room ? 'idle' : 'none' }); $('wait').hidden = true; if (c) c.leave(); }
+function gone() {                                   // the other player is no longer there
+  if (!net.chan) return; if (net.joinAs === 'guest') { leaveGame(); return setMode('gone'); }
+  net.chan.kick(net.to); Object.assign(net, fresh(), { role: null, to: '', state: 'host', note: 'Your rival left.' }); $('wait').hidden = true; toMenu();
+}
 
 function netTick(now) {                             // once per drawn frame
   if (!net.chan) return;
   if (now - net.sent >= SEND) { net.sent = now; net.n++; const out = net.role === 'host' ? { f: packFrame(now) } : net.joinAs === 'guest' ? { i: { n: net.n, q: net.tick, x: r2(P[1].input.x), z: r2(P[1].input.z), f: net.fires, rd: net.ready } } : null; if (out) net.chan.presence(out).catch(() => {}); }
   const quiet = now - net.heard;
-  if (!net.role) { if (now > net.until) { net.skip[net.to] = now + 8000; stopSeek(); seek(); } return; }
-  if (quiet > 12000 || (net.lost && now - net.lost > 3000)) return gone();
+  if (!net.role) { if (net.joinAs === 'guest') { if (net.lost && (net.chan.bye || now - net.lost > 3000)) quit('The host closed the room.'); else if (now > net.until) quit('The host didn’t answer. Ask them to open the game again.'); } return; }
+  if (quiet > 12000 || (net.lost && (net.chan.bye || now - net.lost > 3000))) return gone();
   const stall = quiet > 1500; if (stall !== net.stall) { net.stall = stall; $('wait').hidden = !stall; }
   if (net.role === 'host' && S.mode === 'end' && net.ready === S.round && net.in && net.in.rd === S.round) { if (S.champ) S.wins = [0, 0]; round(); }
 }
@@ -829,7 +846,7 @@ function setMode(m) { S.mode = m; held.clear(); edge[0] = edge[1] = false; if (m
 function toMenu() { if (net.role) leaveGame(); S.vs = 1; S.me = 0; S.map = pref.map; P.forEach(p => p.remote = false); S.wins = [0, 0]; S.time = ROUND; S.hits = [0, 0]; P.forEach(p => p.ai = LEVELS[1]); reset(); setMode('menu'); frame();
   splat(-9.5, 0, 2, 0); splat(9.5, 0, 2, 1); addGift('bomb', -2.6, 2.2); addGift('turbo', 2.6, -2.2); }
 function reset() { wipe(); buildArena(S.map); clearPaint(); P.forEach(home); S.powT = 4; S.demo = 0; }
-function begin() { initAudio(); if (pref.mode === 3) return net.state === 'idle' ? seek() : stopSeek(); S.vs = pref.mode; S.me = 0; P[0].ai = null; P[1].ai = pref.mode === 1 ? LEVELS[pref.level] : null; S.wins = [0, 0]; round(); }
+function begin() { initAudio(); if (pref.mode === 3) return quit(''); S.vs = pref.mode; S.me = 0; P[0].ai = null; P[1].ai = pref.mode === 1 ? LEVELS[pref.level] : null; S.wins = [0, 0]; round(); }
 function round() { document.activeElement && document.activeElement.blur(); S.map = net.role ? (net.map0 + S.round) % MAPS.length : pref.map; S.round++; net.ev = []; reset(); S.time = ROUND; S.hits = [0, 0]; S.count = 3.4; S.said = 4; $('call').innerHTML = ''; setMode('count'); frame(); hud(); }
 function pause() { if (net.role) { net.menu = true; held.clear(); ui(); return $('resume').focus({ preventScroll: true }); } S.back = S.mode; setMode('pause'); $('resume').focus({ preventScroll: true }); }
 function resume() { initAudio(); document.activeElement && document.activeElement.blur(); if (net.menu) { net.menu = false; return ui(); } setMode(S.back || 'play'); }
@@ -850,8 +867,8 @@ function tally(win, v) {
 }
 
 $('maps').innerHTML = MAPS.map((m, i) => `<button type="button" data-v="${i}"><svg viewBox="-12 -7.5 24 15" aria-hidden="true"><rect x="-12" y="-7.5" width="24" height="15" fill="#fff"/><circle cx="-9.500" r="1.7" fill="${COL[0]}"/><circle cx="9.5" r="1.7" fill="${COL[1]}"/>${m.items.map(o => o.r ? `<circle cx="${o.x}" cy="${o.z}" r="${o.r}" fill="${o.c || '#ff8a1f'}"/>` : `<rect x="${o.x - o.w}" y="${o.z - o.d}" width="${o.w * 2}" height="${o.d * 2}" rx=".4" fill="${o.c || '#17b890'}"/>`).join('')}</svg>${m.name}</button>`).join('');
-document.querySelectorAll('.seg').forEach(s => s.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; initAudio(); sfx.click(); pref[s.dataset.pref] = +b.dataset.v; save(); if (pref.mode !== 3) stopSeek(); ui(); if (s.dataset.pref === 'map') toMenu(); else frame(); }));
-$('play').onclick = begin; $('goneMenu').onclick = toMenu; $('again').onclick = () => { toMenu(); seek(); }; $('resume').onclick = resume; $('restart').onclick = () => { S.wins = [0, 0]; round(); }; $('quit').onclick = $('toMenu').onclick = toMenu; $('pauseBtn').onclick = pause;
+document.querySelectorAll('.seg').forEach(s => s.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; initAudio(); sfx.click(); pref[s.dataset.pref] = +b.dataset.v; save(); if (pref.mode !== 3) quit(''); net.note = ''; ui(); if (s.dataset.pref === 'map') toMenu(); else frame(); }));
+$('play').onclick = begin; $('goneMenu').onclick = toMenu; $('again').onclick = toMenu; $('hostBtn').onclick = () => enter('host'); $('joinForm').onsubmit = e => { e.preventDefault(); const c = $('code').value.toUpperCase().replace(/[^A-Z]/g, ''); if (c.length !== 4) { net.note = 'Room codes are four letters.'; return ui(); } $('code').blur(); enter('guest', c); }; $('resume').onclick = resume; $('restart').onclick = () => { S.wins = [0, 0]; round(); }; $('quit').onclick = $('toMenu').onclick = toMenu; $('pauseBtn').onclick = pause;
 $('next').onclick = () => { if (net.role) { net.ready = S.round; $('next').disabled = true; $('next').textContent = 'Waiting for rival'; return; } if (S.champ) S.wins = [0, 0]; round(); };
 $('mute').onclick = () => { pref.sound = pref.sound ? 0 : 1; save(); initAudio(); if (master) master.gain.value = pref.sound ? .5 : 0; ui(); if (S.mode === 'play' || S.mode === 'count') $('mute').blur(); };
 addEventListener('resize', frame); if (document.fonts) document.fonts.ready.then(frame);
@@ -891,7 +908,7 @@ function loop(now) {
   S.shake = Math.max(0, S.shake - dt * 1.3); const k = calm || S.mode === 'menu' ? 0 : S.shake; cam.position.set(camBase.x + rnd(-k, k), camBase.y + rnd(-k, k), camBase.z + rnd(-k, k));
   if (paintDirty) { paintT.needsUpdate = true; paintDirty = false; } if (S.mode !== 'menu') hud(); music(); R.render(scene, cam);
 }
-toMenu(); requestAnimationFrame(loop);
+toMenu(); requestAnimationFrame(loop); netInit();
 }
 }
 </script>

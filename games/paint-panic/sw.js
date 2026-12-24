@@ -1,6 +1,6 @@
 // Offline play for this game. Fresh copy when online, saved copy when not.
-const NAME = "paint-panic-", CACHE = NAME + "v1";
-const SHELL = ["./", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "lib/three.min.js", "fonts/fredoka-500.woff2", "fonts/fredoka-600.woff2", "fonts/fredoka-700.woff2", "fonts/modak-400.woff2"];
+const NAME = "paint-panic-", CACHE = NAME + "v2";
+const SHELL = ["./", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "lib/three.min.js", "lib/peerjs.min.js", "fonts/fredoka-500.woff2", "fonts/fredoka-600.woff2", "fonts/fredoka-700.woff2", "fonts/modak-400.woff2"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

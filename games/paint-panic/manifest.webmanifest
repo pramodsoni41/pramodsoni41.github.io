@@ -2,7 +2,7 @@
   "id": "/games/paint-panic/",
   "name": "Paint Panic",
   "short_name": "Paint Panic",
-  "description": "Two blobs, one sheet of paper, 60 seconds. Cover more of it than your rival, alone or with a friend.",
+  "description": "Two blobs, one sheet of paper, 60 seconds. Cover more of it than your rival, alone, side by side or online with a room code.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
