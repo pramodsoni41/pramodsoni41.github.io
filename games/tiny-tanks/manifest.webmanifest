@@ -1,0 +1,35 @@
+{
+  "id": "/games/tiny-tanks/",
+  "name": "Tiny Tanks",
+  "short_name": "Tiny Tanks",
+  "description": "Bank shells off steel, blast through brick, and watch out for your own ricochets. Two to six players online with a room code, or play with bots.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#b87a3e",
+  "theme_color": "#b87a3e",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

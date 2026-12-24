@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fog Chess</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Chess in the mist. You see only the squares your pieces can reach, and you win by taking the king. Play a friend online with a room code, or play the bot.">
+<link rel="canonical" href="https://pramodsoni.in/games/fog-chess/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="theme-color" content="#2c5760">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fog Chess">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fog Chess">
+<meta property="og:description" content="Chess in the mist. You see only the squares your pieces can reach, and you win by taking the king. Play a friend online with a room code, or play the bot.">
+<meta property="og:url" content="https://pramodsoni.in/games/fog-chess/">
+<meta property="og:image" content="https://pramodsoni.in/games/fog-chess/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:'Unbounded';font-weight:600;font-display:swap;src:url(fonts/unbounded-600.woff2) format('woff2')}
+@font-face{font-family:'Unbounded';font-weight:800;font-display:swap;src:url(fonts/unbounded-800.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-weight:500;font-display:swap;src:url(fonts/figtree-500.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-weight:600;font-display:swap;src:url(fonts/figtree-600.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-weight:700;font-display:swap;src:url(fonts/figtree-700.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-weight:800;font-display:swap;src:url(fonts/figtree-800.woff2) format('woff2')}
+</style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="hub" data-game="chess">
+<div id="bg" aria-hidden="true"></div>
+<header>
+  <button class="inplay" id="leave">Leave</button><b id="gname" class="inplay">Fog Chess</b><span id="rcode" class="inplay"></span>
+  <span id="net" role="status">Connecting…</span><span class="sp"></span>
+  <button id="sound">Sound on</button><button id="inst" hidden aria-label="Install this game" title="Install this game"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10.5l5 5 5-5M4 20h16"/></svg></button>
+</header>
+<main id="hub">
+  <div class="panel0">
+    <h1>Fog Chess</h1><p class="tag">Chess in the mist. You see only the squares your pieces can reach, and you win by taking the king.</p>
+    <label for="name">Your name<input id="name" maxlength="14" autocomplete="nickname"></label>
+    <button class="go big" data-new>Host a game</button>
+    <form id="joinform"><label for="code">Join with a code<input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Code"></label><button>Join</button></form>
+    <p id="note" role="status"></p>
+    <p id="why" hidden>This browser cannot play online. You can still play the bot.</p>
+    <button class="line" data-solo>Play a bot</button>
+    <section id="open" hidden><h2>Open rooms</h2><div id="openlist"></div></section>
+  </div>
+</main>
+<main id="play" hidden>
+  <div id="lobby"></div><div id="game"></div><div id="over" hidden></div>
+  <details id="chat"><summary>Chat <span id="unread"></span></summary><div><div id="log" role="log"></div><form id="chatform"><input id="msg" maxlength="160" autocomplete="off" aria-label="Message" placeholder="Message"><button class="go">Send</button></form></div></details>
+</main>
+<script src="js/three.min.js"></script>
+<script src="js/util.js"></script>
+<script src="js/net.js"></script>
+<script src="js/gl.js"></script>
+<script src="js/chess.js"></script>
+<script src="js/chess3d.js"></script>
+<script src="js/app.js"></script>
+<div id="instTip" role="status" hidden>To install, tap the Share button in your browser, then Add to Home Screen.</div>
+<script>
+/* offline copy and the install button, which shows on the title screen only */
+{
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  const inst = document.getElementById('inst'), tip = document.getElementById('instTip'), title = document.getElementById('hub');
+  const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let ask = null;
+  const show = () => { inst.hidden = title.hidden || installed || !(ask || apple); if (inst.hidden) tip.hidden = true; };
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; show(); });
+  addEventListener('appinstalled', () => { ask = null; show(); });
+  inst.addEventListener('click', async () => {
+    if (!ask) { tip.hidden = !tip.hidden; return; }
+    ask.prompt(); await ask.userChoice; ask = null; show();
+  });
+  new MutationObserver(show).observe(title, { attributes: true, attributeFilter: ['hidden'] });
+  show();
+}
+</script>
+</body>
+</html>

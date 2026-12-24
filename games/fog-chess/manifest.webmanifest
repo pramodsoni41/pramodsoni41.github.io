@@ -1,0 +1,35 @@
+{
+  "id": "/games/fog-chess/",
+  "name": "Fog Chess",
+  "short_name": "Fog Chess",
+  "description": "Chess in the mist. You see only the squares your pieces can reach, and you win by taking the king. Play a friend online with a room code, or play the bot.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#2c5760",
+  "theme_color": "#2c5760",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

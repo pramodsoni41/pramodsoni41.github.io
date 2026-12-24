@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moonwick Star Checkers</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Glass marbles on a star board, in four glowing 3D worlds. Two, three, four or six can play: online with a room code, on one screen, or against the computer.">
+<link rel="canonical" href="https://pramodsoni.in/games/star-checkers/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="theme-color" content="#121a38">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Moonwick Star Checkers">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Moonwick Star Checkers">
+<meta property="og:description" content="Glass marbles on a star board, in four glowing 3D worlds. Two, three, four or six can play: online with a room code, on one screen, or against the computer.">
+<meta property="og:url" content="https://pramodsoni.in/games/star-checkers/">
+<meta property="og:image" content="https://pramodsoni.in/games/star-checkers/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:'Berkshire Swash';font-weight:400;font-display:swap;src:url(fonts/berkshire-swash-400.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:500;font-display:swap;src:url(fonts/nunito-500.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:700;font-display:swap;src:url(fonts/nunito-700.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:800;font-display:swap;src:url(fonts/nunito-800.woff2) format('woff2')}
+#instTip{position:absolute;left:12px;right:12px;top:72px;max-width:340px;margin:auto;background:var(--card);color:var(--ink2);border-radius:16px;padding:12px 18px;text-align:center;z-index:11}
+#inst{background:var(--gold);color:#34200a}
+</style>
+<style>
+:root{color-scheme:dark;--ink:#fff6e6;--deep:#182a4e;--deeper:#0f1b38;--go:#ff9d52;--gold:#ffd27a;--card:#fdf0da;--ink2:#22284a}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:#121a38;color:var(--ink);font:700 16px/1.45 Nunito,system-ui,sans-serif;overflow:hidden;position:relative;-webkit-tap-highlight-color:transparent}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:none}
+h1,h2{font-family:"Berkshire Swash",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border:0;border-radius:14px;background:var(--deep);cursor:pointer;box-shadow:inset 0 -3px 0 #0004}
+button:hover{filter:brightness(1.1)}button:active{translate:0 1px}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}canvas:focus-visible{outline:2px solid #fff6;outline-offset:-3px}
+.go{background:var(--go)!important;color:#33101a}.ghost{background:none!important;box-shadow:inset 0 0 0 2px currentColor}
+header{position:absolute;inset:12px 12px auto;display:flex;gap:8px;align-items:center;pointer-events:none;z-index:7}header>*{pointer-events:auto}
+header h1{font-size:28px;margin-right:auto;pointer-events:none;text-shadow:0 2px 0 var(--deeper),0 0 14px var(--deeper),0 0 4px var(--deeper)}
+.ic{width:44px;padding:0;display:grid;place-items:center;flex:none}.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ic[aria-pressed=false]{opacity:.55}
+#seats{position:absolute;left:12px;top:72px;display:grid;gap:8px;width:210px;z-index:2;pointer-events:none}
+#seats div{display:flex;align-items:center;gap:10px;padding:7px 12px 7px 7px;background:var(--deep);border-radius:18px;box-shadow:inset 0 -3px 0 #0004;position:relative}
+#seats i{flex:none;width:40px;height:40px;border-radius:50%;padding:4px;background:conic-gradient(var(--gold) var(--p),#0006 0)}
+#seats i::before{content:"";display:block;height:100%;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0 9%,#fff0 26%),radial-gradient(circle at 64% 76%,var(--a),var(--b) 62%,var(--deeper))}
+#seats b,#seats small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25}#seats small{font-size:13px;font-weight:500;opacity:.9}
+#seats .on{background:var(--gold);color:#2c1c08}#seats .on i{background:conic-gradient(#8a4a10 var(--p),#0003 0)}
+#seats em{position:absolute;left:calc(100% + 8px);top:6px;background:var(--card);color:var(--ink2);border-radius:14px;padding:7px 13px;white-space:nowrap;font-style:normal;z-index:3}
+footer{position:absolute;inset:auto 12px 12px;display:flex;flex-wrap:wrap;gap:8px;z-index:2;pointer-events:none}footer>*{pointer-events:auto}
+#note{position:absolute;left:50%;top:76px;translate:-50% 0;background:var(--card);color:var(--ink2);border-radius:16px;padding:10px 18px;text-align:center;z-index:8;width:max-content;max-width:calc(100vw - 32px);pointer-events:none}
+.veil{position:absolute;inset:0;z-index:5;display:grid;align-items:safe center;justify-items:end;padding:68px clamp(16px,5vw,70px) 16px;overflow:auto;pointer-events:none}.veil>*{pointer-events:auto}
+.veil.mid{justify-items:center;background:#0008;z-index:9;pointer-events:auto;padding:16px}
+.card{background:var(--card);color:var(--ink2);border-radius:28px;padding:24px;width:min(390px,100%);box-shadow:0 10px 0 #0003}.card>div:not(.row,.big),.card{display:grid;gap:12px}
+.card h2{font-size:clamp(30px,6vw,40px)}.card p{margin:0;font-weight:500}.card button{background:color-mix(in srgb,var(--go) 26%,var(--card));color:var(--ink2)}.card button[aria-pressed=true]{background:var(--gold)}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.card label,.lab{display:grid;gap:4px;font-size:15px}
+.card input{width:100%;height:48px;border:2px solid color-mix(in srgb,var(--ink2) 35%,var(--card));border-radius:14px;background:#fff;padding:0 14px;font-size:17px;color:var(--ink2)}#code{text-transform:uppercase;letter-spacing:.2em;font-weight:800}#code::placeholder{text-transform:none;letter-spacing:0;font-weight:500}
+#games{display:grid;gap:6px;max-height:170px;overflow:auto}#games button{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left}#games span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#games em{font-style:normal;font-size:14px;flex:none}
+.big{font:800 50px/1 Nunito,system-ui,sans-serif;letter-spacing:.16em;text-indent:.16em;text-align:center;background:color-mix(in srgb,var(--go) 26%,var(--card));border-radius:18px;padding:18px 0 20px;user-select:all}
+#ws{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#ws button{padding:5px 5px 8px;display:grid;gap:5px;font-size:15px;line-height:1.2}#ws img{width:100%;height:auto;display:block;border-radius:10px}
+#mWorld{display:flex;justify-content:space-between;gap:10px}#pHow ul{margin:0;padding-left:20px;font-weight:500;display:grid;gap:7px}
+#load{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:#121a38;z-index:10;padding:16px}#load h1{font-size:clamp(36px,8vw,52px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:820px) and (min-height:521px),(max-width:520px){.veil:not(.mid){align-items:safe end;justify-items:center}.card{padding:18px}#seats{right:12px;width:auto;top:66px;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}#seats[data-n="3"],#seats[data-n="6"]{grid-template-columns:repeat(3,minmax(0,1fr))}#seats div{padding:5px 8px 5px 5px;gap:7px;border-radius:15px}#seats i{width:32px;height:32px;padding:3px}#seats b{font-size:15px}#seats em{left:8px;top:calc(100% + 4px)}#note{top:auto;bottom:74px}header h1{font-size:22px}}
+@media(max-width:430px){#seats[data-n="3"] small,#seats[data-n="6"] small{display:none}#seats[data-n="3"] b,#seats[data-n="6"] b{font-size:14px}footer button{padding-inline:12px;flex:1}}
+@media(max-height:520px) and (min-width:521px){#seats{gap:4px;width:170px;top:64px}#seats small{display:none}#seats i{width:28px;height:28px}#seats div{padding:3px 8px 3px 4px}}
+</style>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="Star board. Use the arrow keys to move the cursor and Enter to choose a marble, then a hole."></canvas>
+<header>
+  <h1>Moonwick star checkers</h1>
+  <button class="ic" id="bSnd" aria-pressed="true" aria-label="Sound" title="Sound"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l6 5V4L8 9zM18 8a6 6 0 0 1 0 8"/></svg></button>
+  <button class="ic" id="bEye" aria-label="Reset the view" title="Reset the view"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/></svg></button>
+  <button class="ic" id="inst" hidden aria-label="Install this game" title="Install this game"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10.5l5 5 5-5M4 20h16"/></svg></button>
+</header>
+<div id="seats" hidden></div>
+<footer id="bar" hidden><button id="bMenu">Menu</button><button id="bUndo">Undo</button><button id="bCode">Show code</button><button id="bGo" class="go">Fill with computers</button><button id="bSay">Say</button><button id="bCover">Computer plays for them</button><button id="bBack" class="go">Take my seat back</button><button id="bQuit">Leave</button></footer>
+<div id="note" role="status" hidden></div><div class="sr" id="live" aria-live="polite"></div>
+<div class="veil" id="menu" hidden><div class="card">
+  <div id="pMain"><h2>Cross the star</h2><p id="line"></p><button class="go" id="mOn">Play friends online</button><button id="mAi">Play the computer</button><button id="mTwo">Share one screen</button><button id="mWorld">World <b></b></button><button id="mHow">How to play</button><button class="ghost" id="mBack" hidden>Back to the game</button></div>
+  <div id="pNew" hidden><h2 id="newT"></h2><div class="lab">Players<div class="row cn"><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="6">6</button></div></div><div class="lab" id="lvBox">Computer<div class="row cl"><button data-v="0">Gentle</button><button data-v="1">Clever</button><button data-v="2">Fierce</button></div></div><button class="go" id="newGo">Start</button><button class="ghost back">Back</button></div>
+  <div id="pOn" hidden><h2>Play online</h2><p id="onMsg" role="status"></p><label for="nick">Your name<input id="nick" maxlength="18" autocomplete="off"></label><div class="lab">Players<div class="row cn"><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="6">6</button></div></div><button class="go" id="host">Host a game</button><form class="row" id="jf"><input id="code" maxlength="4" placeholder="Code" aria-label="Room code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="jb">Join</button></form><div id="games"></div><button class="ghost back">Back</button></div>
+  <div id="pWorld" hidden><h2>Worlds</h2><div id="ws"></div><button class="ghost back">Back</button></div>
+  <div id="pHow" hidden><h2>How to play</h2><ul><li>Be first to move all ten marbles into the star point across from yours.</li><li>On your turn, move one marble: step to a hole beside it, or hop over a neighbour into the empty hole behind.</li><li>Keep hopping for as long as there is a marble to hop. Tap a marble and every hole it can reach lights up.</li><li>Nothing is ever captured, so hop over anybody.</li><li>You can hop through the other star points but not stop there. A marble that reaches its goal stays in it.</li><li>No blocking: after 30 turns, marbles an opponent has left in your goal count as filled holes.</li></ul><button class="ghost back">Back</button></div>
+</div></div>
+<div class="veil mid" id="box" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="boxT"><h2 id="boxT"></h2><p id="boxP"></p><div class="big" id="boxC" hidden></div><div class="row" id="boxB"></div></div></div>
+<div id="load"><div><h1>Moonwick star checkers</h1><p id="fail">Polishing the marbles…</p></div></div>
+<script src="lib/three.min.js"></script>
+<script src="core.js"></script>
+<script src="glass.js"></script>
+<script src="worlds.js"></script>
+<script src="stage.js"></script>
+<script src="online.js"></script>
+<script src="app.js"></script>
+<div id="instTip" role="status" hidden>To install, tap the Share button in your browser, then Add to Home Screen.</div>
+<script>
+/* offline copy and the install button, which shows on the title screen only */
+{
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  const inst = document.getElementById('inst'), tip = document.getElementById('instTip'), title = document.getElementById('menu');
+  const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let ask = null;
+  const show = () => { inst.hidden = title.hidden || installed || !(ask || apple); if (inst.hidden) tip.hidden = true; };
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; show(); });
+  addEventListener('appinstalled', () => { ask = null; show(); });
+  inst.addEventListener('click', async () => {
+    if (!ask) { tip.hidden = !tip.hidden; return; }
+    ask.prompt(); await ask.userChoice; ask = null; show();
+  });
+  new MutationObserver(show).observe(title, { attributes: true, attributeFilter: ['hidden'] });
+  show();
+}
+</script>
+</body>
+</html>
