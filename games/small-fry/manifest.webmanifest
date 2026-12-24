@@ -1,0 +1,35 @@
+{
+  "id": "/games/small-fry/",
+  "name": "Small Fry",
+  "short_name": "Small Fry",
+  "description": "A tiny crime caper in the harbour town of Port Marmalade. Six story jobs, cab fares, shops and a whole town to roam.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#157f8c",
+  "theme_color": "#157f8c",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

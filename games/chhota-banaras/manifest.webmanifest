@@ -1,0 +1,35 @@
+{
+  "id": "/games/chhota-banaras/",
+  "name": "Chhota Banaras",
+  "short_name": "Chhota Banaras",
+  "description": "A tiny pixel-art Varanasi to explore. Drive autos, row boats, give way to cows and save the ghats in nine stories.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#58c0bd",
+  "theme_color": "#58c0bd",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
