@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moonwick Chess</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Battle chess in 3D with seven themes, from an enchanted garden to a volcano forge. Play the computer, share one screen, or meet a friend online with a room code.">
+<link rel="canonical" href="https://pramodsoni.in/games/moonwick-chess/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="theme-color" content="#123f45">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Moonwick Chess">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Moonwick Chess">
+<meta property="og:description" content="Battle chess in 3D with seven themes, from an enchanted garden to a volcano forge. Play the computer, share one screen, or meet a friend online with a room code.">
+<meta property="og:url" content="https://pramodsoni.in/games/moonwick-chess/">
+<meta property="og:image" content="https://pramodsoni.in/games/moonwick-chess/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:'Berkshire Swash';font-weight:400;font-display:swap;src:url(fonts/berkshire-swash-400.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:500;font-display:swap;src:url(fonts/nunito-500.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:700;font-display:swap;src:url(fonts/nunito-700.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:800;font-display:swap;src:url(fonts/nunito-800.woff2) format('woff2')}
+#instTip{position:absolute;left:12px;right:12px;top:66px;max-width:340px;margin:auto;background:var(--cream);color:var(--plum);border-radius:16px;padding:12px 18px;text-align:center;z-index:7}
+#inst{background:var(--gold);color:#34200a}header:has(#inst:not([hidden])){z-index:7}
+</style>
+<style>
+:root{color-scheme:dark;--ink:#fff3dc;--deep:#123f45;--deeper:#0c2e35;--line:#2f6c6c;--cream:#fff0d8;--plum:#3a1f36;--coral:#f2664f;--gold:#f4b942;--claude-color:#fff3dc;--claude-background:#123f45;--claude-radius:14px}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:#154850;color:var(--ink);font:700 16px/1.45 Nunito,system-ui,sans-serif;overflow:hidden;position:relative;-webkit-tap-highlight-color:transparent}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:none}
+h1,h2{font-family:"Berkshire Swash",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border:0;border-radius:14px;background:var(--deep);cursor:pointer;box-shadow:inset 0 -3px 0 #0005}
+button:hover{filter:brightness(1.12)}button:active{translate:0 1px}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}canvas:focus-visible{outline:2px solid #fff3dc66;outline-offset:-3px}
+.go{background:var(--coral);color:#33101a}.ghost{background:none;box-shadow:inset 0 0 0 2px currentColor}
+header{position:absolute;inset:12px 12px auto;display:flex;gap:8px;align-items:center;pointer-events:none;z-index:2}header>*{pointer-events:auto}
+header h1{font-size:28px;margin-right:auto;pointer-events:none;text-shadow:0 2px 0 var(--deeper),0 0 14px var(--deeper),0 0 4px var(--deeper)}
+.ic{width:44px;padding:0;display:grid;place-items:center}.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ic[aria-pressed=false]{opacity:.55}
+.plate{position:absolute;left:12px;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;background:var(--deep);border-radius:18px;max-width:min(300px,62vw);box-shadow:inset 0 -3px 0 #0005;z-index:1}
+.plate i{flex:none;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 50% 118%,var(--b) 52%,transparent 53%),var(--a);border:3px solid var(--deeper)}
+.plate.w i{--a:var(--wa);--b:var(--wb)}.plate.b i{--a:var(--ba);--b:var(--bb)}
+.plate b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.2}.plate small{font-size:13px;opacity:.85;display:block;line-height:1.25}
+.plate.on{background:var(--gold);color:#34200a}.plate .say{position:absolute;left:calc(100% + 10px);top:4px;background:var(--cream);color:var(--plum);border-radius:14px;padding:8px 14px;white-space:nowrap}
+#top{top:72px}#bot{bottom:76px}
+footer{position:absolute;inset:auto 12px 12px;display:flex;gap:8px;z-index:2;pointer-events:none}footer>*{pointer-events:auto}
+#log{position:absolute;right:12px;top:72px;bottom:76px;width:216px;background:var(--deep);border-radius:18px;padding:14px;z-index:2;display:flex;flex-direction:column;gap:8px}
+#log h2{font-size:22px}#moves{overflow:auto;flex:1;display:grid;grid-template-columns:28px 1fr 1fr;align-content:start;gap:2px 6px;margin:0;padding:0;font-variant-numeric:tabular-nums}#moves span{opacity:.65}#moves b:last-child{background:var(--gold);color:#34200a;border-radius:6px;padding:0 6px;justify-self:start}
+#note{position:absolute;left:50%;top:76px;translate:-50% 0;background:var(--cream);color:var(--plum);border-radius:16px;padding:10px 18px;text-align:center;z-index:4;width:max-content;max-width:calc(100vw - 32px)}
+.veil{position:absolute;inset:0;z-index:5;display:grid;align-items:safe center;justify-items:end;padding:16px clamp(16px,6vw,90px);overflow:auto}
+.veil.mid{align-items:safe center;justify-items:center;background:#0c2e35aa;z-index:6}
+.card{background:var(--cream);color:var(--plum);border-radius:28px;padding:24px;width:min(400px,100%);display:grid;gap:14px;box-shadow:0 10px 0 #0c2e3566}
+.card h2{font-size:clamp(32px,6vw,42px)}.card p{margin:0;font-weight:500}.card button:not(.go,.ghost){background:#ffdcae;color:var(--plum)}.card .row{display:flex;gap:8px;flex-wrap:wrap}.card .row>*{flex:1}
+.card label{display:grid;gap:4px;font-size:15px}.card input{width:100%;height:48px;border:2px solid #d9b48c;border-radius:14px;background:#fffaf0;padding:0 14px;font-size:17px;color:var(--plum)}#code{text-transform:uppercase;letter-spacing:.2em;font-weight:800}#code::placeholder{text-transform:none;letter-spacing:0;font-weight:500}
+.card button[aria-pressed=true]{background:var(--gold)}
+#games{display:grid;gap:6px;max-height:190px;overflow:auto}#games button{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left}#games span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#games em{font-style:normal;font-size:14px;flex:none}
+.big{font:800 50px/1 Nunito,system-ui,sans-serif;letter-spacing:.16em;text-indent:.16em;text-align:center;background:#ffdcae;border-radius:18px;padding:18px 0 20px;user-select:all}
+#tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#tg #bBrutal{grid-column:span 2;align-content:center;font-size:18px;font-weight:800}#bBrutal small{font-size:14px;font-weight:500}#bBrutal[aria-pressed=true]{background:var(--coral);color:#33101a}#tg button{padding:4px 4px 7px;display:grid;gap:4px;align-content:start;font-size:14px;line-height:1.2;justify-items:center}#tg canvas{position:static;height:auto;border-radius:10px;touch-action:auto;outline:none}
+#ta{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#ta button{padding:6px 4px;font-size:14px;line-height:1.15}#ta small{display:block;font-size:13px;font-weight:500}
+#mTheme{display:flex;justify-content:space-between;gap:10px}#mTheme b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#fail{font-weight:700}
+#load{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:#154850;z-index:9}#load h1{font-size:46px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:899px){#log{top:auto;height:210px;width:auto;left:12px;bottom:76px}.veil:not(.mid){align-items:safe end;justify-items:center;padding-bottom:20px}.card{padding:18px;gap:10px}}
+@media(max-height:560px){#bot{left:auto;right:12px;bottom:12px}#bot .say{left:auto;right:calc(100% + 10px)}}
+@media(max-width:520px){header h1{font-size:22px}footer button:not(.ic){flex:1;padding-inline:8px}.plate i{width:30px;height:30px}#top{top:66px}}
+</style>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="Chess board. Use the arrow keys to move the cursor and Enter to choose."></canvas>
+<header>
+  <h1>Moonwick chess</h1>
+  <button class="ic" id="bCam" aria-pressed="true" aria-label="Battle close-ups" title="Battle close-ups"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="12" rx="3"/><path d="m15 11 7-4v10l-7-4"/></svg></button>
+  <button class="ic" id="bSnd" aria-pressed="true" aria-label="Sound" title="Sound"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l6 5V4L8 9zM18 8a6 6 0 0 1 0 8"/></svg></button>
+  <button class="ic" id="bFlip" aria-label="Turn the board round" title="Turn the board round"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/></svg></button>
+  <button class="ic" id="inst" hidden aria-label="Install this game" title="Install this game"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10.5l5 5 5-5M4 20h16"/></svg></button>
+</header>
+<div class="plate b" id="top" hidden><i></i><div><b></b><small></small></div><div class="say" hidden></div></div>
+<div class="plate w" id="bot" hidden><i></i><div><b></b><small></small></div><div class="say" hidden></div></div>
+<aside id="log" hidden><h2>Moves</h2><div id="moves"></div></aside>
+<footer id="bar" hidden>
+  <button id="bMenu">Menu</button><button id="bMoves" aria-pressed="false">Moves</button><button id="bUndo">Undo</button><button id="bSay">Say</button><button id="bDraw">Offer draw</button><button id="bQuit">Resign</button>
+</footer>
+<div id="note" role="status" hidden></div><div class="sr" id="live" aria-live="polite"></div>
+<div class="veil" id="menu" hidden><div class="card">
+  <div id="pMain" style="display:grid;gap:12px"><h2>Pick a match</h2><p id="line"></p>
+    <button class="go" id="mOn">Play a friend online</button><button id="mAi">Play the computer</button><button id="mTwo">Two players, one screen</button><button id="mTheme">Theme <b></b></button><button class="ghost" id="mBack" hidden>Back to the game</button></div>
+  <div id="pTheme" style="display:grid;gap:12px" hidden><h2>Themes</h2><div id="tg"><button id="bBrutal" aria-pressed="true">Brutal hits<small></small></button></div><p>Tap a character to see how it fights.</p><div id="ta"></div><button class="ghost back">Back</button></div>
+  <div id="pAi" style="display:grid;gap:12px" hidden><h2>The computer</h2><div class="row" id="lv"><button data-v="0">Gentle</button><button data-v="1">Clever</button><button data-v="2">Fierce</button></div>
+    <div class="row" id="sd"><button data-v="0">Dawnberry (first)</button><button data-v="1">Duskfern</button></div><button class="go" id="aiGo">Start</button><button class="ghost back">Back</button></div>
+  <div id="pOn" style="display:grid;gap:12px" hidden><h2>Play online</h2><p id="onMsg" role="status"></p><label for="nick">Your name<input id="nick" maxlength="18" autocomplete="off"></label>
+    <button class="go" id="host">Host a game</button><form class="row" id="jf"><input id="code" maxlength="4" placeholder="Code" aria-label="Room code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Join</button></form><div id="games"></div><button class="ghost back">Back</button></div>
+</div></div>
+<div class="veil mid" id="box" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="boxT"><h2 id="boxT"></h2><p id="boxP"></p><div class="big" id="boxC" hidden></div><div class="row" id="boxB"></div></div></div>
+<div id="load"><div><h1>Moonwick chess</h1><p id="fail">Waking the pieces…</p></div></div>
+<script src="lib/three.min.js"></script>
+<script src="core.js"></script>
+<script src="actors.js"></script>
+<script src="stage.js"></script>
+<script src="theme-sea.js"></script>
+<script src="theme-sweets.js"></script>
+<script src="theme-tin.js"></script>
+<script src="theme-dino.js"></script>
+<script src="theme-crypt.js"></script>
+<script src="theme-forge.js"></script>
+<script src="online.js"></script>
+<script src="app.js"></script>
+<div id="instTip" role="status" hidden>To install, tap the Share button in your browser, then Add to Home Screen.</div>
+<script>
+/* offline copy and the install button, which shows on the title screen only */
+{
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  const inst = document.getElementById('inst'), tip = document.getElementById('instTip'), title = document.getElementById('menu');
+  const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let ask = null;
+  const show = () => { inst.hidden = title.hidden || installed || !(ask || apple); if (inst.hidden) tip.hidden = true; };
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; show(); });
+  addEventListener('appinstalled', () => { ask = null; show(); });
+  inst.addEventListener('click', async () => {
+    if (!ask) { tip.hidden = !tip.hidden; return; }
+    ask.prompt(); await ask.userChoice; ask = null; show();
+  });
+  new MutationObserver(show).observe(title, { attributes: true, attributeFilter: ['hidden'] });
+  show();
+}
+</script>
+</body>
+</html>
