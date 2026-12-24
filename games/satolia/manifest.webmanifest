@@ -1,0 +1,35 @@
+{
+  "id": "/games/satolia/",
+  "name": "Satolia",
+  "short_name": "Satolia",
+  "description": "The street game of seven stones, also called pithu or lagori. Knock the pile down, then stack it again before the ball finds you. Two teams, up to twelve players online with a room code, or play with bots.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#3a2016",
+  "theme_color": "#3a2016",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

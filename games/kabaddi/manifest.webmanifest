@@ -1,0 +1,35 @@
+{
+  "id": "/games/kabaddi/",
+  "name": "Kabaddi",
+  "short_name": "Kabaddi",
+  "description": "Raid, touch and race home on one breath, or hold on and pull the raider down. Two teams, up to twelve players online with a room code, or play with bots.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#33101b",
+  "theme_color": "#33101b",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
