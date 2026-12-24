@@ -1,0 +1,35 @@
+{
+  "id": "/games/chhupan-chhupai/",
+  "name": "Chhupan Chhupai",
+  "short_name": "Chhupai",
+  "description": "Hide and seek, gali style. Hide in autos, haystacks and matkas, or creep up on the den and shout Dhappa. Play friends online with a gali code, or practise with bots.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07575b",
+  "theme_color": "#07575b",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

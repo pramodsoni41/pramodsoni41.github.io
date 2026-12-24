@@ -1,0 +1,35 @@
+{
+  "id": "/games/brinelight/",
+  "name": "Brinelight",
+  "short_name": "Brinelight",
+  "description": "Run, jump and gun through three stormy harbour levels as Wick, the last lamp keeper. Collect weapons, beat the boss in each and relight the coast.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0d2430",
+  "theme_color": "#0d2430",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
