@@ -1,0 +1,35 @@
+{
+  "id": "/games/99-nights/",
+  "name": "99 Nights at School",
+  "short_name": "99 Nights",
+  "description": "A scary night in a dark school, in 3D. Camp in a classroom, craft, hide in lockers and survive the teachers, alone or with up to eight friends online using a room code. For older players.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
