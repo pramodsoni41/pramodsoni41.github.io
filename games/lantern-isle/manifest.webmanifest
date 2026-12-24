@@ -1,0 +1,35 @@
+{
+  "id": "/games/lantern-isle/",
+  "name": "Lantern Isle",
+  "short_name": "Lantern Isle",
+  "description": "Explore a moonlit island as a caped mouse with a lantern. Its light shows hidden bridges and shy creatures. Find three flames and relight the lighthouse.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#14402f",
+  "theme_color": "#14402f",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
