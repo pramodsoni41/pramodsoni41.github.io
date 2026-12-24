@@ -2,7 +2,7 @@
   "id": "/games/snowballed/",
   "name": "Snowballed",
   "short_name": "Snowballed",
-  "description": "Start at 1. Pick your route. Reach the flag with the biggest number.",
+  "description": "Start at 1. Pick your route. Reach the flag with the biggest number. Thirty levels that start easy.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
