@@ -1,0 +1,35 @@
+{
+  "id": "/games/drift-critters/",
+  "name": "Drift Critters",
+  "short_name": "Drift Critters",
+  "description": "Animal kart racing. Drift round bends, jump ramps and dodge jam and bees, alone or in two-player split screen.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#7fd0f2",
+  "theme_color": "#7fd0f2",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
