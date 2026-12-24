@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Patang Party</title>
+<meta name="claude:search" content="A multiplayer learning game for Class 5 children. One person hosts and gets a five-digit code, friends or classmates join with it, and everyone answers the same maths, science, English and India questions. Each right answer lifts your paper kite higher past real landmarks. Teachers can paste their own questions. Similar to a classroom live quiz.">
+<meta name="description" content="Host a game, share the code and learn together. Every right answer lifts your kite.">
+<link rel="canonical" href="https://pramodsoni.in/games/patang-party/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="theme-color" content="#5bb7e6">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Patang Party">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Patang Party">
+<meta property="og:description" content="Host a game, share the code and learn together. Every right answer lifts your kite.">
+<meta property="og:url" content="https://pramodsoni.in/games/patang-party/">
+<meta property="og:image" content="https://pramodsoni.in/games/patang-party/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:'Baloo 2';font-weight:500;font-display:swap;src:url(fonts/baloo-2-devanagari-500.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A8E0-A8FF}
+@font-face{font-family:'Baloo 2';font-weight:700;font-display:swap;src:url(fonts/baloo-2-devanagari-700.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A8E0-A8FF}
+@font-face{font-family:'Baloo 2';font-weight:800;font-display:swap;src:url(fonts/baloo-2-devanagari-800.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A8E0-A8FF}
+@font-face{font-family:'Baloo 2';font-weight:500;font-display:swap;src:url(fonts/baloo-2-latin-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200B,U+200E-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Baloo 2';font-weight:700;font-display:swap;src:url(fonts/baloo-2-latin-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200B,U+200E-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Baloo 2';font-weight:800;font-display:swap;src:url(fonts/baloo-2-latin-800.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200B,U+200E-206F,U+20AC,U+2122,U+2212}
+</style>
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active{transform:translateY(3px) scale(.97)}
+.ib{width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;padding:0;flex:none;box-shadow:0 4px 0 #0003}
+.ib svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round}
+.bar{position:fixed;inset:0 0 auto;padding:12px;display:flex;gap:10px;align-items:center;pointer-events:none}
+.bar>*{pointer-events:auto}.bar .sp{flex:1;pointer-events:none}
+:focus-visible{outline:4px solid #111;outline-offset:3px}#c:focus-visible{outline:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+:root{color-scheme:light;--ink:#2a1a4a;--soft:#6a5c86;--paper:#fffdf6;--edge:#e9dfc8;--pink:#c91c68;--deep:#8f0f47;--good:#1f7a44}
+body{background:#8fd3ee;color:var(--ink);font:500 18px/1.3 "Baloo 2","Trebuchet MS",sans-serif}
+input,textarea{-webkit-user-select:text;user-select:text;font:inherit;color:inherit}
+h1,h2,p,ol,ul{margin:0;padding:0}h2{font-weight:800;font-size:27px;line-height:1.1}
+#title{position:fixed;top:70px;left:0;right:0;text-align:center;pointer-events:none}
+#title h1{font-weight:800;font-size:clamp(52px,15.500vw,92px);line-height:.84;color:#fff;-webkit-text-stroke:12px var(--ink);paint-order:stroke fill;letter-spacing:-.01em}
+#panel{position:fixed;inset:auto 0 0;max-height:74%;overflow:auto;background:var(--paper);border-radius:28px 28px 0 0;padding:20px 18px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;overscroll-behavior:contain}
+#panel.tall{max-height:calc(100% - 74px)}#panel.end{max-height:64%}.bar{z-index:2}
+.big{min-height:60px;border-radius:18px;background:var(--pink);color:#fff;font-weight:800;font-size:23px;box-shadow:0 5px 0 var(--deep);padding:4px 18px}
+.big.two{background:#1f5fbf;box-shadow:0 5px 0 #123f85}.big.plain{background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--edge);border:2px solid var(--edge)}.big:disabled{opacity:.45;cursor:default}
+.big:active{transform:translateY(4px)}
+.row{display:flex;gap:10px}.row>*{flex:1}.row .big{padding:4px 8px;font-size:21px}.pick{display:grid;gap:12px}
+.lab{font-weight:700;color:var(--soft);font-size:16px}
+.fld{width:100%;min-height:56px;border:2px solid var(--edge);border-radius:16px;background:#fff;padding:4px 14px;font-weight:700;font-size:22px}
+#code{font-size:38px;font-weight:800;letter-spacing:.22em;text-align:center;min-height:68px;padding-left:.35em}
+.sw{display:grid;grid-template-columns:repeat(8,1fr);gap:7px}.sw button{aspect-ratio:1;border-radius:12px;padding:0;background:none;display:grid;place-items:center;min-height:40px;width:100%}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}.sw canvas{width:100%;height:100%;display:block}
+.sw.five{grid-template-columns:repeat(5,1fr);max-width:300px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:48px;padding:2px 16px;border-radius:14px;background:#fff;border:2px solid var(--edge);font-weight:700;font-size:18px}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.who{list-style:none;display:flex;flex-wrap:wrap;gap:8px}.who button,.who span{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:2px 14px 2px 8px;border-radius:13px;background:#fff;border:2px solid var(--edge);font-weight:700}
+.who canvas{width:28px;height:32px}.who .ask{background:#b3261e;border-color:#b3261e;color:#fff}
+.roomcode{font-weight:800;font-size:clamp(48px,15.500vw,112px);line-height:.9;letter-spacing:.05em;color:var(--pink);font-variant-numeric:tabular-nums}
+.lob{display:flex;align-items:center;justify-content:space-between;gap:12px}#qr{width:104px;height:104px;flex:none;background:#fff}#qr svg{width:100%;height:100%;display:block}
+.err{color:#b3261e;font-weight:700}
+.meta{display:flex;justify-content:space-between;font-weight:700;color:var(--soft);font-size:16px}
+#clock{height:10px;border-radius:5px;background:#efe6d2;overflow:hidden}#clock i{display:block;height:100%;width:100%;background:var(--pink);transform-origin:0 0}
+.q{font-weight:700;font-size:clamp(21px,5.800vw,30px);line-height:1.22;text-wrap:pretty}
+.qq{display:flex;align-items:center;gap:14px}.qq .q{flex:1}.fig{width:132px;flex:none}.fig svg{width:100%;display:block}
+.opts{display:grid;gap:9px}.opts.short{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:10px;min-height:58px;padding:6px 14px 6px 10px;border-radius:16px;color:#fff;font-weight:700;font-size:20px;line-height:1.15;text-align:left;width:100%}
+.opt b{flex:none;width:32px;height:32px;display:grid;place-items:center;position:relative;font-weight:800;font-size:17px;color:var(--ink)}.opt b::before{content:"";position:absolute;inset:3px;background:#fff;transform:rotate(45deg);border-radius:4px}.opt b span{position:relative}
+.opt:nth-child(1){background:#c91c68}.opt:nth-child(2){background:#1f5fbf}.opt:nth-child(3){background:#a84a00}.opt:nth-child(4){background:#6a35c2}
+.opt:disabled{cursor:default}.opt.dim{opacity:.32}.opt.mine{box-shadow:0 0 0 4px var(--paper),0 0 0 8px var(--ink)}.opt.yes{background:var(--good);opacity:1}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;font-weight:800;margin:0 .12em}.fr i{font-style:normal;padding:0 .22em}.fr i:first-child{border-bottom:.1em solid currentColor;padding-bottom:.05em}.fr i:last-child{padding-top:.1em}
+.res{font-weight:800;font-size:25px;line-height:1.1}.why{font-size:19px}
+.board{list-style:none;display:grid;gap:6px}.board li{display:flex;align-items:center;gap:10px;font-weight:700;padding:4px 12px;border-radius:12px;background:#f7f0de}.board li.me{background:var(--ink);color:#fff}.board canvas{width:26px;height:30px;flex:none}.board .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.board .m,.board .r{font-variant-numeric:tabular-nums}.board .r{width:1em}
+.again{display:grid;gap:10px}.again>div{border-top:2px solid var(--edge);padding-top:8px}.again strong{display:block}
+textarea{width:100%;height:120px;border:2px solid var(--edge);border-radius:14px;padding:10px;font-size:16px;background:#fff}
+#net{position:fixed;top:14px;left:78px;right:78px;text-align:center;pointer-events:none}#net span{display:inline-block;background:var(--ink);color:#fff;font-weight:700;border-radius:14px;padding:5px 14px}
+.say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (orientation:landscape) and (min-width:700px){
+#panel,#panel.tall,#panel.end{inset:0 0 0 auto;width:min(50%,760px);max-height:none;border-radius:28px 0 0 28px;padding:28px 30px;justify-content:safe center;gap:18px}
+#title,.bar{right:min(50%,760px)}#title{top:12vh}#title h1{font-size:clamp(50px,8.500vw,124px)}#net{right:min(50%,760px)}
+}
+@media (orientation:landscape) and (min-width:1100px) and (min-height:620px){body{font-size:21px}h2{font-size:36px}.q{font-size:clamp(28px,2.700vw,44px)}.opt{font-size:26px;min-height:72px}.fig{width:200px}.why{font-size:24px}.res{font-size:32px}#qr{width:180px;height:180px}.lab,.meta{font-size:19px}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="A sky with one paper kite for each player. Higher kites have more right answers."></canvas>
+<style>
+#inst{position:fixed;top:12px;left:12px;z-index:3}
+#tip{position:fixed;left:12px;right:12px;top:78px;max-width:340px;z-index:3;background:#fff;border-radius:16px;padding:12px 16px;font-weight:700}
+</style>
+<button class="ib" id="inst" hidden aria-label="Install this game" title="Install this game"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10.5l5 5 5-5M4 20h16"/></svg></button>
+<div id="tip" role="status" hidden>To install, tap the Share button in your browser, then Add to Home Screen.</div>
+<div class="bar"><button class="ib" id="home" aria-label="Leave the game" hidden><svg viewBox="0 0 24 24"><path d="M4 11.500L12 4.500l8 7M6.500 10v9.500h11V10"/></svg></button><span class="sp"></span><button class="ib" id="mute"></button></div>
+<div id="title"><h1>Patang<br>Party</h1></div>
+<div id="net" role="status" hidden><span></span></div>
+<main id="panel"></main>
+<div class="say" id="say" aria-live="polite"></div>
+<script>const PRE='ptg_',NET=true;</script>
+<script>
+/* Shared by the kids' games: canvas, touch, sound and saving. Nothing is sent anywhere. */
+const $=id=>document.getElementById(id),{sin,cos,hypot,abs,min,max,floor,round,PI,ceil,exp,atan2,sign}=Math,TAU=PI*2;
+const clamp=(v,a,b)=>max(a,min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),pick=a=>a[floor(Math.random()*a.length)],hash=i=>{const q=sin(i*127.1+11.7)*43758.5453;return q-floor(q)},ease=t=>1-(1-clamp(t,0,1))**3;
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(PRE+k))??d}catch{return d}},store=(k,v)=>{try{localStorage.setItem(PRE+k,JSON.stringify(v))}catch{}};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,framed=(()=>{try{return self!==top}catch{return true}})();
+const show=(id,v)=>$(id).hidden=!v,buzz=p=>{try{navigator.vibrate?.(p)}catch{}};
+
+/* sound: everything goes through one volume knob, so mute is instant */
+let ac,out,quiet=load('mute',false);
+function wake(){try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=quiet?0:1;const c=ac.createDynamicsCompressor();out.connect(c).connect(ac.destination)}if(ac.state!=='running')ac.resume()}catch{}}
+function tone(f,at,d,type='sine',v=.15,to=f){if(!ac)return;const t=ac.currentTime+at,o=ac.createOscillator(),q=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+d);q.gain.setValueAtTime(.0001,t);q.gain.exponentialRampToValueAtTime(v,t+.01);q.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(q).connect(out);o.start(t);o.stop(t+d+.03)}
+let nb;function hiss(at,d,f,v,type='bandpass'){if(!ac)return;if(!nb){nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const a=nb.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}const t=ac.currentTime+at,n=ac.createBufferSource(),b=ac.createBiquadFilter(),q=ac.createGain();n.buffer=nb;b.type=type;b.frequency.value=f;q.gain.setValueAtTime(v,t);q.gain.exponentialRampToValueAtTime(.0001,t+d);n.connect(b).connect(q).connect(out);n.start(t,Math.random()*.5,d+.02)}
+const SCALE=[0,2,4,7,9],note=(k,b=262)=>b*2**((SCALE[((k%5)+5)%5]+12*floor(k/5))/12);
+function mute(){quiet=!quiet;store('mute',quiet);wake();if(out)out.gain.value=quiet?0:1;muteUI()}
+function muteUI(){const b=$('mute');b.setAttribute('aria-label',quiet?'Turn sound on':'Turn sound off');b.innerHTML=`<svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500z"/><path d="${quiet?'M16 9.500l5 5M21 9.500l-5 5':'M15.500 9a4 4 0 010 6M18 6.500a8 8 0 010 11'}"/></svg>`}
+
+/* canvas and loop */
+const cv=$('c'),g=cv.getContext('2d'),bg=document.createElement('canvas');let W,H,D,T=0,scene=()=>{};
+function fit(){D=min(devicePixelRatio||1,2.5);W=innerWidth;H=innerHeight;for(const c of[cv,bg]){c.width=round(W*D);c.height=round(H*D)}scene()}
+function run(draw){let l=0;requestAnimationFrame(function f(ms){requestAnimationFrame(f);const t=ms/1000,dt=min(.05,t-l);l=t;T=t;g.setTransform(D,0,0,D,0,0);draw(t,dt)})}
+function touch(down,move,up){const on=new Map();cv.addEventListener('pointerdown',e=>{wake();try{cv.setPointerCapture(e.pointerId)}catch{}const p={id:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t0:T,px:e.clientX,py:e.clientY};on.set(e.pointerId,p);down?.(p)});
+  cv.addEventListener('pointermove',e=>{const p=on.get(e.pointerId);if(!p)return;p.px=p.x;p.py=p.y;p.x=e.clientX;p.y=e.clientY;move?.(p)});for(const k of['pointerup','pointercancel'])cv.addEventListener(k,e=>{const p=on.get(e.pointerId);if(!p)return;on.delete(e.pointerId);p.off=k==='pointercancel';up?.(p)});return on}
+
+/* drawing helpers */
+const dot=(x,a,b,r,c,q=r,w=0)=>{x.fillStyle=c;x.beginPath();x.ellipse(a,b,abs(r),abs(q),w,0,TAU);x.fill()},rr=(x,a,b,w,h,r,c)=>{x.fillStyle=c;x.beginPath();x.roundRect(a,b,w,h,r);x.fill()},line=(x,c,w,...p)=>{x.strokeStyle=c;x.lineWidth=w;x.lineCap=x.lineJoin='round';x.beginPath();p.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.stroke()},shape=(x,c,...p)=>{x.fillStyle=c;x.beginPath();p.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.closePath();x.fill()},path=(x,d,c,s,w)=>{const p=new Path2D(d);if(c){x.fillStyle=c;x.fill(p)}if(s){x.strokeStyle=s;x.lineWidth=w;x.lineCap=x.lineJoin='round';x.stroke(p)}};
+/* a pair of eyes: mode is open, shut or happy */
+function eyes(x,a,b,r,gap,look,mode='open',ink='#222',seed=0){for(const s of[-1,1]){const X=a+s*gap;if(mode==='open'&&(T+seed*1.370)%3.6<.12)mode='shut';if(mode==='open'){dot(x,X,b,r,'#fff',r*1.080);dot(x,X+look[0]*r*.38,b+look[1]*r*.4,r*.55,ink,r*.6);dot(x,X+look[0]*r*.38-r*.2,b+look[1]*r*.4-r*.22,r*.19,'#fff')}else{x.strokeStyle=ink;x.lineWidth=r*.36;x.lineCap='round';x.beginPath();mode==='happy'?x.arc(X,b+r*.35,r*.75,PI*1.1,PI*1.9):x.arc(X,b-r*.3,r*.75,PI*.15,PI*.85);x.stroke()}}}
+function words(x,s,a,b,px,font,fill,edge,al=1,w=.24){x.save();x.globalAlpha=al;x.font=`${px}px ${font}`;x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';if(edge){x.strokeStyle=edge;x.lineWidth=px*w;x.strokeText(s,a,b)}x.fillStyle=fill;x.fillText(s,a,b);x.restore()}
+/* little bits that fly about */
+let bits=[];const puff=(a,b,n,cols,p=200,r=6,grav=500)=>{if(!calm)for(let i=0;i<n;i++){const q=rnd(TAU),v=rnd(.3,1)*p;bits.push({x:a,y:b,vx:cos(q)*v,vy:sin(q)*v-p*.35,r:rnd(.4,1)*r,c:pick(cols),l:rnd(.5,1.1),g:grav,s:rnd(-9,9),k:i%3})}};
+function drawBits(x,dt){bits=bits.filter(b=>(b.l-=dt)>0);for(const b of bits){b.vy+=b.g*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;x.globalAlpha=min(1,b.l*3);if(b.k)dot(x,b.x,b.y,b.r,b.c);else{x.save();x.translate(b.x,b.y);x.rotate(b.l*b.s);star(x,0,0,b.r*1.500,b.c);x.restore()}}x.globalAlpha=1}
+function star(x,a,b,r,c){x.fillStyle=c;x.beginPath();for(let i=0;i<10;i++){const q=i*PI/5-PI/2,R=i%2?r*.5:r;x.lineTo(a+cos(q)*R,b+sin(q)*R)}x.closePath();x.fill()}
+
+/* save the picture on screen */
+let DL=null;const camOK=()=>show('cam',true);function camera(){if(!$('cam'))return;if(!framed)camOK();else window.claude?.use?.('downloads').then(d=>{if(d){DL=d;camOK()}}).catch(()=>{})}
+async function snap(name){tone(1400,0,.05,'square',.04);tone(900,.07,.06,'square',.04);const b=await new Promise(r=>cv.toBlob(r,'image/png'));if(DL){try{await DL.save({filename:name,data:b})}catch{}return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)}
+addEventListener('contextmenu',e=>e.preventDefault());
+
+</script>
+<script>
+/* Class 5 questions. Maths is made fresh every time; the rest is a written bank.
+   Every question is {s: subject, q, o: [right answer first, then three others], why, fig?, ms} */
+const RI=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),PK=a=>a[RI(0,a.length-1)],SH=a=>{a=a.slice();for(let i=a.length-1;i;i--){const j=RI(0,i);[a[i],a[j]]=[a[j],a[i]]}return a},IN=n=>n.toLocaleString('en-IN'),GCD=(a,b)=>b?GCD(b,a%b):a;
+/* the right answer plus three different wrong ones */
+const four=(right,...wrong)=>{const o=[String(right)];for(const w of wrong){const v=String(w);if(!o.includes(v)&&o.length<4)o.push(v)}return o};
+const near=(n,...d)=>four(IN(n),...SH(d).map(q=>n+q).filter(q=>q>0).map(IN),IN(n+7),IN(n+13),IN(n+21));
+const NAMES=['Asha','Kabir','Meena','Ravi','Zoya','Arjun','Sara','Dev','Anaya','Imran'];
+const MATHS={
+ place(){const d=[RI(1,9)];while(d.length<6){const q=RI(1,9);if(!d.includes(q))d.push(q)}const n=+d.join(''),i=RI(0,4),v=d[i]*10**(5-i),nm=['lakhs','ten thousands','thousands','hundreds','tens'][i];return{q:`In ${IN(n)}, what is the value of the digit ${d[i]}?`,o:four(IN(v),IN(v*10),IN(v/10),IN(d[i]),IN(v*100)),why:`${d[i]} is in the ${nm} place, so it is worth ${IN(v)}.`}},
+ biggest(){const b=RI(2,8)*10000,s=[b+RI(1000,9999),b+RI(100,999),b+RI(10,99),b-RI(100,999)];if(new Set(s).size<4)return this.biggest();const m=Math.max(...s);return{q:'Which number is the biggest?',o:[m,...s.filter(q=>q!==m)].map(IN),why:'Compare from the left, one place at a time.'}},
+ round(){const n=RI(1000,9899),r=Math.round(n/100)*100;if(n%100===50||n%100===0)return this.round();const lo=Math.floor(n/100)*100,hi=lo+100;return{q:`Round ${IN(n)} to the nearest hundred.`,o:four(IN(r),IN(r===lo?hi:lo),IN(Math.round(n/1000)*1000===r?r+200:Math.round(n/1000)*1000),IN(r+200),IN(r-200)),why:`${IN(n)} lies between ${IN(lo)} and ${IN(hi)}, and it is closer to ${IN(r)}.`}},
+ add(){const a=RI(120,890)*10+RI(1,9),b=RI(110,780)*10+RI(1,9),p=PK(['A library has','A farm has','A museum had']),t={'A library has':['story books','science books','books'],'A farm has':['mango trees','guava trees','trees'],'A museum had':['visitors on Saturday','visitors on Sunday','visitors']}[p];return{q:`${p} ${IN(a)} ${t[0]} and ${IN(b)} ${t[1]}. How many ${t[2]} is that in all?`,o:near(a+b,10,-10,100,-100,1000),why:`${IN(a)} + ${IN(b)} = ${IN(a+b)}.`}},
+ change(){const a=RI(12,95)*5+PK([0,1,2,3,4]),n=a<200?200:500,w=PK(NAMES);return{q:`${w} buys a book for ₹${a} and pays with a ₹${n} note. How much change does ${w} get?`,o:near(n-a,10,-10,100,1,-1).map(q=>'₹'+q),why:`${n} − ${a} = ${n-a}.`}},
+ times(){const a=RI(12,48),b=RI(6,19),t=PK([['boxes','pencils'],['trays','eggs'],['buses','seats'],['shelves','jars']]);return{q:`There are ${b} ${t[0]} with ${a} ${t[1]} each. How many ${t[1]} in all?`,o:near(a*b,a,-a,10,-10,b),why:`${b} × ${a} = ${IN(a*b)}.`}},
+ share(){const d=RI(4,9),k=RI(11,28),r=RI(1,d-1),n=d*k+r;return{q:`${n} laddoos are packed in boxes of ${d}. How many are left over?`,o:four(r,...SH([0,1,2,3,4,5,6,7,8].filter(q=>q!==r&&q<d+2))),why:`${d} × ${k} = ${d*k}, and ${n} − ${d*k} = ${r}.`}},
+ factor(){const n=PK([24,30,36,42,48,54,56,60,72]),y=[],x=[];for(let i=3;i<=12;i++)(n%i?x:y).push(i);const a=PK(y);return{q:`Which of these is a factor of ${n}?`,o:[a,...SH(x).slice(0,3)].map(String),why:`${a} × ${n/a} = ${n}, so ${a} divides ${n} exactly.`}},
+ multiple(){const d=RI(6,9),a=d*RI(6,14),x=SH([a+1,a-1,a+2,a-2,a+3].filter(q=>q%d));return{q:`Which of these is a multiple of ${d}?`,o:[a,...x.slice(0,3)].map(String),why:`${d} × ${a/d} = ${a}.`}},
+ common(){const[a,b]=PK([[4,6],[3,4],[6,8],[4,10],[6,9],[3,5],[2,7]]),l=a*b/GCD(a,b);return{q:`What is the smallest number that is a multiple of both ${a} and ${b}?`,o:four(l,a*b===l?l*2:a*b,a+b,l+a,l+b,l*3),why:`Count in ${b}s: ${Array.from({length:l/b},(_,i)=>b*(i+1)).join(', ')}. The first one that ${a} also divides is ${l}.`}},
+ equal(){const[a,b]=PK([[1,2],[1,3],[2,3],[1,4],[3,4],[2,5],[3,5]]),k=RI(2,5),R=[a*k,b*k],bad=[[a*k+1,b*k],[a*k,b*k+1],[a+k,b+k],[a*k,b*k+k],[a*k+1,b*k+2]].filter(q=>q[0]*b!==q[1]*a&&q[0]<q[1]).map(q=>q.join('/'));return{q:`Which fraction is equal to ${a}/${b}?`,o:four(R.join('/'),...SH(bad),`${a}/${b+4}`,`${a}/${b+5}`),why:`Multiply top and bottom by ${k}: ${a}/${b} = ${R.join('/')}.`}},
+ shaded(){const d=PK([4,5,6,8]),n=RI(1,d-1);return{q:'What fraction of the circle is coloured?',fig:{k:'frac',n,d},o:four(`${n}/${d}`,...SH([`${d-n}/${d}`,`${n}/${d+1}`,`${n+1}/${d}`,`${n}/${d-n===n?d+2:d-n}`].filter(q=>{const[a,b]=q.split('/');return a*d!==b*n&&+a<=+b})),`${n}/${d+3}`,`${n}/${d+4}`,`${n}/${d+5}`),why:`${n} out of ${d} equal parts ${n===1?'is':'are'} coloured.`}},
+ bigfrac(){const n=RI(1,3),ds=SH([4,5,6,8,9,10,12]).slice(0,4),m=Math.min(...ds);return{q:'Which fraction is the biggest?',o:[m,...ds.filter(q=>q!==m)].map(d=>`${n}/${d}`),why:`The tops are the same, so fewer parts means bigger parts. ${n}/${m} is biggest.`}},
+ fracof(){const[a,b]=PK([[1,2],[1,3],[2,3],[1,4],[3,4],[1,5],[2,5],[3,5]]),k=RI(4,12),n=b*k,v=a*k;return{q:`What is ${a}/${b} of ${n}?`,o:four(v,...SH([v+b,k===v?k*2:k,n-v===v?v+3:n-v,v+a+1]),v+7,v+9),why:`${n} ÷ ${b} = ${k}${a>1?`, and ${k} × ${a} = ${v}`:''}.`}},
+ angle(){const t=PK(['Acute angle','Right angle','Obtuse angle','Straight angle']),d={'Acute angle':RI(25,68),'Right angle':90,'Obtuse angle':RI(112,155),'Straight angle':180}[t];return{q:'What kind of angle is this?',fig:{k:'angle',d},o:[t,...['Acute angle','Right angle','Obtuse angle','Straight angle'].filter(q=>q!==t)],why:{'Acute angle':'It is smaller than a right angle.','Right angle':'It is a square corner, 90 degrees.','Obtuse angle':'It is bigger than a right angle but not a straight line.','Straight angle':'It makes a straight line, 180 degrees.'}[t]}},
+ clock(){const h=RI(1,12),m=RI(1,11)*5,T=(a,b)=>`${(a+11)%12+1}:${String(b).padStart(2,'0')}`;return{q:'What time does the clock show?',fig:{k:'clock',h,m},o:four(T(h,m),T(h+1,m),T(m/5,(h*5)%60),T(h,(m+10)%60),T(h+11,m)),why:`The short hand is past ${h} and the long hand shows ${m} minutes.`}},
+ later(){const h=RI(1,9),m=RI(0,11)*5,a=PK([35,40,45,50,55,75,80,90]),e=h*60+m+a,T=x=>`${(Math.floor(x/60)+11)%12+1}:${String(x%60).padStart(2,'0')}`;return{q:`A film starts at ${T(h*60+m)} and runs for ${a} minutes. When does it end?`,o:four(T(e),T(e+10),T(e-10),T(e+60),T(e-5)),why:`${a} minutes after ${T(h*60+m)} is ${T(e)}.`}},
+ area(){const w=RI(5,14),h=RI(3,w-1);return{q:'What is the area of this rectangle?',fig:{k:'rect',w,h},o:four(`${w*h} square cm`,`${2*(w+h)===w*h?w*h+w:2*(w+h)} square cm`,`${w+h} square cm`,`${w*h+h} square cm`,`${w*h-w} square cm`),why:`Area is length × breadth: ${w} × ${h} = ${w*h}.`}},
+ perimeter(){const w=RI(5,18),h=RI(3,w-1);return{q:'What is the perimeter of this rectangle?',fig:{k:'rect',w,h},o:four(`${2*(w+h)} cm`,`${w+h} cm`,`${w*h===2*(w+h)?w*h+4:w*h} cm`,`${2*(w+h)+2} cm`,`${2*w+h} cm`),why:`Add all four sides: ${w} + ${h} + ${w} + ${h} = ${2*(w+h)}.`}},
+ units(){const[a,b,k,t]=PK([['km','m',1000,'length'],['kg','g',1000,'mass'],['litres','mL',1000,'liquid'],['m','cm',100,'length']]),n=RI(2,9),x=PK([0,k/2]),v=n*k+x;return{q:`How many ${b} are there in ${n}${x?'½':''} ${a}?`,o:four(IN(v),IN(v/10),IN(v*10),IN(n*k+(x?0:k/2)),IN(v+k)),why:`1 ${a==='litres'?'litre':a} is ${IN(k)} ${b}, so ${n}${x?'½':''} ${a} is ${IN(v)} ${b}.`}},
+ pattern(){const t=RI(0,2),a=RI(2,9);let s,w;if(t===0){const d=RI(4,12);s=[0,1,2,3,4].map(i=>a+d*i);w=`Add ${d} each time.`}else if(t===1){const b=RI(1,4);s=[1,2,4,8,16].map(q=>q*b);w='Double each time.'}else{s=[1,2,3,4,5].map(i=>(i+a-2)**2);w='These are square numbers.'}const v=s.pop(),g=v-s.at(-1);return{q:`What comes next? ${s.join(', ')}, …`,o:four(v,...SH([v+1,v-1,v+2,v-2,v+g].filter(q=>q>s.at(-1))),v+3,v+5),why:`${w} The next one is ${v}.`}}};
+const FACTS={
+science:[
+['Which part of a plant makes most of its food?','Leaf','Root','Flower','Seed','Leaves use sunlight, water and air to make food.'],
+['What do we call the way green plants make food using sunlight?','Photosynthesis','Digestion','Evaporation','Germination','Photo means light. Plants use light to make food.'],
+['Which gas do we need to breathe in to stay alive?','Oxygen','Carbon dioxide','Nitrogen','Helium','Our body uses oxygen to get energy from food.'],
+['Water turning into water vapour is called…','Evaporation','Condensation','Freezing','Melting','Heat from the sun makes puddles evaporate.'],
+['Tiny water drops form on a cold glass. What is this called?','Condensation','Evaporation','Melting','Dissolving','Water vapour in the air cools and turns back into drops.'],
+['Which planet is the biggest in our solar system?','Jupiter','Earth','Saturn','Mars','More than a thousand Earths could fit inside Jupiter.'],
+['Which planet is closest to the Sun?','Mercury','Venus','Earth','Mars','Mercury goes around the Sun in just 88 days.'],
+['Which planet is called the Red Planet?','Mars','Venus','Jupiter','Neptune','Rusty iron in its soil makes Mars look red.'],
+['What makes day and night on Earth?','Earth spinning on its axis','The Moon covering the Sun','The Sun going around Earth','Clouds hiding the Sun','Earth turns once in about 24 hours.'],
+['How long does Earth take to go once around the Sun?','About 365 days','About 24 hours','About 30 days','About 7 days','That is one year.'],
+['The Moon shines because it…','reflects light from the Sun','makes its own light','is on fire','is full of stars','The Moon has no light of its own.'],
+['Which organ pumps blood around your body?','Heart','Lungs','Stomach','Brain','Your heart beats around 100,000 times a day.'],
+['Which organs help you breathe?','Lungs','Kidneys','Bones','Muscles','Lungs take in oxygen and give out carbon dioxide.'],
+['Which organ controls your thinking and movement?','Brain','Heart','Liver','Skin','The brain sends messages through nerves.'],
+['Which vitamin does sunlight help your skin to make?','Vitamin D','Vitamin C','Vitamin A','Vitamin B','Vitamin D helps keep bones strong.'],
+['Which food gives us plenty of protein?','Dal','Sugar','Butter','Rice water','Protein helps the body grow and repair itself.'],
+['Which of these is an amphibian?','Frog','Lizard','Sparrow','Fish','Amphibians can live both in water and on land.'],
+['Which of these is a mammal?','Bat','Pigeon','Snake','Frog','Bats feed milk to their babies, like other mammals.'],
+['An animal that eats only plants is called a…','herbivore','carnivore','omnivore','predator','Deer, cows and rabbits are herbivores.'],
+['What do we call a baby frog?','Tadpole','Cub','Calf','Kitten','Tadpoles live in water and breathe with gills.'],
+['A caterpillar turns into a butterfly inside a…','pupa','nest','shell','web','The stages are egg, caterpillar, pupa and butterfly.'],
+['How do fish breathe in water?','With gills','With lungs','With fins','With scales','Gills take in oxygen that is dissolved in water.'],
+['Which of these is a good way to save water?','Turning off the tap while brushing','Washing the car every day','Leaving the shower on','Letting a leak drip','A running tap can waste several litres a minute.'],
+['Collecting rain from rooftops for later use is called…','rainwater harvesting','flooding','irrigation','filtering','It also helps refill water under the ground.'],
+['Which mosquito-borne illness can we help prevent by not letting water stand?','Malaria','Toothache','Cold','Chickenpox','Mosquitoes lay their eggs in still water.'],
+['Which material lets electricity pass through it easily?','Copper','Rubber','Wood','Plastic','Wires are made of copper and covered in plastic.'],
+['A magnet will pull which of these?','Iron nail','Wooden stick','Plastic comb','Glass marble','Magnets pull iron, nickel and cobalt.'],
+['What force pulls things down to the ground?','Gravity','Friction','Magnetism','Wind','Gravity also keeps the Moon going around Earth.'],
+['Which force slows a ball rolling on grass?','Friction','Gravity','Light','Sound','Rough surfaces give more friction.'],
+['At what temperature does water usually boil?','100 °C','0 °C','50 °C','37 °C','It freezes at 0 °C and boils at 100 °C at sea level.'],
+['Which of these dissolves in water?','Salt','Sand','Oil','Chalk','Salt seems to vanish, but you can still taste it.'],
+['Which is a renewable source of energy?','Sunlight','Coal','Petrol','Kerosene','Sunlight will not run out, but coal and petrol can.'],
+['Which layer of soil do most plants grow in?','Topsoil','Bedrock','Lava','Clay rock','Topsoil is rich in humus from dead leaves.'],
+['Seeds that stick to animal fur travel by which way?','On animals','By water','By wind','By bursting','Hooks on the seeds cling to fur and clothes.'],
+['Which of these seeds usually travels by water?','Coconut','Dandelion','Cotton','Pea','A coconut floats because its husk holds air.'],
+['How many legs does an insect have?','6','8','4','10','Spiders have 8 legs, so they are not insects.'],
+['What do bees collect from flowers to make honey?','Nectar','Leaves','Seeds','Bark','Bees also carry pollen from flower to flower.'],
+['Which sense organ is the largest?','Skin','Eyes','Nose','Ears','Your skin covers your whole body.'],
+['Sound cannot travel through…','empty space','water','air','wood','Sound needs something to travel through.'],
+['Which of these should go in a compost bin?','Banana peel','Plastic bag','Glass bottle','Battery','Peels rot and turn into food for plants.']],
+english:[
+['Choose the opposite of “ancient”.','modern','old','huge','broken','Ancient means very old.'],
+['Choose the opposite of “brave”.','cowardly','strong','kind','bold','A cowardly person lacks courage.'],
+['Choose the opposite of “expand”.','shrink','grow','stretch','open','Expand means to get bigger.'],
+['Choose the opposite of “victory”.','defeat','prize','battle','success','Victory means winning.'],
+['Which word means the same as “enormous”?','huge','tiny','quick','quiet','Enormous means very, very big.'],
+['Which word means the same as “rapid”?','fast','slow','heavy','calm','A rapid river flows fast.'],
+['Which word means the same as “courage”?','bravery','anger','sleep','laughter','Courage is being brave when you feel afraid.'],
+['Which word means the same as “begin”?','start','finish','wait','drop','Begin and start both mean to set off.'],
+['What is the plural of “child”?','children','childs','childrens','childes','Some plurals do not just add s.'],
+['What is the plural of “leaf”?','leaves','leafs','leafes','leavs','The f changes to v, then add es.'],
+['What is the plural of “mouse” (the animal)?','mice','mouses','mices','mouse','One mouse, two mice.'],
+['What is the plural of “story”?','stories','storys','storyes','storie','Change y to i and add es.'],
+['Which word is a noun?','kitchen','quickly','jump','beautiful','A noun names a person, place, animal or thing.'],
+['Which word is a verb?','climb','mountain','green','slowly','A verb is a doing word.'],
+['Which word is an adjective?','shiny','run','table','loudly','An adjective describes a noun.'],
+['Which word is an adverb?','quietly','quiet','noise','whisper','An adverb tells how something is done.'],
+['She ___ to school every day.','goes','go','going','gone','Use goes with he, she or it.'],
+['Yesterday we ___ a film.','watched','watch','watches','watching','Yesterday tells us it is in the past.'],
+['They ___ playing in the park now.','are','is','am','was','Use are with they, we and you.'],
+['I have ___ umbrella.','an','a','the a','some','Use an before a vowel sound.'],
+['The cat is hiding ___ the bed.','under','into the','at','of','Under tells us where the cat is.'],
+['We were late ___ the bus broke down.','because','but','or','so that','Because gives the reason.'],
+['What is the past tense of “write”?','wrote','writed','written','writes','I write today. I wrote yesterday.'],
+['What is the past tense of “buy”?','bought','buyed','brought','buys','Brought comes from bring, not buy.'],
+['What is the past tense of “fly”?','flew','flied','flown','flies','The kite flew high yesterday.'],
+['Which sentence is written correctly?','My brother and I like cricket.','Me and my brother likes cricket.','My brother and me likes cricket.','I and my brother likes cricket.','Use I when you are doing the action.'],
+['Which sentence needs a question mark?','Where are you going','Please sit down','What a lovely day','I like mangoes','It asks something.'],
+['Which word is spelled correctly?','beautiful','beutiful','beautifull','butiful','Remember: big elephants are under trees.'],
+['Which word is spelled correctly?','because','becuase','becouse','bicause','Say it slowly: be-cause.'],
+['Which word is spelled correctly?','friend','freind','frend','friand','A friend is with you to the end.'],
+['Which word is spelled correctly?','separate','seperate','saparate','separete','There is a rat in separate.'],
+['Which word rhymes with “bright”?','kite','bring','brick','boat','Listen to the ending sound, not the spelling.'],
+['Which pair sounds the same but means different things?','sea and see','big and huge','hot and cold','run and ran','These are called homophones.'],
+['Choose the right word: I can ___ the bell.','hear','here','hare','hair','You hear with your ear.'],
+['Choose the right word: The dog wagged ___ tail.','its','it’s','its’','it is','It’s means it is.'],
+['A group of lions is called a…','pride','herd','flock','school','We say a pride of lions.'],
+['A group of fish is called a…','school','pack','bunch','pride','We say a school of fish.'],
+['“As busy as a bee” means someone is…','working very hard','very small','flying','making a noise','It compares using as, so it is a simile.'],
+['“It is raining cats and dogs” means it is raining…','very heavily','animals','slowly','only at night','This is an idiom, a saying with its own meaning.'],
+['Which part of a book tells you the meaning of hard words?','Glossary','Cover','Title page','Index','A glossary is a small dictionary at the back.']],
+india:[
+['What is the capital of India?','New Delhi','Mumbai','Kolkata','Chennai','New Delhi has been the capital since 1931.'],
+['Which is the largest state of India by area?','Rajasthan','Uttar Pradesh','Kerala','Goa','Rajasthan also has the Thar Desert.'],
+['Which is the smallest state of India by area?','Goa','Sikkim','Tripura','Kerala','Goa lies on the west coast.'],
+['Which is our national animal?','Tiger','Lion','Elephant','Leopard','The Bengal tiger is India’s national animal.'],
+['Which is our national bird?','Peacock','Parrot','Sparrow','Eagle','The Indian peafowl is our national bird.'],
+['Which is our national flower?','Lotus','Rose','Marigold','Jasmine','The lotus grows clean out of muddy water.'],
+['Which is our national tree?','Banyan','Neem','Mango','Coconut','Its hanging roots can grow into new trunks.'],
+['Who wrote our national anthem, Jana Gana Mana?','Rabindranath Tagore','Mahatma Gandhi','Sarojini Naidu','Premchand','Tagore also won the Nobel Prize in Literature.'],
+['Who was the first Prime Minister of India?','Jawaharlal Nehru','Lal Bahadur Shastri','Sardar Patel','Rajendra Prasad','He became Prime Minister in 1947.'],
+['Who was the first President of India?','Dr Rajendra Prasad','Dr S. Radhakrishnan','Jawaharlal Nehru','Dr A. P. J. Abdul Kalam','He became President in 1950.'],
+['On which date do we celebrate Independence Day?','15 August','26 January','2 October','14 November','India became free on 15 August 1947.'],
+['On which date do we celebrate Republic Day?','26 January','15 August','5 September','1 May','Our Constitution came into force on 26 January 1950.'],
+['Whose birthday is on 2 October?','Mahatma Gandhi','Bhagat Singh','Swami Vivekananda','Subhas Chandra Bose','We call this day Gandhi Jayanti.'],
+['Who led the team that wrote the first draft of our Constitution?','Dr B. R. Ambedkar','Mahatma Gandhi','Rabindranath Tagore','Lala Lajpat Rai','He was chairman of the Drafting Committee.'],
+['How many spokes are in the wheel on our flag?','24','12','16','32','The wheel is called the Ashoka Chakra.'],
+['Which colour is at the top of our flag?','Saffron','Green','White','Blue','Saffron stands for courage.'],
+['Who built the Taj Mahal?','Shah Jahan','Akbar','Ashoka','Babur','He built it in memory of Mumtaz Mahal.'],
+['In which city is the Taj Mahal?','Agra','Jaipur','Delhi','Lucknow','It stands on the bank of the Yamuna.'],
+['On the bank of which river is Varanasi?','Ganga','Yamuna','Narmada','Godavari','Varanasi is famous for its ghats.'],
+['Which river is known as the Dakshin Ganga?','Godavari','Kaveri','Tapi','Mahanadi','It is the longest river of peninsular India.'],
+['Which mountains lie along the north of India?','Himalaya','Vindhya','Aravalli','Nilgiri','The Himalaya has the world’s highest peaks.'],
+['Which desert is in Rajasthan?','Thar','Sahara','Gobi','Kalahari','The Thar is also called the Great Indian Desert.'],
+['Which sea is to the west of India?','Arabian Sea','Red Sea','Black Sea','North Sea','The Bay of Bengal is on the east.'],
+['Which state is famous for Kathakali dance?','Kerala','Punjab','Gujarat','Assam','Dancers wear bright make-up and big costumes.'],
+['Bihu is a festival of which state?','Assam','Kerala','Goa','Rajasthan','Bihu is linked with farming and harvest.'],
+['Bhangra is a folk dance of which state?','Punjab','Odisha','Tamil Nadu','Sikkim','It began as a harvest dance.'],
+['Which is the largest ocean in the world?','Pacific Ocean','Indian Ocean','Atlantic Ocean','Arctic Ocean','It covers about a third of the Earth.'],
+['Which is the largest continent?','Asia','Africa','Europe','Australia','India is in Asia.'],
+['Which is the smallest continent?','Australia','Europe','Antarctica','South America','Australia is a continent and a country.'],
+['Which is the highest mountain in the world?','Mount Everest','Kangchenjunga','K2','Nanda Devi','It is 8,849 metres high.'],
+['Which continent is covered with ice?','Antarctica','Asia','Africa','Europe','Scientists live there in research stations.'],
+['Which line divides the Earth into north and south halves?','Equator','Tropic of Cancer','Prime Meridian','Arctic Circle','The Equator is an imaginary line around the middle.'],
+['The sun rises in the…','east','west','north','south','It sets in the west.'],
+['If you face north, which way is your right hand?','East','West','South','North','North, east, south, west go clockwise.'],
+['Who was the first Indian to travel to space?','Rakesh Sharma','Kalpana Chawla','Sunita Williams','Vikram Sarabhai','He flew in 1984.'],
+['Which Indian mission landed near the Moon’s south pole in 2023?','Chandrayaan-3','Mangalyaan','Aryabhata','Chandrayaan-1','Its lander was named Vikram and its rover Pragyan.'],
+['Which scientist was called the Missile Man of India?','Dr A. P. J. Abdul Kalam','C. V. Raman','Homi Bhabha','Jagadish Chandra Bose','He was also President of India.'],
+['Which emperor spread the message of peace after the Kalinga war?','Ashoka','Akbar','Harsha','Shivaji','The lion emblem comes from his pillar at Sarnath.'],
+['Which Indus Valley city is known for its planned streets and Great Bath?','Mohenjo-daro','Hampi','Pataliputra','Fatehpur Sikri','It is over 4,000 years old. The site is now in Pakistan.'],
+['Which crop needs a lot of standing water in the field?','Rice','Wheat','Bajra','Gram','Rice is planted in flooded fields.']]};
+const SUBJECT={maths:'Maths',science:'Science',english:'English',india:'India and World',own:'My questions'};
+/* pick n questions, spread evenly over the chosen subjects, with no repeats */
+function makeSet(subs,n,own=[]){const pools={};for(const s of subs)pools[s]=s==='maths'?SH(Object.keys(MATHS)):s==='own'?SH(own):SH(FACTS[s]);const out=[],used=new Set();let i=0,miss=0;const order=SH(subs);
+  while(out.length<n&&miss<subs.length*3){const s=order[i++%order.length],p=pools[s];if(!p.length){if(s==='maths'){pools[s]=SH(Object.keys(MATHS))}else{miss++;continue}}const z=pools[s].shift();let q;if(s==='maths')q={s,kind:z,ms:35000,...MATHS[z]()};else if(s==='own')q={s,ms:25000,...z};else q={s,ms:22000,q:z[0],o:z.slice(1,5),why:z[5]};if(used.has(q.q+(q.fig?JSON.stringify(q.fig):'')))continue;used.add(q.q+(q.fig?JSON.stringify(q.fig):''));out.push(q)}return out}
+/* a teacher's own rows, copied from a sheet: question, A, B, C, D, correct letter, seconds, reason */
+function readRows(text){const rows=[];let cell='',row=[],inq=false;const tab=text.includes('\t');for(let i=0;i<=text.length;i++){const c=text[i];if(inq){if(c==='"'&&text[i+1]==='"'){cell+='"';i++}else if(c==='"')inq=false;else if(c===undefined){row.push(cell);rows.push(row)}else cell+=c;continue}
+    if(c==='"'&&cell==='')inq=true;else if(c===(tab?'\t':',')){row.push(cell);cell=''}else if(c==='\n'||c===undefined){row.push(cell);cell='';rows.push(row);row=[]}else if(c!=='\r')cell+=c}
+  const good=[];let bad=0;for(const r of rows){const v=r.map(q=>q.trim());if(!v.some(Boolean)||/^questions?$/i.test(v[0]))continue;const k='ABCD'.indexOf((v[5]||'').toUpperCase()[0]||'?'),o=v.slice(1,5);if(!v[0]||o.length<4||o.some(q=>!q)||k<0||new Set(o).size<4){bad++;continue}const t=+v[6];good.push({q:v[0].slice(0,240),o:[o[k],...o.filter((_,i)=>i!==k)].map(q=>q.slice(0,90)),why:(v[7]||'').slice(0,200),ms:t>=5&&t<=120?t*1000:25000})}return{good:good.slice(0,100),bad}}
+
+</script>
+<script>
+{
+/* ---------- small page helpers. Everything typed by a player is set as text, never as markup ---------- */
+const panel=$('panel'),el=(tag,p={},...kids)=>{const e=document.createElement(tag);for(const k in p){if(k==='on')e.addEventListener('click',ev=>{wake();p.on(ev)});else if(k==='class')e.className=p[k];else if(k in e&&k!=='list')e[k]=p[k];else e.setAttribute(k,p[k])}e.append(...kids.filter(q=>q!=null&&q!==false));return e};
+const put=(tall,...kids)=>{panel.className=tall==='end'?'end':tall?'tall':'';panel.replaceChildren(...kids.filter(Boolean));panel.scrollTop=0;frameSky()},say=t=>$('say').textContent=t,btn=(t,on,c='')=>el('button',{class:'big '+c,on},t);
+const plural=(n,a,b=a+'s')=>`${n} ${n===1?a:b}`;
+/* 3/4 is drawn as a proper fraction */
+function rich(text,on){if(!on)return[text];return text.split(/(\d+\/\d+)/).filter(Boolean).map(p=>{const m=p.match(/^(\d+)\/(\d+)$/);return m?el('span',{class:'fr',role:'img','aria-label':p},el('i',{},m[1]),el('i',{},m[2])):p})}
+function figure(f){if(!f)return null;const n=v=>+v||0,P=(a,r)=>`${(60+r*sin(a)).toFixed(2)} ${(60-r*cos(a)).toFixed(2)}`,ink='#2a1a4a';let s='',box='0 0 120 120',t='';
+  if(f.k==='frac'){const d=clamp(n(f.d),2,12);for(let i=0;i<d;i++)s+=`<path d="M60 60L${P(i/d*TAU,54)}A54 54 0 0 1 ${P((i+1)/d*TAU,54)}z" fill="${i<n(f.n)?'#ffb300':'#fff'}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>`;t=`A circle cut into ${d} equal parts with ${n(f.n)} coloured`}
+  if(f.k==='clock'){for(let i=0;i<60;i++){const a=i/60*TAU;s+=`<path d="M${P(a,i%5?52:48)}L${P(a,54)}" stroke="${ink}" stroke-width="${i%5?1:2.500}"/>`}for(let i=1;i<=12;i++){const a=i/12*TAU;s+=`<text x="${60+39*sin(a)}" y="${60-39*cos(a)+4.500}" font-size="13" font-weight="700" text-anchor="middle" fill="${ink}">${i}</text>`}
+    const m=n(f.m)/60*TAU,h=(n(f.h)%12+n(f.m)/60)/12*TAU;s=`<circle cx="60" cy="60" r="57" fill="#fff" stroke="${ink}" stroke-width="3"/>`+s+`<path d="M60 60L${P(h,24)}" stroke="#c91c68" stroke-width="6" stroke-linecap="round"/><path d="M60 60L${P(m,43)}" stroke="${ink}" stroke-width="3.500" stroke-linecap="round"/><circle cx="60" cy="60" r="4.500" fill="${ink}"/>`;t='A clock face'}
+  if(f.k==='angle'){const d=clamp(n(f.d),5,180),a=d/180*PI,c=d>100?60:22,L=d>100?50:84,y=d>150?66:92,e=[c+L*cos(a),y-L*sin(a)];s=`<path d="M${c+L} ${y}L${c} ${y}L${e[0].toFixed(1)} ${e[1].toFixed(1)}" fill="none" stroke="${ink}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`+(d===90?`<path d="M${c+16} ${y}v-16h-16" fill="none" stroke="#c91c68" stroke-width="4"/>`:`<path d="M${c+20} ${y}A20 20 0 0 0 ${(c+20*cos(a)).toFixed(1)} ${(y-20*sin(a)).toFixed(1)}" fill="none" stroke="#c91c68" stroke-width="4"/>`);t='Two lines meeting at an angle'}
+  if(f.k==='rect'){const w=n(f.w),h=n(f.h),u=min(92/w,66/h),a=w*u,b=h*u,x=58-a/2,y=56-b/2;s=`<rect x="${x}" y="${y}" width="${a}" height="${b}" fill="#bfe6f7" stroke="${ink}" stroke-width="3.500" stroke-linejoin="round"/><text x="58" y="${y+b+17}" font-size="14" font-weight="700" text-anchor="middle" fill="${ink}">${w} cm</text><text x="${x+a/2}" y="${y+b/2+5}" font-size="14" font-weight="700" text-anchor="middle" fill="${ink}"></text><text transform="translate(${x+a+13} ${y+b/2}) rotate(-90)" font-size="14" font-weight="700" text-anchor="middle" y="3" fill="${ink}">${h} cm</text>`;box='0 4 126 106';t=`A rectangle ${w} cm long and ${h} cm wide`}
+  const e=el('div',{class:'fig',role:'img','aria-label':t});e.innerHTML=`<svg viewBox="${box}">${s}</svg>`;return e}
+
+/* ---------- kites ---------- */
+const COL=[['#e6267a','#ffc53d'],['#1f74d1','#ffffff'],['#f0532d','#ffe08a'],['#2f9e4f','#e8f7a8'],['#7a43d6','#ffb3dd'],['#0b98a5','#ffd23f'],['#ffb300','#d9263c'],['#3a3358','#7de0d2']],INK='#2a1a4a',FONT='"Baloo 2","Trebuchet MS",sans-serif';
+function kite(x,a,b,s,c,f,{tilt=0,mood='open',look=[0,.2],seed=0,face=true}={}){const[A,B]=COL[c%8];x.save();x.translate(a,b);x.rotate(tilt);const h=s*1.120,p=new Path2D();p.moveTo(0,-h);p.lineTo(s,0);p.lineTo(0,h);p.lineTo(-s,0);p.closePath();
+  shape(x,B,[0,h*.8],[s*.3,h*1.360],[-s*.3,h*1.360]);line(x,INK,s*.055,[0,h*.8],[s*.3,h*1.360],[-s*.3,h*1.360],[0,h*.8]);
+  x.fillStyle=A;x.fill(p);x.save();x.clip(p);x.fillStyle=B;const k=f%5;
+  if(k===0)x.fillRect(0,-h,s,h*2);if(k===1){x.fillRect(-s,-h,s,h);x.fillRect(0,0,s,h)}if(k===2)for(const q of[-.72,.42])x.fillRect(-s,h*q,s*2,h*.3);if(k===3)star(x,0,0,s*.86,B);if(k===4){dot(x,-s,0,s*.52,B);dot(x,s,0,s*.52,B);dot(x,0,-h,s*.5,B);dot(x,0,h,s*.5,B)}
+  x.strokeStyle='#2a1a4a55';x.lineWidth=s*.045;x.beginPath();x.moveTo(0,-h);x.lineTo(0,h);x.moveTo(-s,0);x.quadraticCurveTo(0,-h*.62,s,0);x.stroke();x.restore();
+  x.strokeStyle=INK;x.lineWidth=s*.07;x.lineJoin='round';x.stroke(p);
+  if(face&&s>9){dot(x,0,s*.12,s*.46,'#fff',s*.38);eyes(x,0,s*.04,s*.145,s*.2,look,mode(mood),INK,seed);x.strokeStyle=INK;x.lineWidth=s*.06;x.lineCap='round';x.beginPath();mood==='sad'?x.arc(0,s*.42,s*.11,PI*1.15,PI*1.85):x.arc(0,s*.2,s*.14,PI*.15,PI*.85);x.stroke()}
+  x.restore()}
+const mode=m=>m==='sad'?'open':m;
+function badge(c,f,px=40){const e=document.createElement('canvas');e.width=px*2;e.height=px*2.300;const T0=T;T=1;kite(e.getContext('2d'),px,px*1.020,px*.82,c,f);T=T0;return e}
+const me={name:load('name',''),c:load('c',RI(0,7)),f:load('f',RI(0,4))},saveMe=()=>{store('name',me.name);store('c',me.c);store('f',me.f)};
+
+/* ---------- the sky: height is shown in metres, against real things ---------- */
+const MARK=[[73,'Qutub Minar'],[182,'Statue of Unity'],[330,'Eiffel Tower'],[828,'Burj Khalifa'],[2637,'Doddabetta peak'],[5895,'Kilimanjaro'],[8849,'Mount Everest']];
+const sky={x:0,y:70,w:0,h:0,lo:0,span:260,p:new Map(),list:[],title:true,you:-1};
+const RAMP=[[0,'#fff3d6','#6fc6ee'],[250,'#d6f0f7','#5bb7e6'],[700,'#a9dcf5','#3a8fd6'],[1200,'#8fb4ee','#3b57b8'],[1800,'#c58fd8','#3a2b86'],[2600,'#5a3a9a','#17123f']];
+const mixc=(a,b,t)=>'#'+[1,3,5].map(i=>round(lerp(parseInt(a.substr(i,2),16),parseInt(b.substr(i,2),16),t)).toString(16).padStart(2,'0')).join('');
+function tint(h,k){let i=0;while(i<RAMP.length-2&&h>RAMP[i+1][0])i++;return mixc(RAMP[i][k],RAMP[i+1][k],clamp((h-RAMP[i][0])/(RAMP[i+1][0]-RAMP[i][0]),0,1))}
+function frameSky(){if(!W)return;const r=panel.getBoundingClientRect(),side=r.top<40&&r.left>40;Object.assign(sky,side?{x:0,y:76,w:r.left,h:H-76}:{x:0,y:76,w:W,h:max(60,r.top-76)})}
+new ResizeObserver(frameSky).observe(panel);
+function setKites(list,snapTo){const keep=new Set();list.forEach((p,i)=>{keep.add(p.p);const o=sky.p.get(p.p);if(o)Object.assign(o,{n:p.n,c:p.c,f:p.f,s:p.s,on:p.on,goal:p.h,i});else sky.p.set(p.p,{...p,goal:p.h,at:snapTo?p.h:p.h,i,x:null,born:T,mood:'open',pop:0})});for(const k of sky.p.keys())if(!keep.has(k))sky.p.delete(k)}
+const cloud=(x,a,b,s,c)=>{x.fillStyle=c;x.beginPath();for(const[u,v,p,q]of[[0,0,1,.3],[-.32,-.16,.4,.4],[.25,-.26,.5,.5]]){x.moveTo(a+u*s+p*s,b+v*s);x.ellipse(a+u*s,b+v*s,p*s,q*s,0,0,TAU)}x.fill()};
+function drawSky(t,dt){const x=g,all=[...sky.p.values()],n=all.length||1;let lo=1e9,hi=0;for(const k of all){const d=k.goal-k.at;k.at+=d*min(1,dt*1.900);lo=min(lo,k.at);hi=max(hi,k.at)}if(lo>1e8)lo=0;
+  const ks=clamp(min(sky.w/(n*1.500+.8),sky.h/5.200),11,sky.w>500?58:36),want=max(220,(hi-lo)*1.080);sky.span+=(want-sky.span)*min(1,dt*2.500);const base=lo<60?0:lo;sky.lo+=(base-sky.lo)*min(1,dt*2.500);
+  const bottom=sky.y+sky.h-ks*1.900-(sky.lo<40?sky.h*.13:0),top=sky.y+ks*1.900+6,Y=h=>bottom-(h-sky.lo)/sky.span*max(20,bottom-top),mid=sky.lo+sky.span*.4;
+  const q=x.createLinearGradient(0,0,0,sky.y+sky.h);q.addColorStop(0,tint(mid,2));q.addColorStop(1,tint(mid,1));x.fillStyle=q;x.fillRect(0,0,W,H);
+  if(mid>1300){x.globalAlpha=clamp((mid-1300)/700,0,1);for(let i=0;i<60;i++)dot(x,hash(i)*sky.w,hash(i+90)*(sky.y+sky.h),1+hash(i+30)*1.300,'#fff');x.globalAlpha=1}
+  const unit=max(20,bottom-top)/sky.span;for(let i=0;i<9;i++){const L=sky.h+160,v=((hash(i+5)*L+sky.lo*unit*.6+i*31)%L)+sky.y-80,a=((hash(i+40)*(sky.w+300)+t*(6+hash(i)*9))%(sky.w+300))-150;cloud(x,a,v,34+hash(i+7)*46,mid>1500?'#ffffff26':'#ffffff8c')}
+  /* rooftops and a few landmarks at the bottom, gone once everyone is high */
+  const gy=Y(-40);if(gy<sky.y+sky.h+200){const bh=sky.h*.2,b0=max(gy,sky.y+sky.h-bh*.55);x.fillStyle='#e58f6a';for(let i=0,a=-20;a<sky.w+60;i++){const w=46+hash(i+3)*54,h=bh*(.35+hash(i+13)*.75);x.fillStyle=['#d9764f','#e89a6c','#c9634a','#f0b27f'][i%4];x.fillRect(a,b0-h,w+1,H);x.fillStyle='#7d3a35';x.fillRect(a-2,b0-h-5,w+5,6);for(let k=0;k<2;k++)if(h>30)rr(x,a+w*(.2+k*.38),b0-h+13,w*.2,17,[8,8,0,0],'#7d3a35aa');a+=w}x.fillStyle='#fff'}
+  if(!sky.title&&sky.h>170){let last=1e9;x.textBaseline='middle';x.textAlign='left';x.font=`700 14px ${FONT}`;for(const[m,name]of MARK){const y=Y(m);if(y<sky.y+6||y>sky.y+sky.h-8||last-y<30)continue;last=y;x.strokeStyle=mid>1100?'#ffffff70':'#2a1a4a50';x.lineWidth=2;x.setLineDash([3,7]);x.beginPath();x.moveTo(0,y);x.lineTo(sky.w,y);x.stroke();x.setLineDash([]);
+    /* the name sits on whichever side has no kite in front of it */
+    const s=`${name} ${m.toLocaleString('en-IN')} m`,w=x.measureText(s).width+18,free=a=>all.every(k=>!k.sx||k.sx+ks<a||k.sx-ks>a+w||k.sy-ks*2.500>y+12||k.sy+ks*1.700<y-12),X=free(8)?8:free(sky.w-w-8)?sky.w-w-8:null;if(X===null)continue;rr(x,X,y-12,w,24,12,mid>1100?'#fff':'#2a1a4a');x.fillStyle=mid>1100?'#2a1a4a':'#fff';x.fillText(s,X+9,y+1)}}
+  const top3=[...all].sort((a,b)=>b.goal-a.goal).slice(0,3),flat=hi-lo<20;
+  for(const k of all.sort((a,b)=>(a.p===sky.you)-(b.p===sky.you)||a.i-b.i)){const X=(k.i+.5)/n*(sky.w-ks*1.200)+ks*.6;k.x=k.x===null?X:k.x+(X-k.x)*min(1,dt*4);const mine=k.p===sky.you,s=ks*(mine?1.180:1)*ease((t-k.born)*2),fly=clamp((k.goal-k.at)/60,0,1),bob=calm?0:sin(t*1.600+k.p*2.100)*ks*.16,z=n>6&&flat?((k.i%3)-1)*ks*1.150-ks:0,y=Y(k.at)+bob+z,a=k.x+(calm?0:sin(t*.9+k.p*1.700)*ks*.2);k.sx=a;k.sy=y;if(k.on===false)x.globalAlpha=.35;
+    x.strokeStyle=mid>1100?'#ffffff80':'#2a1a4a66';x.lineWidth=1.300;x.beginPath();x.moveTo(a,y+s*1.500);x.quadraticCurveTo(a+ks*.6,y+(sky.y+sky.h-y)*.6,k.x-ks*.3,sky.y+sky.h+10);x.stroke();
+    kite(x,a,y,s,k.c,k.f,{tilt:(calm?0:sin(t*1.300+k.p)*.1)+fly*.12,mood:fly>.05?'happy':k.mood,look:[0,fly?-.8:.2],seed:k.p,face:s>13});
+    if(!sky.title&&(n<=7||mine||(top3.includes(k)&&!flat))){const s2=mine&&n>1?'You':k.n;words(x,s2,clamp(a,x.measureText?26:0,sky.w-26),y-s*1.120-12,mine?18:15,FONT,'#fff',INK,1,.32)}x.globalAlpha=1;if(fly>.1&&!calm&&Math.random()<dt*9)bits.push({x:a+rnd(-s,s),y:y+s,vx:rnd(-20,20),vy:rnd(40,90),r:rnd(2,4),c:pick(COL[k.c%8]),l:.7,g:0,s:3,k:1})}
+  if(big&&big.until>t){const k=1-(big.until-t)/big.d;words(x,big.s,sky.x+sky.w/2,sky.y+sky.h*.45,min(120,sky.h*.5)*(1.250-.25*ease(k*3)),`${FONT}`,'#fff',INK,1,.18)}
+  drawBits(x,dt)}
+let big=null;const shout=(s,d=.9)=>big={s,d,until:T+d};
+
+/* ---------- the host: keeps the only copy of the answers and the scores ---------- */
+let R=null;
+const LIMIT=45,cleanName=s=>String(s??'').normalize('NFC').replace(/[^\p{L}\p{M}\p{N} .'-]/gu,'').replace(/\s+/g,' ').trim().slice(0,12).trim(),int=(v,a,b)=>clamp(floor(+v)||0,a,b);
+function openRoom(o){R={code:o.code||'',solo:!!o.solo,opts:o,ps:new Map(),slot:0,phase:'lobby',i:-1,set:[],ban:new Set(),miss:[],timer:0,hold:!!o.solo}}
+const board=()=>[...R.ps.values()].map(p=>({p:p.slot,n:p.name,c:p.c,f:p.f,h:p.h,s:p.streak,r:p.right,on:p.on}));
+const all=m=>{for(const p of R.ps.values())if(p.on)p.send?.(m);if(R.watch)R.watch(m)};
+const roomNow=()=>({t:'room',phase:R.phase,b:board(),code:R.code}),tellRoom=()=>all(roomNow());
+function addPlayer(pid,{name,c,f},send,bot){let p=R.ps.get(pid);if(!p){if(R.ban.has(pid))return'removed';if(R.ps.size>=LIMIT)return'full';let n=cleanName(name)||'Player',k=2;const used=new Set([...R.ps.values()].map(q=>q.name.toLowerCase()));const n0=n;while(used.has(n.toLowerCase()))n=`${n0.slice(0,9)} ${k++}`;p={pid,slot:R.slot++,name:n,c:int(c,0,7),f:int(f,0,4),h:0,streak:0,right:0,ans:null,bot};R.ps.set(pid,p)}p.on=true;p.send=send;p.seen=Date.now();return p}
+function catchUp(p){p.send?.({t:'hi',you:p.slot});p.send?.(roomNow());if(R.phase==='ask')p.send?.({...askMsg(),mine:p.ans?p.ans.k:null});if(R.phase==='show')p.send?.(showMsg(p));if(R.phase==='end')p.send?.(endMsg())}
+function after(ms,f){clearTimeout(R.timer);R.timer=setTimeout(f,ms)}
+function startGame(){const o=R.opts;R.set=makeSet(o.subs,o.n,o.own).map(q=>{const right=q.o[0],s=SH(q.o);return{...q,o:s,k:s.indexOf(right)}});R.i=-1;R.miss=[];for(const p of R.ps.values()){p.h=p.streak=p.right=0;p.ans=null;if(!p.on)R.ps.delete(p.pid)}R.phase='ready';tellRoom();all({t:'ready'});after(3300,ask)}
+function askMsg(){const q=R.set[R.i];return{t:'ask',i:R.i,n:R.set.length,s:q.s,q:q.q,o:q.o,fig:q.fig,ms:q.ms,left:max(0,R.until-Date.now()),a:R.phase==='ask'?done():0,of:here().length}}
+const here=()=>[...R.ps.values()].filter(p=>p.on),done=()=>here().filter(p=>p.ans).length;
+function ask(){R.i++;if(R.i>=R.set.length)return finish();R.phase='ask';for(const p of R.ps.values())p.ans=null;const q=R.set[R.i];R.until=Date.now()+q.ms;all(askMsg());pace();
+  for(const p of R.ps.values())if(p.bot){const i=R.i;setTimeout(()=>{if(R&&R.i===i)answer(p,i,Math.random()<p.bot?q.k:RI(0,3))},rnd(.14,.55)*q.ms)}}
+function answer(p,i,k){if(R.phase!=='ask'||i!==R.i||p.ans||!(k>=0&&k<=3))return;p.ans={k:floor(k),left:max(0,R.until-Date.now())};all({t:'count',a:done(),of:here().length});pace()}
+/* the round ends early once everyone has answered. A player whose link dropped gets six seconds to come back */
+function pace(){if(R?.phase!=='ask')return;const now=Date.now(),P=[...R.ps.values()].filter(p=>!p.ans),left=max(0,R.until-now)+700;after(P.some(p=>p.on)?left:P.some(p=>now-(p.gone||0)<6000)?min(left,6000):600,reveal)}
+function reveal(){if(R.phase!=='ask')return;R.phase='show';const q=R.set[R.i];let wrong=0;for(const p of R.ps.values()){const ok=p.ans?.k===q.k;p.gain=0;if(ok){p.streak++;p.right++;p.gain=60+round(30*min(1,p.ans.left/q.ms))+min(3,p.streak-1)*10;p.h+=p.gain}else{p.streak=0;if(!p.bot)wrong++}}R.miss.push({q,wrong});for(const p of R.ps.values())if(p.on)p.send?.(showMsg(p));R.watch?.(showMsg());R.go=Date.now()+9000;if(!R.hold)after(9000,ask);if(R.watch||R.solo||R.ps.get('host'))hostBar()}
+function showMsg(p){const q=R.set[R.i];return{t:'show',i:R.i,n:R.set.length,s:q.s,q:q.q,o:q.o,fig:q.fig,k:q.k,why:q.why,mine:p?.ans?p.ans.k:null,ok:p?p.ans?.k===q.k:null,gain:p?.gain||0,st:p?.streak||0,b:board()}}
+function endMsg(){const P=[...R.ps.values()].filter(p=>!p.bot);return{t:'end',b:board(),sum:P.reduce((a,p)=>a+p.h,0),right:P.reduce((a,p)=>a+p.right,0),of:P.length*R.set.length,ppl:P.length}}
+function finish(){R.phase='end';clearTimeout(R.timer);all(endMsg())}
+function closeRoom(){if(!R)return;clearTimeout(R.timer);if(!R.solo)all({t:'bye'});R=null;const p=peer;peer=null;setTimeout(()=>{try{p?.destroy()}catch{}},300)}
+function dropPlayer(p,ban){if(ban){R.ban.add(p.pid);p.send?.({t:'no',why:'removed'});R.ps.delete(p.pid);const c=p.conn;setTimeout(()=>{try{c?.close()}catch{}},300)}else{p.on=false;p.gone=Date.now();if(R.phase==='lobby')R.ps.delete(p.pid)}tellRoom();pace()}
+
+/* ---------- the wire: devices talk straight to the host's device ---------- */
+let peer=null,LK=null;const idFor=c=>'patang-party-psoni-'+c,script=u=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${u}"]`)?.dataset.ok)return ok();const s=el('script',{src:u});s.onload=()=>{s.dataset.ok=1;ok()};s.onerror=()=>{s.remove();no(Error('load'))};document.head.append(s)});
+const peerOpts=()=>{const o={debug:0};return o};
+async function hostOnline(tries=0){await script('lib/peerjs.min.js');return new Promise((ok,no)=>{const code=String(RI(10000,99999)),p=new Peer(idFor(code),peerOpts());let up=false;const late=setTimeout(()=>{if(!up){p.destroy();no(Error('net'))}},12000);
+  p.on('open',()=>{if(up)return;up=true;clearTimeout(late);peer=p;ok(code)});p.on('error',e=>{if(e.type==='unavailable-id'&&!up&&tries<5){clearTimeout(late);p.destroy();hostOnline(tries+1).then(ok,no)}else if(!up){clearTimeout(late);p.destroy();no(Error('net'))}});
+  p.on('disconnected',()=>{if(peer===p&&!p.destroyed)setTimeout(()=>{if(peer===p&&!p.destroyed&&p.disconnected)p.reconnect()},1500)});p.on('connection',greet)})}
+function greet(c){let p=null;const send=m=>{if(c.open)c.send(m)};c.on('data',m=>{if(!R||!m||typeof m!=='object')return;if(m.t==='join'&&!p){const pid=String(m.pid||'').slice(0,40);if(pid.length<8||pid==='host')return;const old=R.ps.get(pid)?.conn;const q=addPlayer(pid,m,send);if(typeof q==='string'){send({t:'no',why:q});return}if(old&&old!==c)try{old.close()}catch{}p=q;p.conn=c;catchUp(p);tellRoom();pace();pop()}
+    else if(p&&p.conn===c){p.seen=Date.now();if(m.t==='ans')answer(p,+m.i,+m.k);if(m.t==='ping'){send({t:'pong'});if(!p.on){p.on=true;tellRoom();pace()}}if(m.t==='leave'){dropPlayer(p);p.gone=0;pace()}}});
+  c.on('close',()=>{if(R&&p&&p.conn===c&&p.on)dropPlayer(p)})}
+setInterval(()=>{if(R&&!R.solo)for(const p of R.ps.values())if(p.conn&&p.on&&Date.now()-p.seen>9000)dropPlayer(p)},2000);
+/* the player's side of the wire. A dropped link is picked up again with the same kite and height */
+const MYID=(()=>{try{let v=sessionStorage.getItem('ptg_id');if(!v){v=[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,'0')).join('');sessionStorage.setItem('ptg_id',v)}return v}catch{return'p'+Math.random().toString(36).slice(2)+Date.now()}})();
+async function joinRoom(code){LK={code,tries:0,live:false,ever:false,seen:0};const L=LK;try{await script('lib/peerjs.min.js')}catch{return joinFail(L,'net')}dial(L)}
+function dial(L){if(LK!==L)return;try{L.p?.destroy()}catch{}const p=L.p=new Peer(peerOpts());let c;const fail=w=>{if(LK===L&&L.p===p&&!L.live)joinFail(L,w)};L.late=setTimeout(()=>fail('slow'),14000);
+  p.on('open',()=>{c=L.c=p.connect(idFor(L.code),{reliable:true,serialization:'json'});c.on('open',()=>c.send({t:'join',pid:MYID,name:me.name,c:me.c,f:me.f}));
+    c.on('data',m=>{if(LK!==L||L.p!==p||!m||typeof m!=='object')return;L.seen=Date.now();if(m.t==='hi'){L.live=L.ever=true;L.tries=0;clearTimeout(L.late);netNote('')}if(m.t==='no'){hangUp();return joinScreen(L.code,m.why==='full'?'That game is full. It can hold 45 players.':'The host has removed you from this game.')}if(m.t==='bye'){hangUp();return over('The host has ended the game.')}if(m.t!=='pong')hear(m)});
+    c.on('close',()=>lost(L,p))});
+  p.on('error',e=>{if(e.type==='peer-unavailable')fail('none');else if(!L.live)fail('net')})}
+function lost(L,p){if(LK!==L||L.p!==p||!L.live)return;L.live=false;netNote('Reconnecting…');again(L)}
+function again(L){if(LK!==L)return;if(++L.tries>12){hangUp();return over('The link to the host was lost.')}setTimeout(()=>LK===L&&!L.live&&dial(L),min(6000,700*L.tries))}
+function joinFail(L,w){clearTimeout(L.late);if(L.ever)return again(L);hangUp();joinScreen(L.code,{none:'No game has that code. Check the number with your host.',slow:'We found the game but could not connect. Try the same Wi-Fi as the host, or mobile data.',net:'Could not reach the connection service. Check the internet. Some school networks block it.'}[w])}
+function hangUp(){const L=LK;LK=null;netNote('');if(!L)return;clearTimeout(L.late);try{if(L.c?.open)L.c.send({t:'leave'})}catch{}setTimeout(()=>{try{L.p?.destroy()}catch{}},250)}
+setInterval(()=>{const L=LK;if(L?.live){if(L.c?.open)L.c.send({t:'ping'});if(Date.now()-L.seen>10000)lost(L,L.p)}},2500);addEventListener('pagehide',()=>toHost({t:'leave'}));
+const netNote=s=>{show('net',!!s);$('net').firstElementChild.textContent=s},toHost=m=>{if(LK?.c?.open)LK.c.send(m)};
+/* keep the screen on while a game is open */
+let awake=null;async function stayOn(){try{if((R&&!R.solo)||LK)awake=await navigator.wakeLock?.request('screen')}catch{}}document.addEventListener('visibilitychange',()=>{if(!document.hidden)stayOn()});addEventListener('beforeunload',e=>{if(R&&!R.solo&&R.ps.size)e.preventDefault()});
+
+/* ---------- sounds ---------- */
+const pop=()=>{tone(620,0,.09,'triangle',.2,930)},yes=s=>{[0,1,2].forEach(i=>tone(note(2+i+min(s,4)),i*.08,.22,'triangle',.24));tone(note(7+min(s,4)),.24,.4,'triangle',.24)},no=()=>{tone(300,0,.2,'triangle',.18,240);tone(235,.16,.3,'triangle',.18,185)},fan=()=>[0,2,4,5,7,9,10].forEach((k,i)=>{tone(note(k),i*.1,.35,'triangle',.2);tone(note(k,131),i*.1,.3,'sine',.2)});
+
+/* ---------- what each screen shows ---------- */
+let V={q:null,mine:null,miss:[],stage:'home',end:0};
+const online=()=>NET;
+function homeScreen(){V.stage='home';sky.title=true;sky.you=-1;show('title',true);show('home',false);demo();put(false,online()?null:el('p',{class:'lab',textContent:'This preview is for practice. Host and join work when the game is on the website.'}),el('div',{class:'row'},Object.assign(btn('Host a game',()=>setupScreen(false)),{disabled:!online()}),Object.assign(btn('Join a game',()=>joinScreen(),'two'),{disabled:!online()})),btn('Practise alone',()=>setupScreen(true),'plain'))}
+function demo(){sky.p.clear();sky.lo=0;setKites([[0,0,40],[1,1,120],[2,2,75],[4,3,150],[5,4,55]].map(([c,f,h],i)=>({p:i+100,n:'',c,f,h,s:0,on:true})),true)}
+function lookPick(){const box=el('div',{class:'sw',role:'group','aria-label':'Kite colour'}),five=el('div',{class:'sw five',role:'group','aria-label':'Kite pattern'}),draw=()=>{box.replaceChildren(...COL.map((_,i)=>el('button',{'aria-label':`Colour ${i+1}`,'aria-pressed':i===me.c,on(){me.c=i;pop();draw()}},badge(i,me.f,30))));five.replaceChildren(...[0,1,2,3,4].map(i=>el('button',{'aria-label':`Pattern ${i+1}`,'aria-pressed':i===me.f,on(){me.f=i;pop();draw()}},badge(me.c,i,30))));mine()},mine=()=>{sky.p.clear();sky.lo=0;setKites([{p:1,n:me.name||'You',c:me.c,f:me.f,h:70,s:0,on:true}],true);sky.p.get(1).born=-9};draw();return[box,five]}
+const nameBox=()=>el('input',{class:'fld',id:'name',maxLength:12,value:me.name,placeholder:'First name',autocomplete:'off',spellcheck:false,'aria-label':'Your first name',oninput(){me.name=cleanName(this.value)}});
+function joinScreen(code='',err=''){V.stage='join';show('title',false);show('home',true);sky.title=false;sky.you=1;const c=el('input',{class:'fld',id:'code',inputMode:'numeric',maxLength:5,value:code,placeholder:'00000',autocomplete:'off','aria-label':'Five-digit game code',oninput(){this.value=this.value.replace(/\D/g,'').slice(0,5)}}),nm=nameBox(),e=el('p',{class:'err',role:'alert'},err);e.hidden=!err;const bad=t=>{e.textContent=t;e.hidden=false},go=btn('Join',()=>{if(c.value.length!==5){bad('The code has 5 numbers.');return c.focus()}if(!me.name){bad('Type your first name.');return nm.focus()}saveMe();waitScreen();joinRoom(c.value);stayOn()});
+  put(true,el('h2',{},'Join a game'),c,e,nm,...lookPick(),go);for(const i of[c,nm])i.addEventListener('keydown',k=>{if(k.key==='Enter')go.click()});if(!code)c.focus()}
+function waitScreen(){V.stage='dial';put(false,el('h2',{},'Looking for the game…'),el('p',{},'This can take a few seconds.'))}
+const set={subs:load('subs',['maths','science','english','india']),n:load('n',10),play:load('play',innerWidth<800),text:load('rows','')};
+function setupScreen(solo){V.stage='setup';show('title',false);show('home',true);sky.title=false;sky.you=1;sky.p.clear();if(!set.subs.length)set.subs=['maths'];
+  const chips=el('div',{class:'chips',role:'group','aria-label':'Subjects'}),nums=el('div',{class:'chips',role:'group','aria-label':'Questions'}),who=el('div',{class:'chips',role:'group','aria-label':'Is the host playing?'}),own=el('div',{class:'again'}),e=el('p',{class:'err',role:'alert',hidden:true}),mineBox=el('div',{class:'pick'});
+  const ta=el('textarea',{value:set.text,placeholder:'question, A, B, C, D, correct, time_seconds','aria-label':'Your own questions',oninput(){set.text=this.value.slice(0,60000);count()}}),cnt=el('p',{class:'lab'}),rows=()=>readRows(set.text),count=()=>{const r=rows();cnt.textContent=set.text.trim()?`${plural(r.good.length,'question')} ready.${r.bad?` ${plural(r.bad,'row')} could not be read.`:''}`:'Copy the rows from your Google Sheet and paste them here. Columns: question, A, B, C, D, correct letter, time_seconds.'};
+  own.append(ta,cnt);count();const draw=()=>{chips.replaceChildren(...Object.entries(SUBJECT).map(([k,v])=>el('button',{class:'chip','aria-pressed':set.subs.includes(k),on(){set.subs=set.subs.includes(k)?set.subs.filter(q=>q!==k):[...set.subs,k];pop();draw()}},v)));own.hidden=!set.subs.includes('own');nums.replaceChildren(...[5,10,15,20].map(n=>el('button',{class:'chip','aria-pressed':set.n===n,on(){set.n=n;pop();draw()}},String(n))));
+    who.replaceChildren(...[[true,'I play too'],[false,'I only host']].map(([v,t])=>el('button',{class:'chip','aria-pressed':set.play===v,on(){set.play=v;pop();draw()}},t)));mineBox.hidden=!solo&&!set.play;requestAnimationFrame(frameSky)};
+  mineBox.append(...(solo?[]:[nameBox()]),...lookPick());draw();
+  const go=btn(solo?'Start':'Get my code',async()=>{const bad=t=>{e.textContent=t;e.hidden=false;e.scrollIntoView({block:'nearest'})},o=rows().good;if(!set.subs.length)return bad('Pick at least one subject.');if(set.subs.includes('own')&&!o.length)return bad('Add your questions first, or turn off My questions.');if(!solo&&set.play&&!me.name)return bad('Type your first name.');for(const k of['subs','n','play'])store(k,set[k]);store('rows',set.text);saveMe();
+    const opts={subs:[...set.subs],n:set.n,own:o};if(solo){openRoom({...opts,solo:true});addPlayer('host',{...me,name:me.name||'You'},hear);[['Chiku',.62],['Mithu',.72],['Golu',.5]].forEach(([n,s],i)=>addPlayer('bot'+i,{name:n,c:(me.c+2+i*2)%8,f:(me.f+1+i)%5},null,s));catchUp(R.ps.get('host'));return startGame()}
+    go.disabled=true;go.textContent='Getting a code…';try{const code=await hostOnline();if(V.stage!=='setup'){peer?.destroy();peer=null;return}openRoom({...opts,code});if(set.play)addPlayer('host',me,hear);else R.watch=hear;stayOn();const h=R.ps.get('host');h?catchUp(h):hear(roomNow())}catch(x){go.disabled=false;go.textContent='Get my code';bad('Could not reach the connection service. Check the internet. Some school networks block it.')}});
+  put(true,el('h2',{},solo?'Practise alone':'Host a game'),chips,own,el('p',{class:'lab'},'How many questions?'),nums,solo?null:who,mineBox,e,go)}
+
+const link=()=>location.href.split(/[?#]/)[0]+('')+'#join-'+R.code;
+async function lobbyScreen(b){const host=!!R;V.stage='lobby';sky.title=false;show('home',true);const list=el('ul',{class:'who'},...b.map(p=>el('li',{},host&&R.ps.size&&p.p!==R.ps.get('host')?.slot?el('button',{'aria-label':`Remove ${p.n}`,on(ev){const t=ev.currentTarget;if(t.classList.contains('ask')){const q=[...R.ps.values()].find(q=>q.slot===p.p);if(q)dropPlayer(q,true)}else{t.classList.add('ask');t.lastChild.textContent=`Remove ${p.n}?`;setTimeout(()=>{if(t.isConnected){t.classList.remove('ask');t.lastChild.textContent=p.n}},2500)}}},badge(p.c,p.f,16),p.n):el('span',{},badge(p.c,p.f,16),p.p===sky.you?`${p.n} (you)`:p.n))));
+  if(!host)return put(false,el('h2',{},'You are in!'),el('p',{},'Watch the sky. The host will start soon.'),list);
+  const keep=panel.scrollTop,copy=btn('Share link',async()=>{const u=link();try{if(navigator.share&&matchMedia('(pointer:coarse)').matches)await navigator.share({title:'Patang Party',text:`Join my game. The code is ${R.code}.`,url:u});else{await navigator.clipboard.writeText(u);copy.textContent='Link copied'}}catch{}},'plain'),go=btn('Start',()=>{if(R.ps.size)startGame()});go.disabled=!R.ps.size;const qr=el('div',{id:'qr',role:'img','aria-label':'Scan to join'});
+  put(true,el('div',{class:'lob'},el('div',{},el('p',{class:'lab'},'Game code'),el('p',{class:'roomcode',id:'rc'},R.code)),qr),el('p',{},'Open ',el('strong',{},location.host+location.pathname.replace(/\/(index\.html)?$/,'')),', tap Join a game and type the code.'),el('div',{class:'row'},copy,go),b.length?el('p',{class:'lab'},`${plural(b.length,'player')} here. Tap a name to remove it.`):el('p',{class:'lab'},'Waiting for players to join.'),list);panel.scrollTop=keep;
+  try{await script('lib/qrcode.js');if(!R)return;const q=qrcode(0,'M');q.addData(link());q.make();const n=q.getModuleCount();let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c+2} ${r+2}h1v1h-1z`;qr.innerHTML=`<svg viewBox="0 0 ${n+4} ${n+4}" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h${n+4}v${n+4}H0z"/><path fill="#000" d="${d}"/></svg>`}catch{qr.hidden=true}}
+
+const playing=()=>sky.you>=0,short=o=>o.every(s=>String(s).length<15);
+function askScreen(m){V={...V,stage:'ask',q:m,mine:m.mine??null,end:Date.now()+(+m.left||0),tick:9};show('title',false);show('home',true);const fx=m.s==='maths',lock=()=>{for(const[i,b]of[...opts.children].entries()){b.disabled=true;b.classList.toggle('mine',i===V.mine);b.classList.toggle('dim',V.mine!==null&&i!==V.mine)}};
+  const opts=el('div',{class:'opts'+(short(m.o)?' short':'')},...m.o.slice(0,4).map((o,i)=>el('button',{class:'opt',on(){if(V.mine!==null||!playing()||Date.now()>V.end)return;V.mine=i;tone(700,0,.08,'triangle',.2,1000);buzz(15);lock();R?answer(R.ps.get('host'),m.i,i):toHost({t:'ans',i:m.i,k:i});$('cnt').hidden=false}},el('b',{},el('span',{},'ABCD'[i])),el('span',{},...rich(String(o),fx)))));
+  put(true,el('div',{class:'meta'},el('span',{},SUBJECT[m.s]||''),el('span',{},`${m.i+1} of ${m.n}`)),el('div',{id:'clock'},el('i')),el('div',{class:'qq'},el('p',{class:'q'},...rich(String(m.q),fx)),figure(m.fig)),opts,el('p',{class:'lab',id:'cnt'},counted(m)));if(!playing())for(const b of opts.children)b.disabled=true;if(V.mine!==null)lock();if(playing()&&V.mine===null)$('cnt').hidden=true;if(R&&!playing())panel.append(btn('Show the answer',()=>{clearTimeout(R.timer);reveal()},'plain'))}
+const counted=m=>m.of>1?`${m.a} of ${m.of} have answered.`:'';
+function showScreen(m){V.stage='show';show('home',true);const fx=m.s==='maths',you=playing(),was=sky.p.get(sky.you),W0=new Map(m.b.map(p=>[p.p,p]));
+  if(you){if(m.ok){yes(m.st);buzz([20,40,20])}else{no();if(!V.miss.some(q=>q.i===m.i))V.miss.push({i:m.i,q:m.q,a:m.o[m.k],why:m.why,s:m.s})}say(m.ok?`Right! Up ${m.gain} metres.`:`The answer is ${m.o[m.k]}.`)}else pop();
+  setKites(m.b);for(const[k,o]of sky.p)o.mood=o.p===sky.you?(m.ok?'happy':'sad'):'open';if(was&&m.ok&&!calm)puff(was.sx||0,was.sy||0,16,['#ffd23f','#fff','#ff7fb4'],220,6,200);
+  const order=[...m.b].sort((a,b)=>b.h-a.h),mine=order.findIndex(p=>p.p===sky.you),head=you?el('p',{class:'res',style:`color:${m.ok?'var(--good)':'var(--pink)'}`},m.ok?`Right! +${m.gain} m`+(m.st>1?` and ${m.st} in a row`:''):m.mine===null?'Time is up':'Not this time'):null;
+  const ans=el('div',{class:'opts'},el('div',{class:'opt yes',style:'background:var(--good)'},el('b',{},el('span',{},'ABCD'[m.k])),el('span',{},...rich(String(m.o[m.k]),fx)))),li=(p,i)=>el('li',{class:p.p===sky.you?'me':''},el('span',{class:'r'},String(i+1)),badge(p.c,p.f,14),el('span',{class:'n'},p.n),el('span',{class:'m'},`${p.h.toLocaleString('en-IN')} m`));
+  const rows=sky.w<W?5:you?1:3,top=order.slice(0,rows).map(li);if(you&&mine===0&&rows===1&&order[1])top.push(li(order[1],1));if(mine>=rows)top.push(li(order[mine],mine));
+  put(true,head,el('p',{class:'q'},...rich(String(m.q),fx)),ans,m.why?el('p',{class:'why'},...rich(String(m.why),fx)):null,m.b.length>1?el('ol',{class:'board'},...top):null)}
+function hostBar(){if(!R||R.phase!=='show')return;const last=R.i+1>=R.set.length,nx=btn(last?'See the results':'Next question',()=>{clearTimeout(R.timer);R.phase==='show'&&ask()});nx.id='next';const row=el('div',{class:'row'},nx);if(!R.solo){const w=btn('Wait',()=>{clearTimeout(R.timer);w.remove()},'plain');w.style.flex='0 0 96px';row.prepend(w)}panel.append(row);frameSky()}
+const passed=h=>[...MARK,[11000,'where big planes fly'],[100000,'the edge of space']].filter(m=>h>=m[0]).pop();
+function endScreen(m){V.stage='end';setKites(m.b);const order=[...m.b].sort((a,b)=>b.h-a.h),mine=order.findIndex(p=>p.p===sky.you),you=playing();fan();if(!calm)for(let i=0;i<5;i++)setTimeout(()=>puff(rnd(sky.w),sky.y+rnd(sky.h*.6),18,['#ffd23f','#e6267a','#3fd0c9','#fff'],260,7,260),i*260);for(const o of sky.p.values())o.mood='happy';
+  const w=order[0],mark=passed(m.sum),li=(p,i)=>el('li',{class:p.p===sky.you?'me':''},el('span',{class:'r'},String(i+1)),badge(p.c,p.f,14),el('span',{class:'n'},p.n),el('span',{class:'m'},`${p.r} right, ${p.h.toLocaleString('en-IN')} m`)),show5=order.slice(0,you?3:10).map(li);if(you&&mine>2)show5.push(li(order[mine],mine));
+  const team=m.ppl>1?`Together you flew ${m.sum.toLocaleString('en-IN')} m`+(mark?(mark[0]>9000?`, up to ${mark[1]}!`:`, higher than ${mark[1]}!`):'!'):mark?`You flew higher than ${mark[1]}!`:'Every right answer lifts your kite.',tops=order.filter(p=>p.h===w.h).length;
+  const hard=R&&!R.solo&&!you?R.miss.filter(q=>q.wrong).sort((a,b)=>b.wrong-a.wrong).slice(0,4).map(q=>({q:q.q.q,a:q.q.o[q.q.k],why:q.q.why,s:q.q.s,x:`${plural(q.wrong,'player')} missed this.`})):V.miss,L=el('div',{class:'again'},...hard.map(q=>el('div',{},el('strong',{},...rich(String(q.q),q.s==='maths')),el('span',{},...rich(String(q.a)+'. '+(q.why||''),q.s==='maths')),q.x?el('p',{class:'lab'},q.x):null)));
+  put('end',el('h2',{},w.h===0?'Good try, everyone!':tops>1?'It is a tie at the top!':you&&mine===0?'Your kite flew highest!':`${w.n} flew highest!`),el('p',{},team),el('ol',{class:'board'},...show5),R?btn('Play again',()=>startGame()):el('p',{class:'lab'},'Stay here. The host can start another game.'),hard.length?el('h2',{style:'font-size:22px;margin-top:8px'},R&&!you?'Teach these again':'Look at these again'):null,hard.length?L:null);say(`${w.n} flew highest.`)}
+function over(t){V.stage='over';show('home',false);sky.title=false;put(false,el('h2',{},t),btn('Back to start',homeScreen))}
+function readyScreen(){V={...V,stage:'ready',miss:[]};show('title',false);for(const o of sky.p.values()){o.at=o.goal=0;o.mood='open'}put(false,el('h2',{},'Get ready!'),el('p',{},'Right answers lift your kite. Quick ones lift it a little more.'));[3,2,1].forEach((n,i)=>setTimeout(()=>{if(V.stage==='ready'){shout(String(n));tone(440,0,.12,'triangle',.2)}},i*1000+150))}
+/* every device, the host's own included, hears the same messages */
+function hear(m){if(m.t==='hi'){sky.you=int(m.you,0,999);sky.p.clear();return}if(Array.isArray(m.b))m.b=m.b.slice(0,LIMIT).map(p=>({p:int(p.p,0,9999),n:cleanName(p.n)||'Player',c:int(p.c,0,7),f:int(p.f,0,4),h:int(p.h,0,1e6),s:int(p.s,0,999),r:int(p.r,0,999),on:p.on!==false}));
+  if(m.t==='room'){if(R?.watch)sky.you=-1;const n=sky.p.size;setKites(m.b);if(m.phase==='lobby'){if(m.b.length>n&&!R)pop();lobbyScreen(m.b)}}
+  if(m.t==='ready')readyScreen();if(m.t==='count'&&V.stage==='ask'&&$('cnt')){$('cnt').textContent=counted({a:int(m.a,0,99),of:int(m.of,0,99)})}
+  if(m.t==='ask'&&Array.isArray(m.o)){big=null;for(const o of sky.p.values())o.mood='open';askScreen(m)}if(m.t==='show'&&Array.isArray(m.o))showScreen(m);if(m.t==='end')endScreen(m)}
+function leave(){if(V.stage==='home')return;closeRoom();hangUp();awake?.release?.().catch(()=>{});awake=null;history.replaceState(null,'',location.pathname+location.search);V.miss=[];homeScreen()}
+let sure=0;$('home').addEventListener('click',()=>{const live=(R&&!R.solo&&R.ps.size>1)||(LK?.live&&V.stage!=='end');if(live&&Date.now()-sure>3000){sure=Date.now();netNote(R?'Tap again to end the game for all':'Tap again to leave');setTimeout(()=>{if(!LK||LK.live)netNote('')},2800);return}netNote('');leave()});
+$('mute').addEventListener('click',mute);addEventListener('keydown',e=>{if(e.target.matches('input,textarea')||e.ctrlKey||e.metaKey||e.altKey)return;const i='abcd'.indexOf(e.key.toLowerCase()),j='1234'.indexOf(e.key),k=i>=0?i:j;if(e.key.length===1&&k>=0&&V.stage==='ask')panel.querySelectorAll('.opt')[k]?.click()});
+function fromLink(){const h=location.hash.match(/^#join-(\d{5})$/);if(h&&NET&&!R&&!LK){joinScreen(h[1]);return true}}
+addEventListener('hashchange',fromLink);addEventListener('resize',()=>{fit();frameSky()});scene=frameSky;fit();muteUI();if(!fromLink())homeScreen();document.fonts?.ready.then(frameSky);
+run((t,dt)=>{drawSky(t,dt);if(V.stage==='ask'){const left=clamp((V.end-Date.now())/(V.q.ms||1),0,1),i=$('clock')?.firstElementChild;if(i){i.style.transform=`scaleX(${left})`;const s=ceil((V.end-Date.now())/1000);if(s<=5&&s>0&&s<V.tick&&V.mine===null&&playing()){V.tick=s;tone(880,0,.06,'square',.06)}if(left===0&&V.mine===null&&playing())for(const b of panel.querySelectorAll('.opt'))b.disabled=true}}});
+
+}
+
+</script>
+<script>
+/* Install button and offline play. The button shows on the start screen only. */
+{
+  const b = document.getElementById('inst'), tip = document.getElementById('tip'), back = document.getElementById('home');
+  const app = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let ask = null;
+  const draw = () => { b.hidden = app || !back.hidden || !(ask || ios); if (b.hidden) tip.hidden = true; };
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; draw(); });
+  addEventListener('appinstalled', () => { ask = null; draw(); });
+  b.addEventListener('click', async () => {
+    if (!ask) { tip.hidden = !tip.hidden; return; }
+    const p = ask; ask = null; p.prompt(); await p.userChoice; draw();
+  });
+  new MutationObserver(draw).observe(back, { attributes: true, attributeFilter: ['hidden'] });
+  draw();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
