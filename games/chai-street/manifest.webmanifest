@@ -1,0 +1,35 @@
+{
+  "id": "/games/chai-street/",
+  "name": "Chai Street",
+  "short_name": "Chai Street",
+  "description": "A 3D bazaar board game for one to four players. Roll the dice, build stalls that help each other and pay the landlord cat every night. Play alone, on one screen, or online with a table code.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#cf5540",
+  "theme_color": "#cf5540",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
