@@ -39,7 +39,7 @@ const Net = (() => {
   N.solo = () => new WireRoom('solo', newId(), () => {});
   // how: 'new' opens the code, 'join' needs somebody there, 'back' joins or, if nobody is there, opens it again
   N.join = async (code, how = 'join') => {
-    await load(); const hub = '99-nights-psoni-' + code.toLowerCase(), id = newId(); let peer = null, out = null, conns = new Map(), dead = false, heard = 0, fixing = false, boss = '';
+    await load(); const hub = '99-nights-2-psoni-' + code.toLowerCase(), id = newId(); let peer = null, out = null, conns = new Map(), dead = false, heard = 0, fixing = false, boss = '';
     const send = (c, m) => { try { if (c.open && !(m.k === 'p' && c.dataChannel?.bufferedAmount > 60000 && (room.dirty = true))) c.send(m); } catch { /* closing */ } };
     // Steering goes at full speed only to the device that runs the game. The rest get it now and then, which keeps a full room light.
     const sent = new Map(), relay = (c, m) => {
@@ -73,7 +73,7 @@ const Net = (() => {
     const back = async () => { for (let i = 0; ; i++) { try { return await link(); } catch (e) { if (e.message !== 'none') throw e; } try { return await open(); } catch (e) { if (e.message !== 'taken' || i > 3) throw e; await wait(600 + Math.random() * 600); } } };
     async function lost(p) {
       if (dead || fixing || peer !== p) return; fixing = true; const was = out ? boss : ''; peer = out = null; conns = new Map(); p.destroy(); status('connecting');
-      for (let i = 0; i < 60 && !dead; i++) { await wait(i ? 2500 : 200 + Math.random() * 1200); if (dead) break; if (i === 1 && was) { room.map.delete(was); room.fire(); } try { await back(); break; } catch { /* try again */ } }
+      for (let i = 0; i < 60 && !dead; i++) { await wait(i ? 2500 : 200 + Math.random() * 1200); if (dead) break; if (i === 1 && was) { room.map.delete(was); room.fire(); } try { await back(); if (was && !out) { room.map.delete(was); room.fire(); } break; } catch { /* try again */ } }
       fixing = false; if (!dead) status('online');
     }
     const watch = setInterval(() => { if (out && performance.now() - heard > 12000) lost(peer); }, 1500);
