@@ -1,0 +1,35 @@
+{
+  "id": "/games/tiny-pool/",
+  "name": "Tiny Pool",
+  "short_name": "Tiny Pool",
+  "description": "A calm pool game on a miniature table by a sunny window, with glass marbles and a helper that suggests the best shot. Play a bot, or a friend online with a room code.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#b9b5a8",
+  "theme_color": "#b9b5a8",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
