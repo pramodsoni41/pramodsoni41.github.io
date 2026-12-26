@@ -1,0 +1,35 @@
+{
+  "id": "/games/jasoos-golu/",
+  "name": "Jasoos Golu",
+  "short_name": "Jasoos Golu",
+  "description": "A 3D word mystery for children. Walk the room, unscramble each clue and win gold letters that spell the culprit. Three short cases.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3a92c",
+  "theme_color": "#f3a92c",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

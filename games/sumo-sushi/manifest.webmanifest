@@ -1,0 +1,35 @@
+{
+  "id": "/games/sumo-sushi/",
+  "name": "Sumo Sushi",
+  "short_name": "Sumo Sushi",
+  "description": "Sushi in sumo belts shove each other off a wooden ring. Drag one back like a slingshot and let go. Play the computer, or a friend on the same screen.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0c1430",
+  "theme_color": "#0c1430",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

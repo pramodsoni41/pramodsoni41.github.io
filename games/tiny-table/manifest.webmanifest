@@ -1,0 +1,35 @@
+{
+  "id": "/games/tiny-table/",
+  "name": "Tiny Table Games",
+  "short_name": "Tiny Table Games",
+  "description": "Fifteen calm games on a sunny desk, from crokinole and marble golf to a sand garden. Play alone, the computer, a friend beside you, or online with a room code.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#b9b5a8",
+  "theme_color": "#b9b5a8",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

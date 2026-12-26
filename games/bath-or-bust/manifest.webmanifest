@@ -1,0 +1,35 @@
+{
+  "id": "/games/bath-or-bust/",
+  "name": "Bath or Bust",
+  "short_name": "Bath or Bust",
+  "description": "Four rubber ducks in silly hats race into a bathtub. Roll two dice, pick one, and dodge soap, bananas and the plughole. One to four people on one screen.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#2a1a10",
+  "theme_color": "#2a1a10",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

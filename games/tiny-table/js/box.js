@@ -1,0 +1,75 @@
+'use strict';
+// Shut the box: roll two dice, then flip down numbers that add up to the roll. Lowest total left standing wins.
+{
+  const N = 9, HALF = 8.5, bits = m => { let n = 0; for (let k = 1; k <= N; k++) if (m >> k & 1) n += k; return n; }, FULL = 1022;
+  // Every way to make n from the numbers still up.
+  const ways = (m, n) => { const out = []; for (let s = m; s; s = (s - 1) & m) if (bits(s) === n) out.push(s); return out; }, one = m => !(m >> 7 & 7) , list = m => Array.from({ length: N }, (_, i) => i + 1).filter(k => m >> k & 1);
+  // The expected total left if every choice from here is the best one.
+  const memo = new Map(), hope = m => { if (!m) return 0; if (memo.has(m)) return memo.get(m); let e = 0; const best = n => { const w = ways(m, n); return w.length ? Math.min(...w.map(s => hope(m & ~s))) : bits(m); }; if (one(m)) for (let a = 1; a < 7; a++) e += best(a) / 6; else for (let a = 1; a < 7; a++) for (let b = 1; b < 7; b++) e += best(a + b) / 36; memo.set(m, e); return e; };
+  const D = Turns({
+    id: 'box', title: 'Shut the box', line: 'Roll, and flip the numbers down', min: 1, max: 2, alone: true, ways, bits, hope, pace: .9,
+    opts: [{ k: 'lvl', bot: 1, label: 'Computer', v: [[0, 'Gentle'], [1, 'Steady'], [2, 'Sharp']], d: 1 }, { k: 'rd', label: 'Rounds', v: [[1, '1'], [3, '3'], [5, '5']], d: 3 }],
+    how: ['Roll the dice, then flip down any numbers that add up to the roll. A 7 can be 7, or 6 and 1, or 4, 2 and 1.', 'Keep rolling until nothing fits. The numbers still standing are added to your score.', 'Shut every number and you score nothing at all. The lowest score wins.', 'Once 7, 8 and 9 are down, you roll one die.'],
+    deal(S, g) { g.rd = 1; g.up = FULL; g.d = null; g.seed = 0; g.shut = S.seats.map(() => 0); g.t = 0; },
+    move(S, g, s, a) {
+      if (a.t === 'roll' && !g.d) { g.d = one(g.up) ? [1 + Math.floor(Math.random() * 6)] : [0, 0].map(() => 1 + Math.floor(Math.random() * 6)); g.seed = U.seed(); g.msg = ''; g.rolled = 1; D.wait(g, 1.9); return true; }
+      if (a.t !== 'flip' || !g.d || !(a.m > 0) || (a.m & g.up) !== a.m || bits(a.m) !== g.d.reduce((x, y) => x + y, 0)) return false; g.up &= ~a.m; g.d = null; g.rolled = 0; if (!g.up) { g.shut[s]++; g.msg = `${who(S, s, 'shuts')} the box!`; g.done = 1; D.wait(g, 2.2); } else D.wait(g, .5); return true;
+    },
+    next(S, g) {
+      const s = g.t; if (g.fin) { winner(S, g, true); return; } if (g.done) { g.sc[s] += bits(g.up); g.done = 0; g.up = FULL; g.d = null; g.t = (s + 1) % S.seats.length; if (g.t === 0 && ++g.rd > S.opt.rd) { g.fin = 1; D.wait(g, .8); } return; }
+      if (g.d && !ways(g.up, g.d.reduce((x, y) => x + y, 0)).length) { g.msg = `Nothing fits. ${bits(g.up)} left standing.`; g.done = 1; D.wait(g, 2.4); }
+    },
+    think(g, s, lvl) { if (!g.d) return { step: () => true, move: { t: 'roll' } }; const w = ways(g.up, g.d.reduce((x, y) => x + y, 0)), v = lvl === 2 ? m => -hope(g.up & ~m) : lvl === 1 ? m => -list(m).length : () => Math.random(), top = w.sort((a, b) => v(b) - v(a))[0]; return { step: () => true, move: { t: 'flip', m: top } }; },
+    hint: (S, g) => (g.d ? `${g.d.length > 1 ? `${g.d[0]} and ${g.d[1]} make ${g.d[0] + g.d[1]}` : `A ${g.d[0]}`}. Tap numbers that add up to it.` : one(g.up) ? 'Roll one die.' : 'Roll the dice.'), pips: (S, g, i) => ({ n: 0, on: 0, note: g.t === i && !g.fin ? `${bits(g.up)} standing` : g.shut[i] ? `Shut ${U.plural(g.shut[i], 'time')}` : '' }),
+    unit: 'Score', low: true, result: (S, g) => ({ extra: ['Boxes shut', i => g.shut[i]] }), best: (S, g) => g.sc[0], bestText: v => (v ? `Best ${v}` : 'Shut every box'), bestKey: S => S.opt.rd,
+  });
+  D.ending1 = (S, g) => [g.sc[0] ? `${U.plural(g.sc[0], 'point')} left standing` : 'Every box shut'];
+  D.mid = (S, g) => `Round ${Math.min(g.rd, S.opt.rd)} of ${S.opt.rd}`; D.buttons = [['roll', 'Roll', 1]]; D.off = (k, c) => !(c.my && !c.g.d); D.press = { roll: c => c.act({ t: 'roll' }) };
+
+  // ---- dice that really tumble -----------------------------------------------------------
+  // The throw is only for show: the number is already known, so the faces are painted to land on it.
+  const W = 104, Z0 = -52, Z1 = 74, h = HALF, CORN = []; for (const x of [-h, h]) for (const y of [-h, h]) for (const z of [-h, h]) CORN.push([x, y, z]);
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], qmul = (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]], turn = (q, v) => { const u = [q[0], q[1], q[2]], t = cross(u, v).map(x => x * 2), c = cross(u, t); return [v[0] + q[3] * t[0] + c[0], v[1] + q[3] * t[1] + c[1], v[2] + q[3] * t[2] + c[2]]; };
+  function tumble(seed, n) {
+    const rn = U.rng(seed), dt = 1 / 240, I = 2 / 3 * h * h, film = [], ev = [], d = Array.from({ length: n }, (_, i) => { const a = rn() * 6.28, b = rn() * 6.28, s = Math.sqrt(rn()), c = Math.sqrt(1 - s * s); return { p: [62 + i * 14 + rn() * 8, 34 + i * 20, 56 - i * 20 + rn() * 14], v: [-210 - rn() * 90, -30, -120 - rn() * 70], q: [c * Math.sin(a), c * Math.cos(a), s * Math.sin(b), s * Math.cos(b)], w: [rn() * 24 - 12, rn() * 24 - 12, 8 + rn() * 16], s: 0 }; });
+    const hit = (o, r, n, pen, e) => { const vr = o.v.map((x, i) => x + cross(o.w, r)[i]), vn = vr[0] * n[0] + vr[1] * n[1] + vr[2] * n[2]; for (let i = 0; i < 3; i++) o.p[i] += n[i] * pen * .3; if (vn >= 0) return 0; const rn2 = cross(r, n), j = -(1 + (vn < -40 ? e : 0)) * vn / (1 + (rn2[0] ** 2 + rn2[1] ** 2 + rn2[2] ** 2) / I), t = vr.map((x, i) => x - n[i] * vn), tl = Math.hypot(...t) || 1, td = t.map(x => x / tl), rt = cross(r, td), jt = Math.min(.42 * j, tl / (1 + (rt[0] ** 2 + rt[1] ** 2 + rt[2] ** 2) / I)), J = n.map((x, i) => x * j - td[i] * jt), dw = cross(r, J); for (let i = 0; i < 3; i++) { o.v[i] += J[i]; o.w[i] += dw[i] / I; } return -vn; };
+    for (let f = 0; f < 720; f++) {
+      let calm = true; for (const o of d) {
+        o.v[1] -= 900 * dt; for (let i = 0; i < 3; i++) { o.p[i] += o.v[i] * dt; o.w[i] *= 1 - .5 * dt; } const dq = qmul([o.w[0], o.w[1], o.w[2], 0], o.q); o.q = o.q.map((x, i) => x + dq[i] * dt * .5); const l = Math.hypot(...o.q); o.q = o.q.map(x => x / l); let knock = 0;
+        for (const c of CORN) { const r = turn(o.q, c), x = o.p[0] + r[0], y = o.p[1] + r[1], z = o.p[2] + r[2]; if (y < 0) knock = Math.max(knock, hit(o, r, [0, 1, 0], -y, .32)); if (x < -W) knock = Math.max(knock, hit(o, r, [1, 0, 0], -W - x, .4)); if (x > W) knock = Math.max(knock, hit(o, r, [-1, 0, 0], x - W, .4)); if (z < Z0) knock = Math.max(knock, hit(o, r, [0, 0, 1], Z0 - z, .4)); if (z > Z1) knock = Math.max(knock, hit(o, r, [0, 0, -1], z - Z1, .4)); }
+        if (knock > 45 && (!o.k || f - o.k > 9)) { o.k = f; ev.push([f * dt, knock, o.p[0]]); } const e = Math.hypot(...o.v) + Math.hypot(...o.w) * h; o.s = e < 16 ? o.s + 1 : 0; if (o.s < 24) calm = false; if (o.s > 6) { o.v = o.v.map(x => x * .9); o.w = o.w.map(x => x * .9); }
+      }
+      if (n > 1) { const [a, b] = d, r = b.p.map((x, i) => x - a.p[i]), l = Math.hypot(...r), g = h * 2.5; if (l < g) { const u = r.map(x => x / l), vn = u.reduce((s, x, i) => s + x * (a.v[i] - b.v[i]), 0); for (let i = 0; i < 3; i++) { a.p[i] -= u[i] * (g - l) * .25; b.p[i] += u[i] * (g - l) * .25; if (vn > 0) { a.v[i] -= u[i] * vn * .7; b.v[i] += u[i] * vn * .7; } } } }
+      if (f % 2 === 0) film.push(d.map(o => [...o.p, ...o.q])); if (calm && f > 60) break;
+    }
+    // Which face ended up on top, and a last nudge so each die lies perfectly flat.
+    const end = film.at(-1).map(p => { const q = p.slice(3), ax = [[1, 0, 0], [0, 1, 0], [0, 0, 1]], up = ax.map(a => turn(q, a)[1]); let b = 0; up.forEach((v, i) => { if (Math.abs(v) > Math.abs(up[b])) b = i; }); const sg = Math.sign(up[b]), v = turn(q, ax[b].map(x => x * sg)), c = cross(v, [0, 1, 0]), k = 1 + v[1], fq = [c[0], c[1], c[2], k], l = Math.hypot(...fq), flat = qmul(fq.map(x => x / l), q); return { axis: b * 2 + (sg > 0 ? 0 : 1), p: [p[0], h, p[2]], q: flat }; });
+    return { film, ev, end, len: film.length / 120 };
+  }
+  D.tumble = tumble;
+
+  // ---- the box ------------------------------------------------------------------------------
+  const TW = 21.6, tabX = k => (k - 5) * 23.2, TZ = -80, FACE = [2, 5, 1, 6, 3, 4]; // values on +x -x +y -y +z -z
+  D.desk = { ground: 9, over: 190, props: { mug: [290, -110], books: [326, 120], plant: [-280, -176], note: [-322, 122], vase: [340, -250], coins: [214, 184], pencil: null }, foc: [130, 60, 110], box: [[-134, 0, -124], [134, 0, -124], [-134, 0, 98], [134, 0, 98], [-120, 46, -100], [120, 46, -100]], pitch: .72 };
+  D.scene = root => {
+    const { T, put, wood } = Desk, wal = wood('walnut', { coat: .8 }), felt = Desk.felt('#3f6a58'), br = Desk.brass(), sh = 24; put(root, G3.rbox(256, 5, 212, 1.4), wal, 0, -5.6, -9); put(root, new T.PlaneGeometry(232, 190).rotateX(-Math.PI / 2), felt, 0, 0, -6, 2);
+    for (const x of [-1, 1]) put(root, G3.rbox(10, 32, 212, 2.4, 4), wal, x * 123, 8, -9); put(root, G3.rbox(256, 20, 10, 2.4, 4), wal, 0, 2, 92); put(root, G3.rbox(256, 46, 10, 2.4, 4), wal, 0, 15, -110); put(root, new T.CylinderGeometry(1.7, 1.7, 236, 16).rotateZ(Math.PI / 2), br, 0, 13, TZ); void sh; Desk.w.ao(0, -9, 250, 206, 12, .7, root).position.y = -8.7;
+    const tabs = Array.from({ length: N }, (_, i) => { const k = i + 1, g = new T.Group(), face = Desk.top(TW, 34, 8, (c, pat) => { c.fillStyle = pat(['maple', 'plane', 'cherry'][i % 3], .3, 90); c.fillRect(-20, -20, 40, 40); c.fillStyle = i % 3 === 2 ? '#f6e3bf' : '#3a1d0e'; c.font = '600 21px Outfit, Figtree, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(k, 0, -1); if (k === 6 || k === 9) c.fillRect(-5, 9.5, 10, 1.6); }); const m = wood(['maple', 'plane', 'cherry'][i % 3], { coat: .8 }); put(g, G3.rbox(TW, 34, 5, 1.6, 3), m, 0, 19, 0); put(g, new T.PlaneGeometry(TW - 3, 31), Desk.phy({ map: face, roughness: .36, clearcoat: .8 }), 0, 19, 2.56, 2); g.position.set(tabX(k), 13, TZ); g.children.forEach(q => { q.position.y -= 13; }); root.add(g); return g; });
+    const ivory = Desk.phy({ color: '#f6f1e4', roughness: .25, clearcoat: .9, clearcoatRoughness: .08 }), ink = Desk.std({ color: '#2a2320', roughness: .5 }), P = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, 1], [-1, 1], [1, -1]], 5: [[-1, -1], [1, 1], [-1, 1], [1, -1], [0, 0]], 6: [[-1, -1], [-1, 0], [-1, 1], [1, -1], [1, 0], [1, 1]] };
+    const dice = [0, 1].map(() => { const o = new T.Group(), g = new T.Group(); o.add(g); put(g, G3.rbox(h * 2, h * 2, h * 2, 2.4, 4), ivory); const dot = new T.CircleGeometry(1.55, 24); FACE.forEach((v, f) => { for (const [a, b] of P[v]) { const m = put(g, dot, ink, 0, 0, 0, 0), s = f % 2 ? -1 : 1, e = h + .06; if (f < 2) { m.position.set(e * s, a * 4.3, b * 4.3); m.rotation.y = s * Math.PI / 2; } else if (f < 4) { m.position.set(a * 4.3, e * s, b * 4.3); m.rotation.x = -s * Math.PI / 2; } else { m.position.set(a * 4.3, b * 4.3, e * s); if (s < 0) m.rotation.y = Math.PI; } } }); o.visible = false; root.add(o); return { o, g }; });
+    return { tabs, dice, a: Array(N).fill(0), pick: 0, seed: -1, roll: null, t: 0, cur: 1 };
+  };
+  D.reset = kit => { kit.pick = 0; kit.seed = -1; kit.roll = null; };
+  // Turn the paint so that `value` sits on the side that landed upwards.
+  const TOP = { 0: [0, 0, -Math.PI / 2], 1: [0, 0, Math.PI / 2], 2: [0, 0, 0], 3: [Math.PI, 0, 0], 4: [Math.PI / 2, 0, 0], 5: [-Math.PI / 2, 0, 0] };
+  D.paint = c => {
+    const { g, kit, now, dt, demo } = c; Desk.clear(); if (g.seed && g.seed !== kit.seed) { const late = kit.seed === -1 && g.sub === 'aim'; kit.seed = g.seed; kit.roll = tumble(g.seed, g.d?.length || 2); kit.t = late ? 99 : 0; kit.e = 0; kit.vals = g.d; kit.pick = 0; kit.roll.end.forEach((e, i) => { const T = Desk.T, up = new T.Quaternion().setFromEuler(new T.Euler(...TOP[e.axis])), f = FACE.indexOf(g.d?.[i] || 1), un = new T.Quaternion().setFromEuler(new T.Euler(...TOP[f])).invert(); kit.dice[i].g.quaternion.copy(up.multiply(un)); }); }
+    const r = kit.roll; if (r) { kit.t += dt; const n = r.film.length, f = Math.min(n - 1, Math.floor(kit.t * 120)), k = U.clamp((kit.t - r.len) / .16, 0, 1); kit.dice.forEach(({ o }, i) => { const p = r.film[f][i]; o.visible = !!p; if (!p) return; const e = r.end[i]; o.position.set(p[0] + (e.p[0] - p[0]) * k, p[1] + (e.p[1] - p[1]) * k, p[2] + (e.p[2] - p[2]) * k); o.quaternion.set(p[3], p[4], p[5], p[6]); if (k) o.quaternion.slerp(kit.sq ||= new Desk.T.Quaternion(), 0) && o.quaternion.slerp(new Desk.T.Quaternion(...e.q), k); }); while (kit.e < r.ev.length && r.ev[kit.e][0] < kit.t) { const [, v, x] = r.ev[kit.e++]; if (!demo) Tune.clack(v * .8, x / 160); } }
+    if (!g.d || !c.my) kit.pick = 0; if (kit.pick & ~g.up) kit.pick = 0; kit.tabs.forEach((m, i) => { const k = i + 1, up = g.up >> k & 1, to = up ? (kit.pick >> k & 1 ? -.42 : 0) : Math.PI / 2 - .04, was = kit.a[i], v = kit.a[i] += (to - was) * (1 - Math.exp(-dt * (up ? 12 : 11))); m.rotation.x = v; if (!up && was < 1.35 && v >= 1.35 && !demo) Tune.clack(330, (k - 5) / 6); });
+    if (demo || c.S.ph !== 'play' || !c.my || !g.d) return; const G = c.guide, sum = g.d.reduce((a, b) => a + b, 0), can = ways(g.up, sum).filter(s => (s & kit.pick) === kit.pick).reduce((a, b) => a | b, 0), B = Desk.w.beads; let n = 0; for (let k = 1; k <= N; k++) if (can >> k & 1) B.setMatrixAt(n++, G3.place(tabX(k), 1.2, TZ + 18, 0, 0, 0, (kit.pick >> k & 1 ? 4.4 : 2.6) + Math.sin(now / 300) * .4)); B.material.color.setRGB(2.5, 1.8, .7); B.count = n; B.instanceMatrix.needsUpdate = true; if (c.kb) G.ring(G.halo, tabX(kit.cur), 1.4, TZ + 18, 11, '#ffffff', 1, .07);
+  };
+  function choose(c, k) { const { g, kit } = c; if (!(g.up >> k & 1)) return; const sum = g.d.reduce((a, b) => a + b, 0), t = kit.pick ^ (1 << k), ok = ways(g.up, sum).some(s => (s & t) === t); if (!ok) { if (ways(g.up, sum).some(s => s >> k & 1)) { kit.pick = 1 << k; Tune.tick(); } else c.say(`${k} does not fit into ${sum}.`); } else { kit.pick = t; Tune.tick(); } if (bits(kit.pick) === sum) { const m = kit.pick; kit.pick = 0; c.act({ t: 'flip', m }); } }
+  D.tap = (c, x, z, sx, sy) => { if (!c.g.d) { c.act({ t: 'roll' }); return; } let b = 0, d = 1e9; for (let k = 1; k <= N; k++) { const a = c.scr([tabX(k), 16, TZ]), f = c.scr([tabX(k), 0, TZ + 20]), e = Math.min(Math.hypot(a[0] - sx, (a[1] - sy) * .5), Math.hypot(f[0] - sx, (f[1] - sy) * .6)); if (e < d) { d = e; b = k; } } if (b && d < 44) choose(c, b); };
+  D.key = (c, k) => { const { g, kit } = c; if (!g.d) { if (k === 'Enter' || k === 'Space') { c.act({ t: 'roll' }); return true; } return; } if (/^(Digit|Numpad)[1-9]$/.test(k)) { choose(c, +k.at(-1)); return true; } const v = { ArrowLeft: -1, ArrowRight: 1 }[k]; if (v) { kit.cur = U.clamp(kit.cur + v, 1, 9); return true; } if (k === 'Enter' || k === 'Space') { choose(c, kit.cur); return true; } };
+  D.keysHelp = 'Enter to roll, number keys to choose, V for top view';
+}

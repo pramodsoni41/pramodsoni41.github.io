@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home by Eight</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="A day in an Indian city with an auto-rickshaw driver. Take passengers, meet people, explore, and be home by eight for your daughter’s birthday.">
+<link rel="canonical" href="https://pramodsoni.in/games/home-by-eight/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="theme-color" content="#2b2418">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Home by Eight">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Home by Eight">
+<meta property="og:description" content="A day in an Indian city with an auto-rickshaw driver. Take passengers, meet people, explore, and be home by eight for your daughter’s birthday.">
+<meta property="og:url" content="https://pramodsoni.in/games/home-by-eight/">
+<meta property="og:image" content="https://pramodsoni.in/games/home-by-eight/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:'Mukta';font-weight:400;font-display:swap;src:url(fonts/mukta-latin-400.woff2) format('woff2');unicode-range:U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215}
+@font-face{font-family:'Mukta';font-weight:400;font-display:swap;src:url(fonts/mukta-devanagari-400.woff2) format('woff2');unicode-range:U+0, U+D, U+20, U+A0, U+900-977, U+979-97F, U+1CD0-1CF4, U+200C-200D, U+2044, U+20A8, U+20B9, U+25CC, U+A8FB}
+@font-face{font-family:'Mukta';font-weight:600;font-display:swap;src:url(fonts/mukta-latin-600.woff2) format('woff2');unicode-range:U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215}
+@font-face{font-family:'Mukta';font-weight:600;font-display:swap;src:url(fonts/mukta-devanagari-600.woff2) format('woff2');unicode-range:U+0, U+D, U+20, U+A0, U+900-977, U+979-97F, U+1CD0-1CF4, U+200C-200D, U+2044, U+20A8, U+20B9, U+25CC, U+A8FB}
+@font-face{font-family:'Rozha One';font-weight:400;font-display:swap;src:url(fonts/rozha-one-latin-400.woff2) format('woff2');unicode-range:U+0, U+D, U+20-7E, U+A0-A9, U+AB-AC, U+AE-B9, U+BB-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212}
+@font-face{font-family:'Rozha One';font-weight:400;font-display:swap;src:url(fonts/rozha-one-devanagari-400.woff2) format('woff2');unicode-range:U+0, U+D, U+20, U+A0, U+901-903, U+905-939, U+93C-94D, U+950-954, U+958-961, U+964-970, U+972, U+97D, U+200B-200D, U+2044, U+20B9, U+25CC}
+#inst{position:fixed;right:16px;top:16px;width:46px;height:46px;padding:0;display:grid;place-items:center;z-index:9}#inst[hidden]{display:none!important}#inst svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#instTip{position:fixed;left:14px;right:14px;top:74px;max-width:340px;margin:auto;padding:12px 18px;text-align:center;font-weight:700;z-index:12;border-radius:14px;background:#fff6e6;color:#2b2418}
+</style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-label="Game view"></canvas>
+<div id="knob" hidden><i></i></div>
+
+<button id="inst" hidden aria-label="Install this game" title="Install this game"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10.5l5 5 5-5M4 20h16"/></svg></button>
+<main id="menu">
+  <div id="intro">
+    <h1>Home by Eight</h1>
+    <p id="mr" lang="mr">आठपर्यंत घरी</p>
+    <p id="about">Prakash Shinde is forty-four and drives an auto-rickshaw. Today his daughter Asha turns eighteen, her college fee is due tomorrow, and he has promised to be home by eight. The city is open. How the day goes is up to him.</p>
+    <div class="row"><button id="play" class="go" disabled>Waking the city</button><button id="fresh" hidden>Start from morning</button></div>
+  </div>
+  <nav id="day" aria-label="Start from an hour of the day"></nav>
+</main>
+
+<section id="hud" hidden aria-label="Game status">
+  <div id="goal"><strong id="status"></strong><p id="cash"><b id="money"></b> <span id="need"></span></p><div id="till"><i></i></div><div id="pops"></div></div>
+  <div id="clock"><strong id="time"></strong><span id="due"></span><div id="left"><i></i></div></div>
+  <div id="tools">
+    <button id="snd" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 9q2 3 0 6M18.500 6.500q4 5.500 0 11"/></svg></button>
+    <button id="stop" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg></button>
+  </div>
+  <button id="maps" aria-label="Open the map"><canvas id="mini"></canvas></button>
+  <div id="tags"></div>
+  <div id="arrow"><i></i><span></span></div>
+  <p id="warn"></p>
+  <p id="say" role="status"><b></b><span></span></p>
+  <div id="bar"><label></label><div><i></i></div></div>
+  <div id="pots" aria-label="Pots left"></div>
+  <div id="fuel"><label>Petrol</label><div><i></i></div></div>
+  <p id="found" role="status"><b></b><span></span></p>
+  <button id="use" hidden><kbd>E</kbd><span></span></button>
+  <button id="power"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45"/><circle id="ring" cx="50" cy="50" r="45" pathLength="100"/></svg><span id="verb"></span><small>hold Space</small></button>
+</section>
+
+<section id="hour" aria-hidden="true"><strong></strong><span></span></section>
+
+<section id="map" hidden role="dialog" aria-modal="true" aria-label="Map of the city">
+  <canvas id="chart"></canvas>
+  <div id="side"><h2>Today</h2><ul id="list"></ul>
+    <p class="key"><i class="story"></i>The day’s business</p><p class="key"><i class="side"></i>Other people’s stories</p><p class="key"><i class="fare"></i>Passengers</p><p class="key"><i class="shop"></i>Petrol</p>
+    <p id="tip">Choose any spot on the map to be shown the way there.</p>
+    <div class="row"><button id="shut" class="go">Back to the road</button><button id="unmark" hidden>Clear my mark</button></div></div>
+</section>
+
+<section id="card" hidden role="dialog" aria-modal="true" aria-labelledby="ctitle">
+  <div><h2 id="ctitle"></h2><div id="cbody"></div><div class="row" id="cbtn"></div></div>
+</section>
+
+<script src="lib/three.min.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/props.js"></script>
+<script src="js/city.js"></script>
+<script src="js/people.js"></script>
+<script src="js/street.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/story.js"></script>
+<script src="js/map.js"></script>
+<script src="js/main.js"></script>
+<div id="instTip" role="status" hidden>To install, tap the Share button in your browser, then Add to Home Screen.</div>
+<script>
+/* offline copy and the install button, which shows on the title screen only */
+{
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  const inst = document.getElementById('inst'), tip = document.getElementById('instTip'), title = document.getElementById('menu');
+  const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let ask = null;
+  const show = () => { inst.hidden = title.hidden || installed || !(ask || apple); if (inst.hidden) tip.hidden = true; };
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; show(); });
+  addEventListener('appinstalled', () => { ask = null; show(); });
+  inst.addEventListener('click', async () => {
+    if (!ask) { tip.hidden = !tip.hidden; return; }
+    ask.prompt(); await ask.userChoice; ask = null; show();
+  });
+  new MutationObserver(show).observe(title, { attributes: true, attributeFilter: ['hidden'] });
+  show();
+}
+</script>
+</body>
+</html>

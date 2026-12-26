@@ -1,0 +1,102 @@
+/* Black and yellow from the auto, slate from the monsoon. The game sets its own light, so there is no light/dark theme. */
+:root{color-scheme:dark;--ink:#fff;--tar:#14161a;--slate:#26303a;--yellow:#f6b90f;--yink:#1c1400;--pale:#e6dfcf;--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px);--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:var(--tar);color:var(--ink);font:17px/1.5 Mukta,system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
+[hidden]{display:none!important}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+h1,h2{font-family:"Rozha One",Georgia,serif;font-weight:400;margin:0;line-height:1;text-wrap:balance}
+p{margin:0}
+button{font:600 17px/1.2 Mukta,system-ui,sans-serif;color:inherit;background:none;border:0;min-height:44px;padding:11px 16px;border-radius:4px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.go{background:var(--yellow);color:var(--yink);font-size:19px;padding:15px 28px}
+.go:hover{filter:brightness(1.08)}.go:disabled{background:rgba(255,255,255,.18);color:#fff;cursor:default}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+
+/* menu */
+#menu{position:fixed;inset:0;display:grid;grid-template-rows:1fr auto;overflow-y:auto;background:linear-gradient(90deg,rgba(20,16,22,.86) 0,rgba(20,16,22,.66) 32%,transparent 62%)}
+#intro{align-self:center;display:grid;gap:16px;max-width:calc(520px + 5vw + var(--l));padding:calc(28px + var(--t)) 16px 28px calc(5vw + var(--l))}
+h1{font-size:clamp(52px,7.6vw,96px)}
+#mr{font:400 clamp(22px,2.4vw,30px)/1.3 "Rozha One",Mukta,serif;color:var(--yellow)}
+#about{font-size:19px;max-width:31em}
+#fresh{color:var(--pale)}#fresh:hover{background:rgba(255,255,255,.12)}
+/* the day, morning to night: each hour has the colour of its own sky */
+#day{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+#day button{border-radius:0;text-align:left;padding:14px 10px calc(16px + var(--b)) 16px;display:grid;gap:1px;align-content:start;min-height:84px;color:#fff}
+#day button:first-child{padding-left:calc(5vw + var(--l))}
+#day b{font:400 clamp(19px,1.8vw,25px)/1.1 "Rozha One",Georgia,serif;font-variant-numeric:lining-nums tabular-nums}#day span{font-weight:400;font-size:15px;line-height:1.3}
+#day button:nth-child(1){background:#a8472a}#day button:nth-child(2){background:#a35c16}#day button:nth-child(3){background:#7a6720}#day button:nth-child(4){background:#4d6a54}#day button:nth-child(5){background:#3d5a6a}#day button:nth-child(6){background:#46457c}#day button:nth-child(7){background:#1d2144}
+#day button:hover{filter:brightness(1.18)}#day button[aria-current=true]{box-shadow:inset 0 5px 0 var(--yellow)}#day button:focus-visible{outline-offset:-6px}
+
+/* in play */
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.7),0 0 14px rgba(0,0,0,.4)}
+#hud button{pointer-events:auto}
+#goal{position:absolute;left:calc(20px + var(--l));top:calc(14px + var(--t));width:min(260px,40vw)}
+#status{font-size:18px;line-height:1.25;display:block}
+#cash{font-size:16px;margin-top:5px;font-variant-numeric:tabular-nums}#money{color:var(--yellow);font-size:20px}
+#till,#left{height:7px;border-radius:4px;background:rgba(0,0,0,.45);overflow:hidden;margin-top:4px}
+#till i,#left i{display:block;height:100%;background:var(--yellow);transform-origin:0 50%}
+#left i{background:#fff}#clock.low #left i{background:#ff4b32}
+#pops{display:grid;gap:3px;margin-top:8px;justify-items:start}
+#pops p{font-weight:600;font-size:17px;color:var(--yellow);animation:pop 2.6s both}#pops p.bad{color:#ffb3a1}
+@keyframes pop{0%{opacity:0;transform:translateY(9px)}10%,75%{opacity:1;transform:none}100%{opacity:0}}
+#clock{position:absolute;top:calc(12px + var(--t));left:50%;transform:translateX(-50%);width:min(210px,34vw);text-align:center}
+#time{font:400 34px/1 "Rozha One",Georgia,serif;display:block;white-space:nowrap;font-variant-numeric:lining-nums}#due{font-size:15px;font-weight:600}
+#tools{position:absolute;right:calc(12px + var(--r));top:calc(10px + var(--t));display:flex}
+#tools button{width:48px;height:48px;padding:11px}#tools svg{width:26px;height:26px;fill:#fff;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+#tools .w{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}#snd[aria-pressed=false] .w{display:none}#snd[aria-pressed=false]{opacity:.55}
+#arrow{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
+#arrow i{position:absolute;left:-14px;top:-14px;width:28px;height:28px;background:var(--yellow);clip-path:polygon(50% 0,96% 92%,50% 70%,4% 92%)}
+#arrow span{position:absolute;top:17px;left:-75px;width:150px;text-align:center;font-size:15px;font-weight:600;white-space:nowrap}
+#warn{position:absolute;left:50%;top:24%;transform:translateX(-50%);font:400 28px/1.1 "Rozha One",Georgia,serif;color:#ffe2a0;text-align:center;width:84vw;opacity:0;transition:opacity .2s}#warn.on{opacity:1}
+#say{position:absolute;left:50%;bottom:calc(30px + var(--b));transform:translateX(-50%);width:max-content;max-width:min(500px,calc(100vw - 330px));padding:11px 20px 12px;background:rgba(16,18,22,.78);border-radius:5px;font-size:19px;line-height:1.4;text-align:center;opacity:0;transition:opacity .2s;text-shadow:none;text-wrap:balance}
+#say.on{opacity:1}#say b{display:block;color:var(--yellow);font-size:16px;font-weight:600;line-height:1.35}#say b:empty{display:none}
+#bar,#pots{position:absolute;left:calc(20px + var(--l));bottom:calc(26px + var(--b))}
+#bar{width:min(190px,38vw)}#bar label{font-weight:600;display:block;margin-bottom:5px}
+#bar>div{height:14px;border:2px solid #fff;border-radius:8px;overflow:hidden;background:rgba(0,0,0,.4)}#bar i{display:block;height:100%;background:#fff;transform-origin:0 50%}#bar.low i{background:#ff4b32}
+#pots{display:flex;gap:4px}#pots svg{width:25px;height:28px;fill:#d9744a;stroke:#fff;stroke-width:1.500;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}#pots .gone{fill:none;stroke:rgba(255,255,255,.6);stroke-dasharray:3 3}
+#power{position:absolute;right:calc(22px + var(--r));bottom:calc(20px + var(--b));width:116px;height:116px;border-radius:50%;padding:0 14px;background:rgba(16,18,22,.62);display:grid;align-content:center;justify-items:center;gap:1px;font-size:17px;line-height:1.12;touch-action:none;-webkit-touch-callout:none}
+#power svg{position:absolute;inset:0;transform:rotate(-90deg)}#power circle{fill:none;stroke:rgba(255,255,255,.28);stroke-width:7}#power #ring{stroke:var(--yellow);stroke-dasharray:100 100}
+#power small{font-weight:400;font-size:14px}#power.on{background:rgba(120,86,6,.8)}
+#knob{position:fixed;left:-62px;top:-62px;width:124px;height:124px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.08);pointer-events:none;z-index:3}
+#knob i{position:absolute;inset:34px;border-radius:50%;background:rgba(255,255,255,.75)}
+
+#maps{position:absolute;left:calc(20px + var(--l));top:calc(112px + var(--t));width:158px;height:158px;padding:0;border-radius:50%;overflow:hidden;border:3px solid rgba(20,22,26,.85);background:#201f1b}#maps:hover{border-color:var(--yellow)}#mini{width:100%;height:100%;display:block}
+#pops{position:absolute;top:calc(100% + 176px);left:0}
+#tags{position:absolute;inset:0;overflow:hidden}#tags p{position:absolute;left:0;top:0;padding:5px 11px 6px;border-radius:4px;background:rgba(18,20,24,.82);text-shadow:none;text-align:center;white-space:nowrap;line-height:1.25;border-bottom:3px solid #fff}#tags b{display:block;font-size:16px;font-weight:600}#tags span{display:block;font-size:14px;color:var(--pale)}#tags span:empty{display:none}
+#tags .story{border-color:var(--yellow)}#tags .side{border-color:#4fd8e8}#tags .shop{border-color:#9adf6a}
+#use{position:absolute;right:calc(152px + var(--r));bottom:calc(36px + var(--b));display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 20px 10px 12px;border-radius:28px;background:var(--yellow);color:var(--yink);text-shadow:none;font-size:18px}#use kbd{font:600 16px/1 Mukta,system-ui,sans-serif;min-width:32px;padding:8px 4px;border-radius:16px;background:var(--yink);color:var(--yellow);text-align:center}
+#fuel{position:absolute;left:calc(20px + var(--l));bottom:calc(76px + var(--b));width:min(190px,38vw)}#fuel label{font-weight:600;display:block;margin-bottom:5px;color:#ffb3a1}#fuel>div{height:14px;border:2px solid #fff;border-radius:8px;overflow:hidden;background:rgba(0,0,0,.4)}#fuel i{display:block;height:100%;background:#ff4b32;transform-origin:0 50%}
+#found{position:absolute;left:50%;top:15%;transform:translateX(-50%);text-align:center;opacity:0;transition:opacity .5s;width:90vw}#found.on{opacity:1}#found b{display:block;font:400 clamp(34px,5vw,54px)/1.1 "Rozha One",Georgia,serif}#found span{font-size:17px;font-weight:600;color:var(--yellow)}
+
+/* the map page */
+#map{position:fixed;inset:0;z-index:4;background:var(--tar);display:grid;grid-template-columns:auto minmax(260px,400px);justify-content:center;align-items:center;gap:clamp(20px,4vw,56px);padding:calc(18px + var(--t)) calc(18px + var(--r)) calc(18px + var(--b)) calc(18px + var(--l));overflow-y:auto;touch-action:pan-y}
+#chart{width:min(calc(100vh - 36px),calc(100vw - 380px));aspect-ratio:1;display:block;border-radius:6px;cursor:crosshair}
+#side{display:grid;gap:9px}#side h2{font-size:46px;margin-bottom:4px}#list{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:7px;font-size:18px;line-height:1.35}#list li{padding-left:26px;position:relative}#list li:before{content:"";position:absolute;left:0;top:5px;width:13px;height:13px;border:2px solid var(--yellow);border-radius:3px}#list .done{color:#b9b2a2}#list .done:before{background:var(--yellow)}
+.key{display:flex;align-items:center;gap:12px;color:var(--pale);font-size:16px;line-height:1.3}.key i{width:13px;height:13px;border-radius:50%;background:#fff;flex:none}.key .story{background:var(--yellow)}.key .side{background:#4fd8e8}.key .shop{background:#9adf6a}#tip{margin:12px 0 6px;color:var(--pale);font-size:16px}#unmark{color:var(--pale)}
+
+/* the hour that is starting */
+#hour{position:fixed;left:calc(5vw + var(--l));top:50%;transform:translateY(-50%);display:grid;pointer-events:none;opacity:0;transition:opacity .7s;text-shadow:0 2px 18px rgba(0,0,0,.7)}
+#hour.on{opacity:1}#hour strong{font:400 clamp(56px,10vw,120px)/1 "Rozha One",Georgia,serif}#hour span{font-size:clamp(20px,2.6vw,28px);font-weight:600;color:var(--yellow)}
+
+/* choices, pause and the ending */
+#card{position:fixed;inset:0;display:grid;place-items:center;padding:20px;overflow-y:auto;background:rgba(12,13,17,.5);z-index:5}
+#card>div{width:min(600px,100%);background:var(--tar);padding:clamp(24px,5vw,40px);display:grid;gap:20px;border-radius:6px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+#card h2{font-size:clamp(34px,6vw,48px)}#card h2:empty{display:none}
+#cbody{display:grid;gap:12px;font-size:18px;color:var(--pale)}#cbody b{color:var(--yellow);font-weight:600}
+#cbtn button:not(.go){color:var(--pale)}#cbtn button:not(.go):hover{background:rgba(255,255,255,.1)}
+#card.ask .go{flex:1 1 200px}
+#card.end{place-items:center end;background:linear-gradient(270deg,rgba(12,13,17,.7),transparent 70%)}#card.end>div{width:min(500px,100%);margin-right:3vw;padding:28px 32px;gap:16px;max-height:calc(100vh - 40px);overflow-y:auto;background:rgba(20,22,26,.93)}
+@media(hover:none){#power small,#use kbd{display:none}#use{padding-left:20px}}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+  #menu{background:linear-gradient(0deg,rgba(20,16,22,.94) 0,rgba(20,16,22,.86) 46%,transparent 76%)}
+  #intro{align-self:end;gap:10px;padding:16px calc(5vw + var(--r)) 20px calc(5vw + var(--l))}#about{font-size:17px}
+  #day{grid-template-columns:repeat(4,minmax(0,1fr))}#day button,#day button:first-child{min-height:62px;padding:9px 6px 9px 12px}#day button:nth-child(n+5){padding-bottom:calc(10px + var(--b))}#day button:nth-child(7){grid-column:span 2}#day b{font-size:18px}#day span{font-size:14px;line-height:1.2}
+  #goal{top:calc(62px + var(--t));width:46vw}#clock{left:calc(20px + var(--l));transform:none;text-align:left;top:calc(12px + var(--t));width:auto}#time{font-size:32px}#due{position:absolute;left:calc(100% + 12px);top:4px;white-space:nowrap}#left{position:absolute;left:calc(100% + 12px);top:26px;width:112px;margin:0}
+  #maps{top:calc(62px + var(--t));left:auto;right:calc(14px + var(--r));width:116px;height:116px}#pops{top:calc(100% + 8px)}#use{right:calc(18px + var(--r));bottom:calc(146px + var(--b))}#fuel{bottom:calc(76px + var(--b))}#found{top:19%}#tags b{font-size:15px}
+  #map{grid-template-columns:minmax(0,1fr);align-items:start;align-content:start}#chart{width:100%;max-width:calc(100vh - 36px);margin:auto}#side h2{font-size:34px}#side .row{position:sticky;bottom:calc(-18px - var(--b));margin:0 -18px;padding:12px 18px calc(18px + var(--b));background:var(--tar)}
+  #say{bottom:calc(208px + var(--b));max-width:88vw;width:max-content;font-size:17px;padding:9px 15px 10px}#warn{font-size:25px;top:30%}
+  #card.end{place-items:end center;background:linear-gradient(0deg,rgba(12,13,17,.8),transparent 90%)}#card.end>div{margin:0;padding:22px;gap:14px;max-height:62vh;overflow-y:auto;touch-action:pan-y}#card.end .row{position:sticky;bottom:-22px;margin:0 -22px -22px;padding:12px 22px 18px;background:#14161a}#cbody{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01s!important}#pops p{animation:none}}
+@media(max-height:430px){#use{right:calc(140px + var(--r));bottom:calc(36px + var(--b))}#maps{width:104px;height:104px}#say{bottom:calc(20px + var(--b));max-width:46vw}#warn{top:34%}}

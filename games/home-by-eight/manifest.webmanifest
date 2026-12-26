@@ -1,0 +1,35 @@
+{
+  "id": "/games/home-by-eight/",
+  "name": "Home by Eight",
+  "short_name": "Home by Eight",
+  "description": "A day in an Indian city with an auto-rickshaw driver. Take passengers, meet people, explore, and be home by eight for your daughter’s birthday.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#2b2418",
+  "theme_color": "#2b2418",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

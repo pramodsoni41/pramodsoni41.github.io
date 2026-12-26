@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Bath or Bust</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Four rubber ducks in silly hats race into a bathtub. Roll two dice, pick one, and dodge soap, bananas and the plughole. One to four people on one screen.">
+<link rel="canonical" href="https://pramodsoni.in/games/bath-or-bust/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="theme-color" content="#2a1a10">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bath or Bust">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bath or Bust">
+<meta property="og:description" content="Four rubber ducks in silly hats race into a bathtub. Roll two dice, pick one, and dodge soap, bananas and the plughole. One to four people on one screen.">
+<meta property="og:url" content="https://pramodsoni.in/games/bath-or-bust/">
+<meta property="og:image" content="https://pramodsoni.in/games/bath-or-bust/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:'Figtree';font-weight:500;font-display:swap;src:url(fonts/figtree-latin-500.woff2) format('woff2');}
+@font-face{font-family:'Figtree';font-weight:700;font-display:swap;src:url(fonts/figtree-latin-700.woff2) format('woff2');}
+@font-face{font-family:'Shrikhand';font-weight:400;font-display:swap;src:url(fonts/shrikhand-latin-400.woff2) format('woff2');}
+#inst{width:44px;padding:0!important;display:grid;place-items:center}@media(max-width:480px){#inst{position:fixed;right:12px;top:64px}}@media(max-width:350px){#hunger{font-size:11.5px!important;padding:7px 4px!important}#score p{padding:6px 7px!important;font-size:12px!important}}#inst[hidden]{display:none!important}#inst svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#instTip{position:fixed;left:14px;right:14px;top:74px;max-width:340px;margin:auto;padding:12px 18px;text-align:center;font-weight:700;z-index:12;border-radius:14px;background:#fff;color:#222}
+</style>
+<style>
+:root{color-scheme:light;--ink:#12292d;--soft:#4b6165;--tile:#fbf8f0;--teal:#0f6f76;--yolk:#ffc821;--line:#d9d6c9}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:#2a1a10;color:var(--ink);font:500 16px/1.4 Figtree,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline:0}
+canvas:active{cursor:grabbing}
+h1,h2{font:400 26px/1.05 Shrikhand,Georgia,serif;margin:0;text-wrap:balance}
+header{position:fixed;inset:0 0 auto;padding:12px 16px 0;pointer-events:none;display:grid;gap:10px;justify-items:center}
+header>div{width:100%;max-width:1240px;display:flex;align-items:center;gap:8px}
+header h1{color:#fff8e6;margin-right:auto;text-shadow:0 2px 10px #0009}
+button{font:700 16px/1.2 Figtree,system-ui,sans-serif;color:var(--ink);background:#fff;border:0;border-radius:12px;min-height:44px;padding:10px 16px;cursor:pointer;pointer-events:auto;box-shadow:inset 0 0 0 1.5px var(--line)}
+button:hover{background:#fff3c9}
+button:focus-visible,label:focus-within{outline:3px solid #0a8d96;outline-offset:2px}
+header button{background:#1b1410cc;color:#fff8e6;box-shadow:none;font-size:14px;padding:8px 12px}
+header button{white-space:nowrap}
+header button:hover{background:#3a2a1e}
+#who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%;max-width:760px;margin:0;padding:0;list-style:none}
+#who li{display:grid;grid-template-columns:34px 1fr;column-gap:8px;align-items:center;background:var(--tile);border-radius:12px;padding:6px 10px 6px 8px;opacity:.86}
+#who li.on{opacity:1;background:var(--teal);color:#fff}
+#who svg{grid-row:span 2;width:34px;height:34px}
+#who b,#who span{font-size:14px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#who span{font-size:13px;font-variant-numeric:tabular-nums}
+#panel{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(680px,calc(100% - 24px));background:var(--tile);border-radius:20px;padding:16px 18px 18px;box-shadow:0 14px 40px #0008;display:grid;gap:12px}
+#msg{margin:0;font-size:17px;min-height:1.4em;text-wrap:pretty}
+#acts{display:flex;flex-wrap:wrap;gap:8px}
+#acts:empty{display:none}
+#acts button{flex:1 1 150px;display:flex;align-items:center;gap:12px;text-align:left}
+#acts .go{background:var(--teal);color:#fff;box-shadow:none;justify-content:center;font-size:18px;min-height:52px}
+#acts .go:hover{background:#0b5a60}
+#acts i{font:400 26px/1 Shrikhand,serif;flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:#fff6df;box-shadow:inset 0 0 0 1.5px #e4d3a5}
+#acts i.r{background:#c3202c;color:#fff;box-shadow:none}
+#acts i.s{background:var(--yolk);box-shadow:none}
+#acts small{display:block;font-weight:500;font-size:14px;color:var(--soft)}
+#panel.start h2{font-size:clamp(34px,7vw,48px)}
+fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+legend{font-size:14px;color:var(--soft);padding:0 0 6px}
+fieldset label{display:grid;place-items:center;min-height:44px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font-weight:700;cursor:pointer;text-align:center;padding:4px}
+fieldset label:has(:checked){background:var(--yolk);box-shadow:none}
+fieldset input{position:absolute;opacity:0;width:1px;height:1px}
+ol{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+ol li{display:flex;justify-content:space-between;gap:12px;border-bottom:1.5px solid var(--line);padding:4px 0}
+dialog{color:var(--ink);background:var(--tile);border:0;border-radius:20px;padding:24px;width:min(560px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto}
+dialog::backdrop{background:#170d07b0}
+dialog h2{font-size:32px;margin-bottom:12px}
+dialog p{margin:0 0 12px}
+dl{margin:0 0 18px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}dt{font-weight:700}dd{margin:0}
+#mail{position:fixed;left:50%;top:46%;width:min(330px,calc(100% - 48px));transform:translate(-50%,-50%) rotate(-3deg);background:#fff;border-radius:16px;padding:22px;box-shadow:0 24px 60px #000a,inset 0 0 0 8px #e8632b;transition:transform .35s cubic-bezier(.2,1.5,.4,1),opacity .2s;pointer-events:none}
+#mail[hidden]{display:block!important;opacity:0;transform:translate(-50%,60vh) rotate(24deg);visibility:hidden}
+#mail h2{color:#c14a14;margin-bottom:10px}#mail p{margin:0;font-size:18px}#mail b{display:block;margin-top:10px}
+@media(max-width:560px){header{padding:10px 12px 0;gap:8px}header h1{font-size:21px}header button{padding:8px 10px}#who li{grid-template-columns:1fr;justify-items:center;padding:5px 4px}#who svg,#speed span{display:none}#who span{white-space:normal;text-align:center;text-wrap:balance}#who b{font-size:13px;max-width:100%}#panel{padding:14px}#acts button{flex-basis:100%;min-height:52px;padding:6px 12px 6px 6px}#acts .go{padding:10px}}
+@media(max-height:560px){#who span{display:none}#panel{padding:10px 14px}}
+@media(prefers-reduced-motion:reduce){#mail{transition:none}}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/addons/"}}</script>
+</head><body>
+<canvas id="view" aria-label="The board. Drag to look around, scroll or pinch to zoom."></canvas>
+<header>
+  <div><h1>Bath or bust</h1><button id="speed" aria-pressed="false"><span>Speed </span><b>1x</b></button><button id="sound" aria-pressed="true">Sound on</button><button id="inst" hidden aria-label="Install this game" title="Install this game"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10.5l5 5 5-5M4 20h16"/></svg></button><button id="help">Rules</button></div>
+  <ul id="who" hidden></ul>
+</header>
+<section id="mail" hidden><h2>Duck mail</h2><p></p><b></b></section>
+<main id="panel" class="start"><p id="msg" role="status">Running the bath. The ducks are choosing hats.</p><div id="extra"></div><div id="acts"></div></main>
+<dialog id="rules">
+  <h2>How to play</h2>
+  <p>First duck into the bath wins. You don't need an exact roll.</p>
+  <p>Roll two dice, then pick one of them to move. Spend a slice of bread to move both. If you roll doubles, moving both is free.</p>
+  <p>Land on another duck and it gets bumped back 3 tiles, squeaking. A tile never sets off a second tile.</p>
+  <dl><dt>Soap</dt><dd>Slide forward 3</dd><dt>Toast</dt><dd>The toaster launches you 6 forward</dd><dt>Banana</dt><dd>Slip back 2</dd><dt>Drain</dt><dd>Down the plughole, back 8</dd><dt>Nap</dt><dd>Miss a turn</dd><dt>Swap</dt><dd>Trade places with the next duck ahead. If you lead, with the duck behind you</dd><dt>Bread</dt><dd>Take a slice</dd><dt>Mail</dt><dd>Open a letter and accept your fate</dd></dl>
+  <p>Drag to look around the table. Scroll or pinch to zoom.</p>
+  <button id="shut">Back to the ducks</button> <button id="again">New game</button>
+</dialog>
+<script type="module" src="game.js"></script>
+<script>{setTimeout(()=>{if(!window.ready)document.getElementById('msg').textContent='Still loading. If nothing appears soon, this browser may have 3D graphics (WebGL) turned off.'},15000)}</script>
+<div id="instTip" role="status" hidden>To install, tap the Share button in your browser, then Add to Home Screen.</div>
+<script>
+/* offline copy and the install button, which shows on the title screen only */
+{
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  const inst = document.getElementById('inst'), tip = document.getElementById('instTip'), title = document.getElementById('who');
+  const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let ask = null;
+  const show = () => { inst.hidden = !title.hidden || installed || !(ask || apple); if (inst.hidden) tip.hidden = true; };
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; show(); });
+  addEventListener('appinstalled', () => { ask = null; show(); });
+  inst.addEventListener('click', async () => {
+    if (!ask) { tip.hidden = !tip.hidden; return; }
+    ask.prompt(); await ask.userChoice; ask = null; show();
+  });
+  new MutationObserver(show).observe(title, { attributes: true, attributeFilter: ['hidden'] });
+  show();
+}
+</script>
+</body></html>

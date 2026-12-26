@@ -1,0 +1,47 @@
+'use strict';
+/* Prakash Shinde, forty-four, and the auto-rickshaw he still owes nine payments on. */
+var Hero = (() => {
+  const { T, Builder, clamp, lerp, damp, u } = E, PI = Math.PI, G = () => new T.Group();
+
+  const V = (x, y, z) => new T.Vector3(x, y, z), d = V(), n = V(), up = V(), lo = V(), q = new T.Quaternion(), X = V(1, 0, 0);
+  function reach(b, x, y, z, px, py, pz) { // bend a two-part limb so that its end meets a point, the joint leaning toward p
+    d.set(x, y, z).sub(b.at); const D = clamp(d.length(), .1, (b.l1 + b.l2) * .998); d.normalize(); n.set(px, py, pz); n.addScaledVector(d, -n.dot(d)).normalize(); const c = clamp((b.l1 * b.l1 + D * D - b.l2 * b.l2) / (2 * b.l1 * D), -1, 1); up.copy(d).multiplyScalar(c).addScaledVector(n, Math.sqrt(1 - c * c)); lo.copy(d).multiplyScalar(D).addScaledVector(up, -b.l1).normalize(); b.U.quaternion.setFromUnitVectors(b.r1, up); q.setFromUnitVectors(b.r2, lo); b.L.quaternion.copy(b.U.quaternion).invert().multiply(q);
+  }
+  function man() {
+    const root = G(), geo = People.get('prakash'), J = geo.userData.J, bones = [], m = City.M({ vc: true, rough: .8, vary: .12, key: 'man' }), put = (b, p, mat = m) => { const o = b.mesh(mat); p.add(o); return o; };
+    const bone = (at, parent, pat = [0, 0, 0]) => { const b = new T.Bone(); b.position.set(at[0] - pat[0], at[1] - pat[1], at[2] - pat[2]); (parent || root).add(b); bones.push(b); return b; }, limb = (e, A, B, C, parent, pat) => { const f = p => V(p[0] * e, p[1], p[2]), a = f(A), b = f(B), c = f(C), U = bone(a.toArray(), parent, pat), L = bone(b.toArray(), U, a.toArray()); return { U, L, at: a, l1: a.distanceTo(b), l2: b.distanceTo(c), r1: b.clone().sub(a).normalize(), r2: c.clone().sub(b).normalize(), e, c, b }; };
+    const P0 = [0, .92, 0], P1 = [0, .98, 0], P2 = [0, 1.455, -.02], hips = bone(P0), spine = bone(P1, hips, P0), head = bone(P2, spine, P1), arms = [-1, 1].map(e => limb(e, J.S, J.E, J.W, spine, P1)), legs = [-1, 1].map(e => { const l = limb(e, J.H, J.K, J.A, hips, P0); l.F = bone(l.c.toArray(), l.L, l.b.toArray()); return l; });
+    const body = E.cast(new T.SkinnedMesh(geo, People.heroMat())); body.frustumCulled = false; root.add(body); root.updateMatrixWorld(true); body.bind(new T.Skeleton(bones));
+    const box = G(); put(new Builder().box(.46, .24, .46, [0, 0, 0], [0, 0, 0], 0xf4ece0).box(.47, .03, .47, [0, .115, 0], [0, 0, 0], 0xe06a8a).box(.05, .25, .475, [0, 0, 0], [0, 0, 0], 0xd83a5a).box(.475, .25, .05, [0, 0, 0], [0, 0, 0], 0xd83a5a).sph(.05, [-.04, .15, 0], [1.4, .7, .8], 0xd83a5a).sph(.05, [.05, .15, 0], [1.4, .7, .8], 0xd83a5a).box(.16, .1, .12, [.1, .19, .13], [0, .4, 0], 0xe8f0e4).box(.17, .03, .125, [.1, .19, .13], [0, .4, 0], 0x2a8f5c), box); box.scale.setScalar(.8); box.visible = false; spine.add(box);
+    const tiffin = G(); put(new Builder().cyl(.075, .075, .24, 18, [0, 0, 0], [0, 0, 0], 0xc4c8cc).cyl(.079, .079, .014, 18, [0, .045, 0], [0, 0, 0], 0x8d9296).cyl(.079, .079, .014, 18, [0, -.04, 0], [0, 0, 0], 0x8d9296).cyl(.05, .076, .025, 18, [0, .13, 0], [0, 0, 0], 0xd4d8dc).box(.012, .27, .02, [-.082, .02, 0], [0, 0, 0], 0x8d9296).box(.012, .27, .02, [.082, .02, 0], [0, 0, 0], 0x8d9296).add(new T.TorusGeometry(.082, .008, 6, 18, PI), [0, .15, 0], [0, 0, 0], 1, 0x8d9296), tiffin, City.M({ vc: true, rough: .28, metal: .75, vary: .1, key: 'tif' })); tiffin.visible = false; spine.add(tiffin);
+    const boy = G(); boy.add(E.cast(new T.Mesh(People.get('onBack'), People.heroMat()))); boy.scale.setScalar(.707); boy.position.set(0, .37 - P1[1], -.27); boy.rotation.x = .14; boy.visible = false; spine.add(boy);
+    root.scale.setScalar(1.36); let ph = 0; const S = { hold: 0, lift: 0, push: 0, sit: 0, drive: 0 }, h = [0, 0, 0], pl = [0, 0, 0], mix = (k, x, y, z) => { h[0] += (x - h[0]) * k; h[1] += (y - h[1]) * k; h[2] += (z - h[2]) * k; };
+    return {
+      root, head, box, tiffin, boy,
+      pose(v, dt, want = {}) { // walking, driving, sitting, pushing and carrying are all places for hands and feet
+        for (const k in S) S[k] = damp(S[k], want[k] ? 1 : 0, 9, dt); const t = u.uT.value, still = Math.max(S.sit, S.drive), run = clamp(v / 4.1) * (1 - still), k = Math.min(1, run * 1.3); ph += dt * (2 + v * 1.9) * (v > .1 ? 1 : 0); const s = Math.sin(ph), breath = Math.sin(t * 1.7);
+        hips.position.set(s * .014 * k, .912 - Math.abs(s) * .035 * k - S.sit * .5 - S.push * .06, 0); hips.rotation.set(0, 0, 0); spine.rotation.set(run * .1 + S.push * .62 + S.sit * .12 - S.lift * .05 + breath * .006, s * .1 * k * (1 - S.hold), -s * .025 * k); const dy = hips.position.y - .92, dx = hips.position.x;
+        for (const l of legs) { const c = Math.sin(ph + (l.e > 0 ? 0 : PI)), g = Math.max(0, Math.cos(ph + (l.e > 0 ? 0 : PI))); h[0] = l.e * .1; h[1] = .085 + g * .15 * k; h[2] = -.015 + c * .3 * k; mix(S.push, l.e * .13, .085 + g * .12 * k, -.22 + c * .26 * k); mix(S.sit, l.e * .13, .085, .4); mix(S.drive, l.e * .14, .6, .46); reach(l, h[0] - dx, h[1] - dy, h[2], l.e * (.12 + S.sit * .25), .1, 1); q.copy(l.U.quaternion).multiply(l.L.quaternion).invert(); l.F.quaternion.setFromAxisAngle(X, g * .35 * k - c * .12 * k).premultiply(q); }
+        for (const a of arms) {
+          const e = a.e, c = -Math.sin(ph + (e > 0 ? 0 : PI)); h[0] = e * (.262 + .01 * breath); h[1] = .876 + Math.abs(c) * .05 * k + .02 * k; h[2] = .03 + c * .23 * k + .05 * k; if (e > 0 && tiffin.visible) mix(.7, e * .27, .87, .03); mix(S.hold, e * .2, 1.1 + Math.abs(s) * .012 * k, .36); mix(S.lift, e * .2, 1.85, .1); mix(S.push, e * .2, 1.32, .42); mix(S.drive, e * .24, 1.27, .43);
+          if (S.sit > .01) { const bite = e > 0 ? Math.max(0, Math.sin(t * 1.3)) ** 2 : 0; mix(S.sit, e > 0 ? lerp(.1, .03, bite) : -.09, e > 0 ? lerp(1.06, 1.475, bite) : 1.02, e > 0 ? lerp(.3, .235, bite) : .3); } reach(a, h[0], h[1], h[2], e * (.35 + S.lift * .9), -.6 + S.lift * .4, -.7 + S.lift * .9); if (e > 0) tiffin.position.set(h[0] + .02, h[1] - .24 - P1[1], h[2] + .01);
+        }
+        const L = S.lift * (S.hold > .5 ? 1 : 0); box.position.set(0, 1.13 + L * .85 - P1[1], .4 - L * .3); box.rotation.z = s * .02 * k; head.rotation.set(S.sit * .3 - S.push * .5 - run * .04 + .06, Math.sin(t * .6) * .25 * (1 - run) * (1 - S.sit), 0);
+      }
+    };
+  }
+
+  function auto() {
+    const root = G(), tilt = G(), b = new Builder(), d = new Builder(); root.add(tilt); Street.rickshaw(b, d, 0x19191b, 0xf2b10e, true);
+    // painted on the roof: a marigold, so he can find it among forty others
+    const top = (x, z) => 1.878 - .16 * (x / .68) ** 4 - .48 * Math.max(0, -(z + .22) / .99 - .45) ** 1.5 - .05 * ((z + .22) / .99) ** 2, F = new City.Geo(), petal = (a, r0, r1, w, col, up) => { const q = (R, o) => { const x = Math.cos(a) * R - Math.sin(a) * o, z = -.16 + Math.sin(a) * R + Math.cos(a) * o; return [x, top(x, z) + up, z]; }; F.quad(q(r0, -w * .5), q(r0, w * .5), q((r0 + r1) / 2, w), q((r0 + r1) / 2, -w), col).quad(q((r0 + r1) / 2, -w), q((r0 + r1) / 2, w), q(r1, w * .15), q(r1, -w * .15), col); };
+    for (let i = 0; i < 14; i++) petal(i / 14 * PI * 2, .16, .44, .075, i % 2 ? 0xd8420e : 0xe8590f, .012); for (let i = 0; i < 9; i++) petal(i / 9 * PI * 2 + .2, .05, .26, .06, 0xb82a10, .02); for (let i = 0; i < 6; i++) petal(i / 6 * PI * 2, 0, .1, .05, 0x7a1a0c, .028); for (const e of [-1, 1]) for (let i = 0; i < 9; i++) { const z0 = -1.05 + i * .195, z1 = z0 + .195, x = e * .56; F.quad([x - .025, top(x, z0) + .02, z1], [x + .025, top(x, z0) + .02, z1], [x + .025, top(x, z0) + .02, z0], [x - .025, top(x, z0) + .02, z0], i % 2 ? 0x1d1d1f : 0xc8321f); }
+    for (let i = 0; i < 17; i++) { const t = i / 16 * 2 - 1; d.sph(.052, [t * .56, 1.66 + t * t * .13, .93], 1, i % 3 === 1 ? 0xf5c21c : 0xe8650e); } d.box(.5, .16, .02, [0, .72, -1.19], [0, 0, 0], 0xf2ead6);
+    const body = b.mesh(City.M({ vc: true, rough: .4, metal: .12, vary: .16, bump: .008, side: T.DoubleSide, key: 'ha' })), det = d.mesh(City.M({ vc: true, rough: .5, vary: .15, side: T.DoubleSide, key: 'hd' })), art = F.mesh(City.M({ vc: true, rough: .6, vary: .3, side: T.DoubleSide, key: 'hf' }), false); tilt.add(body, det, art);
+    const rc = City.M({ vc: true, rough: .85, key: 'rc' }), sk = City.M({ vc: true, rough: .7, vary: .08, key: 'rb' }), seats = {}, seat = (kind, hex) => { // whoever is in the back
+      for (const k in seats) seats[k].visible = false; if (!kind) return; let g = seats[kind]; if (!g) { const p = People.get(kind), one = (x, s, y = 0) => { const a = E.cast(new T.Mesh(p.c, rc)), b2 = E.cast(new T.Mesh(p.s, sk)), o = G(); o.add(a, b2); o.position.set(x, 1.06 - .92 * s + y, -.62); o.scale.setScalar(s); g.add(o); }; g = seats[kind] = G(); if (kind === 'sitKid') for (const x of [-.36, 0, .36]) one(x, .78); else one(0, 1.02); tilt.add(g); } g.visible = true; if (kind === 'sitKid') g.children.forEach((o, i) => { o.visible = hex !== 1 || i === 1; }); rc.color.set(kind === 'sitKid' ? 0xf4f2ea : hex); };
+    const pots = Array.from({ length: 6 }, (_, i) => { const q = new T.LatheGeometry([[.02, 0], [.12, .02], [.2, .13], [.2, .2], [.11, .3], [.1, .34], [.14, .37]].map(([x, y]) => new T.Vector2(x, y)), 16), m = new Builder().add(q, [0, 0, 0], [0, 0, 0], 1, i % 2 ? 0xb0562e : 0xa34c28).mesh(rc); m.position.set((i % 3 - 1) * .4, .52 + (i > 2 ? .5 : 0), -.35 - (i > 2 ? .22 : 0)); m.visible = false; tilt.add(m); return m; });
+    root.scale.setScalar(1.08); return { root, tilt, seat, pots };
+  }
+  return { man, auto };
+})();

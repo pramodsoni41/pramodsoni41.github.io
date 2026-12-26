@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tiny Table Games</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Fifteen calm games on a sunny desk, from crokinole and marble golf to a sand garden. Play alone, the computer, a friend beside you, or online with a room code.">
+<link rel="canonical" href="https://pramodsoni.in/games/tiny-table/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="theme-color" content="#b9b5a8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tiny Table Games">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tiny Table Games">
+<meta property="og:description" content="Fifteen calm games on a sunny desk, from crokinole and marble golf to a sand garden. Play alone, the computer, a friend beside you, or online with a room code.">
+<meta property="og:url" content="https://pramodsoni.in/games/tiny-table/">
+<meta property="og:image" content="https://pramodsoni.in/games/tiny-table/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:'Outfit';font-weight:500;font-display:swap;src:url(fonts/outfit-latin-500.woff2) format('woff2');}
+@font-face{font-family:'Outfit';font-weight:600;font-display:swap;src:url(fonts/outfit-latin-600.woff2) format('woff2');}
+@font-face{font-family:'Figtree';font-weight:500;font-display:swap;src:url(fonts/figtree-latin-500.woff2) format('woff2');}
+@font-face{font-family:'Figtree';font-weight:600;font-display:swap;src:url(fonts/figtree-latin-600.woff2) format('woff2');}
+@font-face{font-family:'Figtree';font-weight:700;font-display:swap;src:url(fonts/figtree-latin-700.woff2) format('woff2');}
+#inst{width:46px;padding:0;display:grid;place-items:center}#inst[hidden]{display:none!important}#inst svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#instTip{position:fixed;left:14px;right:14px;top:74px;max-width:340px;margin:auto;padding:12px 18px;text-align:center;font-weight:700;z-index:12;border-radius:14px;background:#fff;color:#222}
+</style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="hub">
+<div id="load"><b>Tiny Table Games</b><span>Setting the table…</span></div>
+<div id="bg" aria-hidden="true"></div>
+<header>
+  <button class="inplay" id="leave">Leave</button><b id="gname" class="inplay"></b><span id="rcode" class="inplay"></span>
+  <span class="sp"></span>
+  <button class="inplay" id="help">Rules</button><button id="rain">Sunny</button><button id="sound">Sound on</button><button id="inst" hidden aria-label="Install this game" title="Install this game"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10.5l5 5 5-5M4 20h16"/></svg></button>
+</header>
+<main id="hub">
+  <div class="panel0">
+    <h1>Tiny Table Games</h1>
+    <fieldset id="list" aria-label="Choose a game"></fieldset>
+    <p id="about"></p>
+    <div id="opts"></div>
+    <div id="go"></div>
+    <details id="online"><summary>Play online <span id="net" role="status">Connecting…</span></summary>
+      <label for="name">Your name<input id="name" maxlength="14" autocomplete="nickname" placeholder="Player"></label>
+      <button type="button" id="host">Host online</button>
+      <form id="joinform"><label for="code">Join with a code<input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Code"></label><button>Join</button></form>
+    </details>
+    <p id="note" role="status"></p>
+  </div>
+</main>
+<main id="play" hidden>
+  <div id="lobby"></div><div id="game"></div><div id="over" hidden></div>
+  <details id="chat"><summary>Chat <span id="unread"></span></summary><div><div id="log" role="log"></div><form id="chatform"><input id="msg" maxlength="160" autocomplete="off" aria-label="Message" placeholder="Message"><button class="go">Send</button></form></div></details>
+</main>
+<dialog id="rules" aria-labelledby="rulesT"><h2 id="rulesT"></h2><ul id="rulesL"></ul><button class="go" id="rulesX">Back to the table</button></dialog>
+<script src="js/three.min.js"></script>
+<script src="js/util.js"></script>
+<script src="js/net.js"></script>
+<script src="js/gl.js"></script>
+<script src="js/lens.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/phys.js"></script>
+<script src="js/shots.js"></script>
+<script src="js/turns.js"></script>
+<script src="js/desk.js"></script>
+<script src="js/crokinole.js"></script>
+<script src="js/golf.js"></script>
+<script src="js/shuffle.js"></script>
+<script src="js/bagatelle.js"></script>
+<script src="js/solitaire.js"></script>
+<script src="js/skittles.js"></script>
+<script src="js/flip.js"></script>
+<script src="js/pyramid.js"></script>
+<script src="js/twist.js"></script>
+<script src="js/box.js"></script>
+<script src="js/sticks.js"></script>
+<script src="js/maze.js"></script>
+<script src="js/domino.js"></script>
+<script src="js/boats.js"></script>
+<script src="js/sand.js"></script>
+<script src="js/play.js"></script>
+<script src="js/app.js"></script>
+<div id="instTip" role="status" hidden>To install, tap the Share button in your browser, then Add to Home Screen.</div>
+<script>
+/* offline copy and the install button, which shows on the title screen only */
+{
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  const inst = document.getElementById('inst'), tip = document.getElementById('instTip'), title = document.getElementById('hub');
+  const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let ask = null;
+  const show = () => { inst.hidden = title.hidden || installed || !(ask || apple); if (inst.hidden) tip.hidden = true; };
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; show(); });
+  addEventListener('appinstalled', () => { ask = null; show(); });
+  inst.addEventListener('click', async () => {
+    if (!ask) { tip.hidden = !tip.hidden; return; }
+    ask.prompt(); await ask.userChoice; ask = null; show();
+  });
+  new MutationObserver(show).observe(title, { attributes: true, attributeFilter: ['hidden'] });
+  show();
+}
+</script>
+</body>
+</html>

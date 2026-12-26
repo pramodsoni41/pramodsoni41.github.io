@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jasoos Golu</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A 3D word mystery for children. Walk the room, unscramble each clue and win gold letters that spell the culprit. Three short cases.">
+<link rel="canonical" href="https://pramodsoni.in/games/jasoos-golu/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="theme-color" content="#f3a92c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jasoos Golu">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jasoos Golu">
+<meta property="og:description" content="A 3D word mystery for children. Walk the room, unscramble each clue and win gold letters that spell the culprit. Three short cases.">
+<meta property="og:url" content="https://pramodsoni.in/games/jasoos-golu/">
+<meta property="og:image" content="https://pramodsoni.in/games/jasoos-golu/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:'Baloo 2';font-weight:600;font-display:swap;src:url(fonts/baloo-2-latin-600.woff2) format('woff2');}
+@font-face{font-family:'Baloo 2';font-weight:700;font-display:swap;src:url(fonts/baloo-2-latin-700.woff2) format('woff2');}
+@font-face{font-family:'Baloo 2';font-weight:800;font-display:swap;src:url(fonts/baloo-2-latin-800.woff2) format('woff2');}
+@font-face{font-family:'Mukta';font-weight:400;font-display:swap;src:url(fonts/mukta-latin-400.woff2) format('woff2');}
+@font-face{font-family:'Mukta';font-weight:600;font-display:swap;src:url(fonts/mukta-latin-600.woff2) format('woff2');}
+@font-face{font-family:'Mukta';font-weight:700;font-display:swap;src:url(fonts/mukta-latin-700.woff2) format('woff2');}
+#inst{position:fixed;right:16px;top:14px;width:46px;height:46px;border-radius:15px;background:var(--plum);color:var(--ivory);display:grid;place-items:center;z-index:6}#inst[hidden]{display:none!important}#inst svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#instTip{position:fixed;left:14px;right:14px;top:74px;max-width:340px;margin:auto;padding:12px 18px;text-align:center;font-weight:700;z-index:12;border-radius:14px;background:#fff6e3;color:#2a0d30}
+</style>
+<style>
+:root{color-scheme:light;--sun:#f3a92c;--plum:#35123c;--plum2:#4c1d55;--ivory:#fff6e3;--pink:#e3246b;--gold:#ffc83d;--ink:#2a0d30;
+  --head:"Baloo 2","Baloo Bhai 2",system-ui,sans-serif;--text:"Mukta",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--sun);color:var(--ink);font:16px/1.45 var(--text);overflow:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+button{font:700 17px/1.1 var(--head);color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible,canvas:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--ink)}
+canvas:focus-visible{outline-offset:-4px;box-shadow:none}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
+.panel{position:fixed;background:var(--plum);color:var(--ivory);border-radius:26px;box-shadow:0 3px 0 #1d0722,0 22px 50px -12px #2a0d3099;z-index:5}
+.panel:focus{outline:0}
+.go{background:var(--pink);color:#fff;border-radius:16px;min-height:48px;padding:10px 20px;box-shadow:0 4px 0 #970f42}
+.go:active,.soft:active{transform:translateY(3px);box-shadow:none}
+.go:disabled{background:#6d4a74;color:#d9c6dc;box-shadow:none;cursor:default}
+.soft{background:var(--plum2);color:var(--ivory);border-radius:14px;min-height:46px;padding:9px 15px;box-shadow:0 3px 0 #1d0722}
+
+/* top bar */
+#top{position:fixed;inset:12px 16px auto;display:flex;align-items:center;gap:8px;z-index:4;pointer-events:none}
+#top b{font:800 21px/1 var(--head);margin-right:auto;background:var(--plum);color:var(--gold);padding:7px 16px 5px;border-radius:15px}
+#top b span{display:block;color:var(--ivory);font:600 15px/1.25 var(--text)}
+#top button{pointer-events:auto;background:var(--plum);color:var(--ivory);width:46px;height:46px;border-radius:15px;display:grid;place-items:center}
+#top svg{width:24px;height:24px}
+
+/* start */
+#start{left:clamp(16px,4vw,56px);top:50%;transform:translateY(-50%);width:min(390px,calc(100% - 32px));padding:26px 24px 22px}
+h1{font:800 clamp(38px,5vw,52px)/.95 var(--head);color:var(--gold)}
+#start>p{margin:10px 0 16px}
+#cases{display:grid;gap:10px}
+#cases button{width:100%;display:grid;grid-template-columns:62px minmax(0,1fr);gap:0 13px;align-items:center;text-align:left;background:var(--ivory);color:var(--ink);padding:8px 14px 8px 8px;border-radius:18px;box-shadow:0 4px 0 #cbb489}
+#cases button:active{transform:translateY(3px);box-shadow:none}
+#cases canvas{width:62px;height:62px;border-radius:13px;background:var(--sun);grid-row:span 2}
+#cases strong{font:700 19px/1.1 var(--head);align-self:end;display:flex;justify-content:space-between;gap:8px}
+#cases em{font:400 15px/1.25 var(--text);align-self:start}
+#cases i{font-style:normal;color:#b3134f;letter-spacing:1px;flex:none}
+#load{font-weight:600;padding:14px 0}
+#load u{display:block;height:9px;border-radius:9px;background:var(--plum2);margin-top:9px;overflow:hidden}
+#load u i{display:block;height:100%;width:8%;background:var(--gold);transition:width .3s}
+
+/* pins */
+#pins button{position:fixed;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;display:grid;place-items:center;z-index:2;will-change:transform}
+#pins svg{width:36px;height:36px;filter:drop-shadow(0 3px 0 #2a0d3066)}
+#pins button:hover svg{transform:scale(1.14)}
+#say{position:fixed;left:0;top:0;max-width:240px;background:#fff;color:var(--ink);padding:10px 15px;border-radius:18px;font-weight:600;line-height:1.3;z-index:3;pointer-events:none;box-shadow:0 4px 0 #2a0d3033}
+#say::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-9px;border:9px solid transparent;border-top-color:#fff;border-bottom:0}
+#say b{display:block;font:700 15px/1.2 var(--head);color:#b3134f}
+
+/* hud */
+#hud{left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:10px 10px 10px 18px;border-radius:22px;max-width:calc(100% - 24px)}
+#hud p{font-weight:600;line-height:1.15;white-space:nowrap}
+#gold{display:flex;gap:5px;min-height:42px;align-items:center}
+.tile{width:46px;height:52px;border-radius:11px;background:linear-gradient(#fffdf5,#f3e3bf);color:var(--ink);font:800 27px/50px var(--head);text-align:center;box-shadow:0 4px 0 #bd9d63,inset 0 1px 0 #fff;padding:0;flex:0 1 auto}
+.tile.au{background:linear-gradient(#ffe48a,#f4ad1c);box-shadow:0 4px 0 #a8690a,inset 0 1px 0 #fff8d5}
+#gold .tile{width:34px;height:38px;font-size:21px;line-height:38px;border-radius:9px}
+
+/* puzzle */
+#puzzle{left:50%;bottom:14px;transform:translateX(-50%);width:min(620px,calc(100% - 20px));padding:18px 20px 20px;text-align:center}
+#puzzle h2,#book h2,#end h2{font:800 25px/1.05 var(--head);color:var(--gold)}
+#clue{margin:4px auto 14px;font-size:18px;max-width:32em;text-wrap:balance}
+#slots,#tray{display:flex;justify-content:center;gap:7px}
+#slots{margin-bottom:16px}
+#slots button,#slots span{width:52px;height:58px;border-radius:12px;flex:0 1 auto}
+#slots button:not(.tile){background:#220a28;box-shadow:inset 0 3px 0 #14041a;cursor:default}
+#slots .tile{line-height:56px;font-size:30px}
+#slots.no{animation:no .35s}
+#tray .tile[disabled]{visibility:hidden}
+#tray .tile:hover{transform:translateY(-3px)}
+#acts{display:flex;justify-content:center;gap:9px;margin-top:18px}
+#fact{font-size:18px;margin:2px auto 16px;max-width:30em;text-wrap:balance}
+@keyframes no{25%{transform:translateX(-9px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.13)}}
+.pop{animation:pop .4s backwards}
+
+/* notebook and result */
+#book,#end{left:50%;top:50%;transform:translate(-50%,-50%);width:min(660px,calc(100% - 20px));max-height:calc(100% - 24px);overflow:auto;padding:22px 24px 24px}
+#notes{margin:12px 0 18px;display:grid;gap:8px}
+#notes li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;line-height:1.35}
+#notes b{font:700 17px/1.3 var(--head);color:var(--gold)}
+#book h3{font:700 19px/1.2 var(--head);margin-bottom:10px}
+#who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+#who button{background:var(--ivory);color:var(--ink);border-radius:18px;padding:7px 7px 9px;box-shadow:0 4px 0 #cbb489}
+#who button:active{transform:translateY(3px);box-shadow:none}
+#who button:disabled{opacity:.55;cursor:default}
+#who canvas{width:100%;aspect-ratio:1;border-radius:13px;display:block;margin-bottom:6px;background:var(--sun)}
+#end{top:auto;bottom:14px;transform:translateX(-50%);width:min(520px,calc(100% - 20px));text-align:center}
+#name{display:flex;justify-content:center;gap:7px;margin:0 0 12px}
+#end p{margin:6px auto 14px;font-size:18px;text-wrap:balance}
+#stars{display:grid;gap:3px;justify-content:center;text-align:left;margin-bottom:18px;font-weight:600}
+#stars li{display:flex;gap:9px;align-items:center}
+#stars svg{width:22px;height:22px;flex:none}
+#stars .off{color:#b79dbc}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+@media(max-width:759px){
+  #start{top:auto;bottom:12px;left:50%;transform:translateX(-50%);padding:18px 16px 16px;width:min(440px,calc(100% - 20px))}
+  h1{font-size:34px}#start>p{margin:5px 0 12px}#cases{gap:8px}#cases canvas,#cases button{border-radius:15px}
+  #cases button{grid-template-columns:52px minmax(0,1fr);padding:6px 12px 6px 6px}#cases canvas{width:52px;height:52px}
+  #puzzle{padding:15px 10px 16px}#slots,#tray{gap:5px}#tray .tile{width:40px;height:48px;line-height:46px;font-size:24px}
+  #slots button,#slots span{width:46px;height:52px}#slots .tile{line-height:50px;font-size:26px}#acts .soft{padding-inline:12px;font-size:16px}
+  #hud{gap:10px;padding-left:14px}#hud .go{padding-inline:15px}#gold{gap:3px}#gold .tile{width:27px;height:33px;line-height:33px;font-size:18px}
+  #book{padding:18px 16px}#who{gap:7px}#who button{font-size:15px;padding:5px 5px 8px}#notes li{grid-template-columns:72px minmax(0,1fr);gap:9px;font-size:15px}
+}
+@media(max-height:560px) and (min-width:760px){#start{padding:14px 20px}h1{font-size:34px}#start>p{margin:3px 0 9px}#cases{gap:7px}#cases canvas{width:48px;height:48px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/addons/"}}</script>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="A living room seen from above. Use the arrow keys to walk, or press a clue button."></canvas>
+<div id="pins"></div>
+<div id="say" role="status" hidden></div>
+
+<header id="top" hidden>
+  <b>Jasoos Golu<span id="case"></span></b>
+  <button id="sound" aria-label="Sound" aria-pressed="true"></button>
+  <button id="files" aria-label="Back to case files"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11.5 12 4l9 7.5M6 10v9.5h12V10M10 19.500v-5h4v5"/></svg></button>
+</header>
+
+<button id="inst" hidden aria-label="Install this game" title="Install this game"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10.5l5 5 5-5M4 20h16"/></svg></button>
+<section id="start" tabindex="-1" class="panel" aria-labelledby="t">
+  <h1 id="t">Jasoos Golu</h1>
+  <p>Walk the room, unscramble each clue and win its gold letter. The gold letters spell the culprit.</p>
+  <div id="load">Setting up the room<u><i></i></u></div>
+  <div id="cases" hidden></div>
+</section>
+
+<section id="hud" class="panel" hidden>
+  <p id="count"></p><div id="gold" aria-label="Gold letters"></div>
+  <button id="open" class="go">Notebook</button>
+</section>
+
+<section id="puzzle" tabindex="-1" class="panel" aria-live="polite" hidden>
+  <h2 id="place"></h2>
+  <p id="clue"></p>
+  <div id="slots"></div>
+  <div id="play"><div id="tray"></div>
+    <div id="acts"><button class="soft" id="leave">Leave</button><button class="soft" id="mix">Shuffle</button><button class="soft" id="undo">Undo</button><button class="soft" id="hint">Hint</button></div></div>
+  <div id="won" hidden><p id="fact"></p><button class="go" id="next">Keep looking</button></div>
+</section>
+
+<section id="book" tabindex="-1" class="panel" hidden>
+  <h2>Notebook</h2>
+  <ul id="notes"></ul>
+  <h3 id="ask"></h3>
+  <div id="who"></div>
+  <div class="row"><button class="soft" id="shut">Back to the room</button></div>
+</section>
+
+<section id="end" tabindex="-1" class="panel" hidden>
+  <div id="name"></div>
+  <h2 id="done"></h2><p id="tale"></p>
+  <ul id="stars"></ul>
+  <div class="row"><button class="go" id="more"></button><button class="soft" id="home">Case files</button></div>
+</section>
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
+
+/* ---------- helpers: canvas textures, smooth shapes, merging ---------- */
+const {PI, sin, cos, abs, min, max, sqrt, exp, hypot, atan2, random} = Math;
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const mix = (a, b, t) => a + (b - a) * t;
+const clamp = (v, a, b) => min(b, max(a, v));
+const step = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+let seed = 7;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+function paint(w, h, draw, opt = {}) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
+  if (!opt.data) t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+function speckle(g, w, h, n, lo, hi, size = 1.6, alpha = .12) {
+  for (let i = 0; i < n; i++) {
+    const v = mix(lo, hi, rnd()) | 0; g.fillStyle = `rgba(${v},${v},${v},${alpha})`;
+    const s = size * (.4 + rnd()); g.fillRect(rnd() * w, rnd() * h, s, s);
+  }
+}
+const woodMap = (base, dark, light) => paint(512, 512, (g, w, h) => {
+  g.fillStyle = base; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 170; i++) {
+    const y = rnd() * h, a = 2 + rnd() * 7, p = rnd() * 6;
+    g.strokeStyle = rnd() < .6 ? dark : light; g.globalAlpha = .05 + rnd() * .2; g.lineWidth = .6 + rnd() * 3.4;
+    g.beginPath(); for (let x = 0; x <= w; x += 16) g.lineTo(x, y + a * sin(x / w * 2 * PI + p)); g.stroke();
+  }
+  g.globalAlpha = 1; speckle(g, w, h, 3000, 0, 90, 2, .12);
+});
+const weaveBump = paint(128, 128, (g, w, h) => {
+  g.fillStyle = '#777'; g.fillRect(0, 0, w, h);
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+    const o = (x + y) % 2; g.fillStyle = o ? '#c4c4c4' : '#4c4c4c'; g.fillRect(x * 8 + 1, y * 8 + 1, 6, 6);
+  }
+  speckle(g, w, h, 900, 0, 255, 2, .2);
+}, {data: 1});
+const knitBump = paint(128, 128, (g, w, h) => {
+  g.fillStyle = '#222'; g.fillRect(0, 0, w, h); g.lineCap = 'round'; g.lineWidth = 7;
+  for (let y = -1; y < 9; y++) for (let x = 0; x < 8; x++) {
+    g.strokeStyle = '#ddd'; g.beginPath(); g.moveTo(x * 16 + 2, y * 16); g.lineTo(x * 16 + 8, y * 16 + 13); g.lineTo(x * 16 + 14, y * 16); g.stroke();
+  }
+}, {data: 1});
+const grainBump = paint(256, 256, (g, w, h) => {
+  g.fillStyle = '#808080'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 260; i++) {
+    const x = rnd() * w, y = rnd() * h, r = 6 + rnd() * 26, v = rnd() < .5 ? 0 : 255, q = g.createRadialGradient(x, y, 0, x, y, r);
+    q.addColorStop(0, `rgba(${v},${v},${v},.10)`); q.addColorStop(1, `rgba(${v},${v},${v},0)`); g.fillStyle = q; g.fillRect(x - r, y - r, 2 * r, 2 * r);
+  }
+  speckle(g, w, h, 9000, 0, 255, 1.6, .1);
+}, {data: 1});
+
+const mat = (color, rough = .6, o = {}) => {
+  const {tile, ...p} = o, m = new THREE.MeshPhysicalMaterial({color, roughness: rough, ...p});
+  if (tile) m.userData.tile = tile;
+  return m;
+};
+const cloth = (color, o = {}) => mat(color, .86, {bumpMap: weaveBump, bumpScale: 1.1, sheen: .7, sheenRoughness: .5, sheenColor: new THREE.Color(color).lerp(new THREE.Color('#fff'), .45), tile: .22, ...o});
+const knit = (color, o = {}) => cloth(color, {bumpMap: knitBump, bumpScale: 3, tile: .2, ...o});
+const skinMat = color => mat(color, .52, {sheen: .55, sheenRoughness: .45, sheenColor: new THREE.Color('#ff7a4d'), clearcoat: .12, clearcoatRoughness: .5});
+
+/* a group that keeps moving after its still parts are merged */
+function joint(parent, x = 0, y = 0, z = 0) { const g = new THREE.Group(); g.position.set(x, y, z); g.userData.joint = 1; parent?.add(g); return g; }
+function put(parent, geo, m, p = [0, 0, 0], r = [0, 0, 0], s = 1) {
+  const o = new THREE.Mesh(geo, m); o.position.set(...p); o.rotation.set(...r);
+  Array.isArray(s) ? o.scale.set(...s) : o.scale.setScalar(s); parent.add(o); return o;
+}
+/* merge still meshes per material; box-project the uvs where the material asks for a real-world tile size */
+function bake(root) {
+  root.updateMatrixWorld(true);
+  const visit = j => {
+    const inv = j.matrixWorld.clone().invert(), sets = new Map(), later = [], gone = [];
+    const walk = o => {
+      if (o !== j && o.userData.joint) return void later.push(o);
+      if (o.userData.keep) return;
+      if (o.isMesh) {
+        let g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
+        for (const k in g.attributes) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k);
+        g.morphAttributes = {};
+        const m = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld); g.applyMatrix4(m);
+        const tile = o.material.userData.tile, P = g.attributes.position, N = g.attributes.normal;
+        if (tile || !g.attributes.uv) {
+          const uv = new Float32Array(P.count * 2), t = tile || 1;
+          for (let i = 0; i < P.count; i++) {
+            const nx = abs(N.getX(i)), ny = abs(N.getY(i)), nz = abs(N.getZ(i)), x = P.getX(i), y = P.getY(i), z = P.getZ(i);
+            const [a, b] = ny >= nx && ny >= nz ? [x, z] : nx > nz ? [z, y] : [x, y];
+            uv[2 * i] = a / t; uv[2 * i + 1] = b / t;
+          }
+          g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+        }
+        const key = o.material.uuid + (o.userData.flat ? 'f' : '');
+        if (!sets.has(key)) sets.set(key, {m: o.material, flat: o.userData.flat, gs: []});
+        sets.get(key).gs.push(g); gone.push(o);
+      }
+      o.children.forEach(walk);
+    };
+    walk(j);
+    gone.forEach(o => { const kids = o.children.filter(c => c.userData.joint || c.userData.keep); kids.forEach(k => j.attach(k)); o.removeFromParent(); });
+    for (const {m, flat, gs} of sets.values()) {
+      const o = new THREE.Mesh(mergeGeometries(gs), m);
+      o.castShadow = !flat && !m.transparent; o.receiveShadow = true; if (flat) o.userData.noAO = 1; j.add(o);
+    }
+    later.forEach(visit);
+  };
+  visit(root); return root;
+}
+
+/* ---------- smooth shapes ---------- */
+const ball = (r, a = 28, b = 20) => new THREE.SphereGeometry(r, a, b);
+const cyl = (a, b, h, n = 28) => new THREE.CylinderGeometry(a, b, h, n);
+const box = (w, h, d, r = .04) => new RoundedBoxGeometry(w, h, d, 3, min(r, w / 2.01, h / 2.01, d / 2.01));
+const ring = (R, r, a = 10, b = 36) => new THREE.TorusGeometry(R, r, a, b);
+function lathe(pts, o = {}) {
+  const c = o.hard ? pts.map(p => new THREE.Vector2(...p)) : new THREE.SplineCurve(pts.map(p => new THREE.Vector2(...p))).getPoints(o.n || 36);
+  c.forEach(p => p.x = max(0, p.x));
+  const g = new THREE.LatheGeometry(c, o.seg || 40, o.from || 0, o.arc || 2 * PI);
+  if (o.warp) { const P = g.attributes.position; for (let i = 0; i < P.count; i++) { const q = o.warp(P.getX(i), P.getY(i), P.getZ(i)); P.setXYZ(i, ...q); } g.computeVertexNormals(); }
+  return g;
+}
+/* a tube whose thickness changes along a curve, with rounded ends */
+function taper(pts, radii, o = {}) {
+  const curve = new THREE.CatmullRomCurve3(pts.map(p => p.isVector3 ? p : V(...p))), n = o.n || 24, k = o.k || 10;
+  const {normals, binormals} = curve.computeFrenetFrames(n, false), pos = [], idx = [], cap = o.cap ?? .08, fx = o.flat || 1;
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, p = curve.getPointAt(t), f = t * (radii.length - 1), a = min(f | 0, radii.length - 2);
+    const e = min(1, min(t, 1 - t) / cap), r = max(.0008, mix(radii[a], radii[a + 1], f - a) * sqrt(max(0, 1 - (1 - e) ** 2)));
+    for (let j = 0; j < k; j++) {
+      const w = j / k * 2 * PI, N = normals[i], B = binormals[i], c = cos(w) * r, s = sin(w) * r * fx;
+      pos.push(p.x + N.x * c + B.x * s, p.y + N.y * c + B.y * s, p.z + N.z * c + B.z * s);
+      if (i < n) { const q = i * k + j, q2 = i * k + (j + 1) % k; idx.push(q, q2, q + k, q2, q2 + k, q + k); }
+    }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+const blobTex = paint(128, 128, (g, w) => { const q = g.createRadialGradient(64, 64, 0, 64, 64, 64); q.addColorStop(0, 'rgba(30,8,30,.62)'); q.addColorStop(.55, 'rgba(30,8,30,.26)'); q.addColorStop(1, 'rgba(30,8,30,0)'); g.fillStyle = q; g.fillRect(0, 0, w, w); });
+const blobMat = new THREE.MeshBasicMaterial({map: blobTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2});
+function shade(parent, x, z, w, d, y = .012) { const m = put(parent, new THREE.PlaneGeometry(w, d), blobMat, [x, y, z], [-PI / 2, 0, 0]); m.userData.keep = 1; m.userData.noAO = 1; m.renderOrder = 1; return m; }
+
+/* ---------- the room ---------- */
+const X = 4.4, Z = 3.8, H = 3.75;
+const wood = mat('#fff', .5, {map: woodMap('#8a4f2a', '#4a2410', '#c98a52'), tile: 1.5, clearcoat: .35, clearcoatRoughness: .4, bumpMap: grainBump, bumpScale: .6});
+const woodDark = mat('#fff', .42, {map: woodMap('#5b2d1c', '#2a1008', '#8f5232'), tile: 1.4, clearcoat: .5, clearcoatRoughness: .3});
+const woodPale = mat('#fff', .75, {map: woodMap('#b98a5c', '#7d5733', '#dcb98c'), tile: 1.1, bumpMap: grainBump, bumpScale: 1});
+const brass = mat('#e2a53a', .26, {metalness: 1});
+const steel = mat('#d5d9dd', .24, {metalness: 1});
+const copper = mat('#c96f42', .28, {metalness: 1});
+const white = mat('#fbf4e8', .5), black = mat('#1c1418', .35);
+const clay = mat('#c1592f', .85, {bumpMap: grainBump, bumpScale: 2, tile: .6});
+const leaf = mat('#3f8f3a', .45, {sheen: .4, sheenColor: new THREE.Color('#c9f08a'), side: THREE.DoubleSide});
+const glass = mat('#fff', .05, {transparent: true, opacity: .2, clearcoat: 1, depthWrite: false});
+const chai = mat('#b9743a', .25);
+const laddooMat = mat('#f5a11c', .5, {bumpMap: paint(128, 128, (g, w, h) => { g.fillStyle = '#333'; g.fillRect(0, 0, w, h); for (let i = 0; i < 260; i++) { const x = rnd() * w, y = rnd() * h, q = g.createRadialGradient(x, y, 0, x, y, 7); q.addColorStop(0, '#fff'); q.addColorStop(1, '#3330'); g.fillStyle = q; g.fillRect(x - 7, y - 7, 14, 14); } }, {data: 1}), bumpScale: 5, sheen: .5, sheenColor: new THREE.Color('#ffd36b'), clearcoat: .3});
+
+function buildRoom(scene) {
+  const room = new THREE.Group(), props = {}; scene.add(room);
+
+  /* floor: patterned cement tiles on a wooden base */
+  const tiles = paint(1024, 1024, (g, w) => {
+    const s = w / 4;
+    for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) {
+      g.save(); g.translate(x * s, y * s);
+      const odd = (x + y) % 2; g.fillStyle = odd ? '#d9783f' : '#f3dcb2'; g.fillRect(0, 0, s, s);
+      g.translate(s / 2, s / 2);
+      g.fillStyle = odd ? '#f3dcb2' : '#1f6f73';
+      for (let k = 0; k < 4; k++) { g.rotate(PI / 2); g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(s * .2, -s * .16, 0, -s * .4); g.quadraticCurveTo(-s * .2, -s * .16, 0, 0); g.fill(); g.beginPath(); g.arc(s / 2, s / 2, s * .17, 0, 7); g.fill(); }
+      g.fillStyle = odd ? '#1f6f73' : '#d9783f'; g.beginPath(); g.arc(0, 0, s * .085, 0, 7); g.fill();
+      g.restore();
+      g.fillStyle = `rgba(${rnd() < .5 ? '60,20,0' : '255,240,210'},${rnd() * .1})`; g.fillRect(x * s, y * s, s, s);
+      g.strokeStyle = '#8c5a3a'; g.lineWidth = 5; g.strokeRect(x * s, y * s, s, s);
+    }
+    speckle(g, w, w, 9000, 0, 255, 2.4, .06);
+  });
+  const floorM = mat('#fff', .34, {map: tiles, tile: 3.2, clearcoat: .35, clearcoatRoughness: .35});
+  put(room, new THREE.BoxGeometry(2 * X + .5, .12, 2 * Z + .5), floorM, [0, -.06, 0]);
+  put(room, box(2 * X + .8, .42, 2 * Z + .8, .12), woodDark, [0, -.3, 0]);
+  put(room, box(2 * X + .55, .1, .14, .04), brass, [0, -.04, Z + .3]); put(room, box(.14, .1, 2 * Z + .55, .04), brass, [X + .3, -.04, 0]);
+
+  /* walls */
+  const wallTex = paint(1024, 1024, (g, w, h) => {
+    const y = m => h - m / 4 * h;
+    g.fillStyle = '#2f9a96'; g.fillRect(0, 0, w, h);
+    const q = g.createLinearGradient(0, 0, 0, h); q.addColorStop(0, '#49b3a622'); q.addColorStop(1, '#0c5a6055'); g.fillStyle = q; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#125a63'; g.fillRect(0, y(1.12), w, h);
+    g.fillStyle = '#f0b23c'; g.fillRect(0, y(1.36), w, 8); g.fillRect(0, y(1.14), w, 8);
+    g.fillStyle = '#b8315a'; g.fillRect(0, y(1.36) + 8, w, y(1.14) - y(1.36) - 8);
+    for (let i = 0; i < 16; i++) { g.save(); g.translate((i + .5) * w / 16, y(1.245)); g.fillStyle = '#ffd98a'; for (let k = -2; k <= 2; k++) { g.save(); g.rotate(k * .55); g.beginPath(); g.ellipse(0, -11, 5, 13, 0, 0, 7); g.fill(); g.restore(); } g.beginPath(); g.arc(0, 8, 6, 0, 7); g.fill(); g.restore(); }
+    g.globalAlpha = .17; g.fillStyle = '#d6fff0';
+    for (let r = 0; r < 6; r++) for (let i = 0; i < 8; i++) { g.save(); g.translate((i + (r % 2 ? .5 : 0) + .25) * w / 8, y(1.75 + r * .4)); for (let k = 0; k < 6; k++) { g.rotate(PI / 3); g.beginPath(); g.ellipse(0, -9, 4, 8, 0, 0, 7); g.fill(); } g.restore(); }
+    g.globalAlpha = 1; speckle(g, w, h, 14000, 0, 255, 3, .045);
+  });
+  wallTex.repeat.set(.25, .25);
+  const wallM = mat('#fff', .8, {map: wallTex, bumpMap: grainBump, bumpScale: 1.4}); const capM = mat('#f0d9b0', .7, {bumpMap: grainBump, bumpScale: 1, tile: 1});
+  const T = .24, wz = -.9, ww = .78, wy = 1.2, wt = 2.35;
+  const arch = (w, y0, y1, pad = 0) => { const p = [[-w - pad, y0 - pad], [w + pad, y0 - pad], [w + pad, y1]]; for (let i = 1; i <= 24; i++) { const a = i / 24 * PI; const lobe = 1 + .06 * abs(sin(a * 5)); p.push([cos(a) * (w + pad) * (i == 24 ? 1 : lobe), y1 + sin(a) * (w * .86 + pad) * lobe]); } return p.map(q => new THREE.Vector2(...q)); };
+  /* wall along z = -Z */
+  const wall = (len, hole) => { const s = new THREE.Shape([[-len / 2, 0], [len / 2, 0], [len / 2, H], [-len / 2, H]].map(q => new THREE.Vector2(...q))); if (hole) s.holes.push(new THREE.Path(hole)); return new THREE.ExtrudeGeometry(s, {depth: T, bevelEnabled: false, curveSegments: 24}); };
+  put(room, wall(2 * X + T, null), wallM, [-T / 2, 0, -Z - T]);
+  put(room, wall(2 * Z, arch(ww, wy, wt).map(p => new THREE.Vector2(p.x - wz, p.y))), wallM, [-X - T, 0, 0], [0, PI / 2, 0]);
+  put(room, box(2 * X + T + .16, .16, T + .16, .05), capM, [-T / 2, H + .05, -Z - T / 2]); put(room, box(T + .16, .16, 2 * Z + .16, .05), capM, [-X - T / 2, H + .05, 0]);
+  put(room, box(2 * X, .2, .08, .03), woodDark, [0, .1, -Z + .03]); put(room, box(.08, .2, 2 * Z, .03), woodDark, [-X + .03, .1, 0]);
+  put(room, box(T + .1, H, .1, .04), capM, [-X - T / 2, H / 2, Z + .02]); put(room, box(.1, H, T + .1, .04), capM, [X + .02, H / 2, -Z - T / 2]);
+
+  /* window with a cusped arch, bars and open shutters */
+  const fr = new THREE.Shape(arch(ww, wy, wt, .13)); fr.holes.push(new THREE.Path(arch(ww, wy, wt)));
+  const W = new THREE.Group(); W.position.set(-X, 0, wz); W.rotation.y = PI / 2; room.add(W);
+  put(W, new THREE.ExtrudeGeometry(fr, {depth: .1, bevelEnabled: true, bevelSize: .025, bevelThickness: .025, bevelSegments: 3}), wood, [0, 0, 0]);
+  put(W, box(2 * ww + .5, .1, .4, .04), wood, [0, wy - .13, .13]);
+  for (const x of [-.4, 0, .4]) put(W, cyl(.02, .02, 1.95, 10), brass, [x, wy + .95, -.14]);
+  put(W, box(2 * ww, .05, .05, .02), brass, [0, wt - .05, -.14]);
+  for (const s of [-1, 1]) { const g = new THREE.Group(); g.position.set(s * (ww + .12), 0, .1); g.rotation.y = s * -.42; W.add(g); put(g, box(.62, 1.2, .06, .03), wood, [s * .33, wy + .62, 0]); for (let i = 0; i < 7; i++) put(g, box(.46, .1, .035, .015), woodDark, [s * .33, wy + .16 + i * .155, .035], [-.5, 0, 0]); }
+  put(W, ring(.055, .014, 8, 20), brass, [ww + .02, wy + .75, .2]); put(W, taper([[ww + .02, wy + .7, .2], [ww - .02, wy + .6, .22], [ww + .05, wy + .55, .2]], [.013, .013]), brass);
+  const sky = paint(512, 512, (g, w, h) => {
+    const q = g.createLinearGradient(0, 0, 0, h); q.addColorStop(0, '#8fd6ff'); q.addColorStop(.7, '#fff1c4'); q.addColorStop(1, '#ffd98a'); g.fillStyle = q; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 260; i++) { g.fillStyle = ['#5da83c', '#7cc24a', '#3d8a35', '#a5d760'][rnd() * 4 | 0]; g.globalAlpha = .9; g.save(); g.translate(rnd() ** 1.6 * w * .75, rnd() * h * .8); g.rotate(rnd() * 6); g.beginPath(); g.ellipse(0, 0, 26, 9, 0, 0, 7); g.fill(); g.restore(); }
+    g.fillStyle = '#ff9d2e'; for (const [x, y] of [[120, 260], [210, 180], [70, 380]]) { g.beginPath(); g.ellipse(x, y, 20, 27, .3, 0, 7); g.fill(); }
+  });
+  const out = put(room, new THREE.PlaneGeometry(2.1, 2.6), new THREE.MeshBasicMaterial({map: sky}), [-X - T - .02, 2.25, wz], [0, PI / 2, 0]); out.material.color.setScalar(1.5); out.userData.keep = 1;
+
+  /* marigold garlands */
+  const petals = [mat('#ff9417', .7, {sheen: 1, sheenColor: new THREE.Color('#ffe08a')}), mat('#ffc21f', .7, {sheen: 1, sheenColor: new THREE.Color('#fff0b0')})], flower = new THREE.IcosahedronGeometry(.062, 1);
+  const swag = (a, b, sag, n) => { for (let i = 0; i <= n; i++) { const t = i / n, p = a.clone().lerp(b, t); p.y -= sag * 4 * t * (1 - t); put(room, flower, petals[(i >> 1) % 2], [p.x, p.y, p.z], [rnd() * 6, rnd() * 6, 0], .85 + rnd() * .35); } };
+  for (let i = 0; i < 5; i++) swag(V(-X + .1 + i * 1.74, H - .16, -Z + .08), V(-X + .1 + (i + 1) * 1.74, H - .16, -Z + .08), .3, 17);
+  for (let i = 1; i < 5; i++) for (let k = 0; k < 5; k++) put(room, flower, petals[k % 2], [-X + .1 + i * 1.74, H - .24 - k * .1, -Z + .08], [k, 0, 0], 1 - k * .06);
+  for (let i = 0; i < 4; i++) swag(V(-X + .08, H - .16, -Z + .1 + i * 1.86), V(-X + .08, H - .16, -Z + .1 + (i + 1) * 1.86), .3, 18);
+
+  /* rug */
+  const rugT = paint(1024, 740, (g, w, h) => {
+    const fr = (m, c) => { g.fillStyle = c; g.fillRect(m, m, w - 2 * m, h - 2 * m); };
+    fr(0, '#7d1236'); fr(16, '#f1b53f'); fr(26, '#b01c49'); fr(104, '#f1b53f'); fr(114, '#7d1236');
+    const boteh = (x, y, r, s, c) => { g.save(); g.translate(x, y); g.rotate(r); g.scale(s, s); g.fillStyle = c; g.beginPath(); g.moveTo(0, 26); g.bezierCurveTo(-26, 24, -24, -8, 0, -14); g.bezierCurveTo(10, -18, 10, -28, 2, -32); g.bezierCurveTo(24, -28, 32, 22, 0, 26); g.fill(); g.restore(); };
+    for (let i = 0; i < 17; i++) for (const y of [64, h - 64]) boteh(64 + i * 56, y, y < 100 ? PI : 0, .9, i % 2 ? '#f7d38b' : '#2a9c93');
+    for (let i = 1; i < 11; i++) for (const x of [64, w - 64]) boteh(x, 64 + i * 56, x < 100 ? PI / 2 : -PI / 2, .9, i % 2 ? '#f7d38b' : '#2a9c93');
+    g.translate(w / 2, h / 2);
+    for (const [R, n, c, l] of [[215, 24, '#f1b53f', 40], [180, 24, '#2a9c93', 34], [140, 16, '#f7d38b', 34], [100, 12, '#e3246b', 34], [58, 8, '#f1b53f', 30]]) for (let k = 0; k < n; k++) { g.save(); g.rotate(k / n * 2 * PI); g.fillStyle = c; g.beginPath(); g.ellipse(0, -R, R / n * 2.7, l, 0, 0, 7); g.fill(); g.restore(); }
+    g.setTransform(1, 0, 0, 1, 0, 0); for (let y = 0; y < h; y += 4) { g.fillStyle = y % 8 ? '#0000000f' : '#ffffff0f'; g.fillRect(0, y, w, 2); }
+    speckle(g, w, h, 16000, 0, 255, 3, .07);
+  });
+  const rug = new THREE.Group(); rug.position.set(.35, 0, .55); rug.rotation.y = .1; room.add(rug);
+  put(rug, box(3.7, .05, 2.65, .024), cloth('#7d1236'), [0, .025, 0]);
+  put(rug, new THREE.PlaneGeometry(3.66, 2.61), mat('#fff', .95, {map: rugT, bumpMap: weaveBump, sheen: .5, sheenColor: new THREE.Color('#ffb0a0')}), [0, .053, 0], [-PI / 2, 0, 0]);
+  const fringe = mat('#f7e3b8', .9); for (let i = 0; i < 44; i++) for (const s of [-1, 1]) put(rug, cyl(.011, .016, .15, 5), fringe, [s * 1.91, .02, -1.28 + i * .0595], [0, rnd() - .5, PI / 2]);
+
+  /* carved cupboard with the sweets plate on top */
+  const cup = new THREE.Group(); cup.position.set(-2.1, 0, -3.3); room.add(cup); shade(scene, -2.1, -3.1, 2.4, 1.9);
+  put(cup, box(1.6, 2.1, .8, .05), wood, [0, 1.17, 0]); put(cup, box(1.78, .12, .95, .05), woodDark, [0, 2.27, 0]); put(cup, box(1.7, .14, .88, .05), woodDark, [0, .2, 0]);
+  for (const x of [-.7, .7]) for (const z of [-.3, .3]) put(cup, lathe([[0, 0], [.07, .01], [.05, .06], [.09, .13], [.06, .2]]), woodDark, [x, 0, z]);
+  for (const s of [-1, 1]) {
+    const pane = new THREE.Shape(arch(.24, .52, 1.52)); put(cup, new THREE.ExtrudeGeometry(pane, {depth: .03, bevelEnabled: true, bevelSize: .02, bevelThickness: .02, bevelSegments: 3}), woodDark, [s * .38, 0, .4]);
+    const inn = new THREE.Shape(arch(.17, .62, 1.48)); put(cup, new THREE.ExtrudeGeometry(inn, {depth: .02, bevelEnabled: true, bevelSize: .015, bevelThickness: .015, bevelSegments: 2}), mat('#d8443c', .45, {clearcoat: .4}), [s * .38, 0, .44]);
+    for (let k = 0; k < 6; k++) put(cup, ball(.035, 12, 8), brass, [s * .38 + cos(k * PI / 3) * .085, 1.05 + sin(k * PI / 3) * .085, .48], [0, 0, 0], [1, 1, .5]); put(cup, ball(.045, 14, 10), brass, [s * .38, 1.05, .48], [0, 0, 0], [1, 1, .6]);
+    put(cup, ball(.045), brass, [s * .07, 1.15, .45]); put(cup, ring(.045, .01, 8, 20), brass, [s * .07, 1.08, .47]);
+  }
+  put(cup, box(.03, 1.9, .03, .01), woodDark, [0, 1.17, .4]);
+  put(cup, lathe([[0, .02], [.3, .02], [.4, .05], [.42, .1], [.4, .1], [.37, .06], [.28, .04], [0, .04]]), brass, [.1, 2.33, .08]);
+  put(cup, lathe([[0, 0], [.13, .01], [.18, .16], [.1, .3], [.09, .36], [.14, .42], [.1, .42], [0, .3]]), copper, [-.58, 2.33, -.12]);
+  props.crumbs = joint(scene, -2, 2.38, -3.22); for (let i = 0; i < 34; i++) { const a = rnd() * 7, r = sqrt(rnd()) * .42; put(props.crumbs, ball(.012 + rnd() * .02, 6, 5), laddooMat, [cos(a) * r, r > .3 ? .05 : .02, sin(a) * r]); }
+  put(props.crumbs, taper([[.1, .03, .1], [.16, .07, .13], [.22, .05, .1]], [.004, .03, .004], {flat: .2}), mat('#5fc04a', .7));
+  props.laddoos = joint(scene, -2, 2.44, -3.22); for (const [n, r, y] of [[7, .25, 0], [4, .14, .13], [1, 0, .27]]) for (let i = 0; i < n; i++) put(props.laddoos, ball(.115, 18, 14), laddooMat, [cos(i / n * 2 * PI) * r, y, sin(i / n * 2 * PI) * r], [rnd() * 3, rnd() * 3, 0]); put(props.laddoos, ball(.115, 18, 14), laddooMat);
+
+  /* kitchen counter */
+  const kit = new THREE.Group(); kit.position.set(1.95, 0, -3.27); room.add(kit); shade(scene, 2, -2.95, 3.4, 1.9);
+  put(kit, box(2.7, .86, .95, .05), mat('#e9b64a', .5, {clearcoat: .3}), [0, .5, 0]); put(kit, box(2.6, .12, .85, .03), woodDark, [0, .06, 0]);
+  put(kit, box(2.86, .1, 1.1, .04), mat('#efe9e2', .16, {clearcoat: 1, bumpMap: grainBump, bumpScale: .1, tile: 2}), [0, .97, 0]);
+  for (let i = 0; i < 4; i++) { put(kit, box(.58, .62, .05, .03), mat('#f6cb66', .5, {clearcoat: .3}), [-.98 + i * .655, .5, .475]); put(kit, box(.42, .46, .02, .01), mat('#dca135', .55), [-.98 + i * .655, .5, .5]); put(kit, ball(.035), brass, [-.76 + i * .655, .62, .53]); }
+  const stv = new THREE.Group(); stv.position.set(.62, 1.02, 0); kit.add(stv);
+  put(stv, box(1.15, .13, .66, .04), steel, [0, .08, 0]); put(stv, box(1.05, .02, .55, .01), black, [0, .15, 0]);
+  for (const s of [-1, 1]) { put(stv, cyl(.045, .05, .05, 18), black, [s * .3, .08, .35], [PI / 2, 0, 0]); put(stv, ring(.15, .016), black, [s * .29, .185, 0], [PI / 2, 0, 0]); for (let k = 0; k < 4; k++) put(stv, box(.12, .02, .02, .008), black, [s * .29 + cos(k * PI / 2) * .15, .19, sin(k * PI / 2) * .15], [0, -k * PI / 2, 0]); }
+  put(stv, lathe([[0, .2], [.2, .2], [.25, .25], [.26, .5], [.28, .52], [.25, .52], [.24, .28], [0, .24]]), copper, [-.29, 0, 0]); put(stv, cyl(.24, .24, .02, 30), mat('#e0a020', .25, {clearcoat: 1}), [-.29, .45, 0]);
+  put(stv, taper([[-.1, .4, .1], [.05, .6, .22], [.12, .68, .27]], [.014, .02]), wood);
+  put(stv, lathe([[0, .2], [.22, .2], [.27, .225], [.25, .235], [0, .215]]), black, [.29, 0, 0]); put(stv, taper([[.5, .22, .06], [.66, .24, .14], [.76, .25, .19]], [.02, .025]), black);
+  const dough = mat('#f4e2bd', .75), flour = mat('#fffaf0', .95);
+  put(stv, lathe([[0, 0], [.18, .005], [.19, .02], [.1, .07], [0, .085]]), mat('#e9c485', .8, {bumpMap: grainBump, bumpScale: 5, tile: .3}), [.29, .225, 0]);
+  put(kit, cyl(.3, .28, .06, 32), woodPale, [-.55, 1.06, .12]); put(kit, cyl(.19, .2, .02, 28), dough, [-.55, 1.1, .12]);
+  for (const [x, z, s] of [[-1.05, .22, 1], [-.95, .02, .9], [-1.13, -.02, .85]]) put(kit, ball(.09), dough, [x, 1.08, z], [0, 0, 0], [s, s * .8, s]);
+  put(kit, lathe([[0, .1], [.05, .1], [.18, .025], [.27, 0]]), flour, [-.98, 1.02, .3], [0, 0, 0], [1.15, .9, .7]); for (let i = 0; i < 50; i++) put(kit, ball(.007 + rnd() * .012, 5, 4), flour, [-.95 + (rnd() - .5) * 1.1, 1.025, .25 + (rnd() - .5) * .5]);
+  put(kit, lathe([[0, 0], [.19, .02], [.23, .2], [.2, .4], [.16, .46], [.2, .54], [.17, .54], [.12, .46], [0, .44]]), cloth('#f1e4c8'), [-1.12, 1.02, -.24]); put(kit, ring(.165, .016), mat('#b8315a', .7), [-1.12, 1.48, -.24], [PI / 2, 0, 0]);
+  /* wall shelf with jars and ladles */
+  put(room, box(2.5, .07, .34, .03), wood, [2.05, 2.4, -Z + .2]); for (const x of [1.1, 3]) put(room, box(.06, .26, .26, .02), woodDark, [x, 2.26, -Z + .15]);
+  [['#d8392b', .3], ['#e8b21e', .36], ['#7a4a26', .26], ['#c9662a', .33], ['#4f8f3f', .28]].forEach(([c, h], i) => { const x = 1.15 + i * .3; put(room, cyl(.1, .1, h * .74, 20), mat(c, .8, {bumpMap: grainBump, bumpScale: 4, tile: .2}), [x, 2.44 + h * .37, -Z + .2]); put(room, cyl(.115, .115, h, 22), glass, [x, 2.44 + h / 2, -Z + .2]); put(room, cyl(.12, .12, .06, 22), brass, [x, 2.46 + h, -Z + .2]); });
+  for (let i = 0; i < 3; i++) put(room, lathe([[0, 0], [.13 - i * .02, 0], [.15 - i * .02, .03], [.15 - i * .02, .15], [.13 - i * .02, .17], [0, .19]]), steel, [2.86, 2.44 + i * .185, -Z + .2]);
+  put(room, box(2.1, .03, .03, .01), brass, [2.05, 2.05, -Z + .08]);
+  for (let i = 0; i < 5; i++) { const x = 1.2 + i * .42; put(room, taper([[x, 2.06, -Z + .1], [x, 1.8, -Z + .1], [x, 1.62, -Z + .11]], [.012, .015]), i % 2 ? copper : steel); put(room, i % 2 ? lathe([[0, 0], [.08, .015], [.11, .07], [.095, .07], [.07, .025], [0, .015]]) : cyl(.09, .09, .015, 24), i % 2 ? copper : steel, [x, 1.56, -Z + .14], [PI / 2 - .15, 0, 0]); }
+
+  /* wall clock */
+  const face = crack => paint(512, 512, (g, w) => {
+    g.fillStyle = '#fff6df'; g.fillRect(0, 0, w, w); g.translate(256, 256); g.fillStyle = '#35123c'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '800 62px Baloo 2, sans-serif';
+    for (let i = 1; i <= 12; i++) g.fillText(i, sin(i * PI / 6) * 182, -cos(i * PI / 6) * 182 + 5);
+    for (let i = 0; i < 60; i++) { g.save(); g.rotate(i * PI / 30); g.fillRect(-2, -240, i % 5 ? 3 : 7, i % 5 ? 10 : 18); g.restore(); }
+    if (crack) { g.strokeStyle = '#2a0d30'; g.lineJoin = 'round'; for (let k = 0; k < 9; k++) { let a = k * .7 + .2, x = 60, y = 50; g.lineWidth = 6; g.beginPath(); g.moveTo(x, y); for (let i = 0; i < 5; i++) { a += rnd() * .7 - .35; x += cos(a) * 42; y += sin(a) * 42; g.lineTo(x, y); } g.stroke(); } g.fillStyle = '#2a0d3044'; g.beginPath(); g.arc(60, 50, 34, 0, 7); g.fill(); }
+  });
+  const ck = new THREE.Group(); ck.position.set(-.35, 2.5, -Z + .02); room.add(ck);
+  put(ck, lathe([[0, 0], [.46, 0], [.5, .05], [.47, .12], [.41, .13], [.4, .08], [0, .07]], {seg: 56}), woodDark, [0, 0, 0], [PI / 2, 0, 0]); put(ck, ring(.41, .018, 10, 50), brass, [0, 0, .12]);
+  put(ck, box(.34, .5, .1, .05), woodDark, [0, -.62, .04]); put(ck, box(.24, .4, .02, .01), black, [0, -.62, .1]);
+  props.face = put(scene, new THREE.CircleGeometry(.4, 48), mat('#fff', .3, {map: face(0), clearcoat: 1, clearcoatRoughness: .05}), [-.35, 2.5, -Z + .115]); props.faceOk = props.face.material.map; props.faceBad = face(1);
+  props.hour = joint(scene, -.35, 2.5, -Z + .125); put(props.hour, box(.03, .2, .012, .006), black, [0, .08, 0]); props.minute = joint(scene, -.35, 2.5, -Z + .135); put(props.minute, box(.022, .31, .012, .006), black, [0, .13, 0]);
+  props.swing = joint(scene, -.35, 2.1, -Z + .15); put(props.swing, cyl(.008, .008, .3, 8), brass, [0, -.15, 0]); put(props.swing, cyl(.06, .06, .02, 24), brass, [0, -.31, 0], [PI / 2, 0, 0]);
+  const pot = (x, z, s, seedy) => { seed = seedy; shade(scene, x, z, 1.1 * s, 1.1 * s); const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(s); room.add(g);
+    put(g, lathe([[0, 0], [.2, 0], [.25, .1], [.3, .34], [.34, .36], [.34, .43], [.28, .43], [.26, .36], [0, .35]]), clay); put(g, cyl(.27, .27, .02, 24), mat('#4a2c1b', 1), [0, .37, 0]);
+    for (let i = 0; i < 13; i++) { const a = i * 2.4, l = .55 + rnd() * .5, h = .6 + rnd() * .75, b = V(cos(a) * l * .35, .38 + h * .75, sin(a) * l * .35), e = V(cos(a) * l, .38 + h * .72, sin(a) * l); put(g, taper([[cos(a) * .05, .36, sin(a) * .05], b, e], [.02, .012]), leaf);
+      const w = .2 + rnd() * .1, sh = new THREE.Shape(); sh.moveTo(0, 0); sh.bezierCurveTo(w * 1.1, .02, w, w * 1.6, 0, w * 2.5); sh.bezierCurveTo(-w, w * 1.6, -w * 1.1, .02, 0, 0); const lg = new THREE.ShapeGeometry(sh, 10), P = lg.attributes.position; for (let k = 0; k < P.count; k++) { const u = P.getX(k), v = P.getY(k); P.setZ(k, abs(u) * .5 - v * v * .7); } lg.computeVertexNormals();
+      const m = put(g, lg, leaf, [e.x * .92, e.y, e.z * .92]); m.rotation.set(-.95 - rnd() * .4, 0, 0); const h2 = new THREE.Group(); h2.rotation.y = PI - a - PI / 2 + PI; h2.position.copy(m.position); m.position.set(0, 0, 0); g.add(h2); h2.add(m); } };
+  pot(3.9, 3.3, .5, 11); pot(-.4, -3.35, .8, 23); seed = 99;
+
+  /* armchair, lamp and wool */
+  const pinkC = cloth('#d9486a'), ac = new THREE.Group(); ac.position.set(-3.15, 0, 1.75); ac.rotation.y = .95; room.add(ac); shade(scene, -3.15, 1.75, 2.5, 2.3);
+  put(ac, box(1.36, .3, 1.15, .12), pinkC, [0, .36, 0]); put(ac, box(.98, .24, 1, .11), cloth('#e8647f'), [0, .57, .08]); put(ac, box(1.3, 1.25, .32, .15), pinkC, [0, .98, -.5], [-.12, 0, 0]);
+  for (const s of [-1, 1]) { put(ac, box(.28, .52, 1.12, .13), pinkC, [s * .62, .63, .02]); put(ac, ball(.3, 26, 20), pinkC, [s * .5, 1.42, -.56], [0, 0, 0], [.75, .7, .5]); for (const z of [-.45, .45]) put(ac, lathe([[0, 0], [.04, 0], [.07, .1], [.05, .22]]), woodDark, [s * .55, 0, z]); }
+  for (let i = 0; i < 6; i++) put(ac, ball(.03, 10, 8), brass, [-.28 + (i % 3) * .28, .98 + (i > 2 ? .28 : 0), -.31 - (i > 2 ? .035 : 0)]);
+  shade(scene, -3.85, 3.1, 1, 1); put(room, lathe([[0, 0], [.24, .01], [.25, .04], [.06, .08], [.025, .14]]), brass, [-3.85, 0, 3.1]); put(room, cyl(.022, .022, 2.1, 12), brass, [-3.85, 1.1, 3.1]);
+  const shadeM = new THREE.MeshPhysicalMaterial({color: '#ffcf70', emissive: '#ff9a2e', emissiveIntensity: .85, roughness: .8, side: THREE.DoubleSide}); put(room, lathe([[.2, .5], [.27, .3], [.42, 0]], {seg: 20, warp: (x, y, z) => { const a = atan2(x, z), k = 1 + .035 * abs(sin(a * 5)); return [x * k, y, z * k]; }}), shadeM, [-3.85, 2.02, 3.1]); for (let i = 0; i < 20; i++) put(room, ball(.022, 8, 6), brass, [-3.85 + cos(i * PI / 10) * .42, 1.99, 3.1 + sin(i * PI / 10) * .42]);
+  const bk = new THREE.Group(); bk.position.set(-1.9, 0, 2.75); room.add(bk); shade(scene, -1.9, 2.75, 1.15, 1.1);
+  const cane = mat('#cf9a55', .7, {bumpMap: weaveBump, bumpScale: 5, tile: .3}); for (let i = 0; i < 7; i++) put(bk, ring(.27 + i * .014, .034, 8, 34), cane, [0, .035 + i * .055, 0], [PI / 2, 0, 0]); put(bk, cyl(.27, .27, .03, 24), cane, [0, .02, 0]);
+  const yarn = (p, r, c) => { const m = knit(c, {bumpScale: 1}); put(p[3] || bk, ball(r * .95), m, p.slice(0, 3)); for (let i = 0; i < 16; i++) put(p[3] || bk, ring(r * .97, r * .065, 6, 28), m, p.slice(0, 3), [i * 1.3, i * .9, i * .5]); };
+  yarn([-.1, .42, .05], .19, '#f0672f'); yarn([.15, .43, -.08], .17, '#2a9c93'); yarn([.08, .4, .17], .14, '#f3c02f'); yarn([.75, .13, .22], .13, '#e3246b');
+  put(bk, taper([[.72, .02, .3], [.5, .02, .45], [.3, .02, .32], [.05, .02, .5], [-.35, .02, .4]], [.012, .012], {n: 40, k: 6}), knit('#e3246b')); for (const s of [0, 1]) put(bk, cyl(.012, .005, .62, 8), brass, [.02 + s * .06, .62, -.02], [.3, 0, s ? .5 : -.42]);
+
+  /* tea table with a radio and a kettle */
+  const tt = new THREE.Group(); tt.position.set(-3.6, 0, .32); room.add(tt); shade(scene, -3.6, .32, 1.25, 1.2);
+  put(tt, lathe([[0, .72], [.46, .72], [.5, .75], [.47, .78], [0, .77]]), brass); for (let i = 0; i < 3; i++) put(tt, taper([[cos(i * 2.1) * .36, 0, sin(i * 2.1) * .36], [cos(i * 2.1) * .14, .36, sin(i * 2.1) * .14], [cos(i * 2.1) * .32, .73, sin(i * 2.1) * .32]], [.03, .025, .03]), woodDark);
+  const rd = new THREE.Group(); rd.position.set(-.14, .78, -.14); rd.rotation.y = 1.05; tt.add(rd);
+  put(rd, box(.52, .32, .2, .06), mat('#c33a2b', .35, {clearcoat: .8}), [0, .17, 0]); put(rd, new THREE.PlaneGeometry(.44, .24), mat('#fff', .5, {map: paint(256, 140, (g, w, h) => { g.fillStyle = '#f6e3b6'; g.fillRect(0, 0, w, h); g.fillStyle = '#5a2c1c'; for (let y = 0; y < 9; y++) for (let x = 0; x < 9; x++) { g.beginPath(); g.arc(16 + x * 14, 14 + y * 14, 4, 0, 7); g.fill(); } g.fillStyle = '#ffb93b'; g.fillRect(150, 14, 92, 46); g.fillStyle = '#5a2c1c'; for (let i = 0; i < 9; i++) g.fillRect(156 + i * 10, 20, 2, i % 2 ? 12 : 22); g.fillStyle = '#d1261b'; g.fillRect(200, 14, 4, 46); })}), [0, .17, .102]);
+  for (const x of [.08, .17]) put(rd, cyl(.028, .03, .03, 16), brass, [x, .11, .11], [PI / 2, 0, 0]); put(rd, cyl(.006, .006, .5, 6), steel, [.2, .55, -.05], [0, 0, -.35]);
+  put(tt, lathe([[0, 0], [.13, 0], [.16, .06], [.13, .19], [.07, .23], [.03, .25], [.035, .28], [0, .3]]), steel, [.2, .78, .16]); put(tt, taper([[.32, .85, .2], [.42, .9, .23], [.45, 1.01, .25]], [.035, .022, .018]), steel); put(tt, taper([[.09, .97, .12], [.14, 1.17, .13], [.27, 1.17, .19], [.31, .97, .2]], [.012, .014, .012]), black);
+  for (const [x, z] of [[-.14, .29], [.06, .38]]) { put(tt, cyl(.042, .034, .1, 16), chai, [x, .83, z]); put(tt, cyl(.05, .04, .14, 16), glass, [x, .85, z]); }
+
+  /* stool, bat and trunk */
+  const st = new THREE.Group(); st.position.set(1.75, 0, 2.8); room.add(st); shade(scene, 1.75, 2.8, 1.05, 1);
+  put(st, cyl(.36, .33, .09, 32), woodPale, [0, .68, 0]); for (let i = 0; i < 3; i++) put(st, taper([[cos(i * 2.1 + .5) * .36, 0, sin(i * 2.1 + .5) * .36], [cos(i * 2.1 + .5) * .2, .66, sin(i * 2.1 + .5) * .2]], [.035, .045]), woodPale); put(st, ring(.25, .018, 8, 30), woodPale, [0, .3, 0], [PI / 2, 0, 0]);
+  put(st, new THREE.CircleGeometry(.34, 36), mat('#fff', 1, {transparent: true, depthWrite: false, map: paint(256, 256, (g, w) => { for (let i = 0; i < 2600; i++) { const a = rnd() * 7, r = sqrt(rnd()) * 124; g.fillStyle = `rgba(${215 + rnd() * 30 | 0},${205 + rnd() * 25 | 0},${190 + rnd() * 20 | 0},${.12 + rnd() * .3})`; g.beginPath(); g.arc(128 + cos(a) * r, 128 + sin(a) * r, 2 + rnd() * 7, 0, 7); g.fill(); } })}), [0, .728, 0], [-PI / 2, 0, 0]).userData.flat = 1;
+  const bat = new THREE.Group(); bat.position.set(3.72, 0, 1.75); bat.rotation.set(0, .6, 0); room.add(bat); put(bat, box(.24, .95, .09, .04), woodPale, [0, .06, .1], [PI / 2, 0, 0]); put(bat, cyl(.032, .032, .42, 12), mat('#1d6fb5', .7, {bumpMap: weaveBump, bumpScale: 3, tile: .1}), [0, .07, -.56], [PI / 2, 0, 0]); shade(scene, 3.72, 1.75, .8, 1.5);
+  const tr = new THREE.Group(); tr.position.set(3.8, 0, -.55); tr.rotation.y = -PI / 2 - .05; room.add(tr); shade(scene, 3.8, -.55, 1.3, 1.8);
+  put(tr, box(1.25, .52, .72, .05), mat('#2c5fa8', .4, {metalness: .3, clearcoat: .4}), [0, .29, 0]); put(tr, box(1.29, .14, .76, .05), mat('#3b74c4', .4, {metalness: .3, clearcoat: .4}), [0, .58, 0]); for (const x of [-.45, .45]) put(tr, box(.07, .66, .8, .02), brass, [x, .34, 0]); put(tr, box(.14, .16, .05, .02), brass, [0, .48, .38]);
+  [['#d8392b', .06], ['#f1b53f', .07], ['#2a9c93', .06]].reduce((y, [c, h], i) => { put(tr, box(.5, h, .36, .015), mat(c, .6), [.1, y + h / 2, 0], [0, i * .22 - .2, 0]); put(tr, box(.485, h * .7, .35, .01), white, [.108, y + h / 2, .008], [0, i * .22 - .2, 0]); return y + h; }, .65);
+
+  /* pictures */
+  const pic = (x, y, z, ry, w, h, draw) => { const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry; room.add(g); put(g, box(w + .14, h + .14, .06, .025), brass); put(g, new THREE.PlaneGeometry(w, h), mat('#fff', .5, {map: paint(256, 256 * h / w | 0, draw), clearcoat: .6}), [0, 0, .035]); };
+  pic(-X + .06, 2.55, 1.75, PI / 2, .7, .86, (g, w, h) => { g.fillStyle = '#7d1236'; g.fillRect(0, 0, w, h); g.fillStyle = '#f1b53f'; g.beginPath(); g.ellipse(w / 2, h / 2, 108, 138, 0, 0, 7); g.fill(); g.fillStyle = '#35123c'; g.beginPath(); g.ellipse(w / 2, h, 92, 92, 0, 0, 7); g.fill(); g.fillStyle = '#b87348'; g.beginPath(); g.ellipse(w / 2, 158, 46, 58, 0, 0, 7); g.fill(); g.fillStyle = '#e3246b'; g.beginPath(); g.ellipse(w / 2, 104, 66, 36, -.12, 0, 7); g.fill(); g.fillStyle = '#ffd98a'; g.beginPath(); g.arc(w / 2, 98, 11, 0, 7); g.fill(); g.strokeStyle = '#1c1418'; g.lineWidth = 11; g.lineCap = 'round'; g.beginPath(); g.moveTo(w / 2 - 50, 168); g.quadraticCurveTo(w / 2 - 26, 200, w / 2, 178); g.quadraticCurveTo(w / 2 + 26, 200, w / 2 + 50, 168); g.stroke(); g.fillStyle = '#1c1418'; for (const s of [-1, 1]) { g.beginPath(); g.arc(w / 2 + s * 18, 148, 5, 0, 7); g.fill(); } });
+  pic(-X + .06, 2.7, 2.85, PI / 2, .56, .56, (g, w, h) => { g.fillStyle = '#ffe3a3'; g.fillRect(0, 0, w, h); g.fillStyle = '#e8622c'; g.beginPath(); g.arc(w / 2, 100, 46, 0, 7); g.fill(); g.fillStyle = '#1f6f73'; g.beginPath(); g.moveTo(0, h); g.lineTo(0, 170); g.quadraticCurveTo(70, 110, 130, 180); g.quadraticCurveTo(190, 130, w, 190); g.lineTo(w, h); g.fill(); });
+
+  /* perch for the parrot */
+  shade(scene, -3.62, -2.6, .95, .95); put(room, lathe([[0, 0], [.27, .01], [.28, .05], [.08, .1], [.035, .2], [.05, .3], [.028, .4]]), brass, [-3.62, 0, -2.6]); put(room, cyl(.026, .026, 1.35, 14), brass, [-3.62, .8, -2.6]);
+  const pr = new THREE.Group(); pr.position.set(-3.62, 1.48, -2.6); pr.rotation.y = .75; room.add(pr); put(pr, cyl(.034, .034, 1.05, 14), woodPale, [0, 0, 0], [0, 0, PI / 2]);
+  for (const s of [-1, 1]) { put(pr, ball(.05), brass, [s * .53, 0, 0]); put(pr, lathe([[0, 0], [.08, .01], [.11, .09], [.095, .09], [.07, .03], [0, .02]]), brass, [s * .42, .035, 0]); }
+  put(pr, cyl(.005, .005, .2, 6), brass, [.4, -.12, 0]); put(pr, lathe([[0, .1], [.03, .09], [.045, .04], [.07, 0]]), brass, [.4, -.31, 0]);
+
+  bake(room); ['crumbs', 'laddoos', 'hour', 'minute', 'swing'].forEach(k => bake(props[k]));
+  props.face.receiveShadow = true;
+
+  /* small evidence that only shows in the case it belongs to */
+  props.scuff = put(scene, new THREE.PlaneGeometry(.62, .3), new THREE.MeshBasicMaterial({transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, map: paint(256, 128, (g, w, h) => { g.lineCap = 'round'; for (let i = 0; i < 46; i++) { const y = h / 2 + (rnd() - .5) * 62 * (1 - i / 90); g.strokeStyle = `rgba(178,20,34,${.3 + rnd() * .4})`; g.lineWidth = 2 + rnd() * 7; g.beginPath(); g.moveTo(24 + rnd() * 60, y); g.lineTo(120 + rnd() * 110, h / 2 + (y - h / 2) * .4); g.stroke(); } })}), [-.75, .008, -1.1], [-PI / 2, 0, 2.3]); props.scuff.userData.noAO = 1;
+  props.hoard = joint(scene, -3.12, 0, -2.12); put(props.hoard, cyl(.075, .075, .016, 28), brass, [0, .01, .04], [.05, 0, 0]); put(props.hoard, lathe([[0, .13], [.035, .12], [.055, .06], [.085, 0]]), brass, [.17, .005, -.05]); put(props.hoard, lathe([[0, .012], [.045, .012], [.062, .024], [.066, .01], [.06, 0], [0, 0]]), mat('#e3246b', .3, {clearcoat: 1}), [-.1, .004, .16]); bake(props.hoard);
+
+  /* cricket ball */
+  props.ball = joint(scene, 3.25, .13, 2.1); put(props.ball, ball(.13), mat('#c21f2b', .4, {clearcoat: .7})); put(props.ball, ring(.13, .008, 6, 40), white, [0, 0, 0], [.4, .3, 0]); bake(props.ball);
+  return props;
+}
+/* what blocks walking: [x, z, half width, half depth] or [x, z, radius] */
+const BLOCK = [[-2.1, -3.3, .95, .55], [1.95, -3.25, 1.5, .62], [-.4, -3.4, .4], [-3.15, 1.75, .95], [-3.6, .32, .55], [-1.9, 2.75, .42], [-1.2, 2.95, .2], [1.75, 2.8, .42], [3.9, 3.3, .3], [3.8, -.55, .5, .72], [3.72, 1.75, .3, .55], [-3.62, -2.6, .42], [-3.85, 3.1, .3], [2.95, .95, .5], [3.75, -2.2, .5]];
+
+/* ---------- the characters ---------- */
+/* one head formula, shared by the skull, the hair and everything placed on the face */
+function headShape(o) {
+  const {w = .46, h = .5, d = .46, cheek = .1, jaw = .25, brow = 0, long = 0} = o;
+  return (x, y, z, lift = 0) => {
+    const ch = 1 + cheek * exp(-(((y + .32) / .3) ** 2)), jw = 1 - jaw * step(-.35, -1, y), k = 1 + lift;
+    return V(x * w * ch * jw * k, (y * h - (y < 0 ? long * y * y : 0)) * k, z * d * (1 + (ch - 1) * .5) * mix(1, jw, .5) * (1 + brow * exp(-(((y - .32) / .16) ** 2)) * max(0, z)) * k);
+  };
+}
+const dirAt = (yaw, pitch) => [sin(yaw) * cos(pitch), sin(pitch), cos(yaw) * cos(pitch)];
+function sphereFrom(fn, a = 56, b = 44) { const g = new THREE.SphereGeometry(1, a, b), P = g.attributes.position; for (let i = 0; i < P.count; i++) { const q = fn(P.getX(i), P.getY(i), P.getZ(i)); P.setXYZ(i, q.x, q.y, q.z); } smoothSeam(g); return g; }
+function smoothSeam(g) { g.computeVertexNormals(); const N = g.attributes.normal, w = g.parameters.widthSegments + 1, h = g.parameters.heightSegments; for (let y = 0; y <= h; y++) { const a = y * w, b = a + w - 1, n = V(N.getX(a) + N.getX(b), N.getY(a) + N.getY(b), N.getZ(a) + N.getZ(b)).normalize(); N.setXYZ(a, n.x, n.y, n.z); N.setXYZ(b, n.x, n.y, n.z); } for (const y of [0, h]) for (let i = 0; i < w; i++) N.setXYZ(y * w + i, 0, y ? -1 : 1, 0); }
+
+const irisMap = (c1, c2, size = .2) => paint(512, 512, (g, w, h) => {
+  g.fillStyle = '#fffaf2'; g.fillRect(0, 0, w, h);
+  const q = g.createLinearGradient(0, h * .5, 0, h); q.addColorStop(0, '#fffaf200'); q.addColorStop(1, '#f0c9b8'); g.fillStyle = q; g.fillRect(0, h * .5, w, h * .5);
+  const R = size * h, p = R * .5, i = g.createLinearGradient(0, p, 0, R); i.addColorStop(0, c1); i.addColorStop(.75, c2); i.addColorStop(1, '#160a08'); g.fillStyle = i; g.fillRect(0, 0, w, R);
+  for (let k = 0; k < 130; k++) { g.fillStyle = k % 2 ? '#ffffff22' : '#00000026'; g.fillRect(rnd() * w, p, 1 + rnd() * 4, (R - p) * (.5 + rnd() * .45)); }
+  g.fillStyle = '#0b0506'; g.fillRect(0, 0, w, p); const e = g.createLinearGradient(0, R - 5, 0, R + 8); e.addColorStop(0, '#160a08'); e.addColorStop(1, '#160a0800'); g.fillStyle = e; g.fillRect(0, R - 5, w, 13);
+});
+const glint = new THREE.MeshBasicMaterial({color: '#fff'});
+function eye(head, p, r, iris, lidM, o = {}) {
+  const e = joint(head, p.x, p.y, p.z); e.rotation.y = (o.toe || 0) * Math.sign(p.x);
+  const look = joint(e), g = ball(r, 36, 28); g.rotateX(PI / 2); put(look, g, mat('#fff', .12, {map: iris, clearcoat: 1, clearcoatRoughness: .03}));
+  const gl = put(e, ball(r * .15, 10, 8), glint, [-r * .32, r * .38, r * .86], [0, 0, 0], [1, 1.1, .4]); gl.userData.noAO = 1;
+  const half = top => { const s = new THREE.SphereGeometry(r * 1.09, 32, 12, 0, 2 * PI, 0, PI / 2); if (!top) s.rotateX(PI); return s; };
+  const up = joint(e), lo = joint(e); put(up, half(1), lidM); put(up, ring(r * 1.08, r * .045, 6, 36), o.lash || black, [0, 0, 0], [PI / 2, 0, 0]); put(lo, half(0), lidM); lo.rotation.x = o.low ?? .62;
+  return {e, look, up, lo, open: o.open ?? -.5, wide: 0};
+}
+function skull(head, S, skinC, o = {}) {
+  const g = sphereFrom((x, y, z) => S(x, y, z)), P = new THREE.SphereGeometry(1, 56, 44).attributes.position, c = new Float32Array(P.count * 3), a = new THREE.Color();
+  for (let i = 0; i < P.count; i++) {
+    const x = P.getX(i), y = P.getY(i), z = P.getZ(i), blush = exp(-(((abs(x) - .6) / .2) ** 2) - (((y + .22) / .2) ** 2)) * step(0, .5, z) * (o.blush ?? .5), beard = (o.stubble || 0) * step(-.18, -.42, y) * step(-.1, .35, z);
+    a.setRGB(1, 1, 1).lerp(new THREE.Color(1, .5, .42), blush).lerp(new THREE.Color(.62, .6, .66), beard); c.set([a.r, a.g, a.b], i * 3);
+  }
+  g.setAttribute('color', new THREE.BufferAttribute(c, 3)); const m = skinMat(skinC); m.vertexColors = true; const k = put(head, g, m); k.userData.keep = 1; k.castShadow = k.receiveShadow = true; const lid = skinMat(new THREE.Color(skinC).multiplyScalar(.9)); return lid;
+}
+/* hair cap: where keep() is 0 the shell sinks inside the skull, which leaves a soft hairline */
+const hairCap = (S, keep, lift, wave) => sphereFrom((x, y, z) => { const k = keep(x, y, z), a = atan2(x, z); return S(x, y, z, mix(-.07, lift + (wave ? wave(a, y) : 0), step(.0, 1, k))); }, 90, 56);
+const onFace = (S, yaw, pitch, lift = .02) => S(...dirAt(yaw, pitch), lift);
+
+function arm(parent, side, sx, sy, up, low, r1, r2, sleeve, skin, o = {}) {
+  const sh = joint(parent, side * sx, sy, o.z || 0), el = joint(sh, 0, -up, 0), hand = joint(el, 0, -low, 0);
+  put(sh, taper([[0, .02, 0], [0, -up * .5, 0], [0, -up, 0]], [r1, r1 * .96, (r1 + r2) / 2], {k: 18, cap: .2}), sleeve);
+  put(el, taper([[0, .04, 0], [0, -low * .5, 0], [0, -low, 0]], [(r1 + r2) / 2, r2, r2 * .95], {k: 18, cap: .14}), o.bare || sleeve);
+  if (o.cuff) put(el, cyl(r2 * 1.17, r2 * 1.22, .07, 24), o.cuff, [0, -low + .045, 0]);
+  const s = o.hand || .085; put(hand, ball(s, 22, 16), skin, [0, -s * .55, 0], [0, 0, 0], [.72, 1, .95]);
+  for (let i = 0; i < 3; i++) { const z = (i - 1) * s * .62; put(hand, taper([[0, -s * 1.15, z], [-side * s * .2, -s * 1.75, z * 1.08], [-side * s * .62, -s * 2.05, z]], [s * .34, s * .33, s * .29], {k: 12, n: 14, cap: .3}), skin); }
+  put(hand, taper([[-side * s * .1, -s * .5, s * .7], [-side * s * .3, -s * 1, s * 1.15], [-side * s * .55, -s * 1.4, s * 1.1]], [s * .36, s * .34, s * .28], {k: 12, n: 14, cap: .3}), skin);
+  return {sh, el, hand};
+}
+function leg(parent, side, x, y, len, r, cl, shoe, o = {}) {
+  const hip = joint(parent, side * x, y, 0); put(hip, taper([[0, .04, 0], [0, -len * .5, 0], [0, -len + .05, 0]], [r, r * .95, r * .9], {k: 16, cap: .1}), cl); if (o.skin) put(hip, cyl(r * .62, r * .55, len * .6, 16), o.skin, [0, -len * .75, 0]);
+  const s = o.s || 1; put(hip, sphereFrom((a, b, c) => V(a * .1 * s, max(-.045, b * .085) * s, c * .17 * s * (1 + .1 * c)), 28, 20), shoe, [0, -len + .045 * s, .055 * s]); put(hip, box(.2 * s, .035, .35 * s, .017), o.sole || black, [0, -len + .015, .06 * s]); return hip;
+}
+const smile = (head, S, w, y, curl, r, m, o = {}) => { const p = []; for (let i = -4; i <= 4; i++) { const t = i / 4; p.push(onFace(S, t * w + (o.skew || 0), y + curl * t * t, .012)); } return put(head, taper(p, [r * .6, r, r, r, r * .6], {n: 28, cap: .06}), m); };
+const browOn = (head, S, side, yaw, pitch, len, r, m, tilt = 0, arc = .06) => { const c = onFace(S, side * yaw, pitch, .05), j = joint(head, c.x, c.y, c.z), p = []; for (let i = -2; i <= 2; i++) { const t = i / 2; p.push(onFace(S, side * (yaw + t * len), pitch + arc * (1 - t * t) + t * tilt, .05).sub(c)); } put(j, taper(p, [r * .8, r * 1.15, r, r * .55], {n: 18, cap: .2, k: 12}), m); return j; };
+
+function person(scene, x, z, yaw) { const root = joint(scene, x, 0, z); root.rotation.y = yaw; const body = joint(root); return {root, body, yaw, t: rnd() * 9, eyes: [], brows: [], blink: 1 + rnd() * 3}; }
+
+/* the jasoos */
+function makeGolu(scene) {
+  const c = person(scene, .35, .75, .75), skinC = '#d08a58', skin = skinMat(skinC), coat = cloth('#c4893c'), coatIn = cloth('#8d5b25'), hatM = cloth('#6a3c23', {tile: .16}), band = cloth('#a81c44'), red = knit('#d4213f'), hair = mat('#1d1213', .42, {sheen: .5, sheenColor: new THREE.Color('#8a6a5a')}), shoe = mat('#4a2416', .22, {clearcoat: 1}), trou = cloth('#4b3a48');
+  shade(c.root, 0, 0, 1.35, 1.25); c.legs = [-1, 1].map(s => leg(c.body, s, .15, .36, .36, .115, trou, shoe, {s: 1.05}));
+  const b = c.torso = joint(c.body, 0, .3, 0);
+  const warp = (x, y, z) => { const a = atan2(x, z), k = 1 + .035 * step(.35, 0, y) * sin(a * 7); return [x * k, y, z * .87 * k + step(.7, .3, y) * .02]; };
+  put(b, lathe([[.4, -.02], [.475, .0], [.485, .04], [.465, .25], [.47, .42], [.44, .6], [.36, .75], [.22, .86], [.1, .9]], {warp, seg: 72}), coat); put(b, lathe([[0, .06], [.42, .05], [.455, .02]], {warp}), coatIn);
+  put(b, lathe([[.462, .32], [.492, .335], [.494, .4], [.465, .415]], {warp, hard: 1}), coatIn); put(b, box(.14, .13, .03, .02), brass, [0, .37, .435]); put(b, box(.085, .075, .035, .01), coatIn, [0, .37, .437]);
+  put(b, taper([[.03, .02, .435], [.03, .2, .43], [.02, .42, .415], [0, .62, .36], [0, .74, .26]], [.009, .01, .009], {k: 6}), coatIn);
+  for (const [bx, by] of [[-.11, .53], [.13, .53], [-.12, .2], [.15, .2]]) put(b, lathe([[0, .02], [.03, .018], [.036, .005], [.03, 0]]), mat('#4a2416', .25, {clearcoat: 1}), [bx, by, .87 * (by > .4 ? .45 : .475) * sqrt(1 - (bx / .47) ** 2) + .004], [PI / 2 - (by > .4 ? .25 : 0), 0, bx]);
+  for (const s of [-1, 1]) { const sh = new THREE.Shape([[0, 0], [.17, .05], [.13, .15], [.19, .2], [.1, .33], [.02, .3]].map(p => new THREE.Vector2(p[0] * s, p[1]))); put(b, new THREE.ExtrudeGeometry(sh, {depth: .015, bevelEnabled: true, bevelSize: .012, bevelThickness: .01, bevelSegments: 3}), coat, [s * .02, .5, .375], [-.42, s * .22, 0]); put(b, box(.2, .045, .03, .015), coatIn, [s * .27, .17, .355], [0, s * .62, s * .1]); }
+  put(b, lathe([[.2, 0], [.27, .1], [.33, .2]], {from: .75, arc: 2 * PI - 1.5}), Object.assign(coat.clone(), {side: THREE.DoubleSide}), [0, .75, -.02], [-.08, 0, 0]);
+  for (const [y, R, r] of [[.86, .215, .075], [.93, .2, .07]]) put(b, ring(R, r, 14, 40), red, [0, y, .01], [PI / 2 - .12, 0, 0]);
+  put(b, taper([[.12, .87, .2], [.17, .75, .34], [.19, .58, .41], [.21, .42, .45]], [.055, .07, .075, .075], {flat: .4, k: 14, cap: .05}), red); for (let i = 0; i < 5; i++) put(b, taper([[.15 + i * .03, .43, .45], [.15 + i * .032, .35, .46]], [.013, .009], {k: 6}), red);
+  c.arms = [-1, 1].map(s => arm(b, s, .37, .7, .27, .24, .115, .095, coat, skin, {cuff: coatIn, hand: .092}));
+  /* magnifying glass */
+  const mg = c.lens = joint(c.arms[0].hand, .02, -.13, .05); mg.rotation.set(1.5, 0, 0); put(mg, taper([[0, -.13, 0], [0, .02, 0], [0, .13, 0]], [.03, .026, .02], {k: 14}), mat('#3a1a12', .25, {clearcoat: 1})); put(mg, cyl(.024, .024, .04, 16), brass, [0, .14, 0]); put(mg, ring(.155, .021, 12, 44), brass, [0, .31, 0]);
+  const ln = put(mg, ball(.15, 32, 16), mat('#e8fbff', .02, {transparent: true, opacity: .28, clearcoat: 1, depthWrite: false}), [0, .31, 0], [0, 0, 0], [1, 1, .16]); ln.userData.keep = ln.userData.noAO = 1;
+
+  const h = c.head = joint(b, 0, 1.02, .02), S = headShape({w: .43, h: .43, d: .42, cheek: .17, jaw: .2}), F = joint(h, 0, .27, 0);
+  const lidM = skull(F, S, skinC, {stubble: .5, blush: .6}); const ir = irisMap('#c27a35', '#6e3714');
+  c.eyes = [-1, 1].map(s => eye(F, V(s * .145, .055, .325), .128, ir, lidM, {toe: .12, open: -.58}));
+  c.brows = [-1, 1].map(s => browOn(F, S, s, .42, .5, .25, .036, hair, .02, .1));
+  put(F, sphereFrom((x, y, z) => V(x * .098, y * .085, z * .1), 26, 20), Object.assign(skin.clone(), {color: new THREE.Color('#d97f58')}), [0, -.045, .47]); for (const s of [-1, 1]) put(F, ball(.05, 18, 14), skin, [s * .068, -.07, .435]);
+  for (const s of [-1, 1]) { put(F, taper([[0, -.135, .478], [s * .1, -.165, .487], [s * .22, -.155, .435], [s * .32, -.075, .37], [s * .345, .0, .345], [s * .3, .03, .345]], [.035, .058, .05, .034, .02, .011], {n: 40, k: 14, cap: .05}), hair); put(F, sphereFrom((x, y, z) => V(x * .05, y * .1, z * .075), 20, 16), skin, [s * .44, -.0, -.02], [0, s * .3, s * -.12]); put(F, taper([[s * .4, .16, .1], [s * .437, .06, .085], [s * .44, -.03, .09]], [.022, .03, .008], {k: 12, flat: .6}), hair); }
+  smile(F, S, .24, -.52, .1, .015, mat('#7a2f28', .5)); put(F, ball(.05, 16, 12), skin, [0, -.31, .365], [0, 0, 0], [1.3, .7, .7]);
+  put(F, hairCap(S, (x, y, z) => step(.35, -.15, z) * step(-.62, -.3, y), .055, a => .008 * sin(a * 26)), hair);
+  const hat = c.hat = joint(F, 0, .235, -.01); hat.rotation.x = -.13;
+  put(hat, lathe([[.36, .0], [.5, .005], [.59, .03], [.61, .05], [.59, .055], [.5, .032], [.4, .035]], {seg: 72, warp: (x, y, z) => { const a = atan2(x, z); return [x * .97, y + .085 * step(.38, .62, hypot(x, z)) * (abs(sin(a)) ** 2 * 1.25 - .28), z * 1.03]; }}), hatM);
+  put(hat, lathe([[.405, .0], [.41, .06], [.39, .2], [.35, .31], [.26, .375], [.1, .385], [0, .38]], {seg: 72, warp: (x, y, z) => { const top = step(.2, .38, y); return [x * (1 - .2 * top * step(-.1, .35, z)), y - .1 * top * exp(-((x / .09) ** 2)) - .03 * top * step(0, .3, z), z]; }}), hatM);
+  put(hat, lathe([[.41, .03], [.426, .04], [.415, .13], [.402, .135]], {hard: 1, seg: 60}), band); put(hat, taper([[.4, .08, .02], [.45, .24, -.02], [.42, .42, -.1]], [.004, .042, .005], {flat: .22, k: 12}), mat('#3fae4a', .5, {sheen: 1}));
+  c.scale = 1; c.rest = [[-.35, -.95], [.1, -.25]]; return finish(c);
+}
+
+/* the grandmother */
+function makeDaadi(scene) {
+  const c = person(scene, -3.08, 1.8, .95), skinC = '#dda478', skin = skinMat(skinC), saree = cloth('#fff3df', {tile: .16}), border = cloth('#d4213f'), green = knit('#4fa548'), hair = mat('#f1efec', .5, {sheen: 1, sheenColor: new THREE.Color('#ffffff')});
+  c.sit = 1; c.body.position.y = .66; const b = c.torso = joint(c.body);
+  put(b, sphereFrom((x, y, z) => V(x * .4, y * .2, z * .43 + .12), 36, 24), saree, [0, .06, .05]); for (const s of [-1, 1]) { put(c.body, taper([[s * .14, .1, .35], [s * .16, .06, .56], [s * .16, -.15, .62], [s * .16, -.46, .6]], [.16, .155, .13, .13], {k: 18, cap: .06}), saree); put(c.body, sphereFrom((x, y, z) => V(x * .08, y * .06, z * .14), 20, 14), mat('#e08a2a', .5), [s * .16, -.56, .68]); put(c.body, ring(.128, .02, 8, 28), border, [s * .16, -.45, .605], [PI / 2, 0, 0]); }
+  put(b, lathe([[.0, .0], [.33, .02], [.36, .16], [.31, .38], [.24, .55], [.1, .66], [0, .67]], {warp: (x, y, z) => [x, y, z * .85]}), saree);
+  put(b, lathe([[.4, .02], [.415, .1], [.385, .3], [.335, .48], [.22, .62], [.13, .68]], {from: .42, arc: 2 * PI - .84, warp: (x, y, z) => { const a = atan2(x, z); return [x * (1 + .02 * sin(a * 9)), y, z * .92 * (1 + .02 * sin(a * 9))]; }}), Object.assign(green, {side: THREE.DoubleSide}));
+  for (const s of [-1, 1]) put(b, taper([[s * .06, .67, .1], [s * .11, .5, .25], [s * .155, .28, .345], [s * .17, .04, .375]], [.03, .034, .034, .034], {k: 12}), green);
+  c.arms = [-1, 1].map(s => arm(b, s, .29, .5, .22, .2, .09, .07, green, skin, {hand: .066, cuff: border})); c.arms.forEach(({sh, el}, i) => { const s = i ? 1 : -1; sh.rotation.set(-.55, 0, s * .28); el.rotation.set(-1.15, s * -.55, 0); });
+  const kn = c.knit = joint(b, 0, .24, .5); for (const s of [-1, 1]) { const n = joint(kn, s * .05, .05, 0); n.rotation.set(-.4, 0, s * -.95); put(n, cyl(.009, .006, .46, 8), brass, [0, .06, 0]); put(n, ball(.02, 10, 8), mat('#2a9c93', .3), [0, .29, 0]); (c.needles ||= []).push(n); }
+  put(b, taper([[0, .27, .5], [0, .2, .56], [.01, .02, .66], [.03, -.25, .72], [.05, -.52, .74]], [.1, .115, .12, .12], {flat: .16, k: 14, cap: .02, n: 40}), knit('#f0672f', {side: THREE.DoubleSide}));
+
+  const h = c.head = joint(b, 0, .72, .04), S = headShape({w: .36, h: .37, d: .36, cheek: .16, jaw: .34}), F = joint(h, 0, .24, 0), lidM = skull(F, S, skinC, {blush: .85}), ir = irisMap('#8f9c55', '#4d5228');
+  c.eyes = [-1, 1].map(s => eye(F, V(s * .125, .03, .275), .1, ir, lidM, {toe: .14, open: -.36, low: .5})); c.brows = [-1, 1].map(s => browOn(F, S, s, .43, .5, .2, .017, hair, -.1, .09));
+  put(F, ball(.055, 22, 16), Object.assign(skin.clone(), {color: new THREE.Color('#d98a66')}), [0, -.055, .385], [0, 0, 0], [1, .9, 1]); put(F, ball(.022, 14, 10), mat('#c4122f', .5), onFace(S, 0, .42, .0).toArray(), [0, 0, 0], [1, 1, .4]);
+  smile(F, S, .34, -.62, .22, .014, mat('#a33f3a', .5)); for (const s of [-1, 1]) { put(F, taper([onFace(S, s * .33, -.22, .004), onFace(S, s * .46, -.42, .008), onFace(S, s * .47, -.62, .004)], [.004, .008, .004]), lidM); put(F, ball(.055, 16, 12), skin, [s * .365, -.03, -.02], [0, 0, 0], [.5, 1, .8]); put(F, ball(.022, 12, 10), brass, [s * .385, -.1, .0]); }
+  put(F, hairCap(S, (x, y, z) => step(.05, .32, y * .9 - z * .62 + .28 + (z < 0 ? .5 : 0) - .1 * exp(-((x / .14) ** 2))) * step(-.85, -.55, y), .085, (a, y) => .012 * sin(y * 34 + abs(a) * 2)), hair);
+  put(F, sphereFrom((x, y, z) => { const a = atan2(x, y), r = 1 + .05 * sin(a * 3 + z * 9); return V(x * .17 * r, y * .165 * r, z * .13); }, 40, 30), hair, [0, .19, -.36], [.5, 0, 0]); put(F, ring(.12, .02, 8, 28), petals0(), [0, .17, -.31], [.5, 0, 0]);
+  const sp = c.specs = joint(F, 0, .03, .36), gold = mat('#d79a2b', .22, {metalness: 1}); for (const s of [-1, 1]) { put(sp, ring(.108, .011, 10, 40), gold, [s * .125, 0, .025], [0, s * .14, 0]); const l = put(sp, new THREE.CircleGeometry(.105, 30), mat('#eefcff', .03, {transparent: true, opacity: .06, clearcoat: 1, depthWrite: false}), [s * .125, 0, .025], [0, s * .14, 0]); l.userData.keep = l.userData.noAO = 1; put(sp, taper([[s * .23, .02, .01], [s * .335, .02, -.13], [s * .365, 0, -.36]], [.008, .008]), gold); } put(sp, taper([[-.022, .01, .035], [0, .03, .045], [.022, .01, .035]], [.009, .009]), gold);
+  c.scale = 1; return finish(c);
+}
+const petals0 = () => mat('#ffb01f', .7, {sheen: 1, sheenColor: new THREE.Color('#fff0b0')});
+
+/* the cook */
+function makeBhola(scene) {
+  const c = person(scene, 3.72, -2.25, .5), skinC = '#b8754a', skin = skinMat(skinC), floury = skinMat('#efdccb'), kurta = cloth('#fbf7ee', {tile: .16}), hair = mat('#1a1114', .45), pj = cloth('#dfe6ea'), shoe = mat('#7a3f22', .5);
+  const check = cloth('#fff', {bumpScale: .8}); delete check.userData.tile; check.map = paint(256, 256, (g, w) => { g.fillStyle = '#fff6ea'; g.fillRect(0, 0, w, w); g.fillStyle = '#d4213f88'; for (let i = 0; i < 4; i++) { g.fillRect(i * 64, 0, 32, w); g.fillRect(0, i * 64, w, 32); } }); check.map.repeat.set(3, 4); check.bumpMap = null; check.side = THREE.DoubleSide;
+  shade(c.root, 0, 0, 1.2, 1.1); c.legs = [-1, 1].map(s => leg(c.body, s, .13, .62, .62, .115, pj, shoe)); const b = c.torso = joint(c.body, 0, .5, 0), warp = (x, y, z) => { const a = atan2(x, z); return [x * (1 + .03 * step(.35, 0, y) * sin(a * 8)), y, z * .86 + .05 * exp(-(((y - .42) / .2) ** 2)) * max(0, z / .3)]; };
+  put(b, lathe([[.0, .0], [.33, .0], [.35, .03], [.335, .25], [.35, .42], [.32, .65], [.27, .82], [.14, .93], [0, .95]], {warp, seg: 60}), kurta);
+  put(b, lathe([[.36, .1], [.352, .25], [.366, .42], [.338, .62], [.3, .72]], {from: -1.05, arc: 2.1, warp, seg: 40}), check); put(b, lathe([[.356, .36], [.372, .37], [.372, .41], [.358, .42]], {hard: 1, warp}), cloth('#a81c44')); put(b, box(.24, .16, .02, .03), check, [.04, .24, .34]);
+  for (const s of [-1, 1]) put(b, taper([[s * .16, .7, .25], [s * .13, .86, .14], [s * .1, .92, 0]], [.018, .018]), cloth('#a81c44')); put(b, ring(.13, .035, 10, 30), kurta, [0, .92, 0], [PI / 2, 0, 0]);
+  c.arms = [-1, 1].map(s => arm(b, s, .3, .78, .3, .28, .095, .062, kurta, floury, {bare: skin, hand: .078})); c.rest = [[-.55, -1.25], [-.15, -.5]];
+  const pin = joint(c.arms[0].hand, .0, -.11, .05); pin.rotation.set(1.25, 0, .2); put(pin, taper([[0, -.24, 0], [0, -.12, 0], [0, .0, 0], [0, .24, 0], [0, .36, 0], [0, .48, 0]], [.022, .025, .05, .052, .025, .022], {n: 50, k: 18}), woodPale);
+  const h = c.head = joint(b, 0, 1.02, .02), S = headShape({w: .31, h: .43, d: .34, cheek: .02, jaw: .22, long: .06}), F = joint(h, 0, .32, 0), lidM = skull(F, S, skinC, {blush: .3, stubble: .35}), ir = irisMap('#a8692f', '#57290f');
+  c.eyes = [-1, 1].map(s => eye(F, V(s * .108, .08, .265), .093, ir, lidM, {toe: .14, open: -.2, low: .55})); c.brows = [-1, 1].map(s => browOn(F, S, s, .42, .52, .24, .026, hair, -.07, .08));
+  put(F, taper([[0, .08, .33], [0, -.02, .41], [0, -.1, .45], [0, -.13, .38]], [.035, .048, .066, .04], {k: 18, cap: .2}), Object.assign(skin.clone(), {color: new THREE.Color('#c4764e')})); for (const s of [-1, 1]) { put(F, ball(.035, 14, 10), skin, [s * .045, -.115, .385]); put(F, taper([[s * .012, -.185, .35], [s * .1, -.2, .335], [s * .19, -.17, .285], [s * .235, -.11, .255]], [.022, .02, .013, .005], {k: 10}), hair); put(F, sphereFrom((x, y, z) => V(x * .04, y * .085, z * .06), 18, 14), skin, [s * .32, .01, -.02], [0, s * .4, 0]); }
+  smile(F, S, .3, -.64, .09, .014, mat('#6b2a22', .5), {skew: .06}); put(F, hairCap(S, (x, y, z) => step(.42, -.05, z) * step(-.6, -.3, y), .05, a => .008 * sin(a * 24)), hair);
+  const hat = c.hat = joint(F, 0, .25, -.02); hat.rotation.set(-.12, 0, -.08); const toque = cloth('#ffffff', {tile: .3}); put(hat, lathe([[.3, 0], [.315, .01], [.32, .2], [.3, .22]], {seg: 60}), toque); put(hat, sphereFrom((x, y, z) => { const a = atan2(x, z), k = 1 + .09 * abs(sin(a * 4.5)) * step(-1, -.2, y); return V(x * .4 * k, y * .22 * (1 + .1 * sin(a * 3)), z * .4 * k); }, 90, 40), toque, [.03, .33, -.02], [0, 0, -.12]);
+  c.scale = 1; return finish(c);
+}
+
+/* the grandson */
+function makeBittu(scene) {
+  const c = person(scene, 2.95, .95, .62), skinC = '#c98253', skin = skinMat(skinC), hair = mat('#201214', .4, {sheen: .6, sheenColor: new THREE.Color('#8a5a4a')}), short = cloth('#2c5fa8'), shoe = mat('#f4f0ea', .5);
+  const tee = cloth('#fff'); delete tee.userData.tile; tee.bumpMap = null; tee.map = paint(64, 256, (g, w, h) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#fff3df' : '#4faf46'; g.fillRect(0, i * 32, w, 32); } });
+  shade(c.root, 0, 0, 1.05, 1); c.legs = [-1, 1].map(s => { const l = leg(c.body, s, .11, .32, .32, .072, skin, shoe, {s: .92, sole: mat('#d4213f', .6)}); put(l, cyl(.082, .078, .07, 18), white, [0, -.23, 0]); put(l, taper([[0, .06, 0], [0, -.05, 0], [0, -.13, 0]], [.125, .135, .14], {k: 20, cap: .03}), short); return l; });
+  const b = c.torso = joint(c.body, 0, .3, 0), warp = (x, y, z) => [x, y, z * .86]; put(b, lathe([[0, -.02], [.2, -.01], [.25, .04], [.25, .1]], {warp}), short); put(b, lathe([[.255, .05], [.275, .07], [.28, .2], [.245, .36], [.17, .47], [.08, .51], [0, .52]], {warp}), tee); put(b, ring(.105, .024, 10, 28), white, [0, .49, .005], [PI / 2, 0, 0]);
+  c.arms = [-1, 1].map(s => arm(b, s, .215, .4, .15, .17, .07, .05, tee, skin, {bare: skin, hand: .062})); c.rest = [[.55, -.55], [.55, -.55]]; c.armOut = .12;
+  const h = c.head = joint(b, 0, .55, .02), S = headShape({w: .4, h: .39, d: .39, cheek: .14, jaw: .32}), F = joint(h, 0, .27, 0), lidM = skull(F, S, skinC, {blush: .75}), ir = irisMap('#b36a30', '#5e2b10');
+  c.eyes = [-1, 1].map(s => eye(F, V(s * .138, .015, .3), .123, ir, lidM, {toe: .12, open: -.66, low: .7})); c.brows = [-1, 1].map(s => browOn(F, S, s, .42, .5, .2, .023, hair, -.06, .08));
+  put(F, ball(.05, 20, 16), Object.assign(skin.clone(), {color: new THREE.Color('#c97752')}), [0, -.075, .415], [0, 0, 0], [1.1, .85, .9]); for (const s of [-1, 1]) put(F, sphereFrom((x, y, z) => V(x * .045, y * .1, z * .075), 20, 16), skin, [s * .42, -.02, -.02], [0, s * .55, s * -.15]);
+  const mo = onFace(S, .0, -.56, 0); put(F, sphereFrom((x, y, z) => V(x * .115, (y > 0 ? y * .012 : y * .075), z * .03), 30, 20), mat('#5a1420', .4), [0, mo.y + .035, mo.z - .004], [.5, 0, 0]); for (const s of [-1, 1]) put(F, box(.045, .042, .02, .012), white, [s * .034, mo.y + .02, mo.z + .012], [.45, 0, 0]);
+  put(F, hairCap(S, (x, y, z) => step(-.1, .2, y - z * .62 + .1 + .12 * sin(atan2(x, z) * 9) * max(0, z)) * step(-.7, -.4, y), .1, a => .012 * sin(a * 20)), hair);
+  for (let i = 0; i < 46; i++) { const a = i * 2.4, u = i / 46, p = mix(1.45, .42, sqrt(u)), y = a % (2 * PI); if (p < .62 && cos(y) > .3 && i % 2) continue; const q = onFace(S, y, p, .05), e = onFace(S, y + .25, p + .1, .36 + .1 * sin(i * 5)); e.y += .06; put(F, taper([q, q.clone().lerp(e, .55).add(V(0, .035, 0)), e], [.066, .045, .004], {k: 8, n: 10}), hair); }
+  c.scale = 1.08; return finish(c);
+}
+
+/* the parrot */
+function makeMithu(scene) {
+  const c = person(scene, -3.62, -2.6, .75); c.bird = 1; c.body.position.y = 1.5;
+  const f = c2 => mat(c2, .55, {sheen: 1, sheenRoughness: .4, sheenColor: new THREE.Color('#e6ff8a'), bumpMap: grainBump, bumpScale: 2.5, tile: .3}), g1 = f('#46b83a'), g2 = f('#2f9a35'), g3 = f('#86d44a'), blue = f('#2a9fb5'), red = mat('#e0283a', .25, {clearcoat: .9}), pink = f('#f0628a'), blk = mat('#20161c', .5), foot = mat('#c98f86', .6);
+  const b = c.torso = joint(c.body); b.rotation.x = -.08;
+  put(b, sphereFrom((x, y, z) => V(x * .27 * (1 - .22 * y), y * .33, z * .27 * (1 - .18 * y) + .03 * (1 - y)), 40, 32), g1, [0, .34, 0]); put(b, sphereFrom((x, y, z) => V(x * .22, y * .27, z * .2), 32, 24), g3, [0, .29, .1]);
+  for (let i = 0; i < 5; i++) put(b, taper([[(i - 2) * .045, .16, -.18], [(i - 2) * .06, -.16, -.32], [(i - 2) * .075, -.62 + abs(i - 2) * .13, -.4]], [.05, .055, .012], {flat: .3, k: 12, cap: .04}), i % 2 ? g2 : blue);
+  c.arms = [-1, 1].map(s => { const w = joint(b, s * .235, .52, -.02); w.rotation.z = s * .1; put(w, sphereFrom((x, y, z) => V(x * .055, y * .24, z * .16), 26, 20), g2, [s * .01, -.17, -.02]); for (let i = 0; i < 4; i++) put(w, taper([[s * .03, -.12 - i * .03, .06 - i * .055], [s * .045, -.3 - i * .03, -.03 - i * .06], [s * .01, -.44 - i * .035, -.1 - i * .06]], [.045, .05, .012], {flat: .35, k: 10}), i % 2 ? g1 : g2); return {sh: w}; });
+  for (const s of [-1, 1]) for (let i = 0; i < 3; i++) put(c.body, taper([[s * .1, .06, .02], [s * .1 + (i - 1) * .035, .055, .07], [s * .1 + (i - 1) * .04, .0, .085]], [.022, .024, .016], {k: 10}), foot);
+  const h = c.head = joint(b, 0, .66, .03), S = headShape({w: .245, h: .235, d: .245, cheek: .08, jaw: .05}), F = joint(h, 0, .12, 0); put(F, sphereFrom((x, y, z) => S(x, y, z)), g1); put(F, ring(.2, .034, 10, 40), blk, [0, -.135, 0], [PI / 2, 0, 0]); put(F, ring(.215, .03, 10, 40), pink, [0, -.178, 0], [PI / 2, 0, 0]);
+  const ir = irisMap('#ffb52e', '#d0660c', .19); c.eyes = [-1, 1].map(s => eye(F, V(s * .115, .05, .155), .092, ir, g3, {toe: .34, open: -.5, low: .6}));
+  put(F, taper([[0, .06, .19], [0, .05, .3], [0, -.03, .36], [0, -.125, .335]], [.066, .075, .058, .008], {k: 18, cap: .1, n: 30}), red); c.jaw = joint(F, 0, -.05, .2); put(c.jaw, taper([[0, 0, 0], [0, -.03, .07], [0, -.03, .11]], [.045, .042, .02], {k: 14, cap: .2}), mat('#a51828', .35));
+  for (let i = 0; i < 3; i++) put(F, taper([[0, .2, .05 - i * .04], [0, .3 + i * .015, .03 - i * .07], [0, .33 + i * .02, -.06 - i * .09]], [.03, .03, .005], {flat: .5, k: 10}), i ? g3 : g2);
+  c.crumb = joint(F, .06, -.02, .335); for (let i = 0; i < 5; i++) put(c.crumb, ball(.014, 8, 6), laddooMat, [(i - 2) * .02, -.03 * (i % 2) + .02, -.015 * abs(i - 2)]);
+  c.scale = 1.12; return finish(c);
+}
+
+function finish(c) { c.root.scale.setScalar(c.scale); const y = c.root.rotation.y; c.root.rotation.y = 0; bake(c.root); c.root.rotation.y = y; c.root.traverse(o => { if (o.isMesh) o.userData.who = c; }); if (!c.arms[0].el) return c; if (!c.sit) pose(c, 0); return c; }
+function pose(c, sw) { c.arms.forEach(({sh, el}, i) => { const s = i ? 1 : -1, [a, b] = c.rest[i]; sh.rotation.set(a + sw * s * (i ? 1 : .35), 0, s * (c.armOut ?? .3)); el.rotation.set(b, 0, 0); }); }
+
+/* life: breathing, blinking, looking, walking */
+const tmp = V();
+function alive(c, dt, look, o = {}) {
+  c.t += dt; const t = c.t, walk = c.speed || 0;
+  if (!calm) {
+    const br = sin(t * 2.1) * .008; c.torso.scale.set(1 - br * .5, 1 + br, 1 - br * .5);
+    c.hop = max(0, (c.hop || 0) - dt); const jump = c.hop ? abs(sin(c.hop * 9)) * .16 : 0;
+    if (c.legs) { c.step = (c.step || 0) + dt * 11 * walk; const s = sin(c.step) * .62 * walk; c.legs[0].rotation.x = s; c.legs[1].rotation.x = -s; c.body.position.y = abs(cos(c.step)) * .055 * walk + jump; c.torso.rotation.z = sin(c.step) * .05 * walk; c.torso.rotation.x = walk * .07; pose(c, s * .8); }
+    if (c.sit) { c.needles.forEach((n, i) => n.rotation.z = (i ? 1 : -1) * (.95 + .12 * sin(t * 7 + i * 2))); c.arms.forEach((a, i) => a.el.rotation.x = -1.15 + .05 * sin(t * 7 + i * 2)); c.body.position.y = .66 + jump * .5; }
+    if (c.bird) { c.torso.rotation.z = sin(t * 1.3) * .04; c.body.position.y = 1.5 + jump; c.arms.forEach((a, i) => a.sh.rotation.z = (i ? 1 : -1) * (.1 + (c.hop ? 1 + sin(t * 40) * .5 : 0))); if (c.jaw) c.jaw.rotation.x = o.talk ? .25 + .25 * sin(t * 26) : 0; }
+  }
+  else if (c.legs) pose(c, 0);
+  if (c.inspect != null && c.legs && c.lens) { c.lift = mix(c.lift || 0, c.inspect, 1 - exp(-dt * 7)); const k = c.lift, a = c.arms[0]; a.sh.rotation.set(mix(a.sh.rotation.x, -1.28, k), mix(0, -.1, k), mix(-.3, .1, k)); a.el.rotation.set(mix(a.el.rotation.x, -1.5, k), mix(0, -.15, k), 0); c.eyes[0].e.scale.setScalar(1 + .22 * k); c.torso.rotation.x += .1 * k; }
+  /* head follows a point, eyes lead the head */
+  if (look) {
+    c.head.getWorldPosition(tmp); const dx = look.x - tmp.x, dz = look.z - tmp.z, dy = look.y - tmp.y - .2, a = Math.atan2(sin(atan2(dx, dz) - c.root.rotation.y), cos(atan2(dx, dz) - c.root.rotation.y)), yaw = clamp(a, -1, 1), pit = clamp(-atan2(dy, hypot(dx, dz)), -.45, .4), k = 1 - exp(-dt * 6);
+    c.head.rotation.y = mix(c.head.rotation.y, yaw * (c.lens ? .72 : .55) + (c.bird && !calm ? .25 * Math.round(sin(t * .7)) : 0), k); c.head.rotation.x = mix(c.head.rotation.x, pit * .6 + (o.talk && !calm ? sin(t * 13) * .035 : 0), k); c.head.rotation.z = mix(c.head.rotation.z, (o.tilt || 0) + (c.bird && !calm ? .2 * sin(t * .9) : 0), k);
+    c.eyes.forEach(e => { e.look.rotation.y = mix(e.look.rotation.y, clamp(yaw * .4, -.45, .45), k * 1.6 > 1 ? 1 : k * 1.6); e.look.rotation.x = mix(e.look.rotation.x, clamp(pit * .45, -.3, .3), k); });
+  }
+  c.blink -= dt; if (c.blink < -.16) c.blink = 1.6 + random() * 3.6; const shut = c.blink < 0 ? sin(clamp(-c.blink / .16, 0, 1) * PI) : 0;
+  c.eyes.forEach(e => { e.up.rotation.x = mix(e.open - (o.wow || 0) * .25, .68, max(shut, o.sleep || 0)); }); c.brows.forEach(b => { b.position.y0 ??= b.position.y; b.position.y = mix(b.position.y, b.position.y0 + (o.wow || 0) * .05 + (o.talk && !calm ? .012 * sin(t * 5) : 0), .2); });
+}
+
+/* ---------- the cases: every clue word gives one gold letter, and the gold letters spell the culprit ---------- */
+const WHO = ['DAADI', 'BHOLA', 'BITTU', 'MITHU'], NAME = {DAADI: 'Daadi', BHOLA: 'Bhola', BITTU: 'Bittu', MITHU: 'Mithu'};
+const SPOT = {
+  shelf: {name: 'Top of the cupboard', at: [-2, 2.75, -3.2], stand: [-1.75, -2.2]}, window: {name: 'Window', at: [-4.15, 2.25, -.9], stand: [-3.15, -.95]}, basket: {name: 'Wool basket', at: [-1.85, .85, 2.75], stand: [-1.05, 2.15]},
+  counter: {name: 'Kitchen counter', at: [1.25, 1.5, -3.1], stand: [1, -2.15]}, stool: {name: 'Old stool', at: [1.75, 1.05, 2.8], stand: [1, 2.35]}, clock: {name: 'Wall clock', at: [-.35, 2.6, -3.65], stand: [.1, -2.35]},
+  table: {name: 'Tea table', at: [-3.5, 1.35, .4], stand: [-2.45, .3]}, perch: {name: "Mithu's perch", at: [-3.35, 1.05, -2.3], stand: [-2.7, -1.8]}, floor: {name: 'Floor by the rug', at: [-.75, .3, -1.1], stand: [.45, -1.15]}
+};
+const CASES = [
+  {title: 'The missing laddoos', short: 'The sweets on the top shelf are gone.', guilty: 'MITHU', owner: 'BHOLA', extra: 2,
+    clues: [
+      ['shelf', 'CRUMBS', 'M', 'What a messy eater leaves behind.', 'The laddoos were eaten right here, on the top shelf. The thief also left a wisp of green fluff.'],
+      ['basket', 'STITCH', 'I', 'One loop of wool, or the pain you get from running too fast.', "Daadi's scarf is finished without one dropped stitch. She never left her chair."],
+      ['stool', 'DUST', 'T', 'It settles on things that nobody touches.', 'The stool is thick with dust. Nobody has climbed on it for weeks.'],
+      ['window', 'LATCH', 'H', 'The little catch that keeps a window shut.', 'The bars are solid and the latch was closed all day. Nobody came in from outside.'],
+      ['counter', 'FLOUR', 'U', 'White powder that turns into rotis.', "Bhola's hands were white with flour all afternoon, but the plate has no white marks."]],
+    say: {DAADI: 'I was knitting, beta. Count the stitches yourself.', BHOLA: 'I had twenty rotis to roll! Who has time to steal?', BITTU: "I can't even reach that shelf.", MITHU: 'Laddoo? What laddoo? Hic!'},
+    no: {DAADI: 'Daadi never left her chair. Look at the stitch clue.', BHOLA: 'Floury hands would have marked the plate.', BITTU: "Bittu can't reach the top shelf, and the stool is still dusty."},
+    end: 'Mithu flew up, ate every laddoo and left green fluff behind. That explains the round tummy.'},
+  {title: 'The vanished spectacles', short: "Daadi can't find her glasses anywhere.", guilty: 'DAADI', owner: 'DAADI', extra: 3,
+    clues: [
+      ['basket', 'NEEDLE', 'D', 'Thin and sharp, with an eye that cannot see.', 'Daadi threaded this needle at four o’clock, so she still had her spectacles then.'],
+      ['counter', 'STEAM', 'A', "Water that's hot enough to fly.", "Bhola stood in steam beside a pot that can't be left. He never crossed the room."],
+      ['perch', 'SHINY', 'I', 'How coins, gold and new shoes look.', "Mithu hoards shiny things. Today's pile is a bell, a button and one coin. No spectacles."],
+      ['table', 'RADIO', 'D', 'It talks and sings all day but never hears a word.', 'Bittu sat glued to the match on the radio until the last over.'],
+      ['window', 'GLARE', 'A', 'A blinding light, or an angry stare.', "At four, the sun's glare fell on Daadi's chair. It's hard to knit with that in your eyes."]],
+    say: {DAADI: 'They were on my nose a minute ago!', BHOLA: "Steam and spectacles don't mix. I never touch them.", BITTU: 'I was listening to the match. Last over!', MITHU: 'Shiny! Shiny! Not mine!'},
+    no: {BHOLA: 'Bhola never left the stove. Look at the steam clue.', BITTU: 'Bittu was by the radio until the last over.', MITHU: "They aren't in Mithu's pile of shiny things."},
+    end: 'Daadi pushed them up when the sun got in her eyes. They were on her own head the whole time.'},
+  {title: 'The cracked clock', short: 'Crack! It stopped at ten past four.', guilty: 'BITTU', owner: 'BITTU', extra: 3,
+    clues: [
+      ['clock', 'ROUND', 'U', 'The shape of a full moon, and of this dent.', 'Something small, round and hard hit the glass at ten past four.'],
+      ['floor', 'BOUNCE', 'B', 'What a rubber ball does when it meets the floor.', 'There is one red scuff on the tiles. Something bounced here on its way to the clock.'],
+      ['counter', 'ROTI', 'T', 'Flat, hot and puffed up over the flame.', 'Twenty rotis and not one is burnt. Bhola never took his eyes off the flame.'],
+      ['table', 'KETTLE', 'T', 'It whistles when the water for chai is ready.', 'The kettle whistled at ten past four, and Daadi was pouring the chai.'],
+      ['perch', 'QUIET', 'I', 'The opposite of noisy.', 'Mithu was quiet all afternoon, and that only happens when he is asleep.']],
+    say: {DAADI: 'I was pouring chai when I heard it.', BHOLA: 'My eyes never left the flame.', BITTU: 'What ball? I mean... what clock?', MITHU: 'Zzz... squawk! What time is it?'},
+    no: {DAADI: 'Daadi had the kettle in her hand at ten past four.', BHOLA: 'Bhola was watching the flame. Not one roti is burnt.', MITHU: 'Mithu was fast asleep.'},
+    end: 'One big hit, one bounce, one cracked clock. Bittu will fix it with his pocket money.'}];
+
+/* ---------- sound: small plucked notes, made in the browser ---------- */
+const snd = {on: true, ctx: null,
+  wake() { try { this.ctx ||= new (window.AudioContext || window.webkitAudioContext)(); this.ctx.resume?.().catch(() => {}); } catch {} },
+  pluck(f, when = 0, vol = .2, len = .5, type = 'triangle') { if (!this.on || !this.ctx) return; const c = this.ctx, t = c.currentTime + when, o = c.createOscillator(), g = c.createGain(), l = c.createBiquadFilter(); o.type = type; o.frequency.setValueAtTime(f, t); l.type = 'lowpass'; l.frequency.setValueAtTime(f * 7, t); l.frequency.exponentialRampToValueAtTime(f * 1.4, t + len); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .006); g.gain.exponentialRampToValueAtTime(.0006, t + len); o.connect(l).connect(g).connect(c.destination); o.start(t); o.stop(t + len + .03); },
+  tap() { this.pluck(620, 0, .12, .09, 'square'); }, foot() { this.pluck(95 + random() * 20, 0, .1, .07, 'sine'); }, no() { this.pluck(196, 0, .16, .2, 'sawtooth'); this.pluck(147, .13, .16, .32, 'sawtooth'); },
+  yes() { [392, 494, 587, 784, 988].forEach((f, i) => { this.pluck(f, i * .075, .16, .7); this.pluck(f * 2.01, i * .075, .05, .5, 'sawtooth'); }); },
+  win() { [392, 440, 494, 587, 659, 784, 659, 784, 988, 1175].forEach((f, i) => { this.pluck(f, i * .11, .17, .8); this.pluck(f / 2, i * .11, .1, .5, 'sawtooth'); }); },
+  beat: 0, music(dt) { if (!this.on || !this.ctx) return; this.beat -= dt; if (this.beat > 0) return; const n = this.n = ((this.n ?? -1) + 1) % 32; this.beat = n % 2 ? .22 : .31; const bass = [110, 0, 165, 0, 131, 0, 147, 0, 110, 0, 98, 0, 82, 0, 98, 0][n % 16]; if (bass) this.pluck(bass, 0, .085, .34); if (n % 8 == 4) this.pluck(1760, 0, .012, .05, 'square'); const mel = {17: 440, 18: 523, 21: 494, 25: 392, 26: 440}[n]; if (mel) this.pluck(mel, 0, .04, .5); }
+};
+
+/* ---------- stage: renderer, light, camera ---------- */
+const $ = id => document.getElementById(id), view = $('view'), show = (id, on = true) => { $(id).hidden = !on; };
+const el = (tag, o = {}, ...kids) => { const e = Object.assign(document.createElement(tag), o); e.append(...kids); return e; };
+const paintNext = p => { $('load').querySelector('i').style.width = p + '%'; return new Promise(r => setTimeout(r, 30)); };
+
+const renderer = new THREE.WebGLRenderer({canvas: view, antialias: true, powerPreference: 'high-performance'});
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.1;
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(21, 1, 2, 90), BG = '#fbb02c'; scene.background = new THREE.Color(BG);
+
+/* soft studio panels, used only for reflections and fill */
+{ const s = new THREE.Scene(), panel = (c, i, x, y, z, w, h) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({color: new THREE.Color(c).multiplyScalar(i), side: THREE.DoubleSide})); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
+  s.add(new THREE.Mesh(ball(20), new THREE.MeshBasicMaterial({color: '#a88470', side: THREE.BackSide}))); panel('#fff0d8', 7, 4, 11, 8, 9, 6); panel('#ffd9a0', 6, -13, 6, -2, 5, 8); panel('#9fd8ff', 3, 12, 4, -6, 6, 9); panel('#ffb070', 1.5, 0, -10, 0, 16, 16);
+  const p = new THREE.PMREMGenerator(renderer); scene.environment = p.fromScene(s, .03).texture; scene.environmentIntensity = .6; p.dispose(); }
+const key = new THREE.DirectionalLight('#fff6ea', 2.5); key.position.set(3.2, 10, 7.2); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, {left: -7, right: 7, top: 7, bottom: -7, near: 1, far: 24}); key.shadow.bias = -.0004; key.shadow.normalBias = .025; key.shadow.radius = 5; scene.add(key);
+const sun = new THREE.SpotLight('#ffc469', 620, 30, .23, .25, 2); sun.position.set(-10.6, 8.2, -3.3); sun.target.position.set(-1.1, 0, -.1); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.camera.near = 4; sun.shadow.camera.far = 20; sun.shadow.bias = -.0006; sun.shadow.normalBias = .02; sun.shadow.radius = 2; scene.add(sun, sun.target);
+const lamp = new THREE.PointLight('#ff9c45', 5, 4.5, 1.8); lamp.position.set(-3.7, 2.1, 3.2); scene.add(lamp);
+const fire = new THREE.PointLight('#ff8a3d', 1.4, 2, 2); fire.position.set(2.3, 1.5, -2.9); scene.add(fire);
+{ const t = paint(512, 512, (g, w) => { const q = g.createRadialGradient(256, 256, 90, 256, 256, 256); q.addColorStop(0, 'rgba(90,25,20,.75)'); q.addColorStop(.6, 'rgba(110,35,15,.3)'); q.addColorStop(1, 'rgba(120,40,10,0)'); g.fillStyle = q; g.fillRect(0, 0, w, w); }); const m = put(scene, new THREE.PlaneGeometry(17, 15.5), new THREE.MeshBasicMaterial({map: t, transparent: true, depthWrite: false}), [-.5, -.75, -.4], [-PI / 2, 0, 0]); m.userData.noAO = 1; }
+
+await paintNext(22); const props = buildRoom(scene);
+await paintNext(55); const golu = makeGolu(scene), cast = {DAADI: makeDaadi(scene), BHOLA: makeBhola(scene), BITTU: makeBittu(scene), MITHU: makeMithu(scene)}, all = [golu, ...Object.values(cast)];
+
+/* light shaft, dust, steam and flying petals */
+const shaftT = paint(64, 256, (g, w, h) => { const q = g.createLinearGradient(0, 0, 0, h); q.addColorStop(0, 'rgba(255,214,140,.5)'); q.addColorStop(1, 'rgba(255,200,120,0)'); g.fillStyle = q; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'destination-in'; const s = g.createLinearGradient(0, 0, w, 0); s.addColorStop(0, '#0000'); s.addColorStop(.3, '#000'); s.addColorStop(.7, '#000'); s.addColorStop(1, '#0000'); g.fillStyle = s; g.fillRect(0, 0, w, h); });
+const shaftM = new THREE.MeshBasicMaterial({map: shaftT, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, opacity: .34});
+for (const dz of [-.55, -.18, .18, .55]) { const a = V(-X, 2.95, -.9 + dz), b = V(-X, 1.5, -.9 + dz), d = V(9.5, -8.2, 3.2).normalize(), g = new THREE.BufferGeometry(), e = a.clone().addScaledVector(d, 4.3), f = b.clone().addScaledVector(d, 2.2); g.setAttribute('position', new THREE.Float32BufferAttribute([...a, ...b, ...e, ...f], 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 0, 0, 1, 0], 2)); g.setIndex([0, 1, 2, 1, 3, 2]); const m = new THREE.Mesh(g, shaftM); m.userData.noAO = 1; scene.add(m); }
+const puffT = paint(64, 64, g => { const q = g.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, '#ffffffcc'); q.addColorStop(1, '#ffffff00'); g.fillStyle = q; g.fillRect(0, 0, 64, 64); });
+const cloud = (n, size, color, opacity) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); const p = new THREE.Points(g, new THREE.PointsMaterial({map: puffT, size, color, transparent: true, opacity, depthWrite: false})); p.frustumCulled = false; scene.add(p); return p; };
+const dust = cloud(46, .035, '#ffe2a8', .8), steam = cloud(22, .3, '#fff', .16), motes = Array.from({length: 46}, () => [random() * 4, random() * 1.6 - .8, random() * 9]);
+const petals = new THREE.InstancedMesh(new THREE.SphereGeometry(.07, 8, 6).scale(1, .22, .7), mat('#fff', .6, {sheen: 1}), 130); petals.visible = false; petals.frustumCulled = false; scene.add(petals);
+const bits = Array.from({length: 130}, (_, i) => { petals.setColorAt(i, new THREE.Color(['#ff9417', '#ffc21f', '#e3246b', '#fff3df', '#2a9c93'][i % 5])); return {p: V(), v: V(), r: V()}; });
+function shower(at) { petals.visible = !calm; bits.forEach(b => { b.p.copy(at).add(V(random() - .5, random() * .4, random() - .5)); b.v.set((random() - .5) * 3.2, 2.4 + random() * 3, (random() - .5) * 3.2); b.r.set(random() * 6, random() * 6, random() * 6); }); }
+
+/* quality steps down by itself when frames are slow */
+class CleanAO extends GTAOPass { _overrideVisibility() { super._overrideVisibility(); this.scene.traverse(o => { if (o.visible && (o.userData.noAO || o.material?.transparent)) { o.visible = false; this._visibilityCache.push(o); } }); } }
+const LENS = {uniforms: {tDiffuse: {value: null}, px: {value: new THREE.Vector2()}, focus: {value: .5}, amt: {value: 1}}, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader: `uniform sampler2D tDiffuse;uniform vec2 px;uniform float focus,amt;varying vec2 u;
+  void main(){float d=max(0.,abs(u.y-focus)-.27);float r=min(d*d*70.,5.)*amt;vec3 c=texture2D(tDiffuse,u).rgb;float n=1.;
+  if(r>.35){for(int i=1;i<20;i++){float a=float(i)*2.39996;vec2 o=vec2(cos(a),sin(a))*sqrt(float(i)/20.)*r;c+=texture2D(tDiffuse,u+o*px).rgb;n+=1.;}c/=n;}
+  vec2 q=u-.5;c*=1.-dot(q,q)*.34;gl_FragColor=vec4(c,1.);}`};
+let tier = window.JASOOS_TIER ?? (matchMedia('(pointer:coarse)').matches ? 1 : 2), comp, ao, lens;
+function setup() {
+  comp?.dispose(); comp = null; const w = innerWidth, h = innerHeight, dpr = tier > 1 ? clamp(devicePixelRatio || 1, 1.5, 2) : min(devicePixelRatio || 1, [1.1, 1.6][tier]); renderer.setPixelRatio(dpr); renderer.setSize(w, h, false);
+  if (tier > 0) {
+    comp = new EffectComposer(renderer, new THREE.WebGLRenderTarget(w * dpr, h * dpr, {type: THREE.HalfFloatType, samples: 4})); comp.setPixelRatio(dpr); comp.setSize(w, h); comp.addPass(new RenderPass(scene, cam));
+    if (tier > 1) { ao = new CleanAO(scene, cam, w, h); ao.updateGtaoMaterial({radius: .42, distanceExponent: 1.4, thickness: 1.2, scale: 1.25, samples: 12, distanceFallOff: 1, screenSpaceRadius: false}); ao.updatePdMaterial({lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 5, rings: 2, samples: 12}); comp.addPass(ao); }
+    comp.addPass(new OutputPass()); lens = new ShaderPass(LENS); lens.uniforms.px.value.set(dpr / (w * dpr) , dpr / (h * dpr)); comp.addPass(lens);
+  }
+  sun.shadow.autoUpdate = key.shadow.autoUpdate = tier > 0;
+}
+const AZ = .74, EL = .62, shot = {t: V(0, 1.1, 0), h: 11, az: AZ, el: EL}, now = {t: V(0, 1.1, 0), h: 14, az: AZ + .25, el: EL}, right = V(), up = V(), focus = V();
+const panelH = id => ($(id).offsetHeight || 300) + 14;
+/* choose framing: whole room, a close-up of a clue, or a face */
+function frame() {
+  const a = innerWidth / innerHeight, tall = a < .95;
+  let px = 0, py = 0, h;
+  if (S.mode == 'start') { h = max(11.9, 19 / a); shot.t.set(0, 1.25, 0); shot.el = EL; if (tall) { const ph = panelH('start'); h = max(9.6 / a, 9.8 * innerHeight / max(200, innerHeight - ph)); py = -ph / 2 / innerHeight; } else px = -.15; }
+  else if (S.mode == 'walk' || S.mode == 'book') { h = max(11.9, (tall ? 8.7 : 12.6) / a); const k = tall ? .75 : .1; shot.t.set(golu.root.position.x * k, 1.2, golu.root.position.z * k); shot.el = EL; py = tall ? 0 : -.035; }
+  else if (S.mode == 'puzzle') { const s = SPOT[S.spot]; shot.t.set(mix(s.at[0], golu.root.position.x, .5), mix(s.at[1], 1.3, .5), mix(s.at[2], golu.root.position.z, .5)); const ph = panelH('puzzle'); h = max(3.7 * innerHeight / max(160, innerHeight - ph), 4 / a); py = -ph / 2 / innerHeight; shot.el = .5; }
+  else { const c = cast[S.case.guilty]; c.head.getWorldPosition(shot.t); golu.head.getWorldPosition(tmp); shot.t.lerp(tmp, .42); shot.t.y += .05; const ph = panelH('end'); h = max(2.75 * innerHeight / max(160, innerHeight - ph), 3 / a); py = -ph / 2 / innerHeight; shot.el = .38; }
+  shot.h = h; const r = right.set(cos(shot.az), 0, -sin(shot.az)), u = up.set(-sin(shot.az) * sin(shot.el), cos(shot.el), -cos(shot.az) * sin(shot.el));
+  shot.t.addScaledVector(r, px * h * a).addScaledVector(u, py * h);
+}
+function moveCam(dt) {
+  frame(); const k = calm ? 1 : 1 - exp(-dt * 3.1); now.t.lerp(shot.t, k); for (const q of ['h', 'az', 'el']) now[q] = mix(now[q], shot[q], k);
+  const d = now.h / 2 / Math.tan(cam.fov * PI / 360); cam.position.set(sin(now.az) * cos(now.el), sin(now.el), cos(now.az) * cos(now.el)).multiplyScalar(d).add(now.t); cam.lookAt(now.t); cam.aspect = innerWidth / innerHeight; cam.near = max(1, d - 14); cam.far = d + 22; cam.updateProjectionMatrix();
+}
+
+/* ---------- walking: a small grid with A* ---------- */
+const G = .2, gw = Math.round(2 * X / G), gd = Math.round(2 * Z / G), wall = new Uint8Array(gw * gd), cell = (x, z) => [clamp((x + X) / G | 0, 0, gw - 1), clamp((z + Z) / G | 0, 0, gd - 1)], mid = (i, j) => [(i + .5) * G - X, (j + .5) * G - Z];
+for (let j = 0; j < gd; j++) for (let i = 0; i < gw; i++) { const [x, z] = mid(i, j); if (abs(x) > X - .42 || abs(z) > Z - .42 || BLOCK.some(b => b[3] ? abs(x - b[0]) < b[2] + .32 && abs(z - b[1]) < b[3] + .32 : hypot(x - b[0], z - b[1]) < b[2] + .32)) wall[j * gw + i] = 1; }
+const free = (x, z) => { const [i, j] = cell(x, z); return !wall[j * gw + i]; };
+function nearest(x, z) { let best = null, bd = 1e9; for (let j = 0; j < gd; j++) for (let i = 0; i < gw; i++) if (!wall[j * gw + i]) { const [a, b] = mid(i, j), d = hypot(a - x, b - z); if (d < bd) { bd = d; best = [a, b]; } } return best; }
+const clear = (a, b) => { const n = Math.ceil(hypot(b[0] - a[0], b[1] - a[1]) / .08); for (let i = 0; i <= n; i++) if (!free(mix(a[0], b[0], i / n), mix(a[1], b[1], i / n))) return false; return true; };
+function route(from, to) {
+  if (!free(...from)) from = nearest(...from); if (!free(...to)) to = nearest(...to); if (clear(from, to)) return [to];
+  const [si, sj] = cell(...from), [ti, tj] = cell(...to), cost = new Float32Array(gw * gd).fill(1e9), prev = new Int32Array(gw * gd).fill(-1), open = [sj * gw + si], goal = tj * gw + ti; cost[open[0]] = 0; const est = n => hypot(n % gw - ti, (n / gw | 0) - tj);
+  while (open.length) { let b = 0; for (let i = 1; i < open.length; i++) if (cost[open[i]] + est(open[i]) < cost[open[b]] + est(open[b])) b = i; const n = open.splice(b, 1)[0]; if (n == goal) break; const i = n % gw, j = n / gw | 0;
+    for (let dj = -1; dj < 2; dj++) for (let di = -1; di < 2; di++) { const x = i + di, y = j + dj, m = y * gw + x; if ((!di && !dj) || x < 0 || y < 0 || x >= gw || y >= gd || wall[m] || (di && dj && (wall[j * gw + x] || wall[y * gw + i]))) continue; const c = cost[n] + hypot(di, dj); if (c < cost[m]) { cost[m] = c; prev[m] = n; if (!open.includes(m)) open.push(m); } } }
+  if (prev[goal] < 0) return []; const path = [to]; for (let n = prev[goal]; n >= 0; n = prev[n]) path.unshift(mid(n % gw, n / gw | 0));
+  const out = []; let at = from, i = 0; while (i < path.length) { let k = path.length - 1; while (k > i && !clear(at, path[k])) k--; at = path[k]; out.push(at); i = k + 1; } return out;
+}
+const turn = (a, b, k) => a + atan2(sin(b - a), cos(b - a)) * k;
+
+/* where the jasoos stands to talk, so that nobody is hidden from the camera */
+const BESIDE = {DAADI: [-1.7, .75], BHOLA: [2.55, -1.55], BITTU: [1.85, 1.65], MITHU: [-3.3, -1.2]};
+
+/* ---------- the game ---------- */
+const S = {mode: 'start', case: CASES[0], n: 0, found: [], hints: 0, wrong: 0, spot: null, path: [], then: null, talk: null, up: 1};
+let best = {}; try { best = JSON.parse(localStorage.getItem('jasoos-stars') || '{}'); } catch {}
+const clues = () => S.case.clues, clueAt = id => clues().find(c => c[0] == id), keys = new Set();
+const mag = '<svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="17" fill="#e3246b" stroke="#fff" stroke-width="2.6"/><circle cx="16" cy="15.500" r="6.300" fill="none" stroke="#fff" stroke-width="3"/><path d="m21 20.500 6 6" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>';
+const pins = {};
+function makePins() { $('pins').replaceChildren(); for (const k in pins) delete pins[k]; clues().forEach(([id]) => { if (S.found.includes(id)) return; const b = el('button', {innerHTML: mag, ariaLabel: 'Inspect: ' + SPOT[id].name, title: SPOT[id].name}); b.onclick = () => visit(id); pins[id] = b; $('pins').append(b); }); }
+const tile = (l, au) => el('span', {className: 'tile' + (au ? ' au' : ''), textContent: l});
+const gold = () => S.found.map(id => clueAt(id)[2]);
+function hud() { $('count').textContent = S.found.length ? `Clues ${S.found.length} of 5` : 'Find 5 clues'; $('gold').replaceChildren(...gold().map(l => tile(l, 1))); show('gold', S.found.length > 0); $('open').textContent = S.found.length == 5 ? 'Accuse' : 'Notebook'; }
+function mode(m) { S.mode = m; show('start', m == 'start'); show('top', m != 'start'); show('hud', m == 'walk'); show('puzzle', m == 'puzzle'); show('book', m == 'book'); show('end', m == 'end'); show('pins', m == 'walk'); golu.inspect = m == 'puzzle' ? 1 : 0; if (m != 'walk') { S.path = []; hush(); if (m != 'puzzle') $(m).focus({preventScroll: true}); } else view.focus({preventScroll: true}); }
+
+function dress() { /* set the room for the case */
+  const n = S.n; props.crumbs.visible = n == 0; props.laddoos.visible = n != 0; cast.MITHU.crumb.visible = n == 0; props.face.material.map = n == 2 ? props.faceBad : props.faceOk; props.ball.position.set(3.25, .13, 2.15); props.ball.visible = props.scuff.visible = n == 2; props.hoard.visible = n == 1; S.up = n == 1 ? 1 : 0; specs();
+  for (const c of all) c.root.rotation.y = c.yaw;
+}
+function specs() { const g = cast.DAADI.specs, u = S.up; g.position.set(0, mix(.03, .3, u), mix(.36, .2, u)); g.rotation.x = -u * .85; }
+function begin(n, saved) {
+  S.n = n; S.case = CASES[n]; S.found = saved?.found || []; S.hints = saved?.hints || 0; S.wrong = saved?.wrong || 0; S.then = null; golu.root.position.set(.35, 0, .75); petals.visible = false; dress(); makePins(); hud(); $('case').textContent = S.case.title; mode('walk'); view.focus({preventScroll: true});
+  const o = S.case.owner; setTimeout(() => S.mode == 'walk' && !S.talk && say(o, n == 0 ? 'My laddoos! Jasoos Golu, find the thief!' : n == 1 ? 'Jasoos Golu! My spectacles are gone!' : "It wasn't me! Oh. Hello, Jasoos Golu."), 900);
+}
+function say(who, text) { const c = cast[who]; S.talk = {c, left: 1.8 + text.length * .055}; const s = $('say'); s.replaceChildren(el('b', {textContent: NAME[who]}), text); s.hidden = false; [0, .09, .18, .3].forEach((t, i) => snd.pluck({DAADI: 330, BHOLA: 165, BITTU: 440, MITHU: 880}[who] * [1, 1.12, .94, 1.06][i], t, .05, .09, 'sawtooth')); }
+function hush() { S.talk = null; $('say').hidden = true; }
+function walk(x, z, then) { S.path = route([golu.root.position.x, golu.root.position.z], [x, z]); S.then = then || null; }
+function visit(id) { snd.wake(); snd.tap(); hush(); const s = SPOT[id]; walk(...s.stand, () => puzzle(id)); }
+function chat(who) { snd.wake(); const p = cast[who].root.position; walk(...BESIDE[who], () => { S.face = turn(atan2(p.x - golu.root.position.x, p.z - golu.root.position.z), AZ, .35); say(who, S.case.say[who]); }); }
+
+/* word puzzle */
+const P = {};
+function puzzle(id) {
+  const [, word, au, hint] = clueAt(id); S.spot = id; mode('puzzle'); const s = SPOT[id].at, g = golu.root.position; S.face = turn(atan2(s[0] - g.x, s[2] - g.z), AZ, .52);
+  const pool = 'AEIOLNRSTPGMCDBH'.split('').filter(l => !word.includes(l)).sort(() => random() - .5).slice(0, S.case.extra); P.word = word; P.au = word.indexOf(au); P.tiles = shuffle([...word, ...pool].map(l => ({l}))); P.slots = Array(word.length).fill(null); P.fixed = new Set(); P.done = false;
+  if (P.tiles.slice(0, word.length).map(t => t.l).join('') == word) P.tiles.reverse(); $('place').textContent = SPOT[id].name; $('clue').textContent = hint; show('clue'); show('play'); show('won', false); draw(); $('puzzle').focus({preventScroll: true});
+}
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = random() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]]; } return a; };
+function draw() {
+  $('slots').replaceChildren(...P.slots.map((t, i) => { if (P.done) { const s = tile(t.l, i == P.au); s.classList.add('pop'); s.style.animationDelay = i * .06 + 's'; return s; } const b = el('button', {className: t ? 'tile' : '', textContent: t ? t.l : '', ariaLabel: t ? `${t.l}, remove` : `Empty space ${i + 1}`, disabled: !t || P.fixed.has(i)}); b.onclick = () => { snd.tap(); P.slots[i] = null; draw(); }; return b; }));
+  if (P.done) return; $('tray').replaceChildren(...P.tiles.map(t => { const b = el('button', {className: 'tile', textContent: t.l, disabled: P.slots.includes(t)}); b.onclick = () => place(t); return b; })); $('undo').disabled = !P.slots.some((t, i) => t && !P.fixed.has(i));
+}
+function place(t) { const i = P.slots.indexOf(null); if (i < 0 || P.done) return; snd.tap(); P.slots[i] = t; P.last = i; draw(); if (!P.slots.includes(null)) check(); }
+function undo() { for (let i = P.slots.length - 1; i >= 0; i--) if (P.slots[i] && !P.fixed.has(i)) { P.slots[i] = null; snd.tap(); return draw(); } }
+function check() {
+  if (P.slots.map(t => t.l).join('') != P.word) { snd.no(); const s = $('slots'); s.classList.add('no'); setTimeout(() => { s.classList.remove('no'); if (P.done || S.mode != 'puzzle') return; P.slots = P.slots.map((t, i) => P.fixed.has(i) ? t : null); draw(); }, 420); return; }
+  P.done = true; S.found.push(S.spot); snd.yes(); golu.hop = .7; draw(); show('clue', false); show('play', false); show('won'); $('fact').textContent = clueAt(S.spot)[4]; $('next').textContent = S.found.length == 5 ? 'Open the notebook' : 'Keep looking'; $('next').focus({preventScroll: true}); makePins(); hud();
+}
+function hint() { if (P.done) return; const i = P.slots.findIndex((t, k) => !t || t.l != P.word[k]); if (i < 0) return; S.hints++; const t = P.tiles.find(t => t.l == P.word[i] && ![...P.fixed].some(k => P.slots[k] == t)); P.slots = P.slots.map((q, k) => q == t || (k >= i && !P.fixed.has(k)) ? null : q); P.slots[i] = t; P.fixed.add(i); snd.pluck(880, 0, .12, .4); draw(); if (!P.slots.includes(null)) check(); }
+
+/* notebook, accusing and the ending */
+const faces = {};
+function book(msg) {
+  mode('book'); const n = S.found.length; $('notes').replaceChildren(...(n ? S.found.map(id => { const c = clueAt(id); return el('li', {}, el('b', {textContent: c[1][0] + c[1].slice(1).toLowerCase()}), c[4]); }) : [el('li', {}, el('b', {textContent: 'Empty'}), 'Tap a pink magnifying glass in the room to find your first clue.')]));
+  $('ask').textContent = msg || (n < 3 ? `Find ${3 - n} more ${n == 2 ? 'clue' : 'clues'} before you accuse anyone.` : n < 5 ? `Your gold letters are ${gold().join(', ')}. Accuse now, or find every clue first.` : `Unscramble ${gold().join(', ')}. Who did it?`);
+  $('who').replaceChildren(...WHO.map(w => { const c = el('canvas', {width: 200, height: 200}); c.getContext('2d').drawImage(faces[w], 0, 0); const b = el('button', {disabled: n < 3, ariaLabel: 'Accuse ' + NAME[w]}, c, NAME[w]); b.onclick = () => accuse(w); return b; }));
+}
+function accuse(w) { snd.wake(); if (w != S.case.guilty) { S.wrong++; snd.no(); return book(`Not ${NAME[w]}. ${S.found.length == 5 ? S.case.no[w] : 'Something in the room proves it. Keep looking.'}`); } finale(); }
+function finale() {
+  const c = cast[S.case.guilty]; mode('end'); S.finale = 0; const p = c.root.position, q = BESIDE[S.case.guilty]; golu.root.position.set(q[0], 0, q[1]); S.face = turn(atan2(p.x - q[0], p.z - q[1]), AZ, .5); snd.win(); all.forEach(a => a.hop = 1.4); c.head.getWorldPosition(tmp); shower(tmp.clone().add(V(0, .5, 0)));
+  $('name').replaceChildren(...[...S.case.guilty].map((l, i) => { const t = tile(l, 1); t.classList.add('pop'); t.style.animationDelay = .1 + i * .1 + 's'; return t; })); $('done').textContent = `It was ${NAME[S.case.guilty]}!`; $('tale').textContent = S.case.end;
+  const goals = [['Case solved', true], ['No wrong accusation', !S.wrong], ['Two hints or fewer', S.hints < 3]], n = goals.filter(g => g[1]).length; best[S.n] = max(best[S.n] || 0, n); try { localStorage.setItem('jasoos-stars', JSON.stringify(best)); } catch {}
+  $('stars').replaceChildren(...goals.map(([t, ok]) => { const li = el('li', {className: ok ? '' : 'off', innerHTML: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.800 3.100 6.700 7.300.9-5.400 5 1.400 7.200L12 18l-6.400 3.600L7 14.400l-5.400-5 7.300-.9z" fill="${ok ? '#ffc83d' : 'none'}" stroke="${ok ? '#ffc83d' : '#b79dbc'}" stroke-width="1.600" stroke-linejoin="round"/></svg>`}); li.append(t + (ok ? '' : ': missed')); return li; })); const nx = (S.n + 1) % CASES.length; $('more').textContent = 'Next: ' + CASES[nx].title; $('more').onclick = () => begin(nx);
+}
+function menu() { mode('start'); petals.visible = false; const box = $('cases'); box.replaceChildren(...CASES.map((c, i) => { const k = el('canvas', {width: 200, height: 200}); k.getContext('2d').drawImage(faces[c.owner], 0, 0); const n = best[i] || 0, b = el('button', {}, k, el('strong', {}, c.title, el('i', {textContent: n ? '★'.repeat(n) + '☆'.repeat(3 - n) : '', ariaLabel: n ? n + ' of 3 stars' : ''})), el('em', {textContent: c.short})); b.onclick = () => { snd.wake(); snd.tap(); begin(i); }; return b; })); show('load', false); show('cases'); }
+
+/* ---------- input ---------- */
+const ray = new THREE.Raycaster(), ground = new THREE.Plane(V(0, 1, 0), 0), hit = V(), aim = new THREE.Vector2();
+view.addEventListener('pointerdown', e => {
+  snd.wake(); if (S.mode != 'walk') return; aim.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); ray.setFromCamera(aim, cam);
+  const who = WHO.find(w => ray.intersectObject(cast[w].root, true).length); if (who) return chat(who);
+  if (ray.ray.intersectPlane(ground, hit) && abs(hit.x) < X + 1 && abs(hit.z) < Z + 1) { hush(); S.face = null; walk(clamp(hit.x, -X, X), clamp(hit.z, -Z, Z)); }
+});
+const ARROW = {ArrowUp: [0, 1], ArrowDown: [0, -1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], KeyW: [0, 1], KeyS: [0, -1], KeyA: [-1, 0], KeyD: [1, 0]};
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (S.mode == 'puzzle' && !P.done) { if (/^[a-z]$/i.test(e.key)) { const t = P.tiles.find(t => t.l == e.key.toUpperCase() && !P.slots.includes(t)); if (t) place(t); } else if (e.key == 'Backspace') { e.preventDefault(); undo(); } }
+  if (e.key == 'Escape' && (S.mode == 'puzzle' || S.mode == 'book')) return void mode('walk');
+  if (S.mode == 'walk') { if (ARROW[e.code]) { e.preventDefault(); keys.add(e.code); snd.wake(); } if ((e.key == 'Enter' || e.key == ' ') && document.activeElement == view) { const g = golu.root.position, n = Object.keys(pins).map(k => [hypot(SPOT[k].stand[0] - g.x, SPOT[k].stand[1] - g.z), k]).sort((a, b) => a[0] - b[0])[0]; if (n && n[0] < 1.6) { e.preventDefault(); visit(n[1]); } } }
+});
+addEventListener('keyup', e => keys.delete(e.code)); addEventListener('blur', () => keys.clear());
+$('leave').onclick = () => mode('walk'); $('undo').onclick = undo; $('hint').onclick = hint; $('mix').onclick = () => { snd.tap(); shuffle(P.tiles); draw(); };
+$('next').onclick = () => S.found.length == 5 ? book() : mode('walk'); $('open').onclick = () => { snd.tap(); book(); }; $('shut').onclick = () => mode('walk'); $('files').onclick = $('home').onclick = menu;
+const horn = on => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/>${on ? '<path d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>' : '<path d="m16 9.500 5 5m0-5-5 5"/>'}</svg>`;
+$('sound').innerHTML = horn(true); $('sound').onclick = () => { snd.on = !snd.on; snd.wake(); $('sound').innerHTML = horn(snd.on); $('sound').ariaPressed = snd.on; };
+
+/* ---------- every frame ---------- */
+const eyeLine = V(), camP = V(), scr = V(); let clock = 0;
+const project = (v, e, dy = 0) => { scr.copy(v).project(cam); const x = clamp((scr.x + 1) / 2 * innerWidth, 26, innerWidth - 26), y = clamp((1 - scr.y) / 2 * innerHeight + dy, 90, innerHeight - 110); e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; return [x, y]; };
+function tick(dt) {
+  clock += dt; const g = golu.root.position; let vx = 0, vz = 0, want = 0;
+  if (S.mode == 'walk') {
+    let kx = 0, ky = 0; keys.forEach(k => { kx += ARROW[k][0]; ky += ARROW[k][1]; });
+    if (kx || ky) { S.path = []; S.then = null; S.face = null; const n = hypot(kx, ky), rx = cos(AZ), rz = -sin(AZ), fx = -sin(AZ), fz = -cos(AZ); vx = (rx * kx + fx * ky) / n; vz = (rz * kx + fz * ky) / n; want = 1; }
+    else if (S.path.length) { const [tx, tz] = S.path[0], d = hypot(tx - g.x, tz - g.z); if (d < .07) { S.path.shift(); if (!S.path.length && S.then) { const f = S.then; S.then = null; f(); } } else { vx = (tx - g.x) / d; vz = (tz - g.z) / d; want = min(1, d / (dt * 2.7 + 1e-6)); } S.face = null; }
+    else if (S.then) { const f = S.then; S.then = null; f(); }
+  }
+  if (want) { const s = 2.7 * dt * want, nx = g.x + vx * s, nz = g.z + vz * s; if (S.path.length || free(nx, nz)) { g.x = nx; g.z = nz; } else if (free(nx, g.z)) g.x = nx; else if (free(g.x, nz)) g.z = nz; golu.root.rotation.y = turn(golu.root.rotation.y, atan2(vx, vz), 1 - exp(-dt * 12)); S.stepT = (S.stepT || 0) + dt; if (S.stepT > .285) { S.stepT = 0; snd.foot(); } }
+  else golu.root.rotation.y = turn(golu.root.rotation.y, S.face ?? AZ, 1 - exp(-dt * 6));
+  golu.speed = mix(golu.speed || 0, want ? 1 : 0, 1 - exp(-dt * 14));
+
+  moveCam(dt); camP.copy(cam.position); golu.head.getWorldPosition(eyeLine); const spot = S.mode == 'puzzle' && SPOT[S.spot].at;
+  const end = S.mode == 'end', bad = end && cast[S.case.guilty];
+  alive(golu, dt, spot && !P.done ? tmpA.set(...spot) : end ? bad.head.getWorldPosition(tmpA) : camP, {wow: P.done && spot ? 1 : 0});
+  for (const w of WHO) { const c = cast[w], talk = S.talk?.c == c; alive(c, dt, S.mode == 'start' || c == bad ? camP : c.sit && !talk && !end ? tmpB.set(c.root.position.x + 1.2, .6, c.root.position.z + 1) : eyeLine, {talk, wow: talk || c == bad ? 1 : 0, sleep: w == 'MITHU' && S.n == 2 && S.mode != 'end' && !talk ? .97 : 0}); }
+  if (S.talk) { S.talk.c.head.getWorldPosition(tmp); tmp.y += S.talk.c.bird ? .55 : .85; const e = $('say'); scr.copy(tmp).project(cam); const w = e.offsetWidth, h = e.offsetHeight, x = clamp((scr.x + 1) / 2 * innerWidth - w / 2, 8, innerWidth - w - 8), y = max(66, (1 - scr.y) / 2 * innerHeight - h); e.style.transform = `translate(${x | 0}px,${y | 0}px)`; S.talk.left -= dt; if (S.talk.left < 0) hush(); }
+  if (S.mode == 'walk') for (const k in pins) { tmp.set(...SPOT[k].at); if (!calm) tmp.y += sin(clock * 2.6 + tmp.x) * .05; project(tmp, pins[k]); }
+  if (end) { S.finale += dt; if (S.n == 1) { S.up = 1 - step(1, 1.7, S.finale); specs(); } if (S.n == 2 && !calm) { const t = S.finale; props.ball.position.set(3.25 - t * .12 * (t < 2 ? 1 : 0) - (t >= 2 ? .24 : 0), .13 + abs(cos(t * 4)) * .7 * exp(-t * .9), 2.15 - .1 * min(t, 2)); props.ball.rotation.x += dt * 4 * exp(-t); } }
+
+  /* clock hands and small particles */
+  const bad3 = S.n == 2, m = bad3 ? 10 : (clock / 6) % 60, hr = bad3 ? 4.17 : 4.5; props.minute.rotation.z = -m / 60 * 2 * PI; props.hour.rotation.z = -hr / 12 * 2 * PI; props.swing.rotation.z = bad3 || calm ? 0 : sin(clock * 3.6) * .3;
+  const D = dust.geometry.attributes.position, T = steam.geometry.attributes.position; if (!calm || !clock) { motes.forEach(([a, b, c], i) => { const u = (a + clock * .05) % 4; D.setXYZ(i, -X + u * .92 + sin(clock * .4 + c) * .1, 2.5 - u * .62 + sin(clock * .3 + c * 2) * .12, -.9 + b * .8 + u * .3); }); D.needsUpdate = true; for (let i = 0; i < 22; i++) { const u = (i / 22 + clock * .16) % 1; T.setXYZ(i, 2.28 + sin(u * 7 + i) * .1 * u, 1.55 + u * 1.15, -3.27 + cos(u * 5 + i * 2) * .1 * u); } T.needsUpdate = true; }
+  if (petals.visible) { bits.forEach((b, i) => { b.v.y -= dt * 4.2; b.v.multiplyScalar(1 - dt * .9); b.p.addScaledVector(b.v, dt); b.r.x += dt * 3; b.r.z += dt * 2; if (b.p.y < .03) { b.p.y = .03; b.v.set(0, 0, 0); b.r.set(0, b.r.y, 0); } obj.position.copy(b.p); obj.rotation.set(b.r.x, b.r.y, b.r.z); obj.updateMatrix(); petals.setMatrixAt(i, obj.matrix); }); petals.instanceMatrix.needsUpdate = true; }
+  if (S.mode != 'start') snd.music(dt);
+}
+const tmpA = V(), tmpB = V(), obj = new THREE.Object3D();
+let frames = 0; function render() { if (tier < 1 && frames++ % 3 == 0) sun.shadow.needsUpdate = key.shadow.needsUpdate = true; if (comp) { lens.uniforms.amt.value = S.mode == 'walk' ? .75 : 1; comp.render(); } else renderer.render(scene, cam); }
+
+/* portraits are photographed from the real characters */
+function portraits() {
+  const c = new THREE.PerspectiveCamera(20, 1, .1, 30), f = V(), bg = {DAADI: '#e3246b', BHOLA: '#2a9c93', BITTU: '#ffc83d', MITHU: '#f0672f'}; renderer.setPixelRatio(1); renderer.setSize(200, 200, false);
+  const hide = scene.children.filter(o => o.visible && !o.isLight && !o.userData.joint); hide.forEach(o => o.visible = false);
+  for (const w of WHO) { const p = cast[w]; all.forEach(a => a.root.visible = a == p); p.eyes.forEach(e => e.up.rotation.x = e.open); p.head.getWorldPosition(f); f.y += {DAADI: .24, BHOLA: .5, BITTU: .38, MITHU: .08}[w]; const a = p.yaw + (p.bird ? -.35 : -.12), d = {DAADI: 3.5, BHOLA: 4.1, BITTU: 4.2, MITHU: 3}[w]; c.position.set(f.x + sin(a) * d, f.y + .25, f.z + cos(a) * d); c.lookAt(f); scene.background.set(bg[w]); renderer.render(scene, c); const k = el('canvas', {width: 200, height: 200}); k.getContext('2d').drawImage(view, 0, 0); faces[w] = k; }
+  all.forEach(a => a.root.visible = true); hide.forEach(o => o.visible = true); scene.background.set(BG);
+}
+await paintNext(80); if (document.fonts?.load) await Promise.race([document.fonts.load('800 40px "Baloo 2"'), new Promise(r => setTimeout(r, 1500))]);
+dress(); for (const c of all) alive(c, .016, null); portraits(); await paintNext(95); setup(); addEventListener('resize', setup);
+menu(); frame(); now.t.copy(shot.t);
+
+let last = 0, slow = 0, seen = 0;
+function loop(t) {
+  requestAnimationFrame(loop); const raw = (t - last) / 1000, dt = clamp(raw, 0, .05); last = t; if (window.JASOOS_HOLD) return; tick(dt); render();
+  if (window.JASOOS_TIER == null && raw < .5 && ++seen > 20) { slow = mix(slow, raw, .06); if (seen > 70 && slow > .03 && tier > 0) { tier--; seen = 0; slow = 0; setup(); } }
+}
+requestAnimationFrame(loop);
+/* a reload keeps the case that is open */
+const put2 = () => { try { sessionStorage.setItem('jasoos-open', JSON.stringify({n: S.n, found: S.found, hints: S.hints, wrong: S.wrong, on: S.mode != 'start' && S.mode != 'end'})); } catch {} }; addEventListener('pagehide', put2);
+try { const d = JSON.parse(sessionStorage.getItem('jasoos-open')); if (d?.on && CASES[d.n]) begin(d.n, d); } catch {}
+window.jasoos = {S, cam, tick, render, golu, cast, begin, visit, accuse, now, props, P};
+</script>
+<script>
+{ const stop = () => { const l = document.getElementById("load"); if (l && !l.hidden && !window.jasoos) l.textContent = "The 3D room could not start in this browser. Try a recent version of Chrome, Edge, Safari or Firefox."; };
+  addEventListener("error", stop, true); addEventListener("unhandledrejection", stop); }
+</script>
+<div id="instTip" role="status" hidden>To install, tap the Share button in your browser, then Add to Home Screen.</div>
+<script>
+/* offline copy and the install button, which shows on the title screen only */
+{
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  const inst = document.getElementById('inst'), tip = document.getElementById('instTip'), title = document.getElementById('start');
+  const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let ask = null;
+  const show = () => { inst.hidden = title.hidden || installed || !(ask || apple); if (inst.hidden) tip.hidden = true; };
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; show(); });
+  addEventListener('appinstalled', () => { ask = null; show(); });
+  inst.addEventListener('click', async () => {
+    if (!ask) { tip.hidden = !tip.hidden; return; }
+    ask.prompt(); await ask.userChoice; ask = null; show();
+  });
+  new MutationObserver(show).observe(title, { attributes: true, attributeFilter: ['hidden'] });
+  show();
+}
+</script>
+</body>
+</html>

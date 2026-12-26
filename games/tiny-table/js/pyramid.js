@@ -1,0 +1,65 @@
+'use strict';
+// Marble pyramid: build a pyramid together, one marble at a time. Whoever sets the last marble on top wins, so saving marbles is everything.
+{
+  const R = 13.4, SP = 27.2, UP = SP * Math.SQRT1_2, SPOTS = [], at = {};
+  for (let l = 0; l < 4; l++) for (let j = 0; j < 4 - l; j++) for (let i = 0; i < 4 - l; i++) { at[[l, i, j]] = SPOTS.length; SPOTS.push([l, i, j]); }
+  const ON = SPOTS.map(([l, i, j]) => (l ? [[0, 0], [1, 0], [0, 1], [1, 1]].map(([a, b]) => at[[l - 1, i + a, j + b]]) : [])), OVER = SPOTS.map((_, k) => SPOTS.flatMap((_, m) => (ON[m].includes(k) ? [m] : []))), QUADS = ON.slice(16), IN = SPOTS.map((_, k) => QUADS.filter(q => q.includes(k)));
+  const own = v => (v ? (v > 15 ? 1 : 0) : -1), open = (p, k, not = -1) => !p[k] && ON[k].every(m => p[m] && m !== not), free = (p, k) => p[k] && OVER[k].every(m => !p[m]), square = (p, k, s) => IN[k].some(q => q.every(m => own(p[m]) === s));
+  const mine = (p, s) => p.flatMap((v, k) => (own(v) === s && free(p, k) ? [k] : [])), higher = (p, k) => SPOTS.flatMap((q, m) => (q[0] > SPOTS[k][0] && open(p, m, k) ? [m] : []));
+  const bank = (p, s) => { const out = []; for (let k = 1; k <= 15; k++) { const id = k + s * 15; if (!p.includes(id)) out.push(id); } return out; };
+  const pos = ([l, i, j]) => [(i - (3 - l) / 2) * SP, R - 1.6 + l * UP, (j - (3 - l) / 2) * SP];
+  // Every move worth thinking about: place, raise, and which marbles to take back after a square.
+  function moves(p, s, left) { const out = []; if (left[s] > 0) SPOTS.forEach((_, k) => { if (open(p, k)) out.push({ to: k }); }); for (const k of mine(p, s)) for (const m of higher(p, k)) out.push({ from: k, to: m }); return out; }
+  function play(p, left, s, m, id) { const q = p.slice(), n = left.slice(); if (m.from !== undefined) { q[m.to] = q[m.from]; q[m.from] = 0; } else { q[m.to] = id || (s ? 30 : 15); n[s]--; } m.sq = square(q, m.to, s); if (m.sq) { m.take = []; for (let i = 0; i < 2; i++) { const c = mine(q, s).filter(k => k !== 29).sort((a, b) => IN[a].filter(z => z.every(w => own(q[w]) === s)).length - IN[b].filter(z => z.every(w => own(q[w]) === s)).length || SPOTS[a][0] - SPOTS[b][0])[0]; if (c === undefined) break; q[c] = 0; n[s]++; m.take.push(c); } } return [q, n]; }
+  function score(p, left, s) { let v = (left[s] - left[1 - s]) * 10; for (const q of QUADS) { let a = 0, b = 0; for (const k of q) { const o = own(p[k]); if (o === s) a++; else if (o >= 0) b++; } if (!b && a === 3) v += 3; else if (!a && b === 3) v -= 4; if (a + b === 4) v += (a - b) * .3; } return v; }
+  function deep(p, left, s, d, lo, hi) { if (p[29]) return -900 - d; const l = moves(p, s, left); if (!l.length) return -900 - d; if (!d) return score(p, left, s); l.sort((a, b) => (IN[b.to].length - IN[a.to].length)); let top = -1e9; for (const m of l) { const [q, n] = play(p, left, s, m), v = -deep(q, n, 1 - s, d - 1, -hi, -lo); if (v > top) top = v; if (v > lo) lo = v; if (lo >= hi) break; } return top; }
+  const D = Turns({
+    id: 'pyramid', title: 'Marble pyramid', line: 'Stack marbles, and be the one to top it', min: 2, max: 2, SPOTS, ON, own, open, free, moves, play, score, pace: 1.3,
+    opts: [{ k: 'lvl', bot: 1, label: 'Computer', v: [[0, 'Gentle'], [1, 'Steady'], [2, 'Sharp']], d: 0 }],
+    how: ['Take turns setting a marble on the board, or in the dip above four marbles that touch.', 'Instead of using a new marble, you can lift one of yours that has nothing on it and set it higher up.', 'Make a square of four in your own colour and you may take back one or two of your marbles.', 'Whoever sets the marble on the very top wins. Run out of marbles and you lose.'],
+    deal(S, g) { g.p = SPOTS.map(() => 0); g.left = [15, 15]; g.t = S.no % 2; g.take = 0; g.to = -1; },
+    move(S, g, s, a) {
+      const p = g.p, up = () => { g.sc = [0, 1].map(i => p.filter(v => own(v) === i).length); }, over = () => { g.take = 0; g.t = 1 - s; if (p[29] || !moves(p, g.t, g.left).length) { g.win = own(p[29]) >= 0 ? own(p[29]) : s; D.wait(g, 1.4); g.fin = 1; } };
+      if (g.take) { if (a.t === 'done' && g.take < 3) { over(); return true; } if (a.t !== 'take' || !(own(p[a.k]) === s && free(p, a.k))) return false; p[a.k] = 0; g.left[s]++; up(); g.msg = ''; if (g.take-- === 3) g.take = 1; if (!g.take || !mine(p, s).length) over(); return true; }
+      if (a.t !== 'put' || !SPOTS[a.to]) return false; if (a.from !== undefined) { if (own(p[a.from]) !== s || !free(p, a.from) || !higher(p, a.from).includes(a.to)) return false; p[a.to] = p[a.from]; p[a.from] = 0; } else { if (g.left[s] < 1 || !open(p, a.to)) return false; p[a.to] = bank(p, s)[0]; g.left[s]--; }
+      g.to = a.to; up(); g.msg = ''; if (square(p, a.to, s) && !p[29]) { g.take = 3; g.msg = `A square! ${who(S, s, 'takes')} back one or two.`; } else over(); return true;
+    },
+    next(S, g) { if (g.fin) S.ph = 'end'; },
+    think(g, s, lvl) {
+      const p = g.p, left = g.left; if (g.take) { const c = mine(p, s).sort((a, b) => IN[a].filter(z => z.every(w => own(p[w]) === s)).length - IN[b].filter(z => z.every(w => own(p[w]) === s)).length || SPOTS[a][0] - SPOTS[b][0]); return { step: () => true, move: c.length ? { t: 'take', k: c[0] } : { t: 'done' } }; }
+      const n = p.filter(Boolean).length, o = sift(moves(p, s, left), m => { const [q, l] = play(p, left, s, m); return q[29] ? 1e6 : -deep(q, l, 1 - s, lvl === 0 ? 0 : lvl === 1 ? 1 : n > 5 ? 3 : 2, -1e9, 1e9) + (m.sq ? 2 : 0); }, [14, 3, .5][lvl]), out = { step: ms => { const d = o.step(ms); if (o.move) out.move = { t: 'put', from: o.move.from, to: o.move.to }; return d; }, move: null }; return out;
+    },
+    hint: (S, g) => (g.take === 3 ? 'Tap one of your marbles to take it back.' : g.take ? 'Take back one more, or tap Done.' : 'Tap a spot, or one of your marbles to lift it higher.'),
+    pips: (S, g, i) => ({ n: 0, on: 0, note: `${U.plural(g.left[i], 'marble')} in hand` }), unit: 'On the pyramid', result: (S, g) => ({ extra: ['In hand', i => g.left[i]] }),
+  });
+  D.why = (S, g) => (g.p[29] ? 'The last marble is on top.' : 'The other side ran out of marbles.');
+  D.mid = (S, g) => (g.p[29] ? 'Finished' : `${30 - g.p.filter(Boolean).length} spots left`); D.num = (S, g, i) => g.left[i];
+  D.buttons = [['done', 'Done']]; D.off = (k, c) => !(c.my && c.g.take && c.g.take < 3); D.press = { done: c => { c.act({ t: 'done' }); Tune.tick(); } };
+
+  // ---- the board -----------------------------------------------------------------------
+  const TX = 112, stock = id => { const s = id > 15 ? 1 : 0, k = (id - 1) % 15, x = (s ? 1 : -1) * (TX + (k % 2 ? 13.7 : -13.7)); return [x, R - 5, (Math.floor(k / 2) - 3.5) * SP + (k === 14 ? 0 : 0)]; };
+  D.desk = { ground: 22, over: 200, props: { mug: [292, -110], books: [330, 126], plant: [-286, -170], note: [-330, 120], vase: [350, -250], coins: [216, 196], pencil: null }, foc: [150, 90, 130], box: [[-152, 0, -122], [152, 0, -122], [-152, 0, 122], [152, 0, 122]], pitch: .74 };
+  D.scene = root => {
+    const { T, put, wood } = Desk, face = Desk.top(292, 232, 4, (c, pat) => {
+      c.fillStyle = pat('walnut', .4); c.fillRect(-146, -116, 292, 232); c.fillStyle = pat('plane', .4); c.beginPath(); c.roundRect(-64, -64, 128, 128, 8); c.fill(); c.strokeStyle = '#e0b774'; c.lineWidth = 1.1; c.stroke(); for (const [l, i, j] of SPOTS) if (!l) { const [x, , z] = pos([0, i, j]), g = c.createRadialGradient(x - 1.5, z - 2, 1, x, z, 9); g.addColorStop(0, '#24110799'); g.addColorStop(.75, '#3a1d0c70'); g.addColorStop(1, '#f1cf9a50'); c.fillStyle = g; c.beginPath(); c.arc(x, z, 9, 0, 7); c.fill(); }
+      for (const s of [-1, 1]) for (const d of [-13.7, 13.7]) { const x = s * TX + d, g = c.createLinearGradient(x - 9, 0, x + 9, 0); g.addColorStop(0, '#0000'); g.addColorStop(.3, '#120804c0'); g.addColorStop(.8, '#241208a0'); g.addColorStop(1, '#0000'); c.fillStyle = g; c.beginPath(); c.roundRect(x - 9, -112, 18, 224, 9); c.fill(); }
+    });
+    const s = new T.Shape(); s.moveTo(-146, -116); s.lineTo(146, -116); s.lineTo(146, 116); s.lineTo(-146, 116); s.closePath(); put(root, new T.PlaneGeometry(286, 226).rotateX(-Math.PI / 2), Desk.phy({ map: face, roughness: .36, clearcoat: .8, clearcoatRoughness: .1 }), 0, .05, 0, 2); put(root, G3.rbox(292, 21.6, 232, 4, 4), wood('walnut', { coat: .8 }), 0, -10.8, 0); Desk.w.ao(0, 0, 286, 226, 12, .7, root).position.y = -21.7;
+    return { at: Array(31).fill(null), q: Array.from({ length: 31 }, (_, i) => new T.Quaternion().setFromEuler(new T.Euler(i * 1.3, i * 2.1, i * .7))), sel: -1, cur: 0 };
+  };
+  D.reset = kit => { kit.sel = -1; kit.at.fill(null); };
+  // Marbles hop to a new place instead of sliding through each other. Shared with Twist five.
+  const hop = D.hop = (kit, id, x, y, z, dt, quiet, high = 0) => { const a = kit.at[id] || (kit.at[id] = { x, y, z, tx: x, ty: y, tz: z, t: 1 }); if (Math.abs(a.tx - x) + Math.abs(a.tz - z) + Math.abs(a.ty - y) > 1) { a.t = 0; a.sx = a.x; a.sy = a.y; a.sz = a.z; a.tx = x; a.ty = y; a.tz = z; } if (a.t < 1) { a.t = Math.min(1, a.t + dt / .55); const q = a.t * a.t * (3 - 2 * a.t), l = Math.hypot(x - a.sx, z - a.sz); a.x = a.sx + (x - a.sx) * q; a.z = a.sz + (z - a.sz) * q; a.y = a.sy + (y - a.sy) * q + Math.sin(Math.PI * a.t) * (l > 2 ? Math.min(70, 26 + l * .3) + high : 0); if (a.t >= 1 && !quiet && l > 2) Tune.hit(id, 3, 260, x / 120); } return a; };
+  const options = (c) => { const { g, kit, my } = c; if (!my) return []; const s = g.t; if (g.take) return mine(g.p, s).map(k => [k, 'take']); if (kit.sel >= 0) return higher(g.p, kit.sel).map(k => [k, 'put']); return [...(g.left[s] ? SPOTS.flatMap((_, k) => (open(g.p, k) ? [[k, 'put']] : [])) : []), ...mine(g.p, s).filter(k => higher(g.p, k).length).map(k => [k, 'lift'])]; };
+  D.paint = c => {
+    const { g, kit, now, dt, demo } = c; Desk.clear(); if (kit.sel >= 0 && (!c.my || !g.p[kit.sel] || g.take)) kit.sel = -1; const used = new Set();
+    g.p.forEach((id, k) => { if (!id) return; used.add(id); const [x, y, z] = pos(SPOTS[k]), a = hop(kit, id, x, y + (kit.sel === k ? 11 + Math.sin(now / 260) * 1.2 : 0), z, dt, demo, SPOTS[k][0] * 8); Desk.marble(id - 1, a.x, a.y, a.z, R, id > 15 ? '#2f86e6' : '#f08a10', { kind: 1, q: kit.q[id] }); });
+    for (let id = 1; id <= 30; id++) if (!used.has(id)) { const [x, y, z] = stock(id), a = hop(kit, id, x, y, z, dt, true); Desk.marble(id - 1, a.x, a.y, a.z, R, id > 15 ? '#2f86e6' : '#f08a10', { kind: 1, q: kit.q[id] }); }
+    if (demo || c.S.ph !== 'play') return; const G = c.guide, B = Desk.w.beads; let n = 0; for (const [k, t] of options(c)) { const [x, y, z] = pos(SPOTS[k]); if (t === 'put') B.setMatrixAt(n++, G3.place(x, SPOTS[k][0] ? y - R + 4 : 1, z, 0, 0, 0, 3 + Math.sin(now / 300) * .5)); else if (t === 'take') B.setMatrixAt(n++, G3.place(x, y + R + 1.5, z, 0, 0, 0, 3.6 + Math.sin(now / 200) * .8)); } B.material.color.setRGB(2.6, 2.4, 2); B.count = n; B.instanceMatrix.needsUpdate = true; if (c.kb && c.my) { const [x, y, z] = pos(SPOTS[kit.cur]); G.ring(G.halo, x, y - R + 2.5, z, R * 1.4, '#ffffff', 1, .07); } if (g.to >= 0 && g.p[g.to]) { const [x, y, z] = pos(SPOTS[g.to]); G.ring(G.mouth, x, Math.max(1.2, y - R + 2), z, R * 1.15, '#ffd98a', .55, .05); }
+  };
+  function pick(c, k, how) { const { g, kit } = c; c.say(''); if (how === 'take') { Tune.tick(); c.act({ t: 'take', k }); } else if (how === 'lift') { kit.sel = kit.sel === k ? -1 : k; Tune.tick(); if (kit.sel >= 0) c.say('Now tap a higher spot, or the same marble to put it back.'); } else { const from = kit.sel >= 0 ? kit.sel : undefined; kit.sel = -1; c.act({ t: 'put', from, to: k }); } void g; }
+  // Spots sit at different heights, so taps are matched to where each one appears on screen.
+  D.tap = (c, x, z, sx, sy) => { const near = c.scr([0, 0, 0]), unit = Math.hypot(...[0, 1].map(i => c.scr([SP, 0, 0])[i] - near[i])); let b = null, d = unit * .75; if (c.kit.sel >= 0) { const q = c.scr(pos(SPOTS[c.kit.sel])); if (Math.hypot(q[0] - sx, q[1] - sy) < unit * .5) { c.kit.sel = -1; return; } } for (const [k, t] of options(c)) { const [px, py, pz] = pos(SPOTS[k]), q = c.scr([px, t === 'put' && !SPOTS[k][0] ? 0 : py, pz]), e = Math.hypot(q[0] - sx, q[1] - sy) - (t === 'lift' ? 0 : SPOTS[k][0] * unit * .08); if (e < d) { d = e; b = [k, t]; } } if (b) pick(c, ...b); else c.kit.sel = -1; };
+  D.key = (c, k) => { const o = options(c), v = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[k]; if (v && o.length) { const a = pos(SPOTS[c.kit.cur]); let b = -1, d = 1e9; for (const [m] of o) { const p = pos(SPOTS[m]), dx = p[0] - a[0], dz = p[2] - a[2] - (p[1] - a[1]) * .3, al = dx * v[0] + dz * v[1], la = Math.abs(dx * v[1]) + Math.abs(dz * v[0]); if (al > 2 && al + la * 2 < d) { d = al + la * 2; b = m; } } if (b >= 0) c.kit.cur = b; else if (!o.some(q => q[0] === c.kit.cur)) c.kit.cur = o[0][0]; return true; } if (k === 'Enter' || k === 'Space') { const q = o.find(q => q[0] === c.kit.cur); if (q) pick(c, ...q); return true; } if (k === 'KeyF' && c.g.take && c.g.take < 3) { D.press.done(c); return true; } };
+  D.keysHelp = 'arrows to choose, Enter to play, F when you are done taking back, V for top view';
+}

@@ -1,0 +1,64 @@
+'use strict';
+// Button flip: press the edge of a button and it hops through the air. Land it in the teacup.
+{
+  const R = 8.5, CX = 0, CY = -58, RIM = 27, CUPH = 31, SAUCER = 56, INNER = 98, LINE = 146, G = 900, DT = 1 / 400, { r3 } = U;
+  const worth = (x, y, cup) => { if (cup) return 5; const d = Math.hypot(x - CX, y - CY); return d < SAUCER + 2 ? 3 : d < INNER ? 1 : 0; };
+  class Hop {
+    constructor(b, sh) { this.old = b; this.b = [{ i: 0, on: true, m: true, x: sh.x, y: sh.y, z: 0, vx: sh.dx * sh.v * .5, vy: sh.dy * sh.v * .5, vz: sh.v * .866 }]; this.ev = []; this.hits = []; this.t = 0; this.done = false; this.shot = 0; this.b[0].air = true; }
+    step() {
+      if (this.done) return; this.t += DT; const o = this.b[0], dx = o.x - CX, dy = o.y - CY, d = Math.sqrt(dx * dx + dy * dy) || 1, nx = dx / d, ny = dy / d;
+      if (o.air) { o.vz -= G * DT; o.x += o.vx * DT; o.y += o.vy * DT; o.z += o.vz * DT; } else { const v = Math.sqrt(o.vx * o.vx + o.vy * o.vy), f = 520 * DT; if (v <= f) { this.done = true; o.vx = o.vy = 0; } else { o.vx *= 1 - f / v; o.vy *= 1 - f / v; o.x += o.vx * DT; o.y += o.vy * DT; } }
+      // The rim is a ring of china; the button bounces off whichever side it meets.
+      const rr = d - RIM, rz = o.z - CUPH, q = Math.sqrt(rr * rr + rz * rz), vr = o.vx * nx + o.vy * ny;
+      if (o.air && q < 5 && q > 0) { const ax = rr / q, az = rz / q, vn = vr * ax + o.vz * az; if (vn < 0) { const j = vn * 1.42; o.vx -= nx * ax * j; o.vy -= ny * ax * j; o.vz -= az * j; if (vn < -20) this.ev.push(['p', -vn, o.x, o.y, 0, 0]); } }
+      else if (d < RIM && o.z < CUPH - 5) { if (o.z < 9) { this.done = true; o.cup = 1; o.on = false; this.ev.push(['h', 0, o.x, o.y, 0, 0]); return; } if (d > RIM - 9 && vr > 0) { o.vx -= nx * vr * 1.4; o.vy -= ny * vr * 1.4; } }
+      else if (d < RIM + 4 && o.z < CUPH && vr < 0) { o.vx -= nx * vr * 1.4; o.vy -= ny * vr * 1.4; if (vr < -20) this.ev.push(['c', -vr, o.x, o.y, 0, 0]); }
+      const floor = d < SAUCER && d > RIM ? 3 : 0; if (o.air && o.z <= floor && o.vz < 0) { const v = -o.vz; o.z = floor; o.vx *= .55; o.vy *= .55; this.ev.push([floor ? 'p' : 'c', v * .5, o.x, o.y, 0, 1]); if (v < 90) o.air = false; else o.vz = v * .3; }
+      if (this.t > 5) this.done = true;
+    }
+    run() { while (!this.done) this.step(); return this; }
+  }
+  const D = Shots({
+    id: 'flip', title: 'Button flip', line: 'Hop buttons into a teacup', min: 1, max: 2, alone: true, place: 92, disc: true, R, worth, tail: .8, rise: 2,
+    opts: [{ k: 'lvl', bot: 1, label: 'Computer', v: [[0, 'Gentle'], [1, 'Steady'], [2, 'Sharp']], d: 0 }, { k: 'd', label: 'Buttons each', v: [[5, '5'], [8, '8'], [12, '12']], d: 8 }],
+    how: ['Pull back and let go. The button hops up and over, and a longer pull sends it further.', 'In the cup is worth 5, on the saucer 3, and on the lace 1.', 'A button can bounce off the rim, so a little too far is often better than a little short.'],
+    miss: [[.17, .32], [.08, .18], [.035, .08]],
+    speed: p => 250 + 420 * p, from: (g, s, pl) => [pl, LINE], idle: () => [0, -Math.PI / 2, 0],
+    deal(S, g) { g.b = []; g.left = S.seats.map(() => S.opt.d); g.cup = S.seats.map(() => 0); },
+    sim: (g, sh) => new Hop(g.b, sh),
+    after(S, g, sim) { const s = g.t, o = sim.b[0], v = worth(o.x, o.y, o.cup); g.left[s]--; g.sc[s] += v; if (o.cup) g.cup[s]++; g.b.push([r3(o.x), r3(o.y), s, o.cup ? 1 : 0, r3(o.vx > 0 ? sim.t * 3 : -sim.t * 3), v]); g.msg = o.cup ? 'In the cup! 5 points' : v === 3 ? 'On the saucer, 3 points' : v ? 'On the lace, 1 point' : ''; g.t = (s + 1) % S.seats.length; if (!g.left.some(Boolean)) { g.sub = 'over'; g.rl = 1.8; } },
+    next(S, g) { winner(S, g); },
+    plans(g, s, lvl) { const out = []; for (const pl of lvl ? [-40, 0, 40] : [0, 30]) { const a = Math.atan2(CY - LINE, CX - pl); for (let i = 0; i < 26; i++) for (const o of [0, .03, -.03]) out.push([pl, a + o, .2 + i * .02]); } return out; },
+    rate(g, s, sim) { const o = sim.b[0]; return worth(o.x, o.y, o.cup) * 10 - Math.hypot(o.x - CX, o.y - CY) * .05 - (sim.ev.length > 1 && o.cup ? 12 : 0); },
+    hint: () => 'Hop it into the cup. The dots show how it leaves.', pips: (S, g, i) => ({ n: S.opt.d, on: g.left[i], note: g.cup[i] ? `${g.cup[i]} in the cup` : '' }), unit: 'Points', result: (S, g) => ({ extra: ['In the cup', i => g.cup[i]] }), best: (S, g) => g.sc[0], bestText: v => `Best ${U.plural(v, 'point')}`, bestKey: S => S.opt.d,
+  });
+  D.mid = (S, g) => `${U.plural(g.left.reduce((a, b) => a + b, 0), 'button')} to go`;
+  D.hear = ([k, v, , , , j], X) => { if (k === 'h') { Tune.bell(X); Tune.cup(X, true); } else if (k === 'p') { Tune.peg(v * 1.4, X); } else if (j) Tune.bump(v * .8, X); else Tune.peg(v, X); };
+
+  // ---- the table mat ------------------------------------------------------------------
+  D.desk = { ground: 5, over: 220, props: { mug: null, books: [330, 110], plant: [-296, -170], note: [-330, 130], vase: [330, -240], coins: [232, 230], pencil: null }, foc: [130, 60, 170], box: [[-150, 0, -166], [150, 0, -166], [-150, 0, 172], [150, 0, 172]], pitch: .72 };
+  D.look = { hits: 1, after: 0, len: 118 };
+  function button(T) { const s = new T.Shape(); s.absarc(0, 0, R, 0, Math.PI * 2); for (const [x, y] of [[-2, -2], [2, -2], [-2, 2], [2, 2]]) { const h = new T.Path(); h.absarc(x, y, 1.05, 0, Math.PI * 2, true); s.holes.push(h); } const g = Desk.slab(s, 2.4, 2.4, .5), ring = new T.TorusGeometry(R - 1.6, .75, 10, 48).rotateX(Math.PI / 2).translate(0, 2.3, 0); return [g, ring]; }
+  D.scene = root => {
+    const { T, put } = Desk, rn = U.rng(5), cloth = Desk.top(330, 376, 4, c => {
+      c.fillStyle = '#5f7f86'; c.fillRect(-170, -190, 340, 380); c.strokeStyle = '#e9e2cf'; for (const [w, i] of [[2.2, 10], [1, 15]]) { c.lineWidth = w; c.strokeRect(-165 + i, -188 + i, 330 - i * 2, 376 - i * 2); }
+      // A round of lace under the saucer.
+      c.save(); c.translate(CX, CY); c.fillStyle = '#efe9dc'; c.beginPath(); for (let i = 0; i <= 240; i++) { const a = i / 240 * Math.PI * 2, r = INNER - 4 + Math.abs(Math.sin(a * 12)) * 5; c.lineTo(Math.cos(a) * r, Math.sin(a) * r); } c.fill(); c.fillStyle = '#5f7f86'; for (const [r, n, q] of [[90, 36, 1.7], [82, 24, 3.6], [73, 36, 1.5], [66, 24, 2.6]]) for (let i = 0; i < n; i++) { const a = (i + .5) / n * Math.PI * 2; c.save(); c.rotate(a); c.beginPath(); c.ellipse(r, 0, q, q * .7, 0, 0, 7); c.fill(); c.restore(); } c.restore();
+      c.strokeStyle = '#e9e2cf'; c.setLineDash([6, 4]); c.lineWidth = 1.6; c.beginPath(); c.moveTo(-104, LINE); c.lineTo(104, LINE); c.stroke(); void rn;
+    }); put(root, new T.PlaneGeometry(330, 376).rotateX(-Math.PI / 2), Desk.std({ map: cloth, roughness: 1 }, { felt: 1 }), 0, 0, 0, 2); put(root, G3.rbox(331, 4, 377, 1.4), Desk.std({ color: '#55727a', roughness: 1 }), 0, -2.4, 0, 3);
+    const china = Desk.phy({ color: '#f4efe4', roughness: .18, clearcoat: 1, clearcoatRoughness: .05, side: T.DoubleSide }), blue = Desk.phy({ color: '#2d5b86', roughness: .25, clearcoat: 1, side: T.DoubleSide }), g = new T.Group(); root.add(g); g.position.set(CX, 0, CY);
+    put(g, Desk.turned([[0, .4], [28, .4], [32, 1], [SAUCER - 6, 2.4], [SAUCER, 5.4], [SAUCER + .4, 6], [SAUCER - .6, 6.2], [SAUCER - 7, 3.8], [33, 2.6], [24, 1.8], [0, 1.8]], 96), china); put(g, new T.TorusGeometry(SAUCER - .3, .55, 8, 120).rotateX(Math.PI / 2), blue, 0, 6, 0, 0);
+    put(g, Desk.turned([[0, 2], [13, 2], [14, 4], [13, 5.4], [19, 9], [24, 17], [26.6, 27], [RIM + .6, CUPH - .3], [RIM, CUPH + .3], [RIM - .9, CUPH - .3], [25, 26], [22, 17], [17, 10], [10, 7.4], [0, 7]], 96), china); put(g, new T.TorusGeometry(RIM - .1, .5, 8, 96).rotateX(Math.PI / 2), blue, 0, CUPH + .1, 0, 0); put(g, new T.TorusGeometry(24.2, .4, 8, 96).rotateX(Math.PI / 2), blue, 0, 17.6, 0, 0);
+    const h = put(g, new T.TorusGeometry(8.6, 2, 14, 32, Math.PI * 1.2), china, 27.5, 19, 0); h.rotation.set(0, 0, -Math.PI * .62);
+    const [disc, ring] = button(T), mats = ['#e07b1e', '#2f7fd0'].map(col => Desk.phy({ color: col, roughness: .22, clearcoat: 1, clearcoatRoughness: .08 }));
+    return { sets: [0, 1].map(s => Array.from({ length: 12 }, () => { const m = new T.Group(); put(m, disc, mats[s]); put(m, ring, mats[s], 0, 0, 0, 0); m.visible = false; root.add(m); return m; })) };
+  };
+  const ax = Desk.ok ? new Desk.T.Vector3() : null;
+  D.paint = c => {
+    const { g, kit, sim, am, S, dt } = c, live = []; for (const m of kit.sets.flat()) m._n = 0; const count = [0, 0]; let inCup = 0; const placed = [];
+    for (const [x, y, s, cup, tw] of g.b) { const m = kit.sets[s][count[s]++]; m._n = 1; m.visible = true; if (cup) { const a = inCup * 2.4, q = Math.min(9, inCup * 3); m.position.set(CX + Math.cos(a) * q, 8.4 + inCup * 2.1, CY + Math.sin(a) * q); m.rotation.set(Math.sin(a) * .3, a, Math.cos(a) * .3); inCup++; } else { const d = Math.hypot(x - CX, y - CY), z = (d < SAUCER && d > RIM ? 3.4 : 0) + placed.filter(p => Math.hypot(p[0] - x, p[1] - y) < R * 1.8).length * 2.6; m.position.set(x, z, y); m.rotation.set(0, tw, 0); placed.push([x, y]); if (z < 1) live.push([x, y, R]); } }
+    for (let s = 0; s < S.seats.length; s++) { const busy = sim && g.sh.s === s; if (busy) { const m = kit.sets[s][count[s]++], o = sim.b[0]; m._n = 1; m.visible = true; m.position.set(o.x, o.z, o.y); const v = Math.hypot(g.sh.dx, g.sh.dy) || 1; ax.set(g.sh.dy / v, 0, -g.sh.dx / v); if (o.air) m.quaternion.setFromAxisAngle(ax, -sim.t * 13); else m.quaternion.identity(); }
+      const own = c.aiming && g.t === s, all = kit.sets[s]; for (let i = count[s]; i < S.opt.d; i++) { const m = all[i], first = i === count[s] && own; m._n = 1; m.rotation.set(first ? am[2] * .22 : 0, 0, 0); if (first) { Desk.glide(m, [am[0], 0, LINE], !!m._mine, dt); m._mine = Math.abs(m.position.x - am[0]) < 2 && !m._t; live.push([am[0], LINE, R]); } else { m._mine = false; const k = i, x = (s ? 1 : -1) * (128 + (k % 2) * 0), z = 164 - Math.floor(k) * 19.4; Desk.glide(m, [x, 0, z], false, dt); live.push([x, z, R]); } } }
+    for (const m of kit.sets.flat()) if (!m._n) m.visible = false; Desk.discs(live);
+  };
+}
