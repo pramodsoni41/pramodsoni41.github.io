@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Prototype 2026–27 crop yield outlook for Madhya Pradesh districts, based on recent district harvests and tested on past years.">
+<title>Crop yield outlook 2026–27 | KrishiJal-AI</title>
+<link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+<header>
+  <div><h1>KrishiJal-AI</h1><p>Crop yield outlook for Madhya Pradesh districts, 2026–27</p><p><a href="../index.html">Dr. Pramod Soni, IIT (BHU) Varanasi</a></p></div>
+  <p class="status"><b>Prototype outlook from past harvests.</b> It does not see this season’s weather. Do not use it for decisions.</p>
+</header>
+<div class="bar"><nav aria-label="Dashboard">
+  <a href="index.html#map">Basin map</a><a href="index.html#flow">Streamflow</a><a href="index.html#crops">Crops</a><a href="index.html#stress">Water stress</a><a href="index.html#scen">Scenarios</a><a href="yield.html" aria-current="page">Yield outlook</a>
+</nav></div>
+<main>
+  <p id="note">This page covers whole districts, using government yield records. The other tabs show a separate pilot basin model.</p>
+  <div class="split">
+    <div class="card"><div class="pick"><label>District <select id="d"></select></label><label>Crop <select id="c"></select></label></div>
+      <h2 id="fT"></h2><p class="yield"><span id="f"></span> <small>t/ha</small></p><p id="g"></p><p class="hint" id="e"></p></div>
+    <div class="card"><h2 id="tT"></h2><div class="scroll"><table class="fit"><thead><tr><th>Crop</th><th>Expected (t/ha)</th><th>Likely range</th><th>Typical past error</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+  </div>
+  <div class="card"><h2 id="h"></h2><div class="legend"><span><i class="l" style="background:var(--ink)"></i>District record</span><span><i class="l" style="background:var(--a)"></i>Past forecast</span><span><i class="b"></i>2026–27 likely range</span></div><div id="v"></div>
+    <p class="hint">Each past forecast used only harvests from two or more years earlier, as this one does.</p></div>
+  <div class="card"><h2>What to know before using this</h2><ul class="notes">
+    <li>The expected yield is the average of the last three recorded harvests, 2022–23 to 2024–25. It can’t warn of a crop failure.</li>
+    <li>In tests on 2012–2024, 66% (soybean) to 75% (wheat) of harvests across the state fell inside the likely range. In bad years fewer did: for wheat in 2023, only 37%.</li>
+    <li>Rain, temperature and soil moisture were tested as extra inputs. None clearly improved the forecasts across the state.</li>
+    <li>Figures are district averages for all seasons of a crop. Rice is milled rice.</li>
+    <li>Only districts with at least 10,000 ha of the crop and 20 years of records are listed.</li></ul></div>
+  <details class="card"><summary>Data behind this view</summary><div id="tbl" class="scroll"></div></details>
+  <footer>Yields: Ministry of Agriculture and Farmers Welfare district statistics, 1997–98 to 2024–25. Years shown are the year each season starts.</footer>
+</main>
+<script src="yield-data.js?v=1"></script>
+<script>
+const $ = i => document.getElementById(i), t = (x, d = 2) => (x / 1000).toFixed(d), ds = $("d"), cs = $("c"), opt = (s, k) => s.add(new Option(k, k));
+Object.keys(YIELD).forEach(k => opt(ds, k)); ds.value = "Seoni";
+function crops() { const o = cs.value; cs.length = 0; Object.keys(YIELD[ds.value]).forEach(k => opt(cs, k)); if (YIELD[ds.value][o]) cs.value = o; }
+function draw() {
+  const q = YIELD[ds.value], v = q[cs.value], W = $("v").clientWidth || 900, H = 300, L = 34, R = 12, T = 10, B = 26, mx = Math.ceil(Math.max(...v.o, ...v.b, v.hi) / 1000) * 1000;
+  const X = y => L + (y - 1997) / 29 * (W - L - R - 8), Y = z => T + (1 - z / mx) * (H - T - B), st = mx > 4000 ? 2000 : 1000;
+  $("fT").textContent = `Expected ${cs.value.toLowerCase()} yield in ${ds.value}, 2026–27`; $("f").textContent = t(v.f); $("g").textContent = `Likely range: ${t(v.lo)} to ${t(v.hi)} t/ha.`;
+  $("e").textContent = `Past forecasts here were typically off by ${v.ape}%. ${v.hit} of ${v.hn} harvests since 2012 fell inside the range.`; $("h").textContent = `${cs.value} in ${ds.value}: records and past forecasts (t/ha)`;
+  let s = ""; for (let z = 0; z <= mx; z += st) s += `<line x1="${L}" x2="${W - R}" y1="${Y(z)}" y2="${Y(z)}" stroke="var(--line)"/><text x="${L - 6}" y="${Y(z) + 4}" text-anchor="end">${z / 1000}</text>`;
+  for (let y = 2000; y <= 2025; y += W < 600 ? 10 : 5) s += `<text x="${X(y)}" y="${H - 6}" text-anchor="middle">${y}</text>`;
+  const p = (a, b, c) => `<polyline fill="none" stroke="${c}" stroke-width="2" points="${a.map((y, i) => X(y) + "," + Y(b[i])).join(" ")}"/>` + a.map((y, i) => `<circle cx="${X(y)}" cy="${Y(b[i])}" r="3.5" fill="${c}"><title>${y}: ${t(b[i])} t/ha</title></circle>`).join("");
+  s += `<rect x="${X(2026) - 5}" width="10" y="${Y(v.hi)}" height="${Y(v.lo) - Y(v.hi)}" fill="var(--a)" opacity=".35"/>` + p(v.by, v.b, "var(--a)") + p(v.y, v.o, "var(--ink)") + `<circle cx="${X(2026)}" cy="${Y(v.f)}" r="5" fill="var(--a)"><title>2026–27 expected: ${t(v.f)} t/ha</title></circle>`;
+  $("v").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Recorded and forecast yields by year; values are in the table below">${s}</svg>`;
+  $("tT").textContent = `All crops in ${ds.value}`; $("tb").innerHTML = Object.entries(q).map(([k, x]) => `<tr${k === cs.value ? ' class="on"' : ""}><td>${k}</td><td>${t(x.f)}</td><td>${t(x.lo)}–${t(x.hi)}</td><td>${x.ape}%</td></tr>`).join("");
+  $("tbl").innerHTML = "<table><thead><tr><th>Year</th><th>Recorded (t/ha)</th><th>Past forecast (t/ha)</th></tr></thead><tbody>" + v.y.map((y, i) => { const j = v.by.indexOf(y); return `<tr><td>${y}–${String(y + 1).slice(2)}</td><td>${t(v.o[i])}</td><td>${j < 0 ? "–" : t(v.b[j])}</td></tr>`; }).join("") + "</tbody></table>";
+}
+ds.onchange = () => { crops(); draw(); }; cs.onchange = draw; addEventListener("resize", draw); crops(); draw();
+</script>
+</body>
+</html>

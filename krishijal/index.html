@@ -6,7 +6,7 @@
 <meta name="description" content="Prototype dashboard linking a SWAT+ agricultural river basin model to maps, streamflow, crop yields, water stress and irrigation scenarios.">
 <title>KrishiJal-AI pilot basin dashboard</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <header>
@@ -14,10 +14,11 @@
   <p class="status"><b>Prototype, model under calibration.</b> Values show how the system works. Do not use them for decisions.</p>
 </header>
 <div class="bar">
-  <nav role="tablist" aria-label="Views">
+  <nav aria-label="Dashboard"><div class="tabs" role="tablist" aria-label="Views">
     <button role="tab" data-v="map">Basin map</button><button role="tab" data-v="flow">Streamflow</button>
     <button role="tab" data-v="crops">Crops</button><button role="tab" data-v="stress">Water stress</button>
-    <button role="tab" data-v="scen">Scenarios</button>
+    <button role="tab" data-v="scen">Scenarios</button></div>
+    <a href="yield.html">Yield outlook</a>
   </nav>
   <div class="filters">
     <label>Year <select id="year"></select></label>
