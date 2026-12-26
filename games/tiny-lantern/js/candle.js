@@ -1,0 +1,49 @@
+'use strict';
+// Odd candle: you choose the candle your rival must place. Four in a line that share anything at all wins.
+{
+  // A candle is a number 0 to 15: 1 tall, 2 violet, 4 square, 8 lit.
+  const LINES = [...[0, 1, 2, 3].flatMap(i => [[0, 1, 2, 3].map(j => i * 4 + j), [0, 1, 2, 3].map(j => j * 4 + i)]), [0, 5, 10, 15], [3, 6, 9, 12]], THRU = Array.from({ length: 16 }, (_, k) => LINES.filter(l => l.includes(k)));
+  const same = (b, l) => { let a = 15, o = 0; for (const k of l) { if (b[k] < 0) return 0; a &= b[k]; o |= b[k]; } return a | (15 & ~o); }, won = (b, k) => THRU[k].some(l => same(b, l)), holes = b => b.flatMap((v, k) => (v < 0 ? [k] : [])), fits = (b, k, p) => { b[k] = p; const w = won(b, k); b[k] = -1; return w; }, takes = (b, p) => holes(b).some(k => fits(b, k, p));
+  // Value for whoever must place p next.
+  const look = (b, p, left, deep, lo, hi) => { const e = holes(b); if (e.some(k => fits(b, k, p))) return 100 + deep; if (!deep || !left.length) return 0; let top = -1e9; for (const k of e) { b[k] = p; for (const q of left) { const v = -look(b, q, left.filter(x => x !== q), deep - 1, -hi, -Math.max(lo, top)); if (v > top) top = v; if (top >= hi) break; } b[k] = -1; if (top >= hi) break; } return top; };
+  const TRAIT = [['tall', 'short'], ['violet', 'cream'], ['square', 'round'], ['lit', 'unlit']], left = g => [...Array(16).keys()].filter(p => p !== g.hand && !g.b.includes(p));
+  const D = Turns({
+    id: 'candle', title: 'Odd candle', line: 'Choose what your rival must place', min: 2, max: 2, pace: 1, look, won, left,
+    opts: [{ k: 'lvl', bot: 1, label: 'Computer', v: [[0, 'Gentle'], [1, 'Steady'], [2, 'Sharp']], d: 0 }],
+    how: ['Every candle is tall or short, cream or violet, round or square, lit or unlit. No two are the same.', 'You choose a candle, and the other player has to place it. Then they choose one for you.', 'Four in a line that share any one thing wins, whoever placed the first three.', 'So before you hand one over, check that it does not finish a line.'],
+    deal(S, g) { g.t = S.no % 2; g.b = Array(16).fill(-1); g.hand = -1; g.last = -1; },
+    move(S, g, s, a) {
+      if (g.hand < 0) { if (a.t !== 'give' || !left(g).includes(a.i)) return false; g.hand = a.i; g.t = 1 - s; D.wait(g, .75); return true; } if (a.t !== 'put' || g.b[a.k] !== -1) return false; g.b[a.k] = g.hand; g.hand = -1; g.last = a.k; g.sc[s]++;
+      const l = THRU[a.k].find(l => same(g.b, l)); if (l) { const m = same(g.b, l), i = [0, 1, 2, 3].find(i => m >> i & 1); g.how = `Four ${TRAIT[i][g.b[l[0]] >> i & 1 ? 0 : 1]} candles in a line.`; g.road = l; g.win = s; g.fin = 1; g.msg = g.how; } else if (!holes(g.b).length) { g.win = -1; g.fin = 1; } D.wait(g, g.fin ? 2.6 : .6); return true;
+    },
+    next(S, g) { if (g.fin) S.ph = 'end'; },
+    think(g, s, lvl) {
+      const b = g.b.slice(), rest = left(g), e = holes(b).length, d = lvl < 2 ? lvl : e > 12 ? 1 : e > 8 ? 2 : e > 6 ? 3 : 8; if (g.hand < 0) return sift(rest.map(i => ({ t: 'give', i })), m => -look(b, m.i, rest.filter(x => x !== m.i), d, -1e9, 1e9), [150, 4, 1][lvl]);
+      return sift(holes(b).map(k => ({ t: 'put', k })), m => { if (fits(b, m.k, g.hand)) return 1e4; if (!rest.length) return 0; b[m.k] = g.hand; let top = -1e9; for (const q of rest) { top = Math.max(top, -look(b, q, rest.filter(x => x !== q), Math.max(0, d - 1), -1e9, -top)); if (top > 0) break; } b[m.k] = -1; return top; }, [60, 4, 1][lvl]);
+    },
+    hint: (S, g, i) => (g.hand < 0 ? `Choose a candle for ${seatName(S, 1 - i)} to place.` : `Place the candle ${seatName(S, 1 - i)} chose for you.`), pips: () => ({ n: 0, on: 0, note: 'placed' }), unit: 'Placed',
+  });
+  D.mid = () => 'Four alike in a line'; D.why = (S, g) => g.how || '';
+
+  // ---- the board ---------------------------------------------------------------
+  const Q = 47, pos = k => [((k & 3) - 1.5) * Q, ((k >> 2) - 1.5) * Q], B = Q * 4 + 18, wide = [[-196, 0, -122], [196, 0, -122], [-196, 0, 154], [196, 0, 154]], high = [[-134, 0, -188], [134, 0, -188], [-134, 0, 218], [134, 0, 218]], shelf = (p, up) => { const s = p >> 3, a = p & 3, r = p >> 2 & 1; return up ? [(a - 1.5) * 62 + (r - .5) * 30, (s ? 1 : -1) * 148] : [(s ? 1 : -1) * (134 + r * 36), (a - 1.5) * 46]; }, HAND = up => [0, up ? 208 : 136];
+  D.desk = { ground: 20, over: 240, props: { lantern: [338, -132, .3], cup: [352, 100], fern: [-336, -186], jar: [-340, 116], plums: null, leaves: [-238, 218], string: [0, -268] }, foc: [160, 60, 140], box: wide, pitch: .86 }; D.boxOf = (c, kit) => (kit.up = c.el.clientHeight > c.el.clientWidth * 1.05) ? high : wide;
+  D.scene = root => {
+    const { T, put, wood, brass, turned } = Desk, face = Desk.top(B, B, 5, (c, pat) => { c.fillStyle = pat('walnut', .5); c.fillRect(-B, -B, B * 2, B * 2); c.strokeStyle = '#e9b98a'; c.lineWidth = 1.2; c.strokeRect(-B / 2 + 5, -B / 2 + 5, B - 10, B - 10); for (let i = 0; i < 16; i++) { const [x, y] = pos(i); c.beginPath(); c.arc(x, y, 18.4, 0, 7); c.fillStyle = '#1b0d1a66'; c.fill(); } for (let i = 0; i < 9; i++) { const x = (i % 3 - 1) * Q, y = ((i / 3 | 0) - 1) * Q; c.save(); c.translate(x, y); c.rotate(Math.PI / 4); c.fillStyle = '#e9b98a'; c.fillRect(-2.4, -2.4, 4.8, 4.8); c.restore(); } });
+    put(root, G3.rbox(B + 12, 20, B + 12, 4, 5), wood('cherry', { coat: .85 }), 0, -10.4, 0); put(root, new T.PlaneGeometry(B, B).rotateX(-Math.PI / 2), Desk.phy({ map: face, roughness: .34, clearcoat: .8, clearcoatRoughness: .1 }), 0, .1, 0, 2); Desk.w.ao(0, 0, B + 8, B + 8, 13, .7, root).position.y = -19.7;
+    const dish = turned([[0, .2], [16, .2], [17.4, 2.2], [17, 2.9], [15.5, 2.6], [12.5, 1], [0, 1]], 56), br = brass(); for (let i = 0; i < 16; i++) { const [x, z] = pos(i); put(root, dish, br, x, 0, z); }
+    const flame = new T.LatheGeometry([[0, 0], [1.5, 1], [2.1, 2.8], [1.6, 5.4], [.7, 8], [0, 10]].map(q => new T.Vector2(...q)), 18), fire = new T.MeshBasicMaterial({ color: new T.Color(9, 4.6, 1.5) }), wax = ['#f6e2bf', '#8a62e8'].map(c => ({ off: Desk.phy({ color: c, roughness: .45, clearcoat: .35, clearcoatRoughness: .4 }), on: Desk.phy({ color: c, roughness: .45, clearcoat: .35, clearcoatRoughness: .4, emissive: new T.Color(c).multiply(new T.Color('#ff9a50')), emissiveIntensity: .34 }) })), wick = Desk.std({ color: '#241a22', roughness: 1 }), rod = new T.CylinderGeometry(.6, .6, 4, 8);
+    const set = Array.from({ length: 16 }, (_, p) => { const g = new T.Group(), h = p & 1 ? 40 : 20, lit = p & 8, m = wax[p & 2 ? 1 : 0][lit ? 'on' : 'off']; if (p & 4) put(g, G3.rbox(17, h, 17, 1.6, 3), m, 0, h / 2, 0); else put(g, new T.LatheGeometry([[0, 0], [9, 0], [9.6, .8], [9.6, h - 1.2], [8.9, h], [7.4, h + .1], [6.4, h - 1.4], [0, h - 1.6]].map(q => new T.Vector2(...q)), 40), m); put(g, rod, wick, 0, h + 1, 0); if (lit) { const f = put(g, flame, fire, 0, h + 2.2, 0, 0), s = new T.Sprite(new T.SpriteMaterial({ map: G3.dot, color: '#ff8c3c', transparent: true, opacity: .46, depthWrite: false, depthTest: false, blending: T.AdditiveBlending })); s.position.y = h + 7; s.scale.setScalar(78); g.add(s); g.f = f; g.s = s; } g.h = h; g.visible = false; root.add(g); return g; });
+    return { set, cur: 0, seen: -1 };
+  };
+  D.reset = kit => { kit.set.forEach(m => { m.visible = false; m._t = null; }); kit.seen = -1; };
+  D.paint = c => {
+    const { g, kit, dt, now, demo, S } = c, up = kit.up, disc = []; if (kit.seen >= 0 && kit.seen !== g.n && !demo) kit.snd = .55; kit.seen = g.n; if (kit.snd && (kit.snd -= dt) <= 0) { kit.snd = 0; Tune.clack(120, 0); }
+    kit.set.forEach((m, p) => { const k = g.b.indexOf(p); let x, y = 0, z; if (k >= 0) { [x, z] = pos(k); y = 1.2; } else if (p === g.hand) { [x, z] = HAND(up); y = 4 + (c.calm ? 0 : Math.sin(now / 420) * 1.6) - 4; } else { [x, z] = shelf(p, up); y = -20; } Desk.glide(m, [x, y, z], false, dt); if (m.f) { const q = 1 + Math.sin(now / 90 + p * 2) * .07; m.f.scale.set(q, 2.04 - q + Math.sin(now / 170 + p) * .06, q); m.f.rotation.z = Math.sin(now / 260 + p) * .07; m.s.material.opacity = .42 + Math.sin(now / 110 + p * 3) * .05; } if (k >= 0) disc.push([m.position.x, m.position.z, 9.5]); }); Desk.discs(disc);
+    if (demo || S.ph !== 'play') return; const G = c.guide; if (g.road) Tap.dots(g.road.map(k => { const [x, z] = pos(k); return [x, 3.4, z + 14, 4]; }), [2, 1.25, .6], now); if (g.fin) return; if (g.hand >= 0) { const [x, z] = HAND(up); G.ring(G.halo, x, -14, z, 17, '#ffd9a0', .9, .07); } if (!c.my) { if (g.last >= 0) { const [x, z] = pos(g.last); G.ring(G.mouth, x, 3.2, z, 19, '#ffd9a0', .5, .05); } return; }
+    if (g.hand >= 0) Tap.dots(holes(g.b).map(k => { const [x, z] = pos(k); return [x, 2.4, z, 4]; }), [1.7, 1.05, .5], now); else Tap.dots(left(g).map(p => { const [x, z] = shelf(p, up); return [x, -19, z + 15, 2.6]; }), [1.7, 1.05, .5], now); if (c.kb) { const l = spots(c), q = l.find(v => v[0] === kit.cur) || l[0]; kit.cur = q[0]; G.ring(G.mouth, q[1][0], g.hand < 0 ? -18 : 3.4, q[1][2], 18, '#ffffff', 1, .1); }
+  };
+  const spots = c => (c.g.hand < 0 ? left(c.g).map(p => { const [x, z] = shelf(p, c.kit.up); return [p, [x, -20 + c.kit.set[p].h * .55, z]]; }) : holes(c.g.b).map(k => { const [x, z] = pos(k); return [k, [x, 3, z]]; })), go = (c, k) => { c.kit.cur = k; c.act(c.g.hand < 0 ? { t: 'give', i: k } : { t: 'put', k }); };
+  D.tap = (c, x, z, sx, sy) => { const k = Tap.near(c, sx, sy, spots(c), 38); if (k !== null) go(c, k); else if (c.g.hand < 0 && Math.max(Math.abs(x), Math.abs(z)) < B / 2) c.say('First choose a candle from beside the board.'); };
+  D.key = (c, code) => { const l = spots(c); if (!l.some(q => q[0] === c.kit.cur)) c.kit.cur = l[0][0]; const n = Tap.step(c, code, l, c.kit.cur); if (n !== undefined) { c.kit.cur = n; return true; } if (code === 'Enter' || code === 'Space') { go(c, c.kit.cur); return true; } }; D.keysHelp = 'arrows to move, Enter to choose, V for top view';
+}
