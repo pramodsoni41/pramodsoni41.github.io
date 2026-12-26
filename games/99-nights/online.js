@@ -32,6 +32,7 @@ const Net = (() => {
 
   const N = { mode: 'connecting', lobby: null, fns: new Set(), newId, onStatus(f) { this.fns.add(f); f(); } };
   const status = m => { if (N.mode === m) return; N.mode = m; N.fns.forEach(f => f()); };
+  const ticks = f => { let n = 0; const t = setInterval(() => { if (++n > 28) { clearInterval(t); f(); } }, 500); return t; };
   const wait = ms => new Promise(f => setTimeout(f, ms));
   const opts = () => { const o = { debug: 0 }; return o; };
   const load = () => window.Peer ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'lib/peerjs.min.js'; s.onload = ok; s.onerror = () => { s.remove(); no(Error('net')); }; document.head.append(s); });
@@ -39,7 +40,7 @@ const Net = (() => {
   N.solo = () => new WireRoom('solo', newId(), () => {});
   // how: 'new' opens the code, 'join' needs somebody there, 'back' joins or, if nobody is there, opens it again
   N.join = async (code, how = 'join') => {
-    await load(); const hub = '99-nights-2-psoni-' + code.toLowerCase(), id = newId(); let peer = null, out = null, conns = new Map(), dead = false, heard = 0, fixing = false, boss = '';
+    await load(); const hub = '99-nights-3-psoni-' + code.toLowerCase(), id = newId(); let peer = null, out = null, conns = new Map(), dead = false, heard = 0, fixing = false, boss = '';
     const send = (c, m) => { try { if (c.open && !(m.k === 'p' && c.dataChannel?.bufferedAmount > 60000 && (room.dirty = true))) c.send(m); } catch { /* closing */ } };
     // Steering goes at full speed only to the device that runs the game. The rest get it now and then, which keeps a full room light.
     const sent = new Map(), relay = (c, m) => {
@@ -49,8 +50,8 @@ const Net = (() => {
     const room = new WireRoom(hub, id, m => { if (out) send(out, m); else conns.forEach((_, c) => send(c, m)); }, 30000);
     // answer for the code
     const open = () => new Promise((ok, no) => {
-      let up = false; const p = new Peer(hub, opts()), t = setTimeout(() => bad('net'), 14000), bad = w => { if (up) return; up = true; clearTimeout(t); p.destroy(); no(Error(w)); };
-      p.on('open', () => { if (up) return; up = true; clearTimeout(t); if (dead) return p.destroy(); peer = p; out = null; conns = new Map(); room.dirty = true; ok(); });
+      let up = false; const p = new Peer(hub, opts()), t = ticks(() => bad('net')), bad = w => { if (up) return; up = true; clearInterval(t); p.destroy(); no(Error(w)); };
+      p.on('open', () => { if (up) return; up = true; clearInterval(t); if (dead) return p.destroy(); peer = p; out = null; conns = new Map(); room.dirty = true; ok(); });
       p.on('error', e => { const w = { 'unavailable-id': 'taken' }[e.type] || 'net'; if (!up) bad(w); else if (w === 'taken' && peer === p) lost(p); });
       p.on('disconnected', () => { if (peer === p && !dead && !p.destroyed) setTimeout(() => { if (peer === p && !dead && !p.destroyed && p.disconnected) p.reconnect(); }, 1500); });
       p.on('connection', c => {
@@ -62,11 +63,11 @@ const Net = (() => {
     });
     // link to whoever answers
     const link = () => new Promise((ok, no) => {
-      let up = false; const p = new Peer(opts()), t = setTimeout(() => bad('slow'), 14000), bad = w => { if (up) return; up = true; clearTimeout(t); p.destroy(); no(Error(w)); };
+      let up = false; const p = new Peer(opts()), t = ticks(() => bad('slow')), bad = w => { if (up) return; up = true; clearInterval(t); p.destroy(); no(Error(w)); };
       p.on('error', e => bad(e.type === 'peer-unavailable' ? 'none' : 'net'));
       p.on('open', () => {
         const c = p.connect(hub, { reliable: true, serialization: 'json' });
-        c.on('data', m => { if (m && m.k === 'full') return bad('full'); heard = performance.now(); if (!up) { up = true; clearTimeout(t); if (dead) return p.destroy(); peer = p; out = c; room.dirty = true; const since = Date.now(); setTimeout(() => { if (out === c) { room.map.forEach((e, k) => { if (e.t < since) room.map.delete(k); }); room.fire(); } }, 6000); ok(); } if (m && m.k === 'hi') boss = m.by; if (m && typeof m === 'object' && out === c) room.recv(m); });
+        c.on('data', m => { if (m && m.k === 'full') return bad('full'); heard = performance.now(); if (!up) { up = true; clearInterval(t); if (dead) return p.destroy(); peer = p; out = c; room.dirty = true; const since = Date.now(); setTimeout(() => { if (out === c) { room.map.forEach((e, k) => { if (e.t < since) room.map.delete(k); }); room.fire(); } }, 6000); ok(); } if (m && m.k === 'hi') boss = m.by; if (m && typeof m === 'object' && out === c) room.recv(m); });
         c.on('close', () => { if (up) lost(p); else bad('slow'); });
       });
     });
