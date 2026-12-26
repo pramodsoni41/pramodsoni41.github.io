@@ -6,12 +6,13 @@
 <meta name="description" content="Prototype farm page: 7-day weather, irrigation suggestion and district yield outlook for a chosen field.">
 <title>My farm | KrishiJal-AI</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <header>
   <div><h1>KrishiJal-AI</h1><p>Weather and irrigation for one field</p><p><a href="../index.html">Dr. Pramod Soni, IIT (BHU) Varanasi</a></p></div>
   <p class="status"><b>Prototype, not yet checked in real fields.</b> Look at your soil and crop before acting on it.</p>
+  <div id="lang" role="group" aria-label="Language / भाषा"><button type="button" value="en" lang="en">English</button><button type="button" value="hi" lang="hi">हिन्दी</button></div>
 </header>
 <div class="bar"><nav aria-label="Dashboard">
   <a href="index.html#map">Basin map</a><a href="index.html#flow">Streamflow</a><a href="index.html#crops">Crops</a><a href="index.html#stress">Water stress</a><a href="index.html#scen">Scenarios</a><a href="yield.html">Yield outlook</a><a href="farm.html" aria-current="page">My farm</a>
@@ -54,6 +55,7 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="yield-data.js?v=1"></script>
 <script src="farm-calc.js?v=1"></script>
-<script src="farm.js?v=1"></script>
+<script src="farm-hi.js?v=1"></script>
+<script src="farm.js?v=2"></script>
 </body>
 </html>
