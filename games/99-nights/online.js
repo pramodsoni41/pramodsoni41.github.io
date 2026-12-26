@@ -40,7 +40,7 @@ const Net = (() => {
   N.solo = () => new WireRoom('solo', newId(), () => {});
   // how: 'new' opens the code, 'join' needs somebody there, 'back' joins or, if nobody is there, opens it again
   N.join = async (code, how = 'join') => {
-    await load(); const hub = '99-nights-3-psoni-' + code.toLowerCase(), id = newId(); let peer = null, out = null, conns = new Map(), dead = false, heard = 0, fixing = false, boss = '';
+    await load(); const hub = '99-nights-4-psoni-' + code.toLowerCase(), id = newId(); let peer = null, out = null, conns = new Map(), dead = false, heard = 0, fixing = false, boss = '';
     const send = (c, m) => { try { if (c.open && !(m.k === 'p' && c.dataChannel?.bufferedAmount > 60000 && (room.dirty = true))) c.send(m); } catch { /* closing */ } };
     // Steering goes at full speed only to the device that runs the game. The rest get it now and then, which keeps a full room light.
     const sent = new Map(), relay = (c, m) => {

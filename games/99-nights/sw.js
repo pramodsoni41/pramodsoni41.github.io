@@ -1,5 +1,5 @@
 // Offline play for this game. Fresh copy when online, saved copy when not.
-const NAME = "99-nights-", CACHE = NAME + "v3";
+const NAME = "99-nights-", CACHE = NAME + "v4";
 const SHELL = ["./", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "lib/three.min.js", "lib/peerjs.min.js", "online.js", "fonts/covered-by-your-grace.woff2", "fonts/special-elite.woff2"];
 
 self.addEventListener("install", e => {
