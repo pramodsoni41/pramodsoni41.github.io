@@ -1,11 +1,11 @@
 'use strict';
 // The shell: the front page with a live table, playing alone or side by side, online rooms, seats, host election, state sync and chat.
 {
-  const $ = q => document.querySelector(q), G = Arcade.games, ORDER = ['crokinole', 'golf', 'shuffle', 'bagatelle', 'skittles', 'flip', 'solitaire', 'pyramid', 'twist', 'box', 'sticks', 'maze', 'domino', 'boats', 'sand'];
+  const $ = q => document.querySelector(q), G = Arcade.games, KINDS = { Aim: ['crokinole', 'golf', 'croquet', 'footy', 'shuffle', 'bowls', 'skittles', 'toss', 'flip', 'bagatelle'], Think: ['pyramid', 'twist', 'push', 'floes', 'walls', 'fox', 'mill', 'hex', 'cups', 'matches', 'box', 'sticks'], Unwind: ['garden', 'tiles', 'fishing', 'spiral', 'sort', 'jigsaw', 'cairn', 'music', 'sand', 'solitaire', 'maze', 'domino', 'boats'] }, kindOf = id => Object.keys(KINDS).find(k => KINDS[k].includes(id));
   const store = (s, k, v) => { try { return v === undefined ? window[s].getItem('tinytable.' + k) : window[s].setItem('tinytable.' + k, v); } catch { return null; } };
   const clone = o => JSON.parse(JSON.stringify(o)), LET = 'BCDFGHJKLMNPQRSTVWXZ', memo = (k, d) => { try { return JSON.parse(store('localStorage', k)) ?? d; } catch { return d; } }, keep = (k, v) => store('localStorage', k, JSON.stringify(v));
   let cid = store('sessionStorage', 'cid') || Net.newId(); store('sessionStorage', 'cid', cid);
-  let name = (store('localStorage', 'name') || 'You').slice(0, 14), pick = memo('pick', 'crokinole'), opts = memo('opts', {}), best = memo('best', {}), rain = memo('rain', false), demo = null, s = null, resume = null, joining = null; if (!G[pick]) pick = 'crokinole';
+  let name = (store('localStorage', 'name') || 'You').slice(0, 14), pick = memo('pick', 'crokinole'), opts = memo('opts', {}), best = memo('best', {}), rain = memo('rain', false), lastOf = memo('last', {}), demo = null, s = null, resume = null, joining = null; if (!G[pick]) pick = 'crokinole';
   const nameOut = () => (name === 'You' ? 'Player' : name);
   const chosen = d => Object.fromEntries(d.opts.map(o => { const v = opts[d.id]?.[o.k]; return [o.k, o.v.some(x => x[0] === v) ? v : o.d]; }));
 
@@ -89,15 +89,36 @@
     boats: '<path d="M3 17h26l-5 8H8z"/><path d="M9.500 17L16 5l6.500 12"/><path d="M4 29q3-2 6 0t6 0 6 0 6 0"/>',
     domino: '<rect x="4" y="8" width="5" height="20" rx="1.500"/><rect x="12" y="8" width="5" height="20" rx="1.500" fill="currentColor"/><path d="M19.500 26.500L25 9l4 1.400L23.500 28z"/>',
     sand: '<ellipse cx="13" cy="15" rx="4.500" ry="3.500" fill="currentColor"/><ellipse cx="13" cy="15" rx="8.500" ry="7"/><path d="M3 26q7-3 12-1t14-3M24 6q3 5 2 10"/>',
+    toss: '<ellipse cx="16" cy="22" rx="11" ry="4.500"/><path d="M14.500 21V6a1.500 1.500 0 0 1 3 0v15"/><path d="M7 28.500h18"/>',
+    bowls: '<circle cx="11" cy="19" r="7"/><circle cx="23" cy="22" r="4" fill="currentColor"/><path d="M3 28h26M8 16q1-2 3-2"/>',
+    mill: '<rect x="4" y="4" width="24" height="24"/><rect x="10" y="10" width="12" height="12"/><path d="M16 4v6M16 22v6M4 16h6M22 16h6"/><circle cx="4.500" cy="4.500" r="2.500" fill="currentColor"/><circle cx="16" cy="4.500" r="2.500" fill="currentColor"/><circle cx="27.500" cy="4.500" r="2.500" fill="currentColor"/>',
+    hex: '<path d="M10 4l5 3v6l-5 3-5-3V7zM21 4l5 3v6l-5 3-5-3V7z"/><path d="M15.500 14l5 3v6l-5 3-5-3v-6z" fill="currentColor"/>',
+    cups: '<path d="M5 26V14a7 7 0 0 1 14 0v12z"/><path d="M8.500 26V16a3.500 3.500 0 0 1 7 0v10M3 26h26M22 26v-6a3 3 0 0 1 6 0v6"/>',
+    matches: '<path d="M8 6h16M8 26h16M6 8v16"/><circle cx="6" cy="6" r="2" fill="currentColor"/><circle cx="26" cy="6" r="2" fill="currentColor"/><circle cx="6" cy="26" r="2" fill="currentColor"/><circle cx="26" cy="26" r="2" fill="currentColor"/>',
+    sort: '<path d="M5 4v19a4.500 4.500 0 0 0 9 0V4M18 4v19a4.500 4.500 0 0 0 9 0V4"/><circle cx="9.500" cy="23" r="2.500" fill="currentColor"/><circle cx="9.500" cy="16.500" r="2.500" fill="currentColor"/><circle cx="22.500" cy="23" r="2.500"/>',
+    jigsaw: '<path d="M5 11h6a3.500 3.500 0 1 1 7 0h6v6a3.500 3.500 0 1 1 0 7v4H5z"/>',
+    cairn: '<ellipse cx="16" cy="25" rx="12" ry="4"/><ellipse cx="15" cy="17.500" rx="8.500" ry="3.500"/><ellipse cx="17" cy="11" rx="5.500" ry="3"/><ellipse cx="16" cy="5.500" rx="3" ry="2.200" fill="currentColor"/>',
+    croquet: '<path d="M7 28V13a7 7 0 0 1 14 0v15M3 28h26"/><circle cx="25" cy="24" r="4" fill="currentColor"/>',
+    footy: '<path d="M4 13V5h24v8M9.500 5v8M16 5v8M22.500 5v8M4 9h24"/><circle cx="12" cy="23" r="6"/><path d="M10.500 21.500h.1M13.500 21.500h.1M10.500 24.500h.1M13.500 24.500h.1"/><circle cx="24" cy="20" r="2.800" fill="currentColor"/>',
+    push: '<path d="M2.500 16h7M6.500 12.500L10 16l-3.500 3.500"/><circle cx="16" cy="16" r="4" fill="currentColor"/><circle cx="25.500" cy="16" r="4"/><circle cx="16" cy="6" r="3.500"/><circle cx="16" cy="26" r="3.500"/>',
+    floes: '<path d="M9 28l-6-3.500V18l6-3.500 6 3.500v6.500zM23 28l-6-3.500V18l6-3.500 6 3.500v6.500z"/><path d="M12.500 11V7a3.500 3.500 0 0 1 7 0v4z" fill="currentColor"/>',
+    walls: '<path d="M3 28h22q4 0 4-4v-5"/><path d="M8 28a8.500 8.500 0 1 1 14.500-6"/><circle cx="15" cy="20.500" r="3.500" fill="currentColor"/><path d="M29 19v-6M29 19l-3.500-5M3 6h26" />',
+    fox: '<path d="M5 5l6.500 5h9L27 5l-1.500 13L16 28 6.500 18z"/><path d="M16 28l-3.500-5h7z" fill="currentColor"/><path d="M12 16.500h.1M20 16.500h.1"/>',
+    garden: '<path d="M3 24h9q4 0 4-4v-3"/><circle cx="16" cy="9.500" r="2.500" fill="currentColor"/><path d="M16 7a3.500 3.500 0 1 1 2.500 2.500A3.500 3.500 0 1 1 16 12a3.500 3.500 0 1 1-2.500-2.500A3.500 3.500 0 1 1 16 7zM20 24h9"/>',
+    tiles: '<rect x="4" y="9" width="13" height="18" rx="2"/><path d="M8 9V6.500a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2V21a2 2 0 0 1-2 2h-2"/><circle cx="10.500" cy="18" r="3" fill="currentColor"/><path d="M25 8v18"/>',
+    fishing: '<path d="M4 3q12 0 17 7v5"/><path d="M19 15h4v3.500h-4z" fill="currentColor"/><path d="M5 25q6-6 13 0-7 6-13 0zM5 25l-2.500-3v6zM22 28q3.500-2 7 0"/>',
+    spiral: '<circle cx="16" cy="16" r="13"/><circle cx="16" cy="9.500" r="6.500"/><circle cx="21.600" cy="19.200" r="6.500"/><circle cx="10.400" cy="19.200" r="6.500"/><circle cx="16" cy="16" r="1.500" fill="currentColor"/>',
+    music: '<path d="M12 24V7l14-3v17"/><ellipse cx="8.500" cy="24" rx="3.800" ry="3" fill="currentColor"/><ellipse cx="22.500" cy="21" rx="3.800" ry="3" fill="currentColor"/><path d="M12 12l14-3"/>',
   };
   function note(t) { $('#note').textContent = t || ''; }
   const seg = (o, v, tag) => `<fieldset><legend>${o.label}</legend>${o.v.length > 3 ? `<select id="${tag}-${o.k}" data-k="${o.k}" aria-label="${o.label}">${o.v.map(([x, t]) => `<option value="${x}"${x === v ? ' selected' : ''}>${t}</option>`).join('')}</select>` : `<div class="seg">${o.v.map(([x, t]) => `<label><input type="radio" id="${tag}-${o.k}-${x}" name="${tag}-${o.k}" data-k="${o.k}" value="${x}"${x === v ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div>`}</fieldset>`;
   function hub() {
     const d = G[pick], o = chosen(d), bk = id => { const b = best[id + ':' + G[id].bestKey?.({ opt: chosen(G[id]) })]; return b === undefined ? '' : G[id].bestText(b); };
-    $('#list').innerHTML = ORDER.map(id => `<label><input type="radio" name="game" id="g-${id}" value="${id}"${id === pick ? ' checked' : ''}><span><svg viewBox="0 0 32 32" aria-hidden="true">${ICON[id]}</svg><b>${G[id].title}</b></span></label>`).join(''); $('#about').textContent = [d.line + '.', bk(pick) && bk(pick) + '.'].filter(Boolean).join(' ');
+    const kd = kindOf(pick); $('#kinds').innerHTML = Object.keys(KINDS).map(k => `<label><input type="radio" name="kind" id="k-${k}" value="${k}"${k === kd ? ' checked' : ''}><span>${k}</span></label>`).join(''); $('#list').innerHTML = KINDS[kd].map(id => `<label><input type="radio" name="game" id="g-${id}" value="${id}"${id === pick ? ' checked' : ''}><span><svg viewBox="0 0 32 32" aria-hidden="true">${ICON[id]}</svg><b>${G[id].title}</b></span></label>`).join(''); $('#about').textContent = [d.line + '.', bk(pick) && bk(pick) + '.'].filter(Boolean).join(' ');
     $('#opts').innerHTML = d.opts.map(x => seg(x, o[x.k], 'h')).join(''); $('#go').innerHTML = d.solo ? '<button class="go big" data-solo="alone">Play</button>' : `<button class="go big" data-solo="bot">Play the computer</button><button data-solo="here">Two on this screen</button>${d.alone ? '<button data-solo="alone">Just me</button>' : ''}`; $('#host').hidden = !!d.solo; $('#host').textContent = `Host ${d.title.toLowerCase()} online`;
   }
-  $('#list').addEventListener('change', e => { pick = e.target.value; keep('pick', pick); const f = e.target.id; hub(); document.getElementById(f)?.focus(); });
+  $('#kinds').addEventListener('change', e => { const k = e.target.value; pick = KINDS[k].includes(lastOf[k]) ? lastOf[k] : KINDS[k][0]; keep('pick', pick); hub(); $('#k-' + k)?.focus(); });
+  $('#list').addEventListener('change', e => { pick = e.target.value; keep('pick', pick); lastOf[kindOf(pick)] = pick; keep('last', lastOf); const f = e.target.id; hub(); document.getElementById(f)?.focus(); });
   $('#opts').addEventListener('change', e => { const x = e.target; (opts[pick] ||= {})[x.dataset.k] = +x.value; keep('opts', opts); const f = x.id; hub(); document.getElementById(f)?.focus(); });
   $('#hub').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.solo) { Sound.wake(); begin(Net.solo(), pick, 'SOLO', { solo: b.dataset.solo }); } if (b.id === 'host') create(pick); });
   function show() { document.body.dataset.view = s ? 'play' : 'hub'; $('#hub').hidden = !!s; $('#play').hidden = !s; if (s) { $('#gname').textContent = s.def.title; $('#rcode').textContent = s.code; $('#rcode').hidden = !!s.solo; $('#chat').hidden = !!s.solo; $('#log').textContent = ''; $('#lobby')._h = $('#over')._h = null; } else { hub(); } }
