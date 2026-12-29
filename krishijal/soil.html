@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Prototype winter soil moisture outlook for cropland in the Sher basin, Madhya Pradesh, tested on 40 past winters.">
+<title>Winter soil moisture outlook | KrishiJal-AI</title>
+<link rel="stylesheet" href="style.css?v=9">
+</head>
+<body>
+<header>
+  <div><h1>KrishiJal-AI</h1><p>Winter soil moisture outlook for the Sher basin</p><p><a href="../index.html">Dr. Pramod Soni, IIT (BHU) Varanasi</a></p></div>
+  <p class="status"><b>Prototype outlook from a river basin model.</b> It has not been checked against field measurements. Do not use it for decisions.</p>
+</header>
+<div class="bar"><nav aria-label="Dashboard">
+  <a href="index.html#map">Basin map</a><a href="index.html#flow">Streamflow</a><a href="index.html#crops">Crops</a><a href="index.html#stress">Water stress</a><a href="index.html#scen">Scenarios</a><a href="yield.html">Yield outlook</a><a href="soil.html" aria-current="page">Soil moisture</a><a href="farm.html">My farm</a>
+</nav></div>
+<main>
+  <p id="note">This page covers farmland in the Sher basin (Seoni and Narsinghpur districts) as a whole, not single fields.</p>
+  <div class="split">
+    <div class="card"><h2 id="nT"></h2><p class="yield"><span id="n"></span> <small id="nU"></small></p><p id="nG"></p><p class="hint" id="nH"></p></div>
+    <div class="card"><div class="pick"><label>Winter <select id="y"></select></label><label>Outlook made on <select id="m"><option value="9">1 October</option><option value="10">1 November</option><option value="11">1 December</option></select></label></div>
+      <h2 id="oT"></h2><div class="scroll"><table class="fit"><thead><tr><th>End of</th><th>Likely (mm)</th><th>Range (mm)</th><th>Drier</th><th>Near</th><th>Wetter</th></tr></thead><tbody id="tb"></tbody></table></div><p class="hint" id="oH"></p></div>
+  </div>
+  <div class="card"><h2 id="h"></h2><div class="legend"><span><i style="background:var(--none)"></i>Near normal</span><span><i class="l" style="background:var(--ink)"></i>Model estimate</span><span><i class="b"></i>Outlook, likely range</span></div><div id="v"></div></div>
+  <div class="card"><h2>How it did in 40 past winters (1983–2022)</h2><div class="scroll"><table class="fit"><thead><tr><th>Made on</th><th>For end of</th><th>Error against average</th><th>Right group</th><th>Inside range</th></tr></thead><tbody id="tt"></tbody></table></div>
+    <p class="hint">Counts are out of 40 winters. The average is the simplest alternative: assuming a normal year. The groups are drier, near normal and wetter. Guessing would be right about 13 times in 40.</p></div>
+  <div class="card"><h2>What to know before using this</h2><ul class="notes">
+    <li>The figures are water that crops can use in the top 1 metre of soil. The soil holds about <span id="cap"></span> mm when full.</li>
+    <li>In the model, this land grows rice, soybean or maize and is then left bare after harvest, with no winter crop. A growing crop would dry the soil faster, and irrigation would wet it.</li>
+    <li>The outlook is a formula based on the model’s soil moisture on the day it is made. It can’t foresee unusual rain or an unusually dry month.</li>
+    <li>January and later are not shown, because the outlook was not reliably better than the average in tests.</li>
+    <li>In the monsoon this method did no better than the average, so there is no outlook before 1 October.</li>
+    <li>The tests compare the outlook with the model, not with measured soil moisture. Each test left out the winter being tested, but used winters both before and after it.</li></ul></div>
+  <details class="card"><summary>Data behind this view</summary><div id="tbl" class="scroll"></div></details>
+  <footer>Model: SWAT2012, calibrated on river flow at Belkheri. Weather: gridded gauge rain and temperature to 2023; NASA POWER, adjusted to match them, from 2024 to 26 December 2026; Open-Meteo for 27–31 December 2026. Outlooks for all years start from the NASA-based run.</footer>
+</main>
+<script src="soil-data.js?v=1"></script>
+<script>
+const $ = i => document.getElementById(i), M = { 9: "September", 10: "October", 11: "November", 12: "December" }, D = { 9: "1 October", 10: "1 November", 11: "1 December" }, G = ["drier than normal", "near normal", "wetter than normal"], r = Math.round;
+const wn = y => `${y}–${String(+y + 1).slice(2)}`, grp = (v, a, b) => v < a ? 0 : v > b ? 2 : 1, pc = x => x < 5 ? "<5%" : x > 95 ? ">95%" : r(x / 5) * 5 + "%";
+const ys = Object.keys(SOIL.y).map(Number), L = Math.max(...ys); ys.slice().reverse().forEach(y => $("y").add(new Option(wn(y), y))); $("m").value = 10; $("cap").textContent = SOIL.cap;
+{ const v = SOIL.y[L].s[3], b = SOIL.band[12]; $("nT").textContent = `Latest estimate: end of December ${L}`; $("n").textContent = r(v); $("nU").textContent = `mm, ${r(100 * v / SOIL.cap)}% of full`;
+  $("nG").textContent = `This is ${G[grp(v, ...b)]}. Near normal for this date is ${r(b[0])} to ${r(b[1])} mm.`; $("nH").textContent = `The next outlook can be made on 1 October ${L + 1}, after the monsoon.`; }
+$("tt").innerHTML = Object.entries(SOIL.t).flatMap(([s, o]) => Object.entries(o).map(([h, t]) => `<tr><td>${D[s].slice(0, 5)}</td><td>${M[h].slice(0, 3)}</td><td>${t[0]}% lower</td><td>${t[1]}</td><td>${t[2]}</td></tr>`)).join("");
+function draw() {
+  const y = +$("y").value, m = +$("m").value, q = SOIL.y[y], o = q.o[m], W = $("v").clientWidth || 900, H = 300, l = 34, R = 12, T = 10, B = 26, mx = Math.ceil(Math.max(SOIL.cap, ...q.s, ...Object.values(o).map(a => a[2])) / 20) * 20;
+  const X = k => l + (k - 9 + .5) / 4 * (W - l - R), Y = z => T + (1 - z / mx) * (H - T - B), w = Math.min(90, (W - l - R) / 6);
+  $("oT").textContent = `Outlook for winter ${wn(y)}, made on ${D[m]}`;
+  $("tb").innerHTML = Object.entries(o).map(([h, a]) => { const k = a.slice(3, 6), b = k.indexOf(Math.max(...k)); return `<tr><td>${M[h].slice(0, 3)}</td><td>${r(a[0])}</td><td>${r(a[1])}–${r(a[2])}</td>` + k.map((x, i) => `<td>${i === b ? "<b>" : ""}${pc(x)}${i === b ? "</b>" : ""}</td>`).join("") + "</tr>"; }).join("");
+  $("oH").textContent = "What the model then showed: " + Object.entries(o).map(([h, a]) => { const v = q.s[h - 9]; return `${r(v)} mm at the end of ${M[h]} (${G[grp(v, a[6], a[7])]})`; }).join("; ") + ".";
+  $("h").textContent = `Cropland soil moisture at each month’s end, ${y} (mm)`;
+  let s = ""; for (let z = 0; z <= mx; z += 20) s += `<line x1="${l}" x2="${W - R}" y1="${Y(z)}" y2="${Y(z)}" stroke="var(--line)"/><text x="${l - 6}" y="${Y(z) + 4}" text-anchor="end">${z}</text>`;
+  for (let k = 9; k <= 12; k++) { const b = SOIL.band[k]; s += `<rect x="${X(k) - w / 2}" width="${w}" y="${Y(b[1])}" height="${Y(b[0]) - Y(b[1])}" fill="var(--none)"><title>Near normal at the end of ${M[k]}: ${r(b[0])}–${r(b[1])} mm</title></rect><text x="${X(k)}" y="${H - 6}" text-anchor="middle">${W < 600 ? M[k].slice(0, 3) : M[k]}</text>`; }
+  for (const [h, a] of Object.entries(o)) s += `<rect x="${X(+h) - 9}" width="18" y="${Y(a[2])}" height="${Y(a[1]) - Y(a[2])}" fill="var(--a)" opacity=".35"/><line x1="${X(+h) - 9}" x2="${X(+h) + 9}" y1="${Y(a[0])}" y2="${Y(a[0])}" stroke="var(--a)" stroke-width="3"><title>Expected: ${r(a[0])} mm</title></line>`;
+  s += `<polyline fill="none" stroke="var(--ink)" stroke-width="2" points="${q.s.map((v, i) => X(9 + i) + "," + Y(v)).join(" ")}"/>` + q.s.map((v, i) => `<circle cx="${X(9 + i)}" cy="${Y(v)}" r="4" fill="var(--ink)"><title>End of ${M[9 + i]} ${y}: ${r(v)} mm</title></circle>`).join("");
+  $("v").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Soil moisture from September to December ${y} with the outlook; values are in the tables">${s}</svg>`;
+}
+$("tbl").innerHTML = "<table><thead><tr><th>Year</th>" + [9, 10, 11, 12].map(k => `<th>End of ${M[k]} (mm)</th>`).join("") + "</tr></thead><tbody>" + ys.slice().reverse().map(y => `<tr><td>${y}</td>${SOIL.y[y].s.map(v => `<td>${r(v)}</td>`).join("")}</tr>`).join("") + "</tbody></table>";
+$("y").onchange = $("m").onchange = draw; addEventListener("resize", draw); draw();
+</script>
+</body>
+</html>

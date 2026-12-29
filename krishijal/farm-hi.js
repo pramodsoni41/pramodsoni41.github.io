@@ -3,7 +3,7 @@
 const HI = {
   "My farm | KrishiJal-AI": "मेरा खेत | कृषिजल-AI", "KrishiJal-AI": "कृषिजल-AI", "Weather and irrigation for one field": "एक खेत का मौसम और सिंचाई", "Dr. Pramod Soni, IIT (BHU) Varanasi": "डॉ. प्रमोद सोनी, IIT (BHU) वाराणसी",
   "Prototype, not yet checked in real fields.": "यह शुरुआती रूप है। असली खेतों में इसकी जाँच अभी नहीं हुई है।", "Look at your soil and crop before acting on it.": "सलाह मानने से पहले अपनी मिट्टी और फसल ज़रूर देखें।",
-  "Basin map": "बेसिन नक्शा", "Streamflow": "नदी का बहाव", "Crops": "फसलें", "Water stress": "पानी की कमी", "Scenarios": "परिदृश्य", "Yield outlook": "उपज का अनुमान", "My farm": "मेरा खेत",
+  "Basin map": "बेसिन नक्शा", "Streamflow": "नदी का बहाव", "Crops": "फसलें", "Water stress": "पानी की कमी", "Soil moisture": "मिट्टी की नमी", "Scenarios": "परिदृश्य", "Yield outlook": "उपज का अनुमान", "My farm": "मेरा खेत",
   "1. Choose your field": "1. अपना खेत चुनें", "My location": "मेरी जगह", "Latitude": "अक्षांश", "Longitude": "देशांतर",
   "Tap the map or use your location. The place shown first is near Seoni, only as an example. Your field’s position is sent to Open-Meteo to get its weather. This website does not store it.": "नक्शे पर अपना खेत छुएँ या “मेरी जगह” दबाएँ। शुरू में सिवनी के पास की जगह केवल उदाहरण के लिए दिखती है। मौसम जानने के लिए खेत की जगह Open-Meteo को भेजी जाती है। यह वेबसाइट उसे सहेजती नहीं है।",
   "2. Describe the crop": "2. फसल की जानकारी दें", "Crop": "फसल", "Sowing date": "बुवाई की तारीख", "Transplanting date": "रोपाई की तारीख", "Last full irrigation": "पिछली पूरी सिंचाई", "Soil": "मिट्टी", "Irrigation method": "सिंचाई का तरीका", "District": "ज़िला", "Show advice": "सलाह देखें",
