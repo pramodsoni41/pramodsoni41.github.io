@@ -56,7 +56,7 @@ function draw() {
   s += `<polyline fill="none" stroke="var(--ink)" stroke-width="2" points="${q.s.map((v, i) => X(9 + i) + "," + Y(v)).join(" ")}"/>` + q.s.map((v, i) => `<circle cx="${X(9 + i)}" cy="${Y(v)}" r="4" fill="var(--ink)"><title>End of ${M[9 + i]} ${y}: ${r(v)} mm</title></circle>`).join("");
   $("v").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Soil moisture from September to December ${y} with the outlook; values are in the tables">${s}</svg>`;
 }
-$("tbl").innerHTML = "<table><thead><tr><th>Year</th>" + [9, 10, 11, 12].map(k => `<th>End of ${M[k]} (mm)</th>`).join("") + "</tr></thead><tbody>" + ys.slice().reverse().map(y => `<tr><td>${y}</td>${SOIL.y[y].s.map(v => `<td>${r(v)}</td>`).join("")}</tr>`).join("") + "</tbody></table>";
+$("tbl").innerHTML = "<table class=\"fit\"><thead><tr><th>Month end (mm)</th>" + [9, 10, 11, 12].map(k => `<th>${M[k].slice(0, 3)}</th>`).join("") + "</tr></thead><tbody>" + ys.slice().reverse().map(y => `<tr><td>${y}</td>${SOIL.y[y].s.map(v => `<td>${r(v)}</td>`).join("")}</tr>`).join("") + "</tbody></table>";
 $("y").onchange = $("m").onchange = draw; addEventListener("resize", draw); draw();
 </script>
 </body>
