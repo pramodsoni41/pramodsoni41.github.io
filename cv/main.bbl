@@ -19,50 +19,7 @@
 
 \refsection{0}
   \datalist[entry]{ydnt/global//global/global/global}
-    \entry{Ashwin2026ph}{inproceedings}{}{}
-      \name{author}{3}{}{%
-        {{un=0,uniquepart=base,hash=37ce2ffa69e8fa001e00ac1ab7a69627}{%
-           family={Ashwin},
-           familyi={A\bibinitperiod},
-           given={Chitravanshi},
-           giveni={C\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
-           family={Soni},
-           familyi={S\bibinitperiod},
-           given={Pramod},
-           giveni={P\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=a242ba5c05b2c094dd1c063eefb82a11}{%
-           family={Tiwari},
-           familyi={T\bibinitperiod},
-           given={Nimish},
-           giveni={N\bibinitperiod},
-           givenun=0}}%
-      }
-      \list{location}{1}{%
-        {NIT Jamshedpur, India}%
-      }
-      \strng{namehash}{9043a90e819ab2d3f3ca6659e6973075}
-      \strng{fullhash}{41a1deeb4338544738e36beafa0a73b3}
-      \strng{fullhashraw}{41a1deeb4338544738e36beafa0a73b3}
-      \strng{bibnamehash}{41a1deeb4338544738e36beafa0a73b3}
-      \strng{authorbibnamehash}{41a1deeb4338544738e36beafa0a73b3}
-      \strng{authornamehash}{9043a90e819ab2d3f3ca6659e6973075}
-      \strng{authorfullhash}{41a1deeb4338544738e36beafa0a73b3}
-      \strng{authorfullhashraw}{41a1deeb4338544738e36beafa0a73b3}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{booktitle}{Proceedings of the 2026 IEEE International Conference on AI Engineering and Innovation (AIEI 2026)}
-      \field{month}{3}
-      \field{note}{Accepted for presentation and possible inclusion in IEEE Xplore}
-      \field{title}{Remote Sensing Based pH Estimation in Eastern Uttar Pradesh Using Sentinel-2 and Machine Learning}
-      \field{year}{2026}
-      \true{nocite}
-    \endentry
-    \entry{maurya2026wrf}{article}{}{}
+    \entry{pub01}{article}{}{}
       \name{author}{2}{}{%
         {{un=0,uniquepart=base,hash=f7803ef7624fd45d9925e10152c2d20e}{%
            family={Maurya},
@@ -77,9 +34,6 @@
            giveni={P\bibinitperiod},
            givenun=0}}%
       }
-      \list{publisher}{1}{%
-        {Springer}%
-      }
       \strng{namehash}{81af706fb314065543b4f69115b5474a}
       \strng{fullhash}{81af706fb314065543b4f69115b5474a}
       \strng{fullhashraw}{81af706fb314065543b4f69115b5474a}
@@ -93,61 +47,22 @@
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{journaltitle}{Theoretical and Applied Climatology}
-      \field{title}{Comparative assessment of WRF-simulated raindrop size distribution using disdrometer observations in Varanasi}
-      \field{volume}{157}
-      \field{year}{2026}
+      \field{eid}{111692}
+      \field{journaltitle}{{Agricultural and Forest Meteorology}}
+      \field{title}{{Air pollution and crop productivity across monsoon agroecosystems: direct crop injury, aerosol-rainfall interactions, and water-related risks}}
+      \field{volume}{394}
+      \field{year}{2027}
       \true{nocite}
-      \field{pages}{179}
-      \range{pages}{1}
       \verb{doi}
-      \verb 10.1007/s00704-026-06134-w
+      \verb 10.1016/j.agrformet.2026.111692
       \endverb
     \endentry
-    \entry{maurya2026aiintegration}{inproceedings}{}{}
+    \entry{pub12}{inproceedings}{}{}
       \name{author}{2}{}{%
-        {{un=0,uniquepart=base,hash=19da32d9377b8b5127794544b39ca6c7}{%
-           family={Maurya},
-           familyi={M\bibinitperiod},
-           given={Saurabh},
-           giveni={S\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
-           family={Soni},
-           familyi={S\bibinitperiod},
-           given={Pramod},
-           giveni={P\bibinitperiod},
-           givenun=0}}%
-      }
-      \list{location}{1}{%
-        {NIT Jamshedpur, India}%
-      }
-      \strng{namehash}{b122b54ea9dbfb1ebf193572b976b13d}
-      \strng{fullhash}{b122b54ea9dbfb1ebf193572b976b13d}
-      \strng{fullhashraw}{b122b54ea9dbfb1ebf193572b976b13d}
-      \strng{bibnamehash}{b122b54ea9dbfb1ebf193572b976b13d}
-      \strng{authorbibnamehash}{b122b54ea9dbfb1ebf193572b976b13d}
-      \strng{authornamehash}{b122b54ea9dbfb1ebf193572b976b13d}
-      \strng{authorfullhash}{b122b54ea9dbfb1ebf193572b976b13d}
-      \strng{authorfullhashraw}{b122b54ea9dbfb1ebf193572b976b13d}
-      \field{extraname}{2}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{booktitle}{Proceedings of the 2026 IEEE International Conference on AI Engineering and Innovation (AIEI 2026)}
-      \field{month}{3}
-      \field{note}{Provisionally accepted for presentation and possible inclusion in IEEE Xplore}
-      \field{title}{AI-Engineering Integration of Rainfall Microphysics and Vegetation Indicators for Agricultural Intelligence over Varanasi, India}
-      \field{year}{2026}
-      \true{nocite}
-    \endentry
-    \entry{chitravanshi2025machine}{inproceedings}{}{}
-      \name{author}{2}{}{%
-        {{un=0,uniquepart=base,hash=3a32abd2ef693c4e573ae48cbb50541b}{%
+        {{un=0,uniquepart=base,hash=0d5f3191470eeff674bc68e8e9bc68f0}{%
            family={Chitravanshi},
            familyi={C\bibinitperiod},
-           given={Ashwin},
+           given={A.},
            giveni={A\bibinitperiod},
            givenun=0}}%
         {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
@@ -157,29 +72,624 @@
            giveni={P\bibinitperiod},
            givenun=0}}%
       }
-      \strng{namehash}{bcb4fa1743d283db6b86fb23c22770c3}
-      \strng{fullhash}{bcb4fa1743d283db6b86fb23c22770c3}
-      \strng{fullhashraw}{bcb4fa1743d283db6b86fb23c22770c3}
-      \strng{bibnamehash}{bcb4fa1743d283db6b86fb23c22770c3}
-      \strng{authorbibnamehash}{bcb4fa1743d283db6b86fb23c22770c3}
-      \strng{authornamehash}{bcb4fa1743d283db6b86fb23c22770c3}
-      \strng{authorfullhash}{bcb4fa1743d283db6b86fb23c22770c3}
-      \strng{authorfullhashraw}{bcb4fa1743d283db6b86fb23c22770c3}
+      \strng{namehash}{8ad402727071cb670b76a980994d3335}
+      \strng{fullhash}{8ad402727071cb670b76a980994d3335}
+      \strng{fullhashraw}{8ad402727071cb670b76a980994d3335}
+      \strng{bibnamehash}{8ad402727071cb670b76a980994d3335}
+      \strng{authorbibnamehash}{8ad402727071cb670b76a980994d3335}
+      \strng{authornamehash}{8ad402727071cb670b76a980994d3335}
+      \strng{authorfullhash}{8ad402727071cb670b76a980994d3335}
+      \strng{authorfullhashraw}{8ad402727071cb670b76a980994d3335}
+      \field{extraname}{1}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{booktitle}{AIMS 2025 -- International Conference on AI and Materials for Sustainability}
-      \field{title}{Machine Learning Approaches for Prediction of the Coefficient of Discharge of Broad Crested Weirs}
+      \field{booktitle}{{2026 IEEE International Conference on AI Engineering and Innovations (AIEI)}}
+      \field{title}{{Remote sensing based pH estimation in Eastern Uttar Pradesh using Sentinel-2 and machine learning}}
+      \field{year}{2026}
+      \true{nocite}
+      \field{pages}{1\bibrangedash 4}
+      \range{pages}{4}
+      \verb{doi}
+      \verb 10.1109/AIEI69164.2026.11497474
+      \endverb
+    \endentry
+    \entry{pub03}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=0d5f3191470eeff674bc68e8e9bc68f0}{%
+           family={Chitravanshi},
+           familyi={C\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
+           family={Soni},
+           familyi={S\bibinitperiod},
+           given={Pramod},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=d67a226a228c9c8cc41abfd194b98893}{%
+           family={Tiwari},
+           familyi={T\bibinitperiod},
+           given={N.},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{f06249c4021eac4c7c6da55d57b7943e}
+      \strng{fullhash}{0d35e0fc9f6b26b02d4c2c1be38292f8}
+      \strng{fullhashraw}{0d35e0fc9f6b26b02d4c2c1be38292f8}
+      \strng{bibnamehash}{0d35e0fc9f6b26b02d4c2c1be38292f8}
+      \strng{authorbibnamehash}{0d35e0fc9f6b26b02d4c2c1be38292f8}
+      \strng{authornamehash}{f06249c4021eac4c7c6da55d57b7943e}
+      \strng{authorfullhash}{0d35e0fc9f6b26b02d4c2c1be38292f8}
+      \strng{authorfullhashraw}{0d35e0fc9f6b26b02d4c2c1be38292f8}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eid}{wqrj2026210}
+      \field{journaltitle}{{Water Quality Research Journal}}
+      \field{title}{{Retrieving electrical conductivity and water temperature from Sentinel-2 imagery using machine learning: application to Indo-Gangetic Rivers of Eastern Uttar Pradesh}}
+      \field{year}{2026}
+      \true{nocite}
+      \verb{doi}
+      \verb 10.2166/wqrj.2026.210
+      \endverb
+    \endentry
+    \entry{pub05}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=1,uniquepart=given,hash=de01c906de53be8642b802948e0eb771}{%
+           family={Kumar},
+           familyi={K\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod},
+           givenun=1}}%
+        {{un=0,uniquepart=base,hash=18f64abea3537c4292fa46a8d62d4c69}{%
+           family={Swargiary},
+           familyi={S\bibinitperiod},
+           given={D.},
+           giveni={D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
+           family={Soni},
+           familyi={S\bibinitperiod},
+           given={Pramod},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{8e488f164725df5074530b3467d1876a}
+      \strng{fullhash}{ca5ee02409588a02a8e006d8a82546c0}
+      \strng{fullhashraw}{ca5ee02409588a02a8e006d8a82546c0}
+      \strng{bibnamehash}{ca5ee02409588a02a8e006d8a82546c0}
+      \strng{authorbibnamehash}{ca5ee02409588a02a8e006d8a82546c0}
+      \strng{authornamehash}{8e488f164725df5074530b3467d1876a}
+      \strng{authorfullhash}{ca5ee02409588a02a8e006d8a82546c0}
+      \strng{authorfullhashraw}{ca5ee02409588a02a8e006d8a82546c0}
+      \field{extraname}{1}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{{Water Practice \& Technology}}
+      \field{number}{10}
+      \field{title}{{Assessment of High-Resolution Groundwater Storage Anomaly Using Machine Learning Models in the State of Jharkhand}}
+      \field{volume}{21}
+      \field{year}{2026}
+      \true{nocite}
+      \field{pages}{5889\bibrangedash 5909}
+      \range{pages}{21}
+      \verb{doi}
+      \verb 10.2166/wpt.2026.502
+      \endverb
+    \endentry
+    \entry{pub06}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=c03938851d7506b4cfe528f1a61a231d}{%
+           family={Kushwaha},
+           familyi={K\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=f7803ef7624fd45d9925e10152c2d20e}{%
+           family={Maurya},
+           familyi={M\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
+           family={Soni},
+           familyi={S\bibinitperiod},
+           given={Pramod},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{ec430b5aec6cff4790c5b89e51ba3df6}
+      \strng{fullhash}{642e4ff0c881ed64faf236a1907a82de}
+      \strng{fullhashraw}{642e4ff0c881ed64faf236a1907a82de}
+      \strng{bibnamehash}{642e4ff0c881ed64faf236a1907a82de}
+      \strng{authorbibnamehash}{642e4ff0c881ed64faf236a1907a82de}
+      \strng{authornamehash}{ec430b5aec6cff4790c5b89e51ba3df6}
+      \strng{authorfullhash}{642e4ff0c881ed64faf236a1907a82de}
+      \strng{authorfullhashraw}{642e4ff0c881ed64faf236a1907a82de}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{{Journal of Water and Climate Change}}
+      \field{number}{7}
+      \field{title}{{Coupling SWAT simulations with advanced machine learning models for district-level crop yield prediction in the Varuna River Basin}}
+      \field{volume}{17}
+      \field{year}{2026}
+      \true{nocite}
+      \field{pages}{2156\bibrangedash 2176}
+      \range{pages}{21}
+      \verb{doi}
+      \verb 10.2166/wcc.2026.549
+      \endverb
+    \endentry
+    \entry{pub13}{inproceedings}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=f7803ef7624fd45d9925e10152c2d20e}{%
+           family={Maurya},
+           familyi={M\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
+           family={Soni},
+           familyi={S\bibinitperiod},
+           given={Pramod},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{81af706fb314065543b4f69115b5474a}
+      \strng{fullhash}{81af706fb314065543b4f69115b5474a}
+      \strng{fullhashraw}{81af706fb314065543b4f69115b5474a}
+      \strng{bibnamehash}{81af706fb314065543b4f69115b5474a}
+      \strng{authorbibnamehash}{81af706fb314065543b4f69115b5474a}
+      \strng{authornamehash}{81af706fb314065543b4f69115b5474a}
+      \strng{authorfullhash}{81af706fb314065543b4f69115b5474a}
+      \strng{authorfullhashraw}{81af706fb314065543b4f69115b5474a}
+      \field{extraname}{2}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{{2026 IEEE International Conference on AI Engineering and Innovations (AIEI)}}
+      \field{title}{{AI-engineering integration of rainfall microphysics and vegetation indicators for agricultural intelligence over Varanasi, India}}
+      \field{year}{2026}
+      \true{nocite}
+      \field{pages}{1\bibrangedash 6}
+      \range{pages}{6}
+      \verb{doi}
+      \verb 10.1109/AIEI69164.2026.11497129
+      \endverb
+    \endentry
+    \entry{pub10}{article}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=f7803ef7624fd45d9925e10152c2d20e}{%
+           family={Maurya},
+           familyi={M\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
+           family={Soni},
+           familyi={S\bibinitperiod},
+           given={Pramod},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{81af706fb314065543b4f69115b5474a}
+      \strng{fullhash}{81af706fb314065543b4f69115b5474a}
+      \strng{fullhashraw}{81af706fb314065543b4f69115b5474a}
+      \strng{bibnamehash}{81af706fb314065543b4f69115b5474a}
+      \strng{authorbibnamehash}{81af706fb314065543b4f69115b5474a}
+      \strng{authornamehash}{81af706fb314065543b4f69115b5474a}
+      \strng{authorfullhash}{81af706fb314065543b4f69115b5474a}
+      \strng{authorfullhashraw}{81af706fb314065543b4f69115b5474a}
+      \field{extraname}{3}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eid}{179}
+      \field{journaltitle}{{Theoretical and Applied Climatology}}
+      \field{number}{3}
+      \field{title}{{Comparative assessment of WRF-simulated raindrop size distribution using disdrometer observations in Varanasi}}
+      \field{volume}{157}
+      \field{year}{2026}
+      \true{nocite}
+      \verb{doi}
+      \verb 10.1007/s00704-026-06134-w
+      \endverb
+    \endentry
+    \entry{pub09}{article}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=f7803ef7624fd45d9925e10152c2d20e}{%
+           family={Maurya},
+           familyi={M\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
+           family={Soni},
+           familyi={S\bibinitperiod},
+           given={Pramod},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{81af706fb314065543b4f69115b5474a}
+      \strng{fullhash}{81af706fb314065543b4f69115b5474a}
+      \strng{fullhashraw}{81af706fb314065543b4f69115b5474a}
+      \strng{bibnamehash}{81af706fb314065543b4f69115b5474a}
+      \strng{authorbibnamehash}{81af706fb314065543b4f69115b5474a}
+      \strng{authornamehash}{81af706fb314065543b4f69115b5474a}
+      \strng{authorfullhash}{81af706fb314065543b4f69115b5474a}
+      \strng{authorfullhashraw}{81af706fb314065543b4f69115b5474a}
+      \field{extraname}{4}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eid}{109152}
+      \field{journaltitle}{{Atmospheric Research}}
+      \field{title}{{Modelling uncertainty in WRF-based extreme rainfall simulations over India: a review toward integrated atmosphere-chemistry-hydrology frameworks}}
+      \field{volume}{342}
+      \field{year}{2026}
+      \true{nocite}
+      \verb{doi}
+      \verb 10.1016/j.atmosres.2026.109152
+      \endverb
+    \endentry
+    \entry{pub08}{article}{}{}
+      \name{author}{6}{}{%
+        {{un=0,uniquepart=base,hash=f7803ef7624fd45d9925e10152c2d20e}{%
+           family={Maurya},
+           familyi={M\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
+           family={Soni},
+           familyi={S\bibinitperiod},
+           given={Pramod},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0d5f3191470eeff674bc68e8e9bc68f0}{%
+           family={Chitravanshi},
+           familyi={C\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c29434f2d0d8af3c7ad3f8347ad12789}{%
+           family={Prabhankur},
+           familyi={P\bibinitperiod},
+           given={P.},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=04ade7a81cca23ec3c722d271e83f23d}{%
+           family={Ansari},
+           familyi={A\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=065ce691777814f4261e0a91b280b14b}{%
+           family={Quaff},
+           familyi={Q\bibinitperiod},
+           given={A.\bibnamedelimi R.},
+           giveni={A\bibinitperiod\bibinitdelim R\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{61791a3c00b3d44d632ee1ff8eb0191e}
+      \strng{fullhash}{900eff8a6baeb2b589ce262ff25117d0}
+      \strng{fullhashraw}{900eff8a6baeb2b589ce262ff25117d0}
+      \strng{bibnamehash}{900eff8a6baeb2b589ce262ff25117d0}
+      \strng{authorbibnamehash}{900eff8a6baeb2b589ce262ff25117d0}
+      \strng{authornamehash}{61791a3c00b3d44d632ee1ff8eb0191e}
+      \strng{authorfullhash}{900eff8a6baeb2b589ce262ff25117d0}
+      \strng{authorfullhashraw}{900eff8a6baeb2b589ce262ff25117d0}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eid}{57}
+      \field{journaltitle}{{Air Quality, Atmosphere \& Health}}
+      \field{number}{3}
+      \field{title}{{Comparative analysis of meteorological and air quality variables in urban and semi-urban environments: a case study of Varanasi and Azamgarh}}
+      \field{volume}{19}
+      \field{year}{2026}
+      \true{nocite}
+      \verb{doi}
+      \verb 10.1007/s11869-026-01931-8
+      \endverb
+    \endentry
+    \entry{pub04}{article}{}{}
+      \name{author}{4}{}{%
+        {{un=0,uniquepart=base,hash=efb60e833811e3f42f21046099dadc10}{%
+           family={Narahari},
+           familyi={N\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0064a0463c68c3a1417aefde11d7e1af}{%
+           family={Rawal},
+           familyi={R\bibinitperiod},
+           given={N.\bibnamedelimi R.},
+           giveni={N\bibinitperiod\bibinitdelim R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
+           family={Soni},
+           familyi={S\bibinitperiod},
+           given={Pramod},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=f7803ef7624fd45d9925e10152c2d20e}{%
+           family={Maurya},
+           familyi={M\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{e94cfb002a7a1cc766d23707a7b49d36}
+      \strng{fullhash}{e0af05c1b66a0455747c42da624b454f}
+      \strng{fullhashraw}{e0af05c1b66a0455747c42da624b454f}
+      \strng{bibnamehash}{e0af05c1b66a0455747c42da624b454f}
+      \strng{authorbibnamehash}{e0af05c1b66a0455747c42da624b454f}
+      \strng{authornamehash}{e94cfb002a7a1cc766d23707a7b49d36}
+      \strng{authorfullhash}{e0af05c1b66a0455747c42da624b454f}
+      \strng{authorfullhashraw}{e0af05c1b66a0455747c42da624b454f}
+      \field{extraname}{1}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{{Journal of Water and Climate Change}}
+      \field{number}{9}
+      \field{title}{{CMIP6 model ranking and machine learning--assisted ensemble evaluation using a multi-variable integrated MCDM--GDM framework}}
+      \field{volume}{17}
+      \field{year}{2026}
+      \true{nocite}
+      \field{pages}{2578\bibrangedash 2595}
+      \range{pages}{18}
+      \verb{doi}
+      \verb 10.2166/wcc.2026.131
+      \endverb
+    \endentry
+    \entry{pub11}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=f12f13c72b0f5d0403585a8fcad1d9e1}{%
+           family={Prakash},
+           familyi={P\bibinitperiod},
+           given={H.},
+           giveni={H\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
+           family={Soni},
+           familyi={S\bibinitperiod},
+           given={Pramod},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=306b487277614df3cf2461c0eeea420b}{%
+           family={Pandey},
+           familyi={P\bibinitperiod},
+           given={K.\bibnamedelimi K.},
+           giveni={K\bibinitperiod\bibinitdelim K\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{71ad3b5a50236db61ef629b30822752d}
+      \strng{fullhash}{3d34cd05462d3fb3779cd250077ef72b}
+      \strng{fullhashraw}{3d34cd05462d3fb3779cd250077ef72b}
+      \strng{bibnamehash}{3d34cd05462d3fb3779cd250077ef72b}
+      \strng{authorbibnamehash}{3d34cd05462d3fb3779cd250077ef72b}
+      \strng{authornamehash}{71ad3b5a50236db61ef629b30822752d}
+      \strng{authorfullhash}{3d34cd05462d3fb3779cd250077ef72b}
+      \strng{authorfullhashraw}{3d34cd05462d3fb3779cd250077ef72b}
+      \field{extraname}{1}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{{MAUSAM}}
+      \field{number}{3}
+      \field{title}{{Assessing drought trends and prediction using GCMs: a case study of South Bihar}}
+      \field{volume}{77}
+      \field{year}{2026}
+      \true{nocite}
+      \field{pages}{939\bibrangedash 960}
+      \range{pages}{22}
+      \verb{doi}
+      \verb 10.54302/mausam.v77i3.6977
+      \endverb
+    \endentry
+    \entry{pub15}{inproceedings}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=f12f13c72b0f5d0403585a8fcad1d9e1}{%
+           family={Prakash},
+           familyi={P\bibinitperiod},
+           given={H.},
+           giveni={H\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
+           family={Soni},
+           familyi={S\bibinitperiod},
+           given={Pramod},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=306b487277614df3cf2461c0eeea420b}{%
+           family={Pandey},
+           familyi={P\bibinitperiod},
+           given={K.\bibnamedelimi K.},
+           giveni={K\bibinitperiod\bibinitdelim K\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{71ad3b5a50236db61ef629b30822752d}
+      \strng{fullhash}{3d34cd05462d3fb3779cd250077ef72b}
+      \strng{fullhashraw}{3d34cd05462d3fb3779cd250077ef72b}
+      \strng{bibnamehash}{3d34cd05462d3fb3779cd250077ef72b}
+      \strng{authorbibnamehash}{3d34cd05462d3fb3779cd250077ef72b}
+      \strng{authornamehash}{71ad3b5a50236db61ef629b30822752d}
+      \strng{authorfullhash}{3d34cd05462d3fb3779cd250077ef72b}
+      \strng{authorfullhashraw}{3d34cd05462d3fb3779cd250077ef72b}
+      \field{extraname}{2}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{{Copernicus Meetings}}
+      \field{title}{{Downscaling and bias-correcting satellite precipitation using a hybrid machine learning framework for flood modelling in ungauged basins}}
+      \field{year}{2026}
+      \true{nocite}
+      \verb{doi}
+      \verb 10.5194/egusphere-egu26-16177
+      \endverb
+    \endentry
+    \entry{pub02}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
+           family={Soni},
+           familyi={S\bibinitperiod},
+           given={Pramod},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {AICTE}%
+      }
+      \strng{namehash}{fcaefa50aa022195b23476aea8a775cd}
+      \strng{fullhash}{fcaefa50aa022195b23476aea8a775cd}
+      \strng{fullhashraw}{fcaefa50aa022195b23476aea8a775cd}
+      \strng{bibnamehash}{fcaefa50aa022195b23476aea8a775cd}
+      \strng{authorbibnamehash}{fcaefa50aa022195b23476aea8a775cd}
+      \strng{authornamehash}{fcaefa50aa022195b23476aea8a775cd}
+      \strng{authorfullhash}{fcaefa50aa022195b23476aea8a775cd}
+      \strng{authorfullhashraw}{fcaefa50aa022195b23476aea8a775cd}
+      \field{extraname}{1}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{series}{{AICTE Model Curriculum --- III Year Degree Level}}
+      \field{title}{{Hydraulic Engineering}}
+      \field{year}{2026}
+      \true{nocite}
+    \endentry
+    \entry{pub14}{inproceedings}{}{}
+      \name{author}{2}{}{%
+        {{un=1,uniquepart=given,hash=516ec4cdda714084320f33af8812af05}{%
+           family={Tiwari},
+           familyi={T\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod},
+           givenun=1}}%
+        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
+           family={Soni},
+           familyi={S\bibinitperiod},
+           given={Pramod},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{345992207e9d8d749aa1c493d54cd086}
+      \strng{fullhash}{345992207e9d8d749aa1c493d54cd086}
+      \strng{fullhashraw}{345992207e9d8d749aa1c493d54cd086}
+      \strng{bibnamehash}{345992207e9d8d749aa1c493d54cd086}
+      \strng{authorbibnamehash}{345992207e9d8d749aa1c493d54cd086}
+      \strng{authornamehash}{345992207e9d8d749aa1c493d54cd086}
+      \strng{authorfullhash}{345992207e9d8d749aa1c493d54cd086}
+      \strng{authorfullhashraw}{345992207e9d8d749aa1c493d54cd086}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{{IEEE InGARSS 2026}}
+      \field{title}{{Delineation of groundwater potential zones in the Varuna River Basin, India, using an integrated GIS and Fuzzy-AHP approach}}
+      \field{year}{2026}
+      \true{nocite}
+    \endentry
+    \entry{pub07}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=1,uniquepart=given,hash=a116b0e833ca4a65e6699fbdada6f20f}{%
+           family={Tiwari},
+           familyi={T\bibinitperiod},
+           given={K.\bibnamedelimi K.},
+           giveni={K\bibinitperiod\bibinitdelim K\bibinitperiod},
+           givenun=1}}%
+        {{un=0,uniquepart=base,hash=680778282e2d42cc09939bda534f1066}{%
+           family={Gupta},
+           familyi={G\bibinitperiod},
+           given={R.\bibnamedelimi D.},
+           giveni={R\bibinitperiod\bibinitdelim D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
+           family={Soni},
+           familyi={S\bibinitperiod},
+           given={Pramod},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{f84391d192ea842a4044d1e6bc2370a3}
+      \strng{fullhash}{bc7d53349f77501d750d60ef546c4475}
+      \strng{fullhashraw}{bc7d53349f77501d750d60ef546c4475}
+      \strng{bibnamehash}{bc7d53349f77501d750d60ef546c4475}
+      \strng{authorbibnamehash}{bc7d53349f77501d750d60ef546c4475}
+      \strng{authornamehash}{f84391d192ea842a4044d1e6bc2370a3}
+      \strng{authorfullhash}{bc7d53349f77501d750d60ef546c4475}
+      \strng{authorfullhashraw}{bc7d53349f77501d750d60ef546c4475}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eid}{537}
+      \field{journaltitle}{{Environmental Monitoring and Assessment}}
+      \field{number}{5}
+      \field{title}{{Seasonal dynamics and transition patterns of land use land cover in Sher River Basin, Madhya Pradesh (India)}}
+      \field{volume}{198}
+      \field{year}{2026}
+      \true{nocite}
+      \verb{doi}
+      \verb 10.1007/s10661-026-15339-5
+      \endverb
+    \endentry
+    \entry{pub20}{inproceedings}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=0d5f3191470eeff674bc68e8e9bc68f0}{%
+           family={Chitravanshi},
+           familyi={C\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
+           family={Soni},
+           familyi={S\bibinitperiod},
+           given={Pramod},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{8ad402727071cb670b76a980994d3335}
+      \strng{fullhash}{8ad402727071cb670b76a980994d3335}
+      \strng{fullhashraw}{8ad402727071cb670b76a980994d3335}
+      \strng{bibnamehash}{8ad402727071cb670b76a980994d3335}
+      \strng{authorbibnamehash}{8ad402727071cb670b76a980994d3335}
+      \strng{authornamehash}{8ad402727071cb670b76a980994d3335}
+      \strng{authorfullhash}{8ad402727071cb670b76a980994d3335}
+      \strng{authorfullhashraw}{8ad402727071cb670b76a980994d3335}
+      \field{extraname}{2}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{{AIMS 2025 --- International Conference on AI and Materials for Sustainability}}
+      \field{title}{{Machine learning approaches for prediction of the coefficient of discharge of broad crested weirs}}
       \field{year}{2025}
       \true{nocite}
     \endentry
-    \entry{kumar2025monitoring}{article}{}{}
+    \entry{pub17}{article}{}{}
       \name{author}{3}{}{%
-        {{un=1,uniquepart=given,hash=04177382b6466c1ebba54e217b4af4dc}{%
+        {{un=1,uniquepart=given,hash=de01c906de53be8642b802948e0eb771}{%
            family={Kumar},
            familyi={K\bibinitperiod},
-           given={Maniranjan},
+           given={M.},
            giveni={M\bibinitperiod},
            givenun=1}}%
         {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
@@ -188,49 +698,50 @@
            given={Pramod},
            giveni={P\bibinitperiod},
            givenun=0}}%
-        {{un=0,uniquepart=base,hash=75bbc3204e46d3cc4fb7daee98c8aced}{%
+        {{un=0,uniquepart=base,hash=18f64abea3537c4292fa46a8d62d4c69}{%
            family={Swargiary},
            familyi={S\bibinitperiod},
-           given={Debshri},
+           given={D.},
            giveni={D\bibinitperiod},
            givenun=0}}%
       }
-      \list{publisher}{1}{%
-        {Springer}%
-      }
-      \strng{namehash}{8ca5896f3202d5e1efca79ee25ad578e}
-      \strng{fullhash}{48ce408de5c1a06038ba450827bf21f6}
-      \strng{fullhashraw}{48ce408de5c1a06038ba450827bf21f6}
-      \strng{bibnamehash}{48ce408de5c1a06038ba450827bf21f6}
-      \strng{authorbibnamehash}{48ce408de5c1a06038ba450827bf21f6}
-      \strng{authornamehash}{8ca5896f3202d5e1efca79ee25ad578e}
-      \strng{authorfullhash}{48ce408de5c1a06038ba450827bf21f6}
-      \strng{authorfullhashraw}{48ce408de5c1a06038ba450827bf21f6}
+      \strng{namehash}{8e488f164725df5074530b3467d1876a}
+      \strng{fullhash}{f049b3fc91ab035ca90bc13fd7553f3a}
+      \strng{fullhashraw}{f049b3fc91ab035ca90bc13fd7553f3a}
+      \strng{bibnamehash}{f049b3fc91ab035ca90bc13fd7553f3a}
+      \strng{authorbibnamehash}{f049b3fc91ab035ca90bc13fd7553f3a}
+      \strng{authornamehash}{8e488f164725df5074530b3467d1876a}
+      \strng{authorfullhash}{f049b3fc91ab035ca90bc13fd7553f3a}
+      \strng{authorfullhashraw}{f049b3fc91ab035ca90bc13fd7553f3a}
+      \field{extraname}{2}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{journaltitle}{Iranian Journal of Science and Technology, Transactions of Civil Engineering}
+      \field{journaltitle}{{Iranian Journal of Science and Technology, Transactions of Civil Engineering}}
       \field{number}{3}
-      \field{title}{Monitoring Terrestrial Water Storage Using GRACE/GRACE-FO Data over India: A Review}
+      \field{title}{{Monitoring terrestrial water storage using GRACE/GRACE-FO data over India: a review}}
       \field{volume}{49}
       \field{year}{2025}
       \true{nocite}
       \field{pages}{2225\bibrangedash 2239}
       \range{pages}{15}
+      \verb{doi}
+      \verb 10.1007/s40996-024-01623-2
+      \endverb
     \endentry
-    \entry{praveen2025sustainable}{incollection}{}{}
+    \entry{pub21}{incollection}{}{}
       \name{author}{3}{}{%
-        {{un=1,uniquepart=given,hash=ac5ce9110ee23fd70d895dc0641d6d97}{%
+        {{un=1,uniquepart=given,hash=8aacd22e59b538e218d84bc9cb96c13f}{%
            family={Kumar},
            familyi={K\bibinitperiod},
-           given={Praveen},
+           given={P.},
            giveni={P\bibinitperiod},
            givenun=1}}%
-        {{un=0,uniquepart=base,hash=a0b6092aa5961d267237e4186741b4d2}{%
+        {{un=0,uniquepart=base,hash=687420d6b28a552e22e03e9400881e78}{%
            family={Meena},
            familyi={M\bibinitperiod},
-           given={Ram\bibnamedelima Raj},
+           given={R.\bibnamedelimi R.},
            giveni={R\bibinitperiod\bibinitdelim R\bibinitperiod},
            givenun=0}}%
         {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
@@ -240,28 +751,74 @@
            giveni={P\bibinitperiod},
            givenun=0}}%
       }
-      \strng{namehash}{5b9e65b97bb58cd1c67c3743b70deee2}
-      \strng{fullhash}{6b9bed97e77aeae77a5ac1f7a1b17d98}
-      \strng{fullhashraw}{6b9bed97e77aeae77a5ac1f7a1b17d98}
-      \strng{bibnamehash}{6b9bed97e77aeae77a5ac1f7a1b17d98}
-      \strng{authorbibnamehash}{6b9bed97e77aeae77a5ac1f7a1b17d98}
-      \strng{authornamehash}{5b9e65b97bb58cd1c67c3743b70deee2}
-      \strng{authorfullhash}{6b9bed97e77aeae77a5ac1f7a1b17d98}
-      \strng{authorfullhashraw}{6b9bed97e77aeae77a5ac1f7a1b17d98}
+      \strng{namehash}{34d38e0dba09fd87197fa65f51473eb4}
+      \strng{fullhash}{3268a75e71ce5179f90fd16304b33273}
+      \strng{fullhashraw}{3268a75e71ce5179f90fd16304b33273}
+      \strng{bibnamehash}{3268a75e71ce5179f90fd16304b33273}
+      \strng{authorbibnamehash}{3268a75e71ce5179f90fd16304b33273}
+      \strng{authornamehash}{34d38e0dba09fd87197fa65f51473eb4}
+      \strng{authorfullhash}{3268a75e71ce5179f90fd16304b33273}
+      \strng{authorfullhashraw}{3268a75e71ce5179f90fd16304b33273}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{{Innovative Technologies for Waste Management: Strategies, Challenges and Future Directions}}
+      \field{title}{{The study of urban solid waste management's development}}
+      \field{year}{2025}
+      \true{nocite}
+      \field{pages}{247\bibrangedash 268}
+      \range{pages}{22}
+      \verb{doi}
+      \verb 10.1007/978-3-031-97184-6_11
+      \endverb
+    \endentry
+    \entry{pub22}{incollection}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=687420d6b28a552e22e03e9400881e78}{%
+           family={Meena},
+           familyi={M\bibinitperiod},
+           given={R.\bibnamedelimi R.},
+           giveni={R\bibinitperiod\bibinitdelim R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=66d04a7edae42c1ad06d048a3cbab0c8}{%
+           family={Rathva},
+           familyi={R\bibinitperiod},
+           given={H.},
+           giveni={H\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
+           family={Soni},
+           familyi={S\bibinitperiod},
+           given={Pramod},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{d125474067666175d6c75a78654d7af9}
+      \strng{fullhash}{9b58d317975fd825c57bee68a008ee80}
+      \strng{fullhashraw}{9b58d317975fd825c57bee68a008ee80}
+      \strng{bibnamehash}{9b58d317975fd825c57bee68a008ee80}
+      \strng{authorbibnamehash}{9b58d317975fd825c57bee68a008ee80}
+      \strng{authornamehash}{d125474067666175d6c75a78654d7af9}
+      \strng{authorfullhash}{9b58d317975fd825c57bee68a008ee80}
+      \strng{authorfullhashraw}{9b58d317975fd825c57bee68a008ee80}
       \field{extraname}{1}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{booktitle}{Innovative Technologies for Waste Management}
-      \field{title}{Sustainable Environmental Waste Management Strategies: The Study of Urban Solid Waste Management's Development}
+      \field{booktitle}{{Emerging and Innovative Arsenic Removal Technologies for a Sustainable Future}}
+      \field{title}{{Electrochemical processes for arsenic mitigation}}
       \field{year}{2025}
       \true{nocite}
-      \field{pages}{978\bibrangedash 3}
-      \range{pages}{-4}
+      \field{pages}{107\bibrangedash 128}
+      \range{pages}{22}
+      \verb{doi}
+      \verb 10.1007/978-3-032-01176-3_7
+      \endverb
     \endentry
-    \entry{meena2025intensification}{article}{}{}
-      \name{author}{3}{}{%
+    \entry{pub16}{article}{}{}
+      \name{author}{4}{}{%
         {{un=0,uniquepart=base,hash=687420d6b28a552e22e03e9400881e78}{%
            family={Meena},
            familyi={M\bibinitperiod},
@@ -274,81 +831,48 @@
            given={R.\bibnamedelimi M.},
            giveni={R\bibinitperiod\bibinitdelim M\bibinitperiod},
            givenun=0}}%
-        {{un=0,uniquepart=base,hash=b7546716ed7142722b4c4b277f9c07d0}{%
-           family={Soni},
-           familyi={S\bibinitperiod},
-           given={P.},
-           giveni={P\bibinitperiod},
-           givenun=0}}%
-      }
-      \strng{namehash}{d125474067666175d6c75a78654d7af9}
-      \strng{fullhash}{9fc83e1d79bf39ca3c9b95bf5372d51f}
-      \strng{fullhashraw}{9fc83e1d79bf39ca3c9b95bf5372d51f}
-      \strng{bibnamehash}{9fc83e1d79bf39ca3c9b95bf5372d51f}
-      \strng{authorbibnamehash}{9fc83e1d79bf39ca3c9b95bf5372d51f}
-      \strng{authornamehash}{d125474067666175d6c75a78654d7af9}
-      \strng{authorfullhash}{9fc83e1d79bf39ca3c9b95bf5372d51f}
-      \strng{authorfullhashraw}{9fc83e1d79bf39ca3c9b95bf5372d51f}
-      \field{extraname}{1}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{Chemical Engineering and Processing - Process Intensification}
-      \field{title}{Intensification of Fluoride Removal using Electrocoagulation Reactor with Rotating Fins and Rings Electrodes (Aluminium and Iron) in Different Configurations}
-      \field{year}{2025}
-      \true{nocite}
-    \endentry
-    \entry{meena2025electrochemical}{incollection}{}{}
-      \name{author}{3}{}{%
-        {{un=0,uniquepart=base,hash=a0b6092aa5961d267237e4186741b4d2}{%
-           family={Meena},
-           familyi={M\bibinitperiod},
-           given={Ram\bibnamedelima Raj},
-           giveni={R\bibinitperiod\bibinitdelim R\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=c719f09b458bdb9e6bdd3a170eebee7e}{%
-           family={Rathva},
-           familyi={R\bibinitperiod},
-           given={Hemangini},
-           giveni={H\bibinitperiod},
-           givenun=0}}%
         {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
            family={Soni},
            familyi={S\bibinitperiod},
            given={Pramod},
            giveni={P\bibinitperiod},
            givenun=0}}%
+        {{un=0,uniquepart=base,hash=a545bd13ef1e9c1672bfb284155fc1ad}{%
+           family={Kumar},
+           familyi={K\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
       }
-      \list{publisher}{1}{%
-        {Springer}%
-      }
-      \strng{namehash}{eeb2342b75120d5ae8702ecc99c122cc}
-      \strng{fullhash}{abdf8ab0daaed1ac63d4d0bc9b8b95fe}
-      \strng{fullhashraw}{abdf8ab0daaed1ac63d4d0bc9b8b95fe}
-      \strng{bibnamehash}{abdf8ab0daaed1ac63d4d0bc9b8b95fe}
-      \strng{authorbibnamehash}{abdf8ab0daaed1ac63d4d0bc9b8b95fe}
-      \strng{authornamehash}{eeb2342b75120d5ae8702ecc99c122cc}
-      \strng{authorfullhash}{abdf8ab0daaed1ac63d4d0bc9b8b95fe}
-      \strng{authorfullhashraw}{abdf8ab0daaed1ac63d4d0bc9b8b95fe}
+      \strng{namehash}{d125474067666175d6c75a78654d7af9}
+      \strng{fullhash}{f6e2fb400455f1deffec3be4d6ad3537}
+      \strng{fullhashraw}{f6e2fb400455f1deffec3be4d6ad3537}
+      \strng{bibnamehash}{f6e2fb400455f1deffec3be4d6ad3537}
+      \strng{authorbibnamehash}{f6e2fb400455f1deffec3be4d6ad3537}
+      \strng{authornamehash}{d125474067666175d6c75a78654d7af9}
+      \strng{authorfullhash}{f6e2fb400455f1deffec3be4d6ad3537}
+      \strng{authorfullhashraw}{f6e2fb400455f1deffec3be4d6ad3537}
       \field{extraname}{2}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{booktitle}{Emerging and Innovative Arsenic Removal Technologies for a Sustainable Future}
-      \field{title}{Electrochemical Processes for Arsenic Mitigation}
+      \field{eid}{110463}
+      \field{journaltitle}{{Chemical Engineering and Processing -- Process Intensification}}
+      \field{title}{{Intensification of fluoride removal using electrocoagulation reactor with rotating fins and rings electrodes (aluminium and iron) in different configurations}}
+      \field{volume}{216}
       \field{year}{2025}
       \true{nocite}
-      \field{pages}{107\bibrangedash 128}
-      \range{pages}{22}
+      \verb{doi}
+      \verb 10.1016/j.cep.2025.110463
+      \endverb
     \endentry
-    \entry{narahari2025steady}{inproceedings}{}{}
+    \entry{pub19}{inproceedings}{}{}
       \name{author}{3}{}{%
-        {{un=0,uniquepart=base,hash=87475644788028cebbc0ae9d482d1f5e}{%
+        {{un=0,uniquepart=base,hash=efb60e833811e3f42f21046099dadc10}{%
            family={Narahari},
            familyi={N\bibinitperiod},
-           given={Megavath},
+           given={M.},
            giveni={M\bibinitperiod},
            givenun=0}}%
         {{un=0,uniquepart=base,hash=0064a0463c68c3a1417aefde11d7e1af}{%
@@ -364,184 +888,42 @@
            giveni={P\bibinitperiod},
            givenun=0}}%
       }
-      \list{publisher}{1}{%
-        {Springer Nature}%
-      }
-      \strng{namehash}{b3218a158fd7466151aea3979ce136a6}
-      \strng{fullhash}{97f5b2b2daf9c971235caf2f64eb5388}
-      \strng{fullhashraw}{97f5b2b2daf9c971235caf2f64eb5388}
-      \strng{bibnamehash}{97f5b2b2daf9c971235caf2f64eb5388}
-      \strng{authorbibnamehash}{97f5b2b2daf9c971235caf2f64eb5388}
-      \strng{authornamehash}{b3218a158fd7466151aea3979ce136a6}
-      \strng{authorfullhash}{97f5b2b2daf9c971235caf2f64eb5388}
-      \strng{authorfullhashraw}{97f5b2b2daf9c971235caf2f64eb5388}
-      \field{extraname}{1}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{Flood Forecasting and Hydraulic Structures: Select Proceedings of HYDRO 2023}
-      \field{title}{Steady Flow Analysis Performed for Flood Inundation Mapping Using}
-      \field{volume}{546}
-      \field{year}{2025}
-      \true{nocite}
-      \field{pages}{95}
-      \range{pages}{1}
-    \endentry
-    \entry{prakash2025peak}{article}{}{}
-      \name{author}{3}{}{%
-        {{un=0,uniquepart=base,hash=da41d23e4f1813f1308b89e220272d8b}{%
-           family={Prakash},
-           familyi={P\bibinitperiod},
-           given={Hari},
-           giveni={H\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=65f96b759b5fe814b1cb2a3774e9cea5}{%
-           family={Pandey},
-           familyi={P\bibinitperiod},
-           given={Kamlesh\bibnamedelima Kumar},
-           giveni={K\bibinitperiod\bibinitdelim K\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
-           family={Soni},
-           familyi={S\bibinitperiod},
-           given={Pramod},
-           giveni={P\bibinitperiod},
-           givenun=0}}%
-      }
-      \list{publisher}{1}{%
-        {IWA Publishing}%
-      }
-      \strng{namehash}{5d19997a8f5eff917f95c1a7f3d7feb7}
-      \strng{fullhash}{056ad1387cab55cb7c100cc3a6d261ff}
-      \strng{fullhashraw}{056ad1387cab55cb7c100cc3a6d261ff}
-      \strng{bibnamehash}{056ad1387cab55cb7c100cc3a6d261ff}
-      \strng{authorbibnamehash}{056ad1387cab55cb7c100cc3a6d261ff}
-      \strng{authornamehash}{5d19997a8f5eff917f95c1a7f3d7feb7}
-      \strng{authorfullhash}{056ad1387cab55cb7c100cc3a6d261ff}
-      \strng{authorfullhashraw}{056ad1387cab55cb7c100cc3a6d261ff}
-      \field{extraname}{1}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{Journal of Water and Climate Change}
-      \field{number}{11}
-      \field{title}{Peak discharge estimation for ungauged basins: a review}
-      \field{volume}{16}
-      \field{year}{2025}
-      \true{nocite}
-      \field{pages}{3483\bibrangedash 3507}
-      \range{pages}{25}
-    \endentry
-    \entry{hari2025assessing}{article}{}{}
-      \name{author}{3}{}{%
-        {{un=0,uniquepart=base,hash=da41d23e4f1813f1308b89e220272d8b}{%
-           family={Prakash},
-           familyi={P\bibinitperiod},
-           given={Hari},
-           giveni={H\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
-           family={Soni},
-           familyi={S\bibinitperiod},
-           given={Pramod},
-           giveni={P\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=65f96b759b5fe814b1cb2a3774e9cea5}{%
-           family={Pandey},
-           familyi={P\bibinitperiod},
-           given={Kamlesh\bibnamedelima Kumar},
-           giveni={K\bibinitperiod\bibinitdelim K\bibinitperiod},
-           givenun=0}}%
-      }
-      \strng{namehash}{5d19997a8f5eff917f95c1a7f3d7feb7}
-      \strng{fullhash}{c1e56713dc3cb9cae48cfea50a80802c}
-      \strng{fullhashraw}{c1e56713dc3cb9cae48cfea50a80802c}
-      \strng{bibnamehash}{c1e56713dc3cb9cae48cfea50a80802c}
-      \strng{authorbibnamehash}{c1e56713dc3cb9cae48cfea50a80802c}
-      \strng{authornamehash}{5d19997a8f5eff917f95c1a7f3d7feb7}
-      \strng{authorfullhash}{c1e56713dc3cb9cae48cfea50a80802c}
-      \strng{authorfullhashraw}{c1e56713dc3cb9cae48cfea50a80802c}
+      \strng{namehash}{e94cfb002a7a1cc766d23707a7b49d36}
+      \strng{fullhash}{0790b48034d31ce9c1d471a124ab4c63}
+      \strng{fullhashraw}{0790b48034d31ce9c1d471a124ab4c63}
+      \strng{bibnamehash}{0790b48034d31ce9c1d471a124ab4c63}
+      \strng{authorbibnamehash}{0790b48034d31ce9c1d471a124ab4c63}
+      \strng{authornamehash}{e94cfb002a7a1cc766d23707a7b49d36}
+      \strng{authorfullhash}{0790b48034d31ce9c1d471a124ab4c63}
+      \strng{authorfullhashraw}{0790b48034d31ce9c1d471a124ab4c63}
       \field{extraname}{2}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{journaltitle}{MAUSAM}
-      \field{title}{Assessing Drought Trends and Prediction Using GCMs: A Case Study of South Bihar}
+      \field{booktitle}{{Flood Forecasting and Hydraulic Structures: Select Proceedings of HYDRO 2023}}
+      \field{title}{{Steady flow analysis performed for flood inundation mapping using HEC-RAS}}
       \field{year}{2025}
       \true{nocite}
+      \field{pages}{95\bibrangedash 109}
+      \range{pages}{15}
+      \verb{doi}
+      \verb 10.1007/978-981-97-9168-2_8
+      \endverb
     \endentry
-    \entry{kumar2024hru}{article}{}{}
-      \name{author}{5}{}{%
-        {{un=1,uniquepart=given,hash=672d8cfa553eefe0b36cf98167f6e0ba}{%
-           family={Kumar},
-           familyi={K\bibinitperiod},
-           given={Ranveer},
-           giveni={R\bibinitperiod},
-           givenun=1}}%
-        {{un=0,uniquepart=base,hash=a3f7e9371360a00b8c31dc32a85b21a1}{%
-           family={Gaur},
-           familyi={G\bibinitperiod},
-           given={Shishir},
-           giveni={S\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
-           family={Soni},
-           familyi={S\bibinitperiod},
-           given={Pramod},
-           giveni={P\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=2798c73710965b703e39055a246ba471}{%
-           family={Maurya},
-           familyi={M\bibinitperiod},
-           given={Puneet},
-           giveni={P\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=a2c4500e2a0b44670cdb9bec24205626}{%
-           family={Ohri},
-           familyi={O\bibinitperiod},
-           given={Anurag},
-           giveni={A\bibinitperiod},
-           givenun=0}}%
-      }
-      \list{publisher}{1}{%
-        {Elsevier}%
-      }
-      \strng{namehash}{5301dbc9996107decf7036240fc94ef3}
-      \strng{fullhash}{83f9cac80d14bf534fd2435f645456e0}
-      \strng{fullhashraw}{83f9cac80d14bf534fd2435f645456e0}
-      \strng{bibnamehash}{83f9cac80d14bf534fd2435f645456e0}
-      \strng{authorbibnamehash}{83f9cac80d14bf534fd2435f645456e0}
-      \strng{authornamehash}{5301dbc9996107decf7036240fc94ef3}
-      \strng{authorfullhash}{83f9cac80d14bf534fd2435f645456e0}
-      \strng{authorfullhashraw}{83f9cac80d14bf534fd2435f645456e0}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{Journal of Hydrology}
-      \field{title}{HRU-based Downscaling of GRACE-TWS to Quantify the Hydrogeological Fluxes and Specific Yield in the Lower Middle Ganga Basin}
-      \field{volume}{639}
-      \field{year}{2024}
-      \true{nocite}
-      \field{pages}{131591}
-      \range{pages}{1}
-    \endentry
-    \entry{meena2024electrocoagulation}{incollection}{}{}
+    \entry{pub18}{article}{}{}
       \name{author}{3}{}{%
-        {{un=0,uniquepart=base,hash=a0b6092aa5961d267237e4186741b4d2}{%
-           family={Meena},
-           familyi={M\bibinitperiod},
-           given={Ram\bibnamedelima Raj},
-           giveni={R\bibinitperiod\bibinitdelim R\bibinitperiod},
+        {{un=0,uniquepart=base,hash=f12f13c72b0f5d0403585a8fcad1d9e1}{%
+           family={Prakash},
+           familyi={P\bibinitperiod},
+           given={H.},
+           giveni={H\bibinitperiod},
            givenun=0}}%
-        {{un=0,uniquepart=base,hash=7e3576ffe8b83100181050ed0a37722e}{%
-           family={Kumar},
-           familyi={K\bibinitperiod},
-           given={Sushil},
-           giveni={S\bibinitperiod},
+        {{un=0,uniquepart=base,hash=306b487277614df3cf2461c0eeea420b}{%
+           family={Pandey},
+           familyi={P\bibinitperiod},
+           given={K.\bibnamedelimi K.},
+           giveni={K\bibinitperiod\bibinitdelim K\bibinitperiod},
            givenun=0}}%
         {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
            family={Soni},
@@ -550,42 +932,44 @@
            giveni={P\bibinitperiod},
            givenun=0}}%
       }
-      \list{publisher}{1}{%
-        {Springer}%
-      }
-      \strng{namehash}{eeb2342b75120d5ae8702ecc99c122cc}
-      \strng{fullhash}{8e78d536037467cc87215618f4072545}
-      \strng{fullhashraw}{8e78d536037467cc87215618f4072545}
-      \strng{bibnamehash}{8e78d536037467cc87215618f4072545}
-      \strng{authorbibnamehash}{8e78d536037467cc87215618f4072545}
-      \strng{authornamehash}{eeb2342b75120d5ae8702ecc99c122cc}
-      \strng{authorfullhash}{8e78d536037467cc87215618f4072545}
-      \strng{authorfullhashraw}{8e78d536037467cc87215618f4072545}
+      \strng{namehash}{71ad3b5a50236db61ef629b30822752d}
+      \strng{fullhash}{27a6554f17113ddee3823703fbdb3c6b}
+      \strng{fullhashraw}{27a6554f17113ddee3823703fbdb3c6b}
+      \strng{bibnamehash}{27a6554f17113ddee3823703fbdb3c6b}
+      \strng{authorbibnamehash}{27a6554f17113ddee3823703fbdb3c6b}
+      \strng{authornamehash}{71ad3b5a50236db61ef629b30822752d}
+      \strng{authorfullhash}{27a6554f17113ddee3823703fbdb3c6b}
+      \strng{authorfullhashraw}{27a6554f17113ddee3823703fbdb3c6b}
       \field{extraname}{3}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{booktitle}{Advanced Treatment Technologies for Fluoride Removal in Water: Water Purification}
-      \field{title}{Electrocoagulation of Fluoride from Water with Fe-Based Ion Electrode}
-      \field{year}{2024}
+      \field{journaltitle}{{Journal of Water and Climate Change}}
+      \field{number}{11}
+      \field{title}{{Peak discharge estimation for ungauged basins: a review}}
+      \field{volume}{16}
+      \field{year}{2025}
       \true{nocite}
-      \field{pages}{159\bibrangedash 180}
-      \range{pages}{22}
+      \field{pages}{3483\bibrangedash 3507}
+      \range{pages}{25}
+      \verb{doi}
+      \verb 10.2166/wcc.2025.153
+      \endverb
     \endentry
-    \entry{meena2024fluoride}{article}{}{}
+    \entry{pub24}{article}{}{}
       \name{author}{5}{}{%
-        {{un=0,uniquepart=base,hash=a0b6092aa5961d267237e4186741b4d2}{%
-           family={Meena},
-           familyi={M\bibinitperiod},
-           given={Ram\bibnamedelima Raj},
-           giveni={R\bibinitperiod\bibinitdelim R\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=564923995dedd308ec7db61a5c655636}{%
-           family={Singh},
-           familyi={S\bibinitperiod},
-           given={Raj\bibnamedelima Mohan},
-           giveni={R\bibinitperiod\bibinitdelim M\bibinitperiod},
+        {{un=1,uniquepart=given,hash=d59d2029f930cf2b55b723cca6aafc0e}{%
+           family={Kumar},
+           familyi={K\bibinitperiod},
+           given={R.},
+           giveni={R\bibinitperiod},
+           givenun=1}}%
+        {{un=0,uniquepart=base,hash=9efbf0a2d9732b745d7d9aa3b2fe04cc}{%
+           family={Gaur},
+           familyi={G\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod},
            givenun=0}}%
         {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
            family={Soni},
@@ -593,153 +977,91 @@
            given={Pramod},
            giveni={P\bibinitperiod},
            givenun=0}}%
-        {{un=0,uniquepart=base,hash=34898202f9134ea8dea50e98cd40d872}{%
-           family={Kumar},
-           familyi={K\bibinitperiod},
-           given={Rishi},
-           giveni={R\bibinitperiod},
+        {{un=0,uniquepart=base,hash=55b58401424901781dfde7f4afb195ad}{%
+           family={Maurya},
+           familyi={M\bibinitperiod},
+           given={P.},
+           giveni={P\bibinitperiod},
            givenun=0}}%
-        {{un=0,uniquepart=base,hash=7e3576ffe8b83100181050ed0a37722e}{%
-           family={Kumar},
-           familyi={K\bibinitperiod},
-           given={Sushil},
+        {{un=0,uniquepart=base,hash=f1b6410eb75475b364ec69221769d65c}{%
+           family={Ohri},
+           familyi={O\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{7e6f8f920ccbb4902ec8cf35f55a2c5e}
+      \strng{fullhash}{3c7fb054aa20299338363de14f9bd177}
+      \strng{fullhashraw}{3c7fb054aa20299338363de14f9bd177}
+      \strng{bibnamehash}{3c7fb054aa20299338363de14f9bd177}
+      \strng{authorbibnamehash}{3c7fb054aa20299338363de14f9bd177}
+      \strng{authornamehash}{7e6f8f920ccbb4902ec8cf35f55a2c5e}
+      \strng{authorfullhash}{3c7fb054aa20299338363de14f9bd177}
+      \strng{authorfullhashraw}{3c7fb054aa20299338363de14f9bd177}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eid}{131591}
+      \field{journaltitle}{{Journal of Hydrology}}
+      \field{title}{{HRU-based downscaling of GRACE-TWS to quantify the hydrogeological fluxes and specific yield in the Lower Middle Ganga Basin}}
+      \field{volume}{639}
+      \field{year}{2024}
+      \true{nocite}
+      \verb{doi}
+      \verb 10.1016/j.jhydrol.2024.131591
+      \endverb
+    \endentry
+    \entry{pub27}{incollection}{}{}
+      \name{author}{4}{}{%
+        {{un=0,uniquepart=base,hash=cc0c03049d20e61a4fb3f07c08cc2b8a}{%
+           family={Medhi},
+           familyi={M\bibinitperiod},
+           given={H.},
+           giveni={H\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
+           family={Soni},
+           familyi={S\bibinitperiod},
+           given={Pramod},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=d588e6b65f4cbde144181cdf85164a3a}{%
+           family={Vidyarthi},
+           familyi={V\bibinitperiod},
+           given={V.\bibnamedelimi K.},
+           giveni={V\bibinitperiod\bibinitdelim K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=807b3e08b643d5c60bcb175b7514f9dc}{%
+           family={Chourasiya},
+           familyi={C\bibinitperiod},
+           given={S.},
            giveni={S\bibinitperiod},
            givenun=0}}%
       }
-      \list{publisher}{1}{%
-        {Elsevier}%
-      }
-      \strng{namehash}{eeb2342b75120d5ae8702ecc99c122cc}
-      \strng{fullhash}{5e008e9e28ba2f84f798d062477727d9}
-      \strng{fullhashraw}{5e008e9e28ba2f84f798d062477727d9}
-      \strng{bibnamehash}{5e008e9e28ba2f84f798d062477727d9}
-      \strng{authorbibnamehash}{5e008e9e28ba2f84f798d062477727d9}
-      \strng{authornamehash}{eeb2342b75120d5ae8702ecc99c122cc}
-      \strng{authorfullhash}{5e008e9e28ba2f84f798d062477727d9}
-      \strng{authorfullhashraw}{5e008e9e28ba2f84f798d062477727d9}
-      \field{extraname}{4}
+      \strng{namehash}{eab833220e1e3149bce33a43ef472ae8}
+      \strng{fullhash}{f7f432110fff50d0429239d9c4ce64c2}
+      \strng{fullhashraw}{f7f432110fff50d0429239d9c4ce64c2}
+      \strng{bibnamehash}{f7f432110fff50d0429239d9c4ce64c2}
+      \strng{authorbibnamehash}{f7f432110fff50d0429239d9c4ce64c2}
+      \strng{authornamehash}{eab833220e1e3149bce33a43ef472ae8}
+      \strng{authorfullhash}{f7f432110fff50d0429239d9c4ce64c2}
+      \strng{authorfullhashraw}{f7f432110fff50d0429239d9c4ce64c2}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{journaltitle}{Journal of Environmental Management}
-      \field{title}{Fluoride removal using a rotating anode electro-coagulation reactor: parametric optimization using response surface methodology, isotherms and kinetic studies, economic analysis and sludge characterization}
-      \field{volume}{370}
+      \field{booktitle}{{Precision Agriculture for Sustainability: Use of Smart Sensors, Actuators, and Decision Support Systems}}
+      \field{title}{{Understanding the relationship between normalized difference vegetation index and meteorological attribute using clustering algorithm}}
       \field{year}{2024}
       \true{nocite}
-      \field{pages}{122600}
-      \range{pages}{1}
+      \field{pages}{71\bibrangedash 82}
+      \range{pages}{12}
+      \verb{doi}
+      \verb 10.1201/9781003435228-5
+      \endverb
     \endentry
-    \entry{soni2024impact}{article}{}{}
-      \name{author}{1}{}{%
-        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
-           family={Soni},
-           familyi={S\bibinitperiod},
-           given={Pramod},
-           giveni={P\bibinitperiod},
-           givenun=0}}%
-      }
-      \strng{namehash}{fcaefa50aa022195b23476aea8a775cd}
-      \strng{fullhash}{fcaefa50aa022195b23476aea8a775cd}
-      \strng{fullhashraw}{fcaefa50aa022195b23476aea8a775cd}
-      \strng{bibnamehash}{fcaefa50aa022195b23476aea8a775cd}
-      \strng{authorbibnamehash}{fcaefa50aa022195b23476aea8a775cd}
-      \strng{authornamehash}{fcaefa50aa022195b23476aea8a775cd}
-      \strng{authorfullhash}{fcaefa50aa022195b23476aea8a775cd}
-      \strng{authorfullhashraw}{fcaefa50aa022195b23476aea8a775cd}
-      \field{extraname}{1}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{MAUSAM}
-      \field{number}{3}
-      \field{title}{The Impact of Data Uncertainty on Identifying Precipitation Trends in India}
-      \field{volume}{75}
-      \field{year}{2024}
-      \true{nocite}
-      \field{pages}{895\bibrangedash 904}
-      \range{pages}{10}
-    \endentry
-    \entry{krishna2023ann}{inproceedings}{}{}
-      \name{author}{3}{}{%
-        {{un=1,uniquepart=given,hash=1edc21650cfaf4cddc2c5e229e97adef}{%
-           family={Kumar},
-           familyi={K\bibinitperiod},
-           given={Krishna},
-           giveni={K\bibinitperiod},
-           givenun=1}}%
-        {{un=0,uniquepart=base,hash=680778282e2d42cc09939bda534f1066}{%
-           family={Gupta},
-           familyi={G\bibinitperiod},
-           given={R.\bibnamedelimi D.},
-           giveni={R\bibinitperiod\bibinitdelim D\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
-           family={Soni},
-           familyi={S\bibinitperiod},
-           given={Pramod},
-           giveni={P\bibinitperiod},
-           givenun=0}}%
-      }
-      \strng{namehash}{743ac735d8a41eaf0a60ac20d49be1cb}
-      \strng{fullhash}{ef1cca75edb5023055a0654acd02b3d3}
-      \strng{fullhashraw}{ef1cca75edb5023055a0654acd02b3d3}
-      \strng{bibnamehash}{ef1cca75edb5023055a0654acd02b3d3}
-      \strng{authorbibnamehash}{ef1cca75edb5023055a0654acd02b3d3}
-      \strng{authornamehash}{743ac735d8a41eaf0a60ac20d49be1cb}
-      \strng{authorfullhash}{ef1cca75edb5023055a0654acd02b3d3}
-      \strng{authorfullhashraw}{ef1cca75edb5023055a0654acd02b3d3}
-      \field{extraname}{1}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{booktitle}{Hydro 2023}
-      \field{title}{ANN for Urban Flood Flow Modelling Using Real Time Data}
-      \field{year}{2023}
-      \true{nocite}
-    \endentry
-    \entry{krishna2023study}{inproceedings}{}{}
-      \name{author}{3}{}{%
-        {{un=1,uniquepart=given,hash=1edc21650cfaf4cddc2c5e229e97adef}{%
-           family={Kumar},
-           familyi={K\bibinitperiod},
-           given={Krishna},
-           giveni={K\bibinitperiod},
-           givenun=1}}%
-        {{un=0,uniquepart=base,hash=680778282e2d42cc09939bda534f1066}{%
-           family={Gupta},
-           familyi={G\bibinitperiod},
-           given={R.\bibnamedelimi D.},
-           giveni={R\bibinitperiod\bibinitdelim D\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
-           family={Soni},
-           familyi={S\bibinitperiod},
-           given={Pramod},
-           giveni={P\bibinitperiod},
-           givenun=0}}%
-      }
-      \strng{namehash}{743ac735d8a41eaf0a60ac20d49be1cb}
-      \strng{fullhash}{ef1cca75edb5023055a0654acd02b3d3}
-      \strng{fullhashraw}{ef1cca75edb5023055a0654acd02b3d3}
-      \strng{bibnamehash}{ef1cca75edb5023055a0654acd02b3d3}
-      \strng{authorbibnamehash}{ef1cca75edb5023055a0654acd02b3d3}
-      \strng{authornamehash}{743ac735d8a41eaf0a60ac20d49be1cb}
-      \strng{authorfullhash}{ef1cca75edb5023055a0654acd02b3d3}
-      \strng{authorfullhashraw}{ef1cca75edb5023055a0654acd02b3d3}
-      \field{extraname}{2}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{booktitle}{RHHAR-2023}
-      \field{title}{Study the Effect of Urbanization on Groundwater Balance in Agroclimatic Zone Using ANN}
-      \field{year}{2023}
-      \true{nocite}
-    \endentry
-    \entry{meena2023electrocoagulation}{incollection}{}{}
+    \entry{pub26}{incollection}{}{}
       \name{author}{3}{}{%
         {{un=0,uniquepart=base,hash=687420d6b28a552e22e03e9400881e78}{%
            family={Meena},
@@ -753,215 +1075,49 @@
            given={S.},
            giveni={S\bibinitperiod},
            givenun=0}}%
-        {{un=0,uniquepart=base,hash=b7546716ed7142722b4c4b277f9c07d0}{%
+        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
            family={Soni},
            familyi={S\bibinitperiod},
-           given={P.},
+           given={Pramod},
            giveni={P\bibinitperiod},
            givenun=0}}%
-      }
-      \list{publisher}{1}{%
-        {Springer Nature}%
       }
       \strng{namehash}{d125474067666175d6c75a78654d7af9}
-      \strng{fullhash}{bf16c53a92233dc7a0efb8afea8ec0d2}
-      \strng{fullhashraw}{bf16c53a92233dc7a0efb8afea8ec0d2}
-      \strng{bibnamehash}{bf16c53a92233dc7a0efb8afea8ec0d2}
-      \strng{authorbibnamehash}{bf16c53a92233dc7a0efb8afea8ec0d2}
+      \strng{fullhash}{f076af05593897eb7e43dc21dcbcda90}
+      \strng{fullhashraw}{f076af05593897eb7e43dc21dcbcda90}
+      \strng{bibnamehash}{f076af05593897eb7e43dc21dcbcda90}
+      \strng{authorbibnamehash}{f076af05593897eb7e43dc21dcbcda90}
       \strng{authornamehash}{d125474067666175d6c75a78654d7af9}
-      \strng{authorfullhash}{bf16c53a92233dc7a0efb8afea8ec0d2}
-      \strng{authorfullhashraw}{bf16c53a92233dc7a0efb8afea8ec0d2}
-      \field{extraname}{5}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{booktitle}{Advanced Treatment Technologies for Fluoride Removal in Water}
-      \field{title}{Electrocoagulation of fluoride from water with Fe-based ion electrode}
-      \field{year}{2023}
-      \true{nocite}
-    \endentry
-    \entry{meena2023hydrodynamic}{article}{}{}
-      \name{author}{3}{}{%
-        {{un=0,uniquepart=base,hash=a0b6092aa5961d267237e4186741b4d2}{%
-           family={Meena},
-           familyi={M\bibinitperiod},
-           given={Ram\bibnamedelima Raj},
-           giveni={R\bibinitperiod\bibinitdelim R\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=7e3576ffe8b83100181050ed0a37722e}{%
-           family={Kumar},
-           familyi={K\bibinitperiod},
-           given={Sushil},
-           giveni={S\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
-           family={Soni},
-           familyi={S\bibinitperiod},
-           given={Pramod},
-           giveni={P\bibinitperiod},
-           givenun=0}}%
-      }
-      \list{publisher}{1}{%
-        {Wiley Online Library}%
-      }
-      \strng{namehash}{eeb2342b75120d5ae8702ecc99c122cc}
-      \strng{fullhash}{8e78d536037467cc87215618f4072545}
-      \strng{fullhashraw}{8e78d536037467cc87215618f4072545}
-      \strng{bibnamehash}{8e78d536037467cc87215618f4072545}
-      \strng{authorbibnamehash}{8e78d536037467cc87215618f4072545}
-      \strng{authornamehash}{eeb2342b75120d5ae8702ecc99c122cc}
-      \strng{authorfullhash}{8e78d536037467cc87215618f4072545}
-      \strng{authorfullhashraw}{8e78d536037467cc87215618f4072545}
-      \field{extraname}{6}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{ChemBioEng Reviews}
-      \field{number}{5}
-      \field{title}{Hydrodynamic Simulation and Analysis Using Computational Fluid Dynamics: Electrochemical Reactors and Redox Flow Batteries}
-      \field{volume}{10}
-      \field{year}{2023}
-      \true{nocite}
-      \field{pages}{670\bibrangedash 683}
-      \range{pages}{14}
-    \endentry
-    \entry{meena2023review}{article}{}{}
-      \name{author}{3}{}{%
-        {{un=0,uniquepart=base,hash=a0b6092aa5961d267237e4186741b4d2}{%
-           family={Meena},
-           familyi={M\bibinitperiod},
-           given={Ram\bibnamedelima Raj},
-           giveni={R\bibinitperiod\bibinitdelim R\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=7e3576ffe8b83100181050ed0a37722e}{%
-           family={Kumar},
-           familyi={K\bibinitperiod},
-           given={Sushil},
-           giveni={S\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
-           family={Soni},
-           familyi={S\bibinitperiod},
-           given={Pramod},
-           giveni={P\bibinitperiod},
-           givenun=0}}%
-      }
-      \strng{namehash}{eeb2342b75120d5ae8702ecc99c122cc}
-      \strng{fullhash}{8e78d536037467cc87215618f4072545}
-      \strng{fullhashraw}{8e78d536037467cc87215618f4072545}
-      \strng{bibnamehash}{8e78d536037467cc87215618f4072545}
-      \strng{authorbibnamehash}{8e78d536037467cc87215618f4072545}
-      \strng{authornamehash}{eeb2342b75120d5ae8702ecc99c122cc}
-      \strng{authorfullhash}{8e78d536037467cc87215618f4072545}
-      \strng{authorfullhashraw}{8e78d536037467cc87215618f4072545}
-      \field{extraname}{7}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{ChemBioEng Reviews}
-      \field{title}{Review on Hydrodynamic Simulation and Analysis Using CFD: Electrochemical Reactors and Redox Flow Batteries}
-      \field{year}{2023}
-      \true{nocite}
-    \endentry
-    \entry{narahari2023steady}{inproceedings}{}{}
-      \name{author}{3}{}{%
-        {{un=0,uniquepart=base,hash=87475644788028cebbc0ae9d482d1f5e}{%
-           family={Narahari},
-           familyi={N\bibinitperiod},
-           given={Megavath},
-           giveni={M\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=0064a0463c68c3a1417aefde11d7e1af}{%
-           family={Rawal},
-           familyi={R\bibinitperiod},
-           given={N.\bibnamedelimi R.},
-           giveni={N\bibinitperiod\bibinitdelim R\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
-           family={Soni},
-           familyi={S\bibinitperiod},
-           given={Pramod},
-           giveni={P\bibinitperiod},
-           givenun=0}}%
-      }
-      \list{organization}{1}{%
-        {Springer}%
-      }
-      \strng{namehash}{b3218a158fd7466151aea3979ce136a6}
-      \strng{fullhash}{97f5b2b2daf9c971235caf2f64eb5388}
-      \strng{fullhashraw}{97f5b2b2daf9c971235caf2f64eb5388}
-      \strng{bibnamehash}{97f5b2b2daf9c971235caf2f64eb5388}
-      \strng{authorbibnamehash}{97f5b2b2daf9c971235caf2f64eb5388}
-      \strng{authornamehash}{b3218a158fd7466151aea3979ce136a6}
-      \strng{authorfullhash}{97f5b2b2daf9c971235caf2f64eb5388}
-      \strng{authorfullhashraw}{97f5b2b2daf9c971235caf2f64eb5388}
-      \field{extraname}{2}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{booktitle}{International Conference on Hydraulics, Water Resources and Coastal Engineering}
-      \field{title}{Steady Flow Analysis Performed for Flood Inundation Mapping Using HEC-RAS}
-      \field{year}{2023}
-      \true{nocite}
-      \field{pages}{95\bibrangedash 109}
-      \range{pages}{15}
-    \endentry
-    \entry{megavath2023assessment}{inproceedings}{}{}
-      \name{author}{3}{}{%
-        {{un=0,uniquepart=base,hash=87475644788028cebbc0ae9d482d1f5e}{%
-           family={Narahari},
-           familyi={N\bibinitperiod},
-           given={Megavath},
-           giveni={M\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=d98f5425e4e72b73d2f431776c809162}{%
-           family={Rawal},
-           familyi={R\bibinitperiod},
-           given={Nekram},
-           giveni={N\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
-           family={Soni},
-           familyi={S\bibinitperiod},
-           given={Pramod},
-           giveni={P\bibinitperiod},
-           givenun=0}}%
-      }
-      \strng{namehash}{b3218a158fd7466151aea3979ce136a6}
-      \strng{fullhash}{03d5262495af2b90701d15fd82c6e93f}
-      \strng{fullhashraw}{03d5262495af2b90701d15fd82c6e93f}
-      \strng{bibnamehash}{03d5262495af2b90701d15fd82c6e93f}
-      \strng{authorbibnamehash}{03d5262495af2b90701d15fd82c6e93f}
-      \strng{authornamehash}{b3218a158fd7466151aea3979ce136a6}
-      \strng{authorfullhash}{03d5262495af2b90701d15fd82c6e93f}
-      \strng{authorfullhashraw}{03d5262495af2b90701d15fd82c6e93f}
+      \strng{authorfullhash}{f076af05593897eb7e43dc21dcbcda90}
+      \strng{authorfullhashraw}{f076af05593897eb7e43dc21dcbcda90}
       \field{extraname}{3}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{booktitle}{RHHAR-2023}
-      \field{title}{Assessment of surface run-off for Brahmani-Baitarani river basin}
-      \field{year}{2023}
+      \field{booktitle}{{Advanced Treatment Technologies for Fluoride Removal in Water: Water Purification}}
+      \field{title}{{Electrocoagulation of fluoride from water with Fe-based ion electrode}}
+      \field{year}{2024}
       \true{nocite}
+      \field{pages}{159\bibrangedash 180}
+      \range{pages}{22}
+      \verb{doi}
+      \verb 10.1007/978-3-031-38845-3_9
+      \endverb
     \endentry
-    \entry{megawath2023steady}{inproceedings}{}{}
-      \name{author}{3}{}{%
-        {{un=0,uniquepart=base,hash=6bf4f7e3db135aec76cb2694d222a437}{%
-           family={Narahari},
-           familyi={N\bibinitperiod},
-           given={Megawath},
-           giveni={M\bibinitperiod},
+    \entry{pub25}{article}{}{}
+      \name{author}{5}{}{%
+        {{un=0,uniquepart=base,hash=687420d6b28a552e22e03e9400881e78}{%
+           family={Meena},
+           familyi={M\bibinitperiod},
+           given={R.\bibnamedelimi R.},
+           giveni={R\bibinitperiod\bibinitdelim R\bibinitperiod},
            givenun=0}}%
-        {{un=0,uniquepart=base,hash=d98f5425e4e72b73d2f431776c809162}{%
-           family={Rawal},
-           familyi={R\bibinitperiod},
-           given={Nekram},
-           giveni={N\bibinitperiod},
+        {{un=0,uniquepart=base,hash=7fc9a22b1d17175e6ab252f84e86f46b}{%
+           family={Singh},
+           familyi={S\bibinitperiod},
+           given={R.\bibnamedelimi M.},
+           giveni={R\bibinitperiod\bibinitdelim M\bibinitperiod},
            givenun=0}}%
         {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
            family={Soni},
@@ -969,474 +1125,43 @@
            given={Pramod},
            giveni={P\bibinitperiod},
            givenun=0}}%
+        {{un=0,uniquepart=base,hash=d59d2029f930cf2b55b723cca6aafc0e}{%
+           family={Kumar},
+           familyi={K\bibinitperiod},
+           given={R.},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=a545bd13ef1e9c1672bfb284155fc1ad}{%
+           family={Kumar},
+           familyi={K\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
       }
-      \strng{namehash}{5eb1109824544e93cdde4831e076714b}
-      \strng{fullhash}{c91b9f5440560736391346a0ddd4e9a3}
-      \strng{fullhashraw}{c91b9f5440560736391346a0ddd4e9a3}
-      \strng{bibnamehash}{c91b9f5440560736391346a0ddd4e9a3}
-      \strng{authorbibnamehash}{c91b9f5440560736391346a0ddd4e9a3}
-      \strng{authornamehash}{5eb1109824544e93cdde4831e076714b}
-      \strng{authorfullhash}{c91b9f5440560736391346a0ddd4e9a3}
-      \strng{authorfullhashraw}{c91b9f5440560736391346a0ddd4e9a3}
+      \strng{namehash}{d125474067666175d6c75a78654d7af9}
+      \strng{fullhash}{bf8b16f890a3986524444125c7656c57}
+      \strng{fullhashraw}{bf8b16f890a3986524444125c7656c57}
+      \strng{bibnamehash}{bf8b16f890a3986524444125c7656c57}
+      \strng{authorbibnamehash}{bf8b16f890a3986524444125c7656c57}
+      \strng{authornamehash}{d125474067666175d6c75a78654d7af9}
+      \strng{authorfullhash}{bf8b16f890a3986524444125c7656c57}
+      \strng{authorfullhashraw}{bf8b16f890a3986524444125c7656c57}
       \field{extraname}{4}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{booktitle}{Hydro 2023}
-      \field{title}{Steady Flow Analysis Performed for Flood Inundation Mapping Using HEC-RAS}
-      \field{year}{2023}
+      \field{eid}{122600}
+      \field{journaltitle}{{Journal of Environmental Management}}
+      \field{title}{{Fluoride removal using a rotating anode electro-coagulation reactor: parametric optimization using response surface methodology, isotherms and kinetic studies, economic analysis and sludge characterization}}
+      \field{volume}{370}
+      \field{year}{2024}
       \true{nocite}
+      \verb{doi}
+      \verb 10.1016/j.jenvman.2024.122600
+      \endverb
     \endentry
-    \entry{singh2023groundwater}{article}{}{}
-      \name{author}{4}{}{%
-        {{un=1,uniquepart=given,hash=daac5f1c78e204517845fcc600a96266}{%
-           family={Singh},
-           familyi={S\bibinitperiod},
-           given={Vishal\bibnamedelima Kumar},
-           giveni={V\bibinitperiod\bibinitdelim K\bibinitperiod},
-           givenun=1}}%
-        {{un=0,uniquepart=base,hash=71569c070fad7f1fd0eb7e73fe0b97f0}{%
-           family={Pandey},
-           familyi={P\bibinitperiod},
-           given={H.\bibnamedelimi K.},
-           giveni={H\bibinitperiod\bibinitdelim K\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=1e78fdb8b2bf72ba5f5caa463f401106}{%
-           family={Singh},
-           familyi={S\bibinitperiod},
-           given={Sudhir\bibnamedelima Kumar},
-           giveni={S\bibinitperiod\bibinitdelim K\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
-           family={Soni},
-           familyi={S\bibinitperiod},
-           given={Pramod},
-           giveni={P\bibinitperiod},
-           givenun=0}}%
-      }
-      \list{publisher}{1}{%
-        {Pergamon}%
-      }
-      \strng{namehash}{06ca02a46813b621bc1d218238b3f6bd}
-      \strng{fullhash}{e0d2c73252edb4514ab2722442ce4c4b}
-      \strng{fullhashraw}{e0d2c73252edb4514ab2722442ce4c4b}
-      \strng{bibnamehash}{e0d2c73252edb4514ab2722442ce4c4b}
-      \strng{authorbibnamehash}{e0d2c73252edb4514ab2722442ce4c4b}
-      \strng{authornamehash}{06ca02a46813b621bc1d218238b3f6bd}
-      \strng{authorfullhash}{e0d2c73252edb4514ab2722442ce4c4b}
-      \strng{authorfullhashraw}{e0d2c73252edb4514ab2722442ce4c4b}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{Physics and Chemistry of the Earth, Parts A/B/C}
-      \field{title}{Groundwater analysis using Gravity Recovery, Climate Experiment and Google Earth Engine: Bundelkhand region, India}
-      \field{volume}{130}
-      \field{year}{2023}
-      \true{nocite}
-      \field{pages}{103401}
-      \range{pages}{1}
-    \endentry
-    \entry{dhanai2022rainfall1}{misc}{}{}
-      \name{author}{3}{}{%
-        {{un=0,uniquepart=base,hash=14836ed4e0152d47d95d3cee3e4508c7}{%
-           family={Dhanai},
-           familyi={D\bibinitperiod},
-           given={P.},
-           giveni={P\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=aff3bca1068e01db73151c8afeb00108}{%
-           family={Singh},
-           familyi={S\bibinitperiod},
-           given={V.\bibnamedelimi P.},
-           giveni={V\bibinitperiod\bibinitdelim P\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=b7546716ed7142722b4c4b277f9c07d0}{%
-           family={Soni},
-           familyi={S\bibinitperiod},
-           given={P.},
-           giveni={P\bibinitperiod},
-           givenun=0}}%
-      }
-      \strng{namehash}{47e9f0903e09d73ea4b434eadc37049e}
-      \strng{fullhash}{33480d0c2e73898a6eb4cc07f0e6fd6e}
-      \strng{fullhashraw}{33480d0c2e73898a6eb4cc07f0e6fd6e}
-      \strng{bibnamehash}{33480d0c2e73898a6eb4cc07f0e6fd6e}
-      \strng{authorbibnamehash}{33480d0c2e73898a6eb4cc07f0e6fd6e}
-      \strng{authornamehash}{47e9f0903e09d73ea4b434eadc37049e}
-      \strng{authorfullhash}{33480d0c2e73898a6eb4cc07f0e6fd6e}
-      \strng{authorfullhashraw}{33480d0c2e73898a6eb4cc07f0e6fd6e}
-      \field{extraname}{1}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{title}{Rainfall triggered slope instability analysis with changing climate. Indian Geotech J 52: 477--492}
-      \field{year}{2022}
-      \true{nocite}
-    \endentry
-    \entry{dhanai2022rainfall}{article}{}{}
-      \name{author}{3}{}{%
-        {{un=0,uniquepart=base,hash=2a125379fd01eb75f97da26cdf4f5283}{%
-           family={Dhanai},
-           familyi={D\bibinitperiod},
-           given={Prity},
-           giveni={P\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=aff3bca1068e01db73151c8afeb00108}{%
-           family={Singh},
-           familyi={S\bibinitperiod},
-           given={V.\bibnamedelimi P.},
-           giveni={V\bibinitperiod\bibinitdelim P\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
-           family={Soni},
-           familyi={S\bibinitperiod},
-           given={Pramod},
-           giveni={P\bibinitperiod},
-           givenun=0}}%
-      }
-      \list{publisher}{1}{%
-        {Springer India New Delhi}%
-      }
-      \strng{namehash}{f14acf13a8e53ad5d7c0873146c0d5ef}
-      \strng{fullhash}{41065b92a08f5cb177185a59a40d73a2}
-      \strng{fullhashraw}{41065b92a08f5cb177185a59a40d73a2}
-      \strng{bibnamehash}{41065b92a08f5cb177185a59a40d73a2}
-      \strng{authorbibnamehash}{41065b92a08f5cb177185a59a40d73a2}
-      \strng{authornamehash}{f14acf13a8e53ad5d7c0873146c0d5ef}
-      \strng{authorfullhash}{41065b92a08f5cb177185a59a40d73a2}
-      \strng{authorfullhashraw}{41065b92a08f5cb177185a59a40d73a2}
-      \field{extraname}{2}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{Indian Geotechnical Journal}
-      \field{number}{2}
-      \field{title}{Rainfall triggered slope instability analysis with changing climate}
-      \field{volume}{52}
-      \field{year}{2022}
-      \true{nocite}
-      \field{pages}{477\bibrangedash 492}
-      \range{pages}{16}
-    \endentry
-    \entry{kumar2022methodological}{article}{}{}
-      \name{author}{4}{}{%
-        {{un=1,uniquepart=given,hash=f9d69a7973a61534ce15ae8898a61d5c}{%
-           family={Kumar},
-           familyi={K\bibinitperiod},
-           given={Pankaj},
-           giveni={P\bibinitperiod},
-           givenun=1}}%
-        {{un=0,uniquepart=base,hash=5f80d6fa5c3babfe44173f6bc11afa57}{%
-           family={Vaishya},
-           familyi={V\bibinitperiod},
-           given={Rakesh\bibnamedelima Chandra},
-           giveni={R\bibinitperiod\bibinitdelim C\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
-           family={Soni},
-           familyi={S\bibinitperiod},
-           given={Pramod},
-           giveni={P\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=c250a1020d1a23a12a680cff2f519c11}{%
-           family={Medhi},
-           familyi={M\bibinitperiod},
-           given={Hemanta},
-           giveni={H\bibinitperiod},
-           givenun=0}}%
-      }
-      \strng{namehash}{77e4f96a33032d2690bc38c27d943ef1}
-      \strng{fullhash}{4520910dd80191e8b5de754ae8bf92da}
-      \strng{fullhashraw}{4520910dd80191e8b5de754ae8bf92da}
-      \strng{bibnamehash}{4520910dd80191e8b5de754ae8bf92da}
-      \strng{authorbibnamehash}{4520910dd80191e8b5de754ae8bf92da}
-      \strng{authornamehash}{77e4f96a33032d2690bc38c27d943ef1}
-      \strng{authorfullhash}{4520910dd80191e8b5de754ae8bf92da}
-      \strng{authorfullhashraw}{4520910dd80191e8b5de754ae8bf92da}
-      \field{extraname}{2}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{Asian Journal of Atmospheric Environment}
-      \field{title}{A methodological comparison on spatiotemporal prediction of criteria air pollutant}
-      \field{year}{2022}
-      \true{nocite}
-    \endentry
-    \entry{medhi2022understanding}{incollection}{}{}
-      \name{author}{2}{}{%
-        {{un=0,uniquepart=base,hash=c250a1020d1a23a12a680cff2f519c11}{%
-           family={Medhi},
-           familyi={M\bibinitperiod},
-           given={Hemanta},
-           giveni={H\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
-           family={Soni},
-           familyi={S\bibinitperiod},
-           given={Pramod},
-           giveni={P\bibinitperiod},
-           givenun=0}}%
-      }
-      \list{publisher}{1}{%
-        {Taylor \& Francis Group, USA}%
-      }
-      \strng{namehash}{0f2c712f325ad85e8d4c9a2a40aff06d}
-      \strng{fullhash}{0f2c712f325ad85e8d4c9a2a40aff06d}
-      \strng{fullhashraw}{0f2c712f325ad85e8d4c9a2a40aff06d}
-      \strng{bibnamehash}{0f2c712f325ad85e8d4c9a2a40aff06d}
-      \strng{authorbibnamehash}{0f2c712f325ad85e8d4c9a2a40aff06d}
-      \strng{authornamehash}{0f2c712f325ad85e8d4c9a2a40aff06d}
-      \strng{authorfullhash}{0f2c712f325ad85e8d4c9a2a40aff06d}
-      \strng{authorfullhashraw}{0f2c712f325ad85e8d4c9a2a40aff06d}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{booktitle}{Smart Sensors, Actuators and Decision Support Systems for Precision Agriculture}
-      \field{title}{Understanding the relationship between normalized difference vegetation index and meteorological attribute using clustering algorithm}
-      \field{year}{2022}
-      \true{nocite}
-    \endentry
-    \entry{singh2022methodological}{article}{}{}
-      \name{author}{4}{}{%
-        {{un=1,uniquepart=given,hash=6cd011867cdaf8fe788c35b02e025e84}{%
-           family={Singh},
-           familyi={S\bibinitperiod},
-           given={Pankaj},
-           giveni={P\bibinitperiod},
-           givenun=1}}%
-        {{un=0,uniquepart=base,hash=5f80d6fa5c3babfe44173f6bc11afa57}{%
-           family={Vaishya},
-           familyi={V\bibinitperiod},
-           given={Rakesh\bibnamedelima Chandra},
-           giveni={R\bibinitperiod\bibinitdelim C\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
-           family={Soni},
-           familyi={S\bibinitperiod},
-           given={Pramod},
-           giveni={P\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=c250a1020d1a23a12a680cff2f519c11}{%
-           family={Medhi},
-           familyi={M\bibinitperiod},
-           given={Hemanta},
-           giveni={H\bibinitperiod},
-           givenun=0}}%
-      }
-      \list{publisher}{1}{%
-        {Springer}%
-      }
-      \strng{namehash}{ff82283522332a493a5bbcbfea237987}
-      \strng{fullhash}{7a568c6db1b882e57ea79fb3d3376d71}
-      \strng{fullhashraw}{7a568c6db1b882e57ea79fb3d3376d71}
-      \strng{bibnamehash}{7a568c6db1b882e57ea79fb3d3376d71}
-      \strng{authorbibnamehash}{7a568c6db1b882e57ea79fb3d3376d71}
-      \strng{authornamehash}{ff82283522332a493a5bbcbfea237987}
-      \strng{authorfullhash}{7a568c6db1b882e57ea79fb3d3376d71}
-      \strng{authorfullhashraw}{7a568c6db1b882e57ea79fb3d3376d71}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{Asian Journal of Atmospheric Environment}
-      \field{number}{1}
-      \field{title}{A methodological comparison on Spatiotemporal Prediction of Criteria Air Pollutants}
-      \field{volume}{16}
-      \field{year}{2022}
-      \true{nocite}
-      \field{pages}{2021087}
-      \range{pages}{1}
-    \endentry
-    \entry{soni2022impact}{article}{}{}
-      \name{author}{3}{}{%
-        {{un=0,uniquepart=base,hash=b7546716ed7142722b4c4b277f9c07d0}{%
-           family={Soni},
-           familyi={S\bibinitperiod},
-           given={P.},
-           giveni={P\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=0cb1813dcda3023b8b7adf17623bf30e}{%
-           family={Srivastava},
-           familyi={S\bibinitperiod},
-           given={R.},
-           giveni={R\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=673acb3f774a9dcdd6864f87738eba08}{%
-           family={Tripathi},
-           familyi={T\bibinitperiod},
-           given={S.},
-           giveni={S\bibinitperiod},
-           givenun=0}}%
-      }
-      \strng{namehash}{8c448db4f5a75fd5cf0c4855e09b7a20}
-      \strng{fullhash}{7fc382d8441ba50d1119862a9039a5b6}
-      \strng{fullhashraw}{7fc382d8441ba50d1119862a9039a5b6}
-      \strng{bibnamehash}{7fc382d8441ba50d1119862a9039a5b6}
-      \strng{authorbibnamehash}{7fc382d8441ba50d1119862a9039a5b6}
-      \strng{authornamehash}{8c448db4f5a75fd5cf0c4855e09b7a20}
-      \strng{authorfullhash}{7fc382d8441ba50d1119862a9039a5b6}
-      \strng{authorfullhashraw}{7fc382d8441ba50d1119862a9039a5b6}
-      \field{extraname}{1}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{Journal of Hydro-environment Research}
-      \field{title}{Impact of renewed solar dimming on streamflow generation in monsoon dominated tropical river basins}
-      \field{year}{2022}
-      \true{nocite}
-    \endentry
-    \entry{soni2022runoff}{article}{}{}
-      \name{author}{6}{}{%
-        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
-           family={Soni},
-           familyi={S\bibinitperiod},
-           given={Pramod},
-           giveni={P\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=c250a1020d1a23a12a680cff2f519c11}{%
-           family={Medhi},
-           familyi={M\bibinitperiod},
-           given={Hemanta},
-           giveni={H\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=6653d4229b78cd0e5480b263841e0d7c}{%
-           family={Sagar},
-           familyi={S\bibinitperiod},
-           given={Anitya},
-           giveni={A\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=39c465577afd252552dfeef172a02f76}{%
-           family={Garg},
-           familyi={G\bibinitperiod},
-           given={Pulkit},
-           giveni={P\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=04da6848c2d7db2b20c1e328654f4acd}{%
-           family={Singh},
-           familyi={S\bibinitperiod},
-           given={Abhay},
-           giveni={A\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=be2a95b2a85b64b224f116323499aaae}{%
-           family={Karna},
-           familyi={K\bibinitperiod},
-           given={Umesh},
-           giveni={U\bibinitperiod},
-           givenun=0}}%
-      }
-      \list{publisher}{1}{%
-        {IWA Publishing}%
-      }
-      \strng{namehash}{630fbf4a8afc96b08de1d8076de3156a}
-      \strng{fullhash}{59aa0612c1e261e187177c4bd6e2c9fd}
-      \strng{fullhashraw}{59aa0612c1e261e187177c4bd6e2c9fd}
-      \strng{bibnamehash}{59aa0612c1e261e187177c4bd6e2c9fd}
-      \strng{authorbibnamehash}{59aa0612c1e261e187177c4bd6e2c9fd}
-      \strng{authornamehash}{630fbf4a8afc96b08de1d8076de3156a}
-      \strng{authorfullhash}{59aa0612c1e261e187177c4bd6e2c9fd}
-      \strng{authorfullhashraw}{59aa0612c1e261e187177c4bd6e2c9fd}
-      \field{extraname}{2}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{AQUA---Water Infrastructure, Ecosystems and Society}
-      \field{number}{8}
-      \field{title}{Runoff estimation using digital image processing for residential areas}
-      \field{volume}{71}
-      \field{year}{2022}
-      \true{nocite}
-      \field{pages}{938\bibrangedash 948}
-      \range{pages}{11}
-    \endentry
-    \entry{gupta2021wheat}{article}{}{}
-      \name{author}{2}{}{%
-        {{un=1,uniquepart=given,hash=8cd629e0fef0e0fbf37779f3bb0da736}{%
-           family={Gupta},
-           familyi={G\bibinitperiod},
-           given={Ankush\bibnamedelima Kumar},
-           giveni={A\bibinitperiod\bibinitdelim K\bibinitperiod},
-           givenun=1}}%
-        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
-           family={Soni},
-           familyi={S\bibinitperiod},
-           given={Pramod},
-           giveni={P\bibinitperiod},
-           givenun=0}}%
-      }
-      \strng{namehash}{03e2c3630677eb15dba1850b0739f815}
-      \strng{fullhash}{03e2c3630677eb15dba1850b0739f815}
-      \strng{fullhashraw}{03e2c3630677eb15dba1850b0739f815}
-      \strng{bibnamehash}{03e2c3630677eb15dba1850b0739f815}
-      \strng{authorbibnamehash}{03e2c3630677eb15dba1850b0739f815}
-      \strng{authornamehash}{03e2c3630677eb15dba1850b0739f815}
-      \strng{authorfullhash}{03e2c3630677eb15dba1850b0739f815}
-      \strng{authorfullhashraw}{03e2c3630677eb15dba1850b0739f815}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{Indian Journal of Agricultural Research}
-      \field{title}{Wheat Crop Yield Estimation using Geomatics Tools in Saharanpur District}
-      \field{volume}{1}
-      \field{year}{2021}
-      \true{nocite}
-      \field{pages}{8}
-      \range{pages}{1}
-    \endentry
-    \entry{gupta2021optimization}{article}{}{}
-      \name{author}{3}{}{%
-        {{un=1,uniquepart=given,hash=4769bc896627bfe4cc1b0bc2e1867a15}{%
-           family={Gupta},
-           familyi={G\bibinitperiod},
-           given={Shubham},
-           giveni={S\bibinitperiod},
-           givenun=1}}%
-        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
-           family={Soni},
-           familyi={S\bibinitperiod},
-           given={Pramod},
-           giveni={P\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=8cd629e0fef0e0fbf37779f3bb0da736}{%
-           family={Gupta},
-           familyi={G\bibinitperiod},
-           given={Ankush\bibnamedelima Kumar},
-           giveni={A\bibinitperiod\bibinitdelim K\bibinitperiod},
-           givenun=0}}%
-      }
-      \list{publisher}{1}{%
-        {Elsevier}%
-      }
-      \strng{namehash}{c0a31928265c743f1e57f62d771b5e69}
-      \strng{fullhash}{edf82aa35c01dbafd04d63da668cfe4c}
-      \strng{fullhashraw}{edf82aa35c01dbafd04d63da668cfe4c}
-      \strng{bibnamehash}{edf82aa35c01dbafd04d63da668cfe4c}
-      \strng{authorbibnamehash}{edf82aa35c01dbafd04d63da668cfe4c}
-      \strng{authornamehash}{c0a31928265c743f1e57f62d771b5e69}
-      \strng{authorfullhash}{edf82aa35c01dbafd04d63da668cfe4c}
-      \strng{authorfullhashraw}{edf82aa35c01dbafd04d63da668cfe4c}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{Atmospheric Pollution Research}
-      \field{number}{3}
-      \field{title}{Optimization of WD-XRF analytical technique to measure elemental abundance in PM2.5 dust collected on quartz-fibre filter}
-      \field{volume}{12}
-      \field{year}{2021}
-      \true{nocite}
-      \field{pages}{345\bibrangedash 351}
-      \range{pages}{7}
-    \endentry
-    \entry{soni2021effects}{article}{}{}
+    \entry{pub23}{article}{}{}
       \name{author}{1}{}{%
         {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
            family={Soni},
@@ -1444,9 +1169,6 @@
            given={Pramod},
            giveni={P\bibinitperiod},
            givenun=0}}%
-      }
-      \list{publisher}{1}{%
-        {Springer Netherlands Dordrecht}%
       }
       \strng{namehash}{fcaefa50aa022195b23476aea8a775cd}
       \strng{fullhash}{fcaefa50aa022195b23476aea8a775cd}
@@ -1461,159 +1183,434 @@
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{journaltitle}{Environment, Development and Sustainability}
-      \field{number}{8}
-      \field{title}{Effects of COVID-19 lockdown phases in India: an atmospheric perspective}
-      \field{volume}{23}
-      \field{year}{2021}
-      \true{nocite}
-      \field{pages}{12044\bibrangedash 12055}
-      \range{pages}{12}
-    \endentry
-    \entry{soni2021comparison}{article}{}{}
-      \name{author}{3}{}{%
-        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
-           family={Soni},
-           familyi={S\bibinitperiod},
-           given={Pramod},
-           giveni={P\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=1d1d8abd54ca4993b62a00094639220a}{%
-           family={Tripathi},
-           familyi={T\bibinitperiod},
-           given={Shivam},
-           giveni={S\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=a905c4737127b2c9efa1967b21c29c62}{%
-           family={Srivastava},
-           familyi={S\bibinitperiod},
-           given={Rajesh},
-           giveni={R\bibinitperiod},
-           givenun=0}}%
-      }
-      \list{publisher}{1}{%
-        {IWA Publishing}%
-      }
-      \strng{namehash}{630fbf4a8afc96b08de1d8076de3156a}
-      \strng{fullhash}{897d8d73ed1fdf72fbde865d27f1886a}
-      \strng{fullhashraw}{897d8d73ed1fdf72fbde865d27f1886a}
-      \strng{bibnamehash}{897d8d73ed1fdf72fbde865d27f1886a}
-      \strng{authorbibnamehash}{897d8d73ed1fdf72fbde865d27f1886a}
-      \strng{authornamehash}{630fbf4a8afc96b08de1d8076de3156a}
-      \strng{authorfullhash}{897d8d73ed1fdf72fbde865d27f1886a}
-      \strng{authorfullhashraw}{897d8d73ed1fdf72fbde865d27f1886a}
-      \field{extraname}{3}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{Journal of Water and Climate Change}
-      \field{number}{5}
-      \field{title}{A comparison of regionalization methods in monsoon dominated tropical river basins}
-      \field{volume}{12}
-      \field{year}{2021}
-      \true{nocite}
-      \field{pages}{1975\bibrangedash 1996}
-      \range{pages}{22}
-    \endentry
-    \entry{soni2019implication}{article}{}{}
-      \name{author}{3}{}{%
-        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
-           family={Soni},
-           familyi={S\bibinitperiod},
-           given={Pramod},
-           giveni={P\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=a905c4737127b2c9efa1967b21c29c62}{%
-           family={Srivastava},
-           familyi={S\bibinitperiod},
-           given={Rajesh},
-           giveni={R\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=1d1d8abd54ca4993b62a00094639220a}{%
-           family={Tripathi},
-           familyi={T\bibinitperiod},
-           given={Shivam},
-           giveni={S\bibinitperiod},
-           givenun=0}}%
-      }
-      \list{publisher}{1}{%
-        {Springer Vienna Vienna}%
-      }
-      \strng{namehash}{630fbf4a8afc96b08de1d8076de3156a}
-      \strng{fullhash}{8cd920a0cc7feceec7fce3f5a9beefea}
-      \strng{fullhashraw}{8cd920a0cc7feceec7fce3f5a9beefea}
-      \strng{bibnamehash}{8cd920a0cc7feceec7fce3f5a9beefea}
-      \strng{authorbibnamehash}{8cd920a0cc7feceec7fce3f5a9beefea}
-      \strng{authornamehash}{630fbf4a8afc96b08de1d8076de3156a}
-      \strng{authorfullhash}{8cd920a0cc7feceec7fce3f5a9beefea}
-      \strng{authorfullhashraw}{8cd920a0cc7feceec7fce3f5a9beefea}
-      \field{extraname}{4}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{Theoretical and Applied Climatology}
+      \field{journaltitle}{{MAUSAM}}
       \field{number}{3}
-      \field{title}{Implication of data uncertainty in the detection of surface radiation trends and observational evidence of renewed solar dimming over India}
-      \field{volume}{137}
-      \field{year}{2019}
+      \field{title}{{The impact of data uncertainty on identifying precipitation trends in India}}
+      \field{volume}{75}
+      \field{year}{2024}
       \true{nocite}
-      \field{pages}{2663\bibrangedash 2680}
-      \range{pages}{18}
+      \field{pages}{895\bibrangedash 904}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.54302/mausam.v75i3.6300
+      \endverb
     \endentry
-    \entry{soni2018radiative}{article}{}{}
+    \entry{pub30}{inproceedings}{}{}
       \name{author}{3}{}{%
+        {{un=1,uniquepart=given,hash=e347c27d3dac9ae367e1cf50c6efedf0}{%
+           family={Kumar},
+           familyi={K\bibinitperiod},
+           given={K.},
+           giveni={K\bibinitperiod},
+           givenun=1}}%
+        {{un=0,uniquepart=base,hash=680778282e2d42cc09939bda534f1066}{%
+           family={Gupta},
+           familyi={G\bibinitperiod},
+           given={R.\bibnamedelimi D.},
+           giveni={R\bibinitperiod\bibinitdelim D\bibinitperiod},
+           givenun=0}}%
         {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
            family={Soni},
            familyi={S\bibinitperiod},
            given={Pramod},
            giveni={P\bibinitperiod},
            givenun=0}}%
-        {{un=0,uniquepart=base,hash=1f3059c3bfaf5d79ff68c66465ae1f4b}{%
-           family={Tripathi},
-           familyi={T\bibinitperiod},
-           given={Sachchida\bibnamedelima Nand},
-           giveni={S\bibinitperiod\bibinitdelim N\bibinitperiod},
+      }
+      \strng{namehash}{c6b2e74b4bf040b57191889d7fb68672}
+      \strng{fullhash}{bdfcfc636ebeb59715581c248c43e072}
+      \strng{fullhashraw}{bdfcfc636ebeb59715581c248c43e072}
+      \strng{bibnamehash}{bdfcfc636ebeb59715581c248c43e072}
+      \strng{authorbibnamehash}{bdfcfc636ebeb59715581c248c43e072}
+      \strng{authornamehash}{c6b2e74b4bf040b57191889d7fb68672}
+      \strng{authorfullhash}{bdfcfc636ebeb59715581c248c43e072}
+      \strng{authorfullhashraw}{bdfcfc636ebeb59715581c248c43e072}
+      \field{extraname}{1}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{{Hydro 2023}}
+      \field{title}{{ANN for urban flood flow modelling using real time data}}
+      \field{year}{2023}
+      \true{nocite}
+    \endentry
+    \entry{pub32}{inproceedings}{}{}
+      \name{author}{3}{}{%
+        {{un=1,uniquepart=given,hash=e347c27d3dac9ae367e1cf50c6efedf0}{%
+           family={Kumar},
+           familyi={K\bibinitperiod},
+           given={K.},
+           giveni={K\bibinitperiod},
+           givenun=1}}%
+        {{un=0,uniquepart=base,hash=680778282e2d42cc09939bda534f1066}{%
+           family={Gupta},
+           familyi={G\bibinitperiod},
+           given={R.\bibnamedelimi D.},
+           giveni={R\bibinitperiod\bibinitdelim D\bibinitperiod},
            givenun=0}}%
-        {{un=0,uniquepart=base,hash=a905c4737127b2c9efa1967b21c29c62}{%
-           family={Srivastava},
+        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
+           family={Soni},
            familyi={S\bibinitperiod},
-           given={Rajesh},
-           giveni={R\bibinitperiod},
+           given={Pramod},
+           giveni={P\bibinitperiod},
            givenun=0}}%
       }
-      \list{publisher}{1}{%
-        {Springer Vienna Vienna}%
+      \strng{namehash}{c6b2e74b4bf040b57191889d7fb68672}
+      \strng{fullhash}{bdfcfc636ebeb59715581c248c43e072}
+      \strng{fullhashraw}{bdfcfc636ebeb59715581c248c43e072}
+      \strng{bibnamehash}{bdfcfc636ebeb59715581c248c43e072}
+      \strng{authorbibnamehash}{bdfcfc636ebeb59715581c248c43e072}
+      \strng{authornamehash}{c6b2e74b4bf040b57191889d7fb68672}
+      \strng{authorfullhash}{bdfcfc636ebeb59715581c248c43e072}
+      \strng{authorfullhashraw}{bdfcfc636ebeb59715581c248c43e072}
+      \field{extraname}{2}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{{RHHAR-2023}}
+      \field{title}{{Study the effect of urbanization on groundwater balance in agroclimatic zone using ANN}}
+      \field{year}{2023}
+      \true{nocite}
+    \endentry
+    \entry{pub29}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=687420d6b28a552e22e03e9400881e78}{%
+           family={Meena},
+           familyi={M\bibinitperiod},
+           given={R.\bibnamedelimi R.},
+           giveni={R\bibinitperiod\bibinitdelim R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=a545bd13ef1e9c1672bfb284155fc1ad}{%
+           family={Kumar},
+           familyi={K\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
+           family={Soni},
+           familyi={S\bibinitperiod},
+           given={Pramod},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
       }
-      \strng{namehash}{630fbf4a8afc96b08de1d8076de3156a}
-      \strng{fullhash}{992b60837f16fa7e0666aa56aeba5222}
-      \strng{fullhashraw}{992b60837f16fa7e0666aa56aeba5222}
-      \strng{bibnamehash}{992b60837f16fa7e0666aa56aeba5222}
-      \strng{authorbibnamehash}{992b60837f16fa7e0666aa56aeba5222}
-      \strng{authornamehash}{630fbf4a8afc96b08de1d8076de3156a}
-      \strng{authorfullhash}{992b60837f16fa7e0666aa56aeba5222}
-      \strng{authorfullhashraw}{992b60837f16fa7e0666aa56aeba5222}
+      \strng{namehash}{d125474067666175d6c75a78654d7af9}
+      \strng{fullhash}{f076af05593897eb7e43dc21dcbcda90}
+      \strng{fullhashraw}{f076af05593897eb7e43dc21dcbcda90}
+      \strng{bibnamehash}{f076af05593897eb7e43dc21dcbcda90}
+      \strng{authorbibnamehash}{f076af05593897eb7e43dc21dcbcda90}
+      \strng{authornamehash}{d125474067666175d6c75a78654d7af9}
+      \strng{authorfullhash}{f076af05593897eb7e43dc21dcbcda90}
+      \strng{authorfullhashraw}{f076af05593897eb7e43dc21dcbcda90}
       \field{extraname}{5}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{journaltitle}{Theoretical and Applied Climatology}
-      \field{number}{1}
-      \field{title}{Radiative effects of black carbon aerosols on Indian monsoon: a study using WRF-Chem model}
-      \field{volume}{132}
-      \field{year}{2018}
+      \field{journaltitle}{{ChemBioEng Reviews}}
+      \field{number}{5}
+      \field{title}{{Hydrodynamic simulation and analysis using computational fluid dynamics: electrochemical reactors and redox flow batteries}}
+      \field{volume}{10}
+      \field{year}{2023}
       \true{nocite}
-      \field{pages}{115\bibrangedash 134}
-      \range{pages}{20}
+      \field{pages}{670\bibrangedash 683}
+      \range{pages}{14}
+      \verb{doi}
+      \verb 10.1002/cben.202200055
+      \endverb
     \endentry
-    \entry{soni2017observational}{article}{}{}
+    \entry{pub31}{inproceedings}{}{}
       \name{author}{3}{}{%
-        {{un=0,uniquepart=base,hash=b7546716ed7142722b4c4b277f9c07d0}{%
+        {{un=0,uniquepart=base,hash=efb60e833811e3f42f21046099dadc10}{%
+           family={Narahari},
+           familyi={N\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=354e502dff2b0663350e07c0b184c20f}{%
+           family={Rawal},
+           familyi={R\bibinitperiod},
+           given={N.},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
            family={Soni},
            familyi={S\bibinitperiod},
+           given={Pramod},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{e94cfb002a7a1cc766d23707a7b49d36}
+      \strng{fullhash}{5e436f9a90523c5e382016a03c88606c}
+      \strng{fullhashraw}{5e436f9a90523c5e382016a03c88606c}
+      \strng{bibnamehash}{5e436f9a90523c5e382016a03c88606c}
+      \strng{authorbibnamehash}{5e436f9a90523c5e382016a03c88606c}
+      \strng{authornamehash}{e94cfb002a7a1cc766d23707a7b49d36}
+      \strng{authorfullhash}{5e436f9a90523c5e382016a03c88606c}
+      \strng{authorfullhashraw}{5e436f9a90523c5e382016a03c88606c}
+      \field{extraname}{3}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{{RHHAR-2023}}
+      \field{title}{{Assessment of surface run-off for Brahmani-Baitarani river basin}}
+      \field{year}{2023}
+      \true{nocite}
+    \endentry
+    \entry{pub28}{article}{}{}
+      \name{author}{4}{}{%
+        {{un=1,uniquepart=given,hash=becef4c00c428bda2a70f62b0d63339c}{%
+           family={Singh},
+           familyi={S\bibinitperiod},
+           given={V.\bibnamedelimi K.},
+           giveni={V\bibinitperiod\bibinitdelim K\bibinitperiod},
+           givenun=1}}%
+        {{un=0,uniquepart=base,hash=71569c070fad7f1fd0eb7e73fe0b97f0}{%
+           family={Pandey},
+           familyi={P\bibinitperiod},
+           given={H.\bibnamedelimi K.},
+           giveni={H\bibinitperiod\bibinitdelim K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=4063ee39bdf77ee4fc618923feb5e115}{%
+           family={Singh},
+           familyi={S\bibinitperiod},
+           given={S.\bibnamedelimi K.},
+           giveni={S\bibinitperiod\bibinitdelim K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
+           family={Soni},
+           familyi={S\bibinitperiod},
+           given={Pramod},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{1a7ec6c6691d5659381c3908413ddaa6}
+      \strng{fullhash}{db048fb5f565852919920cdca369a019}
+      \strng{fullhashraw}{db048fb5f565852919920cdca369a019}
+      \strng{bibnamehash}{db048fb5f565852919920cdca369a019}
+      \strng{authorbibnamehash}{db048fb5f565852919920cdca369a019}
+      \strng{authornamehash}{1a7ec6c6691d5659381c3908413ddaa6}
+      \strng{authorfullhash}{db048fb5f565852919920cdca369a019}
+      \strng{authorfullhashraw}{db048fb5f565852919920cdca369a019}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eid}{103401}
+      \field{journaltitle}{{Physics and Chemistry of the Earth, Parts A/B/C}}
+      \field{title}{{Groundwater analysis using Gravity Recovery, Climate Experiment and Google Earth Engine: Bundelkhand region, India}}
+      \field{volume}{130}
+      \field{year}{2023}
+      \true{nocite}
+      \verb{doi}
+      \verb 10.1016/j.pce.2023.103401
+      \endverb
+    \endentry
+    \entry{pub33}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=14836ed4e0152d47d95d3cee3e4508c7}{%
+           family={Dhanai},
+           familyi={D\bibinitperiod},
            given={P.},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=aff3bca1068e01db73151c8afeb00108}{%
+           family={Singh},
+           familyi={S\bibinitperiod},
+           given={V.\bibnamedelimi P.},
+           giveni={V\bibinitperiod\bibinitdelim P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
+           family={Soni},
+           familyi={S\bibinitperiod},
+           given={Pramod},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{47e9f0903e09d73ea4b434eadc37049e}
+      \strng{fullhash}{1e593c8d6b165bf8b9cf755c5a1fa3f7}
+      \strng{fullhashraw}{1e593c8d6b165bf8b9cf755c5a1fa3f7}
+      \strng{bibnamehash}{1e593c8d6b165bf8b9cf755c5a1fa3f7}
+      \strng{authorbibnamehash}{1e593c8d6b165bf8b9cf755c5a1fa3f7}
+      \strng{authornamehash}{47e9f0903e09d73ea4b434eadc37049e}
+      \strng{authorfullhash}{1e593c8d6b165bf8b9cf755c5a1fa3f7}
+      \strng{authorfullhashraw}{1e593c8d6b165bf8b9cf755c5a1fa3f7}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{{Indian Geotechnical Journal}}
+      \field{number}{2}
+      \field{title}{{Rainfall triggered slope instability analysis with changing climate}}
+      \field{volume}{52}
+      \field{year}{2022}
+      \true{nocite}
+      \field{pages}{477\bibrangedash 492}
+      \range{pages}{16}
+      \verb{doi}
+      \verb 10.1007/s40098-021-00581-0
+      \endverb
+    \endentry
+    \entry{pub37}{article}{}{}
+      \name{author}{2}{}{%
+        {{un=1,uniquepart=given,hash=63487274dd7a07d8621b999eea09d053}{%
+           family={Gupta},
+           familyi={G\bibinitperiod},
+           given={A.\bibnamedelimi K.},
+           giveni={A\bibinitperiod\bibinitdelim K\bibinitperiod},
+           givenun=1}}%
+        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
+           family={Soni},
+           familyi={S\bibinitperiod},
+           given={Pramod},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{ddbe080770a1033436a4564a695bfe66}
+      \strng{fullhash}{ddbe080770a1033436a4564a695bfe66}
+      \strng{fullhashraw}{ddbe080770a1033436a4564a695bfe66}
+      \strng{bibnamehash}{ddbe080770a1033436a4564a695bfe66}
+      \strng{authorbibnamehash}{ddbe080770a1033436a4564a695bfe66}
+      \strng{authornamehash}{ddbe080770a1033436a4564a695bfe66}
+      \strng{authorfullhash}{ddbe080770a1033436a4564a695bfe66}
+      \strng{authorfullhashraw}{ddbe080770a1033436a4564a695bfe66}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{{Indian Journal of Agricultural Research}}
+      \field{number}{5}
+      \field{title}{{Wheat crop yield estimation using geomatics tools in Saharanpur District}}
+      \field{volume}{56}
+      \field{year}{2022}
+      \true{nocite}
+      \field{pages}{519\bibrangedash 526}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.18805/IJARe.A-5331
+      \endverb
+    \endentry
+    \entry{pub35}{article}{}{}
+      \name{author}{4}{}{%
+        {{un=1,uniquepart=given,hash=b8812d5710d5f4148ed606f77dbbd8a4}{%
+           family={Singh},
+           familyi={S\bibinitperiod},
+           given={P.},
+           giveni={P\bibinitperiod},
+           givenun=1}}%
+        {{un=0,uniquepart=base,hash=ec36518ac4ab2fe6987209d26bf7e462}{%
+           family={Vaishya},
+           familyi={V\bibinitperiod},
+           given={R.\bibnamedelimi C.},
+           giveni={R\bibinitperiod\bibinitdelim C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
+           family={Soni},
+           familyi={S\bibinitperiod},
+           given={Pramod},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=cc0c03049d20e61a4fb3f07c08cc2b8a}{%
+           family={Medhi},
+           familyi={M\bibinitperiod},
+           given={H.},
+           giveni={H\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{ce6530d4254450f9d0ede7df3b9c27b9}
+      \strng{fullhash}{67a9dffb72ec640037a66be7b5f795f4}
+      \strng{fullhashraw}{67a9dffb72ec640037a66be7b5f795f4}
+      \strng{bibnamehash}{67a9dffb72ec640037a66be7b5f795f4}
+      \strng{authorbibnamehash}{67a9dffb72ec640037a66be7b5f795f4}
+      \strng{authornamehash}{ce6530d4254450f9d0ede7df3b9c27b9}
+      \strng{authorfullhash}{67a9dffb72ec640037a66be7b5f795f4}
+      \strng{authorfullhashraw}{67a9dffb72ec640037a66be7b5f795f4}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eid}{2021087}
+      \field{journaltitle}{{Asian Journal of Atmospheric Environment}}
+      \field{number}{1}
+      \field{title}{{A methodological comparison on spatiotemporal prediction of criteria air pollutants}}
+      \field{volume}{16}
+      \field{year}{2022}
+      \true{nocite}
+      \verb{doi}
+      \verb 10.5572/ajae.2021.087
+      \endverb
+    \endentry
+    \entry{pub36}{article}{}{}
+      \name{author}{6}{}{%
+        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
+           family={Soni},
+           familyi={S\bibinitperiod},
+           given={Pramod},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=cc0c03049d20e61a4fb3f07c08cc2b8a}{%
+           family={Medhi},
+           familyi={M\bibinitperiod},
+           given={H.},
+           giveni={H\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=5d72bc77092b7c3811d3c7fed5b6e9b4}{%
+           family={Sagar},
+           familyi={S\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=51f11dabb9b9a4e00813471f83c453ef}{%
+           family={Garg},
+           familyi={G\bibinitperiod},
+           given={P.},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=9843b981a347092faf6faad9f1b9bcdd}{%
+           family={Singh},
+           familyi={S\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=2be9ab06e244d94b79ad2e999b288c12}{%
+           family={Karna},
+           familyi={K\bibinitperiod},
+           given={U.},
+           giveni={U\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{630fbf4a8afc96b08de1d8076de3156a}
+      \strng{fullhash}{f3c7205ac0316e1de46d18fcd9da7389}
+      \strng{fullhashraw}{f3c7205ac0316e1de46d18fcd9da7389}
+      \strng{bibnamehash}{f3c7205ac0316e1de46d18fcd9da7389}
+      \strng{authorbibnamehash}{f3c7205ac0316e1de46d18fcd9da7389}
+      \strng{authornamehash}{630fbf4a8afc96b08de1d8076de3156a}
+      \strng{authorfullhash}{f3c7205ac0316e1de46d18fcd9da7389}
+      \strng{authorfullhashraw}{f3c7205ac0316e1de46d18fcd9da7389}
+      \field{extraname}{1}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{{AQUA --- Water Infrastructure, Ecosystems and Society}}
+      \field{number}{8}
+      \field{title}{{Runoff estimation using digital image processing for residential areas}}
+      \field{volume}{71}
+      \field{year}{2022}
+      \true{nocite}
+      \field{pages}{938\bibrangedash 948}
+      \range{pages}{11}
+      \verb{doi}
+      \verb 10.2166/aqua.2022.070
+      \endverb
+    \endentry
+    \entry{pub34}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
+           family={Soni},
+           familyi={S\bibinitperiod},
+           given={Pramod},
            giveni={P\bibinitperiod},
            givenun=0}}%
         {{un=0,uniquepart=base,hash=0cb1813dcda3023b8b7adf17623bf30e}{%
@@ -1629,71 +1626,201 @@
            giveni={S\bibinitperiod},
            givenun=0}}%
       }
-      \strng{namehash}{8c448db4f5a75fd5cf0c4855e09b7a20}
-      \strng{fullhash}{7fc382d8441ba50d1119862a9039a5b6}
-      \strng{fullhashraw}{7fc382d8441ba50d1119862a9039a5b6}
-      \strng{bibnamehash}{7fc382d8441ba50d1119862a9039a5b6}
-      \strng{authorbibnamehash}{7fc382d8441ba50d1119862a9039a5b6}
-      \strng{authornamehash}{8c448db4f5a75fd5cf0c4855e09b7a20}
-      \strng{authorfullhash}{7fc382d8441ba50d1119862a9039a5b6}
-      \strng{authorfullhashraw}{7fc382d8441ba50d1119862a9039a5b6}
-      \field{extraname}{6}
+      \strng{namehash}{630fbf4a8afc96b08de1d8076de3156a}
+      \strng{fullhash}{64577cfa819080499927888bcd6ff7ec}
+      \strng{fullhashraw}{64577cfa819080499927888bcd6ff7ec}
+      \strng{bibnamehash}{64577cfa819080499927888bcd6ff7ec}
+      \strng{authorbibnamehash}{64577cfa819080499927888bcd6ff7ec}
+      \strng{authornamehash}{630fbf4a8afc96b08de1d8076de3156a}
+      \strng{authorfullhash}{64577cfa819080499927888bcd6ff7ec}
+      \strng{authorfullhashraw}{64577cfa819080499927888bcd6ff7ec}
+      \field{extraname}{2}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{journaltitle}{Modelling of Environmental and Water Resources Systems}
-      \field{title}{Observational Evidence of Streamflow Trends in India}
-      \field{year}{2017}
+      \field{journaltitle}{{Journal of Hydro-environment Research}}
+      \field{title}{{Impact of renewed solar dimming on streamflow generation in monsoon dominated tropical river basins}}
+      \field{volume}{41}
+      \field{year}{2022}
       \true{nocite}
+      \field{pages}{12\bibrangedash 24}
+      \range{pages}{13}
     \endentry
-    \entry{srivastava2017impact}{inproceedings}{}{}
+    \entry{pub38}{article}{}{}
       \name{author}{3}{}{%
-        {{un=0,uniquepart=base,hash=a905c4737127b2c9efa1967b21c29c62}{%
-           family={Srivastava},
-           familyi={S\bibinitperiod},
-           given={Rajesh},
-           giveni={R\bibinitperiod},
-           givenun=0}}%
+        {{un=1,uniquepart=given,hash=1774a1f1ad14dc83fbedb7ce144b2603}{%
+           family={Gupta},
+           familyi={G\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod},
+           givenun=1}}%
         {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
            family={Soni},
            familyi={S\bibinitperiod},
            given={Pramod},
            giveni={P\bibinitperiod},
            givenun=0}}%
-        {{un=0,uniquepart=base,hash=1d1d8abd54ca4993b62a00094639220a}{%
-           family={Tripathi},
-           familyi={T\bibinitperiod},
-           given={Shivam},
-           giveni={S\bibinitperiod},
+        {{un=0,uniquepart=base,hash=63487274dd7a07d8621b999eea09d053}{%
+           family={Gupta},
+           familyi={G\bibinitperiod},
+           given={A.\bibnamedelimi K.},
+           giveni={A\bibinitperiod\bibinitdelim K\bibinitperiod},
            givenun=0}}%
       }
-      \strng{namehash}{8cceb530c5cea63b702a4f70cd4e2f83}
-      \strng{fullhash}{8b8ed93664a18f3ee566e422f3257042}
-      \strng{fullhashraw}{8b8ed93664a18f3ee566e422f3257042}
-      \strng{bibnamehash}{8b8ed93664a18f3ee566e422f3257042}
-      \strng{authorbibnamehash}{8b8ed93664a18f3ee566e422f3257042}
-      \strng{authornamehash}{8cceb530c5cea63b702a4f70cd4e2f83}
-      \strng{authorfullhash}{8b8ed93664a18f3ee566e422f3257042}
-      \strng{authorfullhashraw}{8b8ed93664a18f3ee566e422f3257042}
+      \strng{namehash}{4d57fdd2aee2c75fddc19325197e112e}
+      \strng{fullhash}{6c5e8c20c66abbeeae7a8cb93cdc29f7}
+      \strng{fullhashraw}{6c5e8c20c66abbeeae7a8cb93cdc29f7}
+      \strng{bibnamehash}{6c5e8c20c66abbeeae7a8cb93cdc29f7}
+      \strng{authorbibnamehash}{6c5e8c20c66abbeeae7a8cb93cdc29f7}
+      \strng{authornamehash}{4d57fdd2aee2c75fddc19325197e112e}
+      \strng{authorfullhash}{6c5e8c20c66abbeeae7a8cb93cdc29f7}
+      \strng{authorfullhashraw}{6c5e8c20c66abbeeae7a8cb93cdc29f7}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{booktitle}{AGU Fall Meeting Abstracts}
-      \field{title}{Impact of Renewed Solar Dimming on Hydrology of River Basins in Peninsular India}
-      \field{volume}{2017}
-      \field{year}{2017}
+      \field{journaltitle}{{Atmospheric Pollution Research}}
+      \field{number}{3}
+      \field{title}{{Optimization of WD-XRF analytical technique to measure elemental abundance in PM2.5 dust collected on quartz-fibre filter}}
+      \field{volume}{12}
+      \field{year}{2021}
       \true{nocite}
-      \field{pages}{GC23A\bibrangedash 1041}
-      \range{pages}{-1}
+      \field{pages}{345\bibrangedash 351}
+      \range{pages}{7}
     \endentry
-    \entry{soni2015performance}{inproceedings}{}{}
-      \name{author}{3}{}{%
-        {{un=0,uniquepart=base,hash=b7546716ed7142722b4c4b277f9c07d0}{%
+    \entry{pub39}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
            family={Soni},
            familyi={S\bibinitperiod},
-           given={P.},
+           given={Pramod},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{fcaefa50aa022195b23476aea8a775cd}
+      \strng{fullhash}{fcaefa50aa022195b23476aea8a775cd}
+      \strng{fullhashraw}{fcaefa50aa022195b23476aea8a775cd}
+      \strng{bibnamehash}{fcaefa50aa022195b23476aea8a775cd}
+      \strng{authorbibnamehash}{fcaefa50aa022195b23476aea8a775cd}
+      \strng{authornamehash}{fcaefa50aa022195b23476aea8a775cd}
+      \strng{authorfullhash}{fcaefa50aa022195b23476aea8a775cd}
+      \strng{authorfullhashraw}{fcaefa50aa022195b23476aea8a775cd}
+      \field{extraname}{3}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{{Environment, Development and Sustainability}}
+      \field{number}{8}
+      \field{title}{{Effects of COVID-19 lockdown phases in India: an atmospheric perspective}}
+      \field{volume}{23}
+      \field{year}{2021}
+      \true{nocite}
+      \field{pages}{12044\bibrangedash 12055}
+      \range{pages}{12}
+      \verb{doi}
+      \verb 10.1007/s10668-020-01156-4
+      \endverb
+    \endentry
+    \entry{pub40}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
+           family={Soni},
+           familyi={S\bibinitperiod},
+           given={Pramod},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=673acb3f774a9dcdd6864f87738eba08}{%
+           family={Tripathi},
+           familyi={T\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0cb1813dcda3023b8b7adf17623bf30e}{%
+           family={Srivastava},
+           familyi={S\bibinitperiod},
+           given={R.},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{630fbf4a8afc96b08de1d8076de3156a}
+      \strng{fullhash}{6b172342be86f0b6855b16bbbc287188}
+      \strng{fullhashraw}{6b172342be86f0b6855b16bbbc287188}
+      \strng{bibnamehash}{6b172342be86f0b6855b16bbbc287188}
+      \strng{authorbibnamehash}{6b172342be86f0b6855b16bbbc287188}
+      \strng{authornamehash}{630fbf4a8afc96b08de1d8076de3156a}
+      \strng{authorfullhash}{6b172342be86f0b6855b16bbbc287188}
+      \strng{authorfullhashraw}{6b172342be86f0b6855b16bbbc287188}
+      \field{extraname}{3}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{{Journal of Water and Climate Change}}
+      \field{number}{5}
+      \field{title}{{A comparison of regionalization methods in monsoon dominated tropical river basins}}
+      \field{volume}{12}
+      \field{year}{2021}
+      \true{nocite}
+      \field{pages}{1975\bibrangedash 1996}
+      \range{pages}{22}
+      \verb{doi}
+      \verb 10.2166/wcc.2021.298
+      \endverb
+    \endentry
+    \entry{pub41}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
+           family={Soni},
+           familyi={S\bibinitperiod},
+           given={Pramod},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0cb1813dcda3023b8b7adf17623bf30e}{%
+           family={Srivastava},
+           familyi={S\bibinitperiod},
+           given={R.},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=673acb3f774a9dcdd6864f87738eba08}{%
+           family={Tripathi},
+           familyi={T\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{630fbf4a8afc96b08de1d8076de3156a}
+      \strng{fullhash}{64577cfa819080499927888bcd6ff7ec}
+      \strng{fullhashraw}{64577cfa819080499927888bcd6ff7ec}
+      \strng{bibnamehash}{64577cfa819080499927888bcd6ff7ec}
+      \strng{authorbibnamehash}{64577cfa819080499927888bcd6ff7ec}
+      \strng{authornamehash}{630fbf4a8afc96b08de1d8076de3156a}
+      \strng{authorfullhash}{64577cfa819080499927888bcd6ff7ec}
+      \strng{authorfullhashraw}{64577cfa819080499927888bcd6ff7ec}
+      \field{extraname}{4}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{{Theoretical and Applied Climatology}}
+      \field{number}{3}
+      \field{title}{{Implication of data uncertainty in the detection of surface radiation trends and observational evidence of renewed solar dimming over India}}
+      \field{volume}{137}
+      \field{year}{2019}
+      \true{nocite}
+      \field{pages}{2663\bibrangedash 2680}
+      \range{pages}{18}
+      \verb{doi}
+      \verb 10.1007/s00704-018-2743-7
+      \endverb
+    \endentry
+    \entry{pub42}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
+           family={Soni},
+           familyi={S\bibinitperiod},
+           given={Pramod},
            giveni={P\bibinitperiod},
            givenun=0}}%
         {{un=0,uniquepart=base,hash=d4d9c8d9d7690e1310887d7fcbbde510}{%
@@ -1709,21 +1836,145 @@
            giveni={R\bibinitperiod},
            givenun=0}}%
       }
-      \strng{namehash}{8c448db4f5a75fd5cf0c4855e09b7a20}
-      \strng{fullhash}{37abd00cd4280801fed13797af8a9564}
-      \strng{fullhashraw}{37abd00cd4280801fed13797af8a9564}
-      \strng{bibnamehash}{37abd00cd4280801fed13797af8a9564}
-      \strng{authorbibnamehash}{37abd00cd4280801fed13797af8a9564}
-      \strng{authornamehash}{8c448db4f5a75fd5cf0c4855e09b7a20}
-      \strng{authorfullhash}{37abd00cd4280801fed13797af8a9564}
-      \strng{authorfullhashraw}{37abd00cd4280801fed13797af8a9564}
+      \strng{namehash}{630fbf4a8afc96b08de1d8076de3156a}
+      \strng{fullhash}{a1eb168a093faff15d184796e0c0b354}
+      \strng{fullhashraw}{a1eb168a093faff15d184796e0c0b354}
+      \strng{bibnamehash}{a1eb168a093faff15d184796e0c0b354}
+      \strng{authorbibnamehash}{a1eb168a093faff15d184796e0c0b354}
+      \strng{authornamehash}{630fbf4a8afc96b08de1d8076de3156a}
+      \strng{authorfullhash}{a1eb168a093faff15d184796e0c0b354}
+      \strng{authorfullhashraw}{a1eb168a093faff15d184796e0c0b354}
+      \field{extraname}{5}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{{Theoretical and Applied Climatology}}
+      \field{number}{1}
+      \field{title}{{Radiative effects of black carbon aerosols on Indian monsoon: a study using WRF-Chem model}}
+      \field{volume}{132}
+      \field{year}{2018}
+      \true{nocite}
+      \field{pages}{115\bibrangedash 134}
+      \range{pages}{20}
+      \verb{doi}
+      \verb 10.1007/s00704-017-2057-1
+      \endverb
+    \endentry
+    \entry{pub43}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
+           family={Soni},
+           familyi={S\bibinitperiod},
+           given={Pramod},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0cb1813dcda3023b8b7adf17623bf30e}{%
+           family={Srivastava},
+           familyi={S\bibinitperiod},
+           given={R.},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=673acb3f774a9dcdd6864f87738eba08}{%
+           family={Tripathi},
+           familyi={T\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{630fbf4a8afc96b08de1d8076de3156a}
+      \strng{fullhash}{64577cfa819080499927888bcd6ff7ec}
+      \strng{fullhashraw}{64577cfa819080499927888bcd6ff7ec}
+      \strng{bibnamehash}{64577cfa819080499927888bcd6ff7ec}
+      \strng{authorbibnamehash}{64577cfa819080499927888bcd6ff7ec}
+      \strng{authornamehash}{630fbf4a8afc96b08de1d8076de3156a}
+      \strng{authorfullhash}{64577cfa819080499927888bcd6ff7ec}
+      \strng{authorfullhashraw}{64577cfa819080499927888bcd6ff7ec}
+      \field{extraname}{6}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{{Modelling of Environmental and Water Resources Systems}}
+      \field{title}{{Observational evidence of streamflow trends in India}}
+      \field{year}{2017}
+      \true{nocite}
+    \endentry
+    \entry{pub44}{inproceedings}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=0cb1813dcda3023b8b7adf17623bf30e}{%
+           family={Srivastava},
+           familyi={S\bibinitperiod},
+           given={R.},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
+           family={Soni},
+           familyi={S\bibinitperiod},
+           given={Pramod},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=673acb3f774a9dcdd6864f87738eba08}{%
+           family={Tripathi},
+           familyi={T\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{3f5459992650bc179d5de9d2a852f220}
+      \strng{fullhash}{c45b8f774e0e96e171abd86927956936}
+      \strng{fullhashraw}{c45b8f774e0e96e171abd86927956936}
+      \strng{bibnamehash}{c45b8f774e0e96e171abd86927956936}
+      \strng{authorbibnamehash}{c45b8f774e0e96e171abd86927956936}
+      \strng{authornamehash}{3f5459992650bc179d5de9d2a852f220}
+      \strng{authorfullhash}{c45b8f774e0e96e171abd86927956936}
+      \strng{authorfullhashraw}{c45b8f774e0e96e171abd86927956936}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{{AGU Fall Meeting Abstracts}}
+      \field{eid}{GC23A-1041}
+      \field{title}{{Impact of renewed solar dimming on hydrology of river basins in Peninsular India}}
+      \field{year}{2017}
+      \true{nocite}
+    \endentry
+    \entry{pub45}{inproceedings}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=fcaefa50aa022195b23476aea8a775cd}{%
+           family={Soni},
+           familyi={S\bibinitperiod},
+           given={Pramod},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=d4d9c8d9d7690e1310887d7fcbbde510}{%
+           family={Tripathi},
+           familyi={T\bibinitperiod},
+           given={S.\bibnamedelimi N.},
+           giveni={S\bibinitperiod\bibinitdelim N\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0cb1813dcda3023b8b7adf17623bf30e}{%
+           family={Srivastava},
+           familyi={S\bibinitperiod},
+           given={R.},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{630fbf4a8afc96b08de1d8076de3156a}
+      \strng{fullhash}{a1eb168a093faff15d184796e0c0b354}
+      \strng{fullhashraw}{a1eb168a093faff15d184796e0c0b354}
+      \strng{bibnamehash}{a1eb168a093faff15d184796e0c0b354}
+      \strng{authorbibnamehash}{a1eb168a093faff15d184796e0c0b354}
+      \strng{authornamehash}{630fbf4a8afc96b08de1d8076de3156a}
+      \strng{authorfullhash}{a1eb168a093faff15d184796e0c0b354}
+      \strng{authorfullhashraw}{a1eb168a093faff15d184796e0c0b354}
       \field{extraname}{7}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{booktitle}{Annual Monsoon Workshop Pune}
-      \field{title}{Performance of WRF-Chem model during monsoon season over India}
+      \field{booktitle}{{Annual Monsoon Workshop Pune}}
+      \field{title}{{Performance of WRF-Chem model during monsoon season over India}}
       \field{year}{2015}
       \true{nocite}
     \endentry
